@@ -5,6 +5,7 @@
 - [x] Re-run 2026-10-29 13:33–2026-11-28 13:33 UTC on the same 10 Binance Spot pairs, with $10 start, six slots, 5% current-balance margin, 75x, 200% of each trade's initial margin target, fees, no early exits, and full shared-account Cross Margin.
 - [x] Audit every target and liquidation at timestamped Spot aggregate-trade resolution; test target-price math and event ordering so a liquidation cannot precede a target already reached.
 - [x] Deliver deterministic signals, full trade ledger, target/liquidation reconciliation, and report; leave the live website, Simulator, balances, Telegram, worker, database, and deployment untouched.
+- [x] Clarify LINKUSDT's backdated 11.695 label versus its confirmed 10.730 entry in the report and generator; verify no app/worker/database path uses this research indicator.
 
 ## prompt-83 — Q-Trend Binance Spot 30-day cross-margin research (offline only)
 - [x] Preserve the newly attached plan and the byte-identical Q-Trend Pine source in a separate research run; use Binance Spot data only.

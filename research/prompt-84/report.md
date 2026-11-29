@@ -22,6 +22,10 @@ NO EXACT MATCH: expected STRONG BUY 1.1473; nearest same-direction source label 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | XRPUSDT | LONG | STRONG BUY 1.1473 | STRONG BUY 1.2473 | NO | 2026-10-30T03:30:00Z | 2026-11-04T15:30:00Z | 2026-11-04T15:30:00Z | 1.3242 |
 
+## Why LINKUSDT's label and entry prices differ
+
+This is expected behavior for the supplied Pine source, not a missed entry. In **Big swings (confirmed)** mode, it draws the label on the original signal candle only after later price action validates that signal; the alert is emitted when that later confirmation bar closes. For **Q84-0004 LINKUSDT SHORT**, the original 30m candle opened at 2026-10-31 23:00 UTC and closed at **11.695**, but the confirming 30m bar closed at 2026-11-04 03:00 UTC. The first 1m candle at that time opened at **10.730**, which is the backtest entry. Entering at 11.695 would use a label that was only confirmed days later, introducing look-ahead rather than matching a knowable live entry.
+
 **History boundary:** the replay uses 14,475 warmup 30m candles beginning 2026-01-01T00:00:00Z. Q-Trend's state depends on the start of loaded chart history, so exact TradingView alerts beyond the screenshot-visible signal cannot be independently certified without an exported TradingView alert list.
 
 ## Target completion times

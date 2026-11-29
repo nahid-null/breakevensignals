@@ -1066,7 +1066,7 @@ async function main(): Promise<void> {
     rules: {
       indicator: 'The newly attached Q-Trend ZigZag Big Swings v9 Pine v5 file, unchanged; exact source and screenshot hashes are listed in inputHashes.',
       inputs: 'Pine defaults unchanged: close, trend period 300, ATR 20, multiplier 2.2, Type A, no EMA smoothing, Big swings (confirmed), normal and strong Buy/Sell accepted, 10% swing, 20-bar signal tolerance, 7% minimum run, and the new 3% maximum adverse move before that run.',
-      signalTiming: 'The label timestamp and tick-formatted close price are recorded separately from the later confirmed-alert candle and executable entry. A trade enters at the first Binance Spot 1m open at alert confirmation; it is never backdated to the label.',
+      signalTiming: 'In Big swings (confirmed) mode, the label is drawn retroactively on the original Q-Trend signal candle only after later price action validates it; the alert fires on the later confirmation bar close. The label price is not an executable entry. A trade enters at the first Binance Spot 1m open at alert confirmation and is never backdated.',
       historyBoundary: `Indicator state is history-start-sensitive. The study uses ${WARMUP_BAR_COUNT} complete 30m warmup candles from ${iso(WARMUP_START)}. This fixed boundary is not changed to force the screenshot label to match.`,
       symbols: PAIRS,
       startingBalance: RULES.startingBalance,
@@ -1216,6 +1216,10 @@ async function main(): Promise<void> {
 ${screenshotParitySummary}. The backdated label time and display price are recorded separately from the later confirmed alert and 1m entry; entries occur only once confirmation is knowable.
 
 ${markdownTable(['Coin', 'Side', 'Expected label', 'Closest source label', 'Exact match', 'Label candle UTC', 'Alert confirmed UTC', 'Entry UTC', 'Entry price'], screenshotParityRows)}
+
+## Why LINKUSDT's label and entry prices differ
+
+This is expected behavior for the supplied Pine source, not a missed entry. In **Big swings (confirmed)** mode, it draws the label on the original signal candle only after later price action validates that signal; the alert is emitted when that later confirmation bar closes. For **Q84-0004 LINKUSDT SHORT**, the original 30m candle opened at 2026-10-31 23:00 UTC and closed at **11.695**, but the confirming 30m bar closed at 2026-11-04 03:00 UTC. The first 1m candle at that time opened at **10.730**, which is the backtest entry. Entering at 11.695 would use a label that was only confirmed days later, introducing look-ahead rather than matching a knowable live entry.
 
 **History boundary:** the replay uses ${WARMUP_BAR_COUNT.toLocaleString()} warmup 30m candles beginning ${iso(WARMUP_START)}. Q-Trend's state depends on the start of loaded chart history, so exact TradingView alerts beyond the screenshot-visible signal cannot be independently certified without an exported TradingView alert list.
 

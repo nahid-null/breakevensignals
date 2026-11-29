@@ -11,7 +11,7 @@
   "rules": {
     "indicator": "The newly attached Q-Trend ZigZag Big Swings v9 Pine v5 file, unchanged; exact source and screenshot hashes are listed in inputHashes.",
     "inputs": "Pine defaults unchanged: close, trend period 300, ATR 20, multiplier 2.2, Type A, no EMA smoothing, Big swings (confirmed), normal and strong Buy/Sell accepted, 10% swing, 20-bar signal tolerance, 7% minimum run, and the new 3% maximum adverse move before that run.",
-    "signalTiming": "The label timestamp and tick-formatted close price are recorded separately from the later confirmed-alert candle and executable entry. A trade enters at the first Binance Spot 1m open at alert confirmation; it is never backdated to the label.",
+    "signalTiming": "In Big swings (confirmed) mode, the label is drawn retroactively on the original Q-Trend signal candle only after later price action validates it; the alert fires on the later confirmation bar close. The label price is not an executable entry. A trade enters at the first Binance Spot 1m open at alert confirmation and is never backdated.",
     "historyBoundary": "Indicator state is history-start-sensitive. The study uses 14475 complete 30m warmup candles from 2026-01-01T00:00:00Z. This fixed boundary is not changed to force the screenshot label to match.",
     "symbols": [
       "SUSDT",
