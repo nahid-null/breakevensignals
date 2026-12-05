@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BacktestRouteImport } from './routes/backtest'
+import { Route as CrtBacktestRouteImport } from './routes/crt-backtest'
 import { Route as ForexRouteImport } from './routes/forex'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as MarketsRouteImport } from './routes/markets'
@@ -32,6 +33,11 @@ const IndexRoute = IndexRouteImport.update({
 const BacktestRoute = BacktestRouteImport.update({
   id: '/backtest',
   path: '/backtest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrtBacktestRoute = CrtBacktestRouteImport.update({
+  id: '/crt-backtest',
+  path: '/crt-backtest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForexRoute = ForexRouteImport.update({
@@ -99,6 +105,7 @@ const ApiPublicTradingviewWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/backtest': typeof BacktestRoute
+  '/crt-backtest': typeof CrtBacktestRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
   '/markets': typeof MarketsRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/backtest': typeof BacktestRoute
+  '/crt-backtest': typeof CrtBacktestRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
   '/markets': typeof MarketsRoute
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/backtest': typeof BacktestRoute
+  '/crt-backtest': typeof CrtBacktestRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
   '/markets': typeof MarketsRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/backtest'
+    | '/crt-backtest'
     | '/forex'
     | '/health'
     | '/markets'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/backtest'
+    | '/crt-backtest'
     | '/forex'
     | '/health'
     | '/markets'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/backtest'
+    | '/crt-backtest'
     | '/forex'
     | '/health'
     | '/markets'
@@ -199,6 +211,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BacktestRoute: typeof BacktestRoute
+  CrtBacktestRoute: typeof CrtBacktestRoute
   ForexRoute: typeof ForexRoute
   HealthRoute: typeof HealthRoute
   MarketsRoute: typeof MarketsRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/backtest'
       fullPath: '/backtest'
       preLoaderRoute: typeof BacktestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crt-backtest': {
+      id: '/crt-backtest'
+      path: '/crt-backtest'
+      fullPath: '/crt-backtest'
+      preLoaderRoute: typeof CrtBacktestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forex': {
@@ -319,6 +339,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BacktestRoute: BacktestRoute,
+  CrtBacktestRoute: CrtBacktestRoute,
   ForexRoute: ForexRoute,
   HealthRoute: HealthRoute,
   MarketsRoute: MarketsRoute,

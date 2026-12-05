@@ -1,5 +1,12 @@
 # Independent Crypto Signal Terminal
 
+## prompt-85 — CRT + HTF Zones 1-year USD-M research
+- [x] Preserve the uploaded Pine source and plan byte-for-byte; use the 14 explicitly listed assets and map PEPE/SHIB to Binance's 1000-unit perpetual contracts.
+- [x] Freeze and validate one year of Binance USD-M 15m candles, then execute only the uploaded indicator's confirmed 15m entries and original ATR-based exits.
+- [x] Simulate $10 shared Cross Margin, two slots, dynamic 10% balance allocation, 300x synthetic leverage, taker fees, funding, and shared liquidation using documented assumptions.
+- [x] Resolve 15m stop/target conflicts with Binance 1m data and aggregate-trade order; report blocked signals and unresolved data explicitly.
+- [x] Deliver detailed metrics, per-coin results, full ledgers, and a read-only dashboard report; never connect research trades to the live worker, Simulator, database, or Telegram.
+
 ## prompt-84 — new-indicator 30-day Binance Spot cross-margin research (offline only)
 - [x] Preserve the newly attached Q-Trend ZigZag Big Swings v9 source and screenshot as immutable research evidence; use only this indicator's confirmed 30m Spot signals.
 - [x] Re-run 2026-10-29 13:33–2026-11-28 13:33 UTC on the same 10 Binance Spot pairs, with $10 start, six slots, 5% current-balance margin, 75x, 200% of each trade's initial margin target, fees, no early exits, and full shared-account Cross Margin.

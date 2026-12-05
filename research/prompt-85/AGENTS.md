@@ -1,0 +1,5 @@
+- Keep prompt-85 as historical research; its dashboard view may read only a frozen report and must never connect trades to the worker, database, Telegram, or live Simulator, because this request authorizes report presentation but not trading or persistence.
+- Preserve the uploaded Pine source unchanged; isolate PineTS-only compatibility adjustments to redundant timeframe validation and the analysis-window cap, without changing CRT, entry, TP, or SL conditions.
+- Keep dashboard data in a generated typed snapshot under `src/data`; this report is frozen research and must not query or write live trading data.
+- Resolve historical touched-minute order from Binance's official daily USD-M aggregate-trade archives, using the public API only for recent data, because live timestamp searches are limited to two days.
+- Queue confirmed signals FIFO when both slots are full; fill at the first later 15m close with an available slot, retain original Pine stop/target levels, and record signal versus fill separately because the plan requires waiting but does not define the queued fill price.

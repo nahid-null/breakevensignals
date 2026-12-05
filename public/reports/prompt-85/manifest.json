@@ -1,0 +1,1006 @@
+{
+  "source": "Binance USD-M Futures",
+  "candleInterval": "15m",
+  "executionIntervals": [
+    "1m trade-price klines",
+    "1m mark-price klines",
+    "timestamped Binance aggregate trades from official daily archives for historical touched SL/TP minutes, with recent API fallback"
+  ],
+  "periodStart": "2025-12-05T09:15:00Z",
+  "periodEnd": "2026-12-05T09:15:00Z",
+  "dataStartWithWarmup": "2025-11-09T08:15:00Z",
+  "expected15mBarsPerCoin": 37540,
+  "window15mBars": 35040,
+  "sourceSha256": "54ceb5e89a63e93f0f3beb399e98db16c5fa850d2f67e0712e3a44518e9f8afd",
+  "sourceRuntimeShim": "PineTS nested request.security re-evaluates the timeframe guard; the guard was removed only in the runtime copy because the 15m chart inputs satisfy it. The original source remains byte-identical.",
+  "historyWindowShim": "The analysis cap was widened only to 40,000 so the original inRange gate can cover 35,040 bars; all entry/SL/TP conditions and defaults remain unchanged.",
+  "candleDataSha256ByMarketSymbol": {
+    "SOLUSDT": "a9743ee710b2c7df63fa00b885b53599ddd7de5b2482bb746c169a5aab039b52",
+    "ADAUSDT": "a0396a97d096f4a5bfd342b03abb11c1cfa01fd04967fb82b6191c715500584e",
+    "SUIUSDT": "c3ae3662a42778f7bc8c47e26d051a11fb9a17ac05c2957da19d9d044c5ac524",
+    "DOTUSDT": "8e0b7fb8187f7b9016a4d75961cf764964eddfec67c6055aed3f1fdb8f248f5a",
+    "SEIUSDT": "3194b46d165b9261eabf789cc42128d093f45781b84c52a583b10b1cbfc7c77c",
+    "TIAUSDT": "ca9298f0e268cb90c3dfde5e7b83fc4435f0a6d02f3108138882824995447bba",
+    "INJUSDT": "1dc5aae1a3a98892195481e4233877966c5622da012957418a440ad2e1dd1e4f",
+    "LINKUSDT": "c5d88049388c331b0b546ebb853d5d57090183e354c63e73cba671b617cbca56",
+    "TAOUSDT": "d6b6c465b0b481031010a74c8e40748b2ffafb0e2bf699018d3ce34ed2853a9f",
+    "OPUSDT": "766b7061c3e8e7a03aa08c726b0e55570f8db078915ecaea4df59fbbc12b2ddd",
+    "WLDUSDT": "2c0d9edf9590dacfec19e74d7179c84aeaf09de35dd5c31ead79d758491e9546",
+    "DOGEUSDT": "e94f64da1a3af65a422ffa6ea77c48ce55028cc854593e8f6c06e11304415186",
+    "1000PEPEUSDT": "82bdd91747021604ef4501d4e0a9e34e64cbc5db1752cd03b1e359b4be4134e4",
+    "1000SHIBUSDT": "22d31ef34433eb79dad64427af77120ef637aec29d5a36c1910a33595c279807"
+  },
+  "monthlyArchiveFiles": [
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2025-11.zip",
+      "sha256": "16871b7b698d14126293c2834a2d713413244361e631784efa263b8762e91f6c",
+      "bytes": 144794
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2025-12.zip",
+      "sha256": "286ff57b1664a0024d500312430ebf8786f40a8f28e34f1dc0306eb17f0207ce",
+      "bytes": 147862
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-01.zip",
+      "sha256": "6638ece6b1a5dacc4ff2e85b3ab36b9c2055a28649a906db60ed3e59525970f9",
+      "bytes": 151011
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-02.zip",
+      "sha256": "9d889497990ae364662f15050a728143d2b332a822324e4c8d1c0977df9cec57",
+      "bytes": 135634
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-03.zip",
+      "sha256": "8295a042e970d8df0bdb6b7176d07c86d977ccccec0276875154b7ab1f53a29b",
+      "bytes": 148169
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-04.zip",
+      "sha256": "3c2c78162f5e94703885b4e61066b14fbdbd5de791c29c3daaab41c1d61b359a",
+      "bytes": 142983
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-05.zip",
+      "sha256": "d4af7755a2f152b20f8e86a04afb9e5b3d33d036bb4914bac416b9c28101ef90",
+      "bytes": 146226
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-06.zip",
+      "sha256": "e0cdcb738ad09f1f0ad5e6e80d91a9e30733c397050456ec65f2b77ecb338966",
+      "bytes": 141442
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-07.zip",
+      "sha256": "e681f8cced6efbd961fed231e526c9924551d424dab567374fb9bc98a0b13198",
+      "bytes": 144980
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-08.zip",
+      "sha256": "a2e3d709716cd1238556a49ba39cce8a53635cefb6d94b647a01d4d4ef7957c9",
+      "bytes": 145594
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-09.zip",
+      "sha256": "cab773b7b4acfd57753d65f4514433580feb6000ec589ad77019bde219a02649",
+      "bytes": 143328
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-10.zip",
+      "sha256": "cf2515da74ff92f1e0d6c6476b6e752f886a7f66d3423d387061ca8ce7287e42",
+      "bytes": 148177
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000PEPEUSDT/15m/1000PEPEUSDT-15m-2026-11.zip",
+      "sha256": "fc36cc1d273b9940eeb7a767a430e7e32b63da4e14de06715d4a565f31857d1c",
+      "bytes": 144472
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2025-11.zip",
+      "sha256": "fa78a88e33115adfbe7a5f6be7d6bb55b6e36468258b16d4f59e18c395aa421d",
+      "bytes": 129837
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2025-12.zip",
+      "sha256": "7914dedce5c2fdc9fe5f0c4d884d82260024d41402a53c039ed0c6da77a3f9e8",
+      "bytes": 131596
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-01.zip",
+      "sha256": "73bb74041b3843dc39d268207e106f0424e8305718fa28d75a58dde46f877673",
+      "bytes": 132643
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-02.zip",
+      "sha256": "ce4bf23a1daef7d4affd564fca812f52b47efb13c16016a36e8dc095543e5507",
+      "bytes": 119473
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-03.zip",
+      "sha256": "6a89d4a8bc785958339a3cfef73eb88d6164628397f6d779fe1ec57f858ceb3d",
+      "bytes": 131022
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-04.zip",
+      "sha256": "12f245cc7b7c995ca050d9cd1d0a4cac9cee8088c7b6790c45bbce389d9afcb3",
+      "bytes": 125360
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-05.zip",
+      "sha256": "d5165216f12901f60e48df0a45e566172cacc3cab1ee1f2c460688b1500755c8",
+      "bytes": 128828
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-06.zip",
+      "sha256": "c0abe791119b458c2d51d9fe5c656313dbf6dd9385281dc870733efc451f6f5c",
+      "bytes": 123951
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-07.zip",
+      "sha256": "8aede81622a9f5de4fc1722ec9414a8c43f0b26e86a6b382d747b8fb523eb8c6",
+      "bytes": 128213
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-08.zip",
+      "sha256": "6bbe41341617992c3879584227df5cc9330c23ba26920cc35d04dacbb10fc5ff",
+      "bytes": 129272
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-09.zip",
+      "sha256": "01b30a3cb050490c8a5d2ea61201389233a759a5539e28f55148051845262198",
+      "bytes": 126571
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-10.zip",
+      "sha256": "6109b3a7122306a9ca57f246e02720cd8ba0d6729b8478702d4f99393a229f76",
+      "bytes": 128536
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/1000SHIBUSDT/15m/1000SHIBUSDT-15m-2026-11.zip",
+      "sha256": "56266f8e71036d34872a60699c0acd6bcd2c224d20848a294ce3bc03ee35e408",
+      "bytes": 123277
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2025-11.zip",
+      "sha256": "78615ad07d5954e0347397ef38299da18362e5a0fa3268cdf4d3de2cff95acbd",
+      "bytes": 121500
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2025-12.zip",
+      "sha256": "1f2b887ce7514f824d2c1e2dd592de977dab7b563e7b07b68333458ee923aa13",
+      "bytes": 123511
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-01.zip",
+      "sha256": "c315263cf14bb07a03769e43ca884d4a885f8575b7b16a0e399328de89a7dbd5",
+      "bytes": 123394
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-02.zip",
+      "sha256": "26ffc0cd6a9a09c21766bdb4fd64975fe5d9c67d38ddc960922b372048f84f49",
+      "bytes": 111286
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-03.zip",
+      "sha256": "34dc5af87cca15d264edaf4353f4bbc80f6124f41a9cf4c0aecc6b0f144b31a3",
+      "bytes": 121479
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-04.zip",
+      "sha256": "d74a17eab0978ba38ec58b9e93e4d65e84a278846d03eecf5aab5d6d61567662",
+      "bytes": 116085
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-05.zip",
+      "sha256": "0dfeae1c6724e4e47be6e416c8cde62b540a04ffc1d714e63db985ba74286b45",
+      "bytes": 119028
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-06.zip",
+      "sha256": "0db0352f1a944b0fbad75681da47a1ca90a4ac425867a6aaf99e84a80e1a353f",
+      "bytes": 117144
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-07.zip",
+      "sha256": "fd45a894cef9f8d2c3108e93f66eebd239d8a019131eee78200359bbe00f3380",
+      "bytes": 119122
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-08.zip",
+      "sha256": "17bfcfdc55f575df96dcf6b979029774db9cad18cb11a74dc76ac9a96a72c03c",
+      "bytes": 120114
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-09.zip",
+      "sha256": "6931cb3fbade38f62b8df99b457b3e5b748ae1f0233726de55e1ad81ec34c41b",
+      "bytes": 118385
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-10.zip",
+      "sha256": "0ee632cdf482e957a0bb7a9681fdd5a54fb6eedc571cd124a92eabbe63708f08",
+      "bytes": 120834
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-11.zip",
+      "sha256": "735b77972adeac67e062e0332bcd5057f763f8084ce60380c10988b382ecec32",
+      "bytes": 114894
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2025-11.zip",
+      "sha256": "b5f41c7ffd1bd9f585909deb1e8117ee22634ae45a9feca143a544d3f60d8655",
+      "bytes": 134321
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2025-12.zip",
+      "sha256": "f609d5c2fda46d9633f0474d872d2f89f15228b4862999bc651282047339b9ae",
+      "bytes": 135360
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-01.zip",
+      "sha256": "6ca5ed8efe52f102f394cd29ea1cf907f92b14f7ce1872a31bc6262db28e59aa",
+      "bytes": 136249
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-02.zip",
+      "sha256": "7cc244e52003acfe3c413c72c86965974816d878107063a2d693eb60ebc72ac7",
+      "bytes": 123722
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-03.zip",
+      "sha256": "f0fafd21bb3235ddf2238ff20013f039108611044c168dc1decb361a27458f1b",
+      "bytes": 135393
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-04.zip",
+      "sha256": "866393c5955d1d1daf9deccfeeae1822a04ba9cfc9b762b43691ee2413263a36",
+      "bytes": 129892
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-05.zip",
+      "sha256": "a0772098c4a2457f07af9478412c7623bb4dd510c6bfcb83861520d931514fb9",
+      "bytes": 134671
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-06.zip",
+      "sha256": "2f1d79de76cd113992abf41261a46b051b655a1437b721dce6f17826a208dc16",
+      "bytes": 129236
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-07.zip",
+      "sha256": "7c80aa4e00a0fae3cd382a93fdf8d64fd634245c408dc441eb506acf4431157d",
+      "bytes": 131022
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-08.zip",
+      "sha256": "d9f1cb766e7de8acb8ba1d5142d2e167ef5c3d4cc3bb2d372bd276aa02197bd8",
+      "bytes": 131405
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-09.zip",
+      "sha256": "93bf6356322a165c57e5ffec8cdbcb9ecbe6f245a2fb2b3f95db8aa5ebb60850",
+      "bytes": 131281
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-10.zip",
+      "sha256": "143bea4b7f4a347620e46898277589fc168bc2100a37fe6b62621e7c7a6859dd",
+      "bytes": 132773
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-11.zip",
+      "sha256": "9002bc9f1138ca7f8b070f221b608848fc145aa48ea34d5255588c41e7ec83ac",
+      "bytes": 127854
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2025-11.zip",
+      "sha256": "563eb9887136f08a2a33742da7021bedd20f08254ebc9e3f74d6ea119e19e2f4",
+      "bytes": 115300
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2025-12.zip",
+      "sha256": "ba4d7dca99efb041a439e94e42708eccbaa16e20ba2b2c460ebdeaf021df5a5d",
+      "bytes": 115989
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-01.zip",
+      "sha256": "882dce08483df2a370f6042a5e670c1310bad2d3b023ac164cdeae11a1faeeb3",
+      "bytes": 116339
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-02.zip",
+      "sha256": "b7e0fa2ed7de9b04b9676d230b7ef75e2dda19a692865d45c491d3692191b415",
+      "bytes": 105463
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-03.zip",
+      "sha256": "629579c0934003f806a69576d6619ed13d847d7a1508c29a3a3a5df03dd61f58",
+      "bytes": 116048
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-04.zip",
+      "sha256": "3070a497c4314a7bd9d49dbad9dc68cc32537fb9609d27893b4dec6743ea9a7c",
+      "bytes": 110352
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-05.zip",
+      "sha256": "5614d37f9e2ac552c6b46519666caf7ce6b2933d34fadf3b6636e9709eff8937",
+      "bytes": 113059
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-06.zip",
+      "sha256": "7ef76a84f00085ca4464da3c56ef7970ded2ebaca6bee16f9cd19b577a957b5e",
+      "bytes": 109807
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-07.zip",
+      "sha256": "8a556406f8da8aceaea9a154f34c7427ec39fbf04580d90d456bee0b696caaf1",
+      "bytes": 116596
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-08.zip",
+      "sha256": "4fc2054b4069dc3542e75ff1a6fbfa340400186994ceb128e61e177734d646ad",
+      "bytes": 128386
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-09.zip",
+      "sha256": "50b2c3ac596b2abace5f201b14fb86d37a580edb75d3a6e886a5c00339a65f6b",
+      "bytes": 129290
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-10.zip",
+      "sha256": "962d335bbd11177c24e52bddd6f9bf3e7f900bb03fcc5ffb96b969b4ecede579",
+      "bytes": 132314
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-11.zip",
+      "sha256": "58921055aeae9e195826e7e1876c04267edb7578e9b4c69a63abca5e5b1bc31a",
+      "bytes": 124978
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2025-11.zip",
+      "sha256": "ba0f0001850f6d6a83cfaec6b69f6f29b57a2ff796590b1be55f07ba8d42dcf0",
+      "bytes": 121588
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2025-12.zip",
+      "sha256": "0c310e68d462e82e5873c593935df583c3a9deb37bf37ea3e5756ad14f2cb291",
+      "bytes": 121830
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-01.zip",
+      "sha256": "3a5fd43a7e89c699b4a91886984237d1aff593402cc268642e385b74448dc8b2",
+      "bytes": 121427
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-02.zip",
+      "sha256": "fb871a6d68583aaf1e79b2318d260de5acd14a53eb0e4307df4f11c0d962a4e3",
+      "bytes": 110080
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-03.zip",
+      "sha256": "18a10f5ad86a187d6988da81ce47686b3a4a991f6c7fffc583a01b688f1196e7",
+      "bytes": 117829
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-04.zip",
+      "sha256": "f0672b96d02f9293a88ee30a6264110e60591d1e6142795c70574a59caf6752f",
+      "bytes": 113776
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-05.zip",
+      "sha256": "1a5371272378a0c2a460b56aa5ad9e9e3d92c88a33dc5f0d5d86ae403d49dee0",
+      "bytes": 125576
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-06.zip",
+      "sha256": "947afaff3c09d5e0e07943ea60503aafeb22b888b1f16e91f198023affc76853",
+      "bytes": 121380
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-07.zip",
+      "sha256": "0afae594033fa6feda92986ac3460b766e7393c6f7ce292e2657f839ece7f62f",
+      "bytes": 121313
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-08.zip",
+      "sha256": "e5441e5bc13e39048a08a84a0275a53a0eed41e08ef987fc7d5e6a777660b327",
+      "bytes": 121033
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-09.zip",
+      "sha256": "36e83999c10d834e16cae908eca863f859411fbcc2248250d8a5bb1aa98a6fca",
+      "bytes": 121703
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-10.zip",
+      "sha256": "44ee542f37053baf8a64767034508f598f2e4438ebe5b3f54d2ccf4f4774438e",
+      "bytes": 126690
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-11.zip",
+      "sha256": "a64ac8c77baff686bc70c43ce1c82d3651038f1c693434528237ae90b37a0d1a",
+      "bytes": 122673
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2025-11.zip",
+      "sha256": "1a83719a0723eab26b8ff05db296e521d9aa029a4d9f6a7bc7526c193541c860",
+      "bytes": 129233
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2025-12.zip",
+      "sha256": "f498e2522d6501e2147837b65654d8a92b6a01ce8ff8f0c0820a9b99c695ecd8",
+      "bytes": 130320
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-01.zip",
+      "sha256": "18cfc4c960d08a697d403b96384fd7987412fdf15c6bec97899d9f3c320865e1",
+      "bytes": 129456
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-02.zip",
+      "sha256": "6947b6e9429e4f3e45262c7f02e00448a2930d15509adbd6abe7c2a6042bd8fa",
+      "bytes": 116778
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-03.zip",
+      "sha256": "aa1e4335daa11037ad916ad94cba2bb98995275e610ea92095770c4390dc70ff",
+      "bytes": 127348
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-04.zip",
+      "sha256": "44b8b12daded7f5043d1e80b231cb72a9ba8aa70bba31868431bd185bb96e548",
+      "bytes": 121678
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-05.zip",
+      "sha256": "df7a61d8f9da81f1199b137abe1ac2cf7c4e0da9efdcf6de5aaaeeeb681f1292",
+      "bytes": 126947
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-06.zip",
+      "sha256": "1a94d8937b50ee99c4e3470e4f0cc05fa72c4a749ac7329e67436b5e6215b416",
+      "bytes": 122328
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-07.zip",
+      "sha256": "a4c084e581aef23882de3bc9dc6cea4199b073ad976732774ef26f558afd0777",
+      "bytes": 124400
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-08.zip",
+      "sha256": "99c38a5195c5a9cad60e3897909c41ca8400ccc3151996292c7571cc3015fe72",
+      "bytes": 127458
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-09.zip",
+      "sha256": "796b330c0bb86d6d56e2462e9a871249ae14601ec6c32200a595a1b44c0a6882",
+      "bytes": 127452
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-10.zip",
+      "sha256": "183be8306b070ebe5d3393f1d9ca3d1c9aebe419c910014fc578e827986cfe3f",
+      "bytes": 128894
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-11.zip",
+      "sha256": "ee470b601f7224cc1bdd6459384faa6a8806c08cf708be7d4f6c0c623b4d6f34",
+      "bytes": 123914
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2025-11.zip",
+      "sha256": "0604406d341e38bf999ae33d6a1d5b7016ca5c6c4353457a8a9c09c9f34dc0ae",
+      "bytes": 128479
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2025-12.zip",
+      "sha256": "ca82df6a0e5d96fdd8fab95eabc8c0fc7c11cd85de7c66fff3f44feb95b2a77a",
+      "bytes": 129637
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-01.zip",
+      "sha256": "20d3ac3e578f0b468aed7642f6955839379eb36351a47b7080a92d77f222a8a2",
+      "bytes": 130340
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-02.zip",
+      "sha256": "9408d5c98b0266dab3ea8067ecd8a4d801ea9fefbe627628309eb24ff65525ec",
+      "bytes": 117690
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-03.zip",
+      "sha256": "1c6f117ace8e30e3bebe3afc529142130b7c91ea0d6c90486fd9a49d7b8daa3a",
+      "bytes": 125817
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-04.zip",
+      "sha256": "652f52e03cbf078ac83f9684a755e4bdba16ac1704f19f592fd408ae7e9c1e65",
+      "bytes": 120477
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-05.zip",
+      "sha256": "7debe66da57a88d16f242b1728c1e64b12847134b8697d6e866da3bd12efcaff",
+      "bytes": 125853
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-06.zip",
+      "sha256": "f1e01feec706c476d0b5eb50c8d88fe3ae153cc7af9b2e96e2d32af2898f1bef",
+      "bytes": 122305
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-07.zip",
+      "sha256": "d60179eb07911ae6332fbed4257a4752fa788e40b0fc373fbcca8a3e99ef750a",
+      "bytes": 122271
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-08.zip",
+      "sha256": "80d1053f3dd42f1e8065e901a670fe3c15646c9bdbdb2a4e023379fca9479cf5",
+      "bytes": 127393
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-09.zip",
+      "sha256": "6973a9061f887820f31cb7323400a4d2deb0695e7571d79ccdf9a48970932e34",
+      "bytes": 135537
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-10.zip",
+      "sha256": "a1bcccb493becba4593cadd2fc5cb968e7c7ddae7feaf589c878500d3d068aeb",
+      "bytes": 139624
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-11.zip",
+      "sha256": "a64dcd778b4e2f5f8c1ab05e8cae2ea429cef517458d7cbdbc298d2316af1c81",
+      "bytes": 132154
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2025-11.zip",
+      "sha256": "5d616bf2e19c4e3cf6a2ab1e2854e133d4be5390953a4bc845f11c9bafa4aff6",
+      "bytes": 116914
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2025-12.zip",
+      "sha256": "b091170e3961306067986d7b17783e20704a4626388bad645a5dfbb948d131ff",
+      "bytes": 117600
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-01.zip",
+      "sha256": "b6e19f9adb09bbf76c9495c65a94e2c3043117a077420c5816afd449d168dfbf",
+      "bytes": 116664
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-02.zip",
+      "sha256": "374f50dd2c07418d5388a5e0beaac97170c5af059b075bbee41ab8985e299352",
+      "bytes": 104603
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-03.zip",
+      "sha256": "176df1c83c1cdb2547d336f35f476f23c330da12d8079dddda03d71e321f9ec7",
+      "bytes": 126238
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-04.zip",
+      "sha256": "1d62382ebd993ad3cb803800f03197e7e4122df3702490fba8a216e7f18da0e4",
+      "bytes": 121418
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-05.zip",
+      "sha256": "f51438c0345e06f25b9f6803b4da31741cab99d3a2cd62e22a57c09f993f6c82",
+      "bytes": 127552
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-06.zip",
+      "sha256": "54d3da55442bfa47e7e75c535254a41b8276434079dcd8061be449ab7ca70570",
+      "bytes": 122863
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-07.zip",
+      "sha256": "654da7d75bdcc0ec3b8e01160de5bbf4cf9d9d94c8a2293e5c88a055cbd769de",
+      "bytes": 121975
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-08.zip",
+      "sha256": "25110b704679de26284aa436d1142a0c962df083dc183c746ac49c68afc6c5c0",
+      "bytes": 120688
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-09.zip",
+      "sha256": "e32aa61ac99ee9efcf14b463b67f4e40864e31d0968ff20a15f3df4205739d64",
+      "bytes": 124058
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-10.zip",
+      "sha256": "112aeaf89f3901402e4adb47cf8d283e284f3b4e2ac09673f446883c80cf70be",
+      "bytes": 126875
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-11.zip",
+      "sha256": "4203be7fa8647fd1675088cd7906ceb430984ded2abb7da21858b25636ccb349",
+      "bytes": 120629
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2025-11.zip",
+      "sha256": "71aa48e6374b4798bedf077a7f238417d89092d092f9469afc78ab327ff09d50",
+      "bytes": 135063
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2025-12.zip",
+      "sha256": "b8e8ab5a4978839027bcc8a869236565cddd0ddf17d3e5ef3c20e0674e28a594",
+      "bytes": 136573
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-01.zip",
+      "sha256": "4b8776dad2aaa78d3b65d9ea2f9633ee684619ae82df4dfaee82d47d97916127",
+      "bytes": 136200
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-02.zip",
+      "sha256": "c722dfb99c8188214ec0e385f727d9d62cedca394ff85b621621fc72fa762c22",
+      "bytes": 123869
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-03.zip",
+      "sha256": "220843dfa95a260eb7592cc31e55e708f0a597943f70a9f91f48efaba10a2bef",
+      "bytes": 135239
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-04.zip",
+      "sha256": "d53aca5418e2bf2b375a66a57607984a3fca1fb190d6c7544645e394cdbd7868",
+      "bytes": 128627
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-05.zip",
+      "sha256": "b047cecfb3b3c2448c252740a91b9135c5e152d911887d29231af8e0d54f8174",
+      "bytes": 132325
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-06.zip",
+      "sha256": "141d6d45369c1a423fb844fc9ebc8f1c8753c892b9fa6a2810b1f68440ff8679",
+      "bytes": 130608
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-07.zip",
+      "sha256": "393c30e6d60456e94f019297b21c86b30d2a90ecf8e16d585ddf88fd7030735f",
+      "bytes": 131476
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-08.zip",
+      "sha256": "7861d59b7f70f3d7d56e8c1c12538f8001110467524215593e60173e7df50655",
+      "bytes": 132396
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-09.zip",
+      "sha256": "d6b4f23739c277032b3ffaf849b5a9bbb5c1026dbcfb0de0c80d35909ec63a33",
+      "bytes": 131188
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-10.zip",
+      "sha256": "20b3a656565d1d1ecd5dd41cbcdc2b906d68bc65f5977eee4ee5c1c6c2a22988",
+      "bytes": 133742
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-11.zip",
+      "sha256": "0f903fc6b0a710f6e35ca70e09b1dd156dfb2c0157c0d88bdebb0f022139526f",
+      "bytes": 129505
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2025-11.zip",
+      "sha256": "c09c16bdfc1bb003129d41a1821333feaaf8e07e28cd98124c41aa07bc9f8b4c",
+      "bytes": 134995
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2025-12.zip",
+      "sha256": "cb53d226a388699d110fc4bd0301b6afd6fd5b806e32bb8c063c742bec6d2d4c",
+      "bytes": 137070
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-01.zip",
+      "sha256": "eea3f5519c2abcc10514332d74102c8edb91a53e8df39298a7404dc546ef3d42",
+      "bytes": 137026
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-02.zip",
+      "sha256": "8b9379ed9444bac594648bae839d14fb1699f61bd8d4bf70880a15e58f54fdb7",
+      "bytes": 123395
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-03.zip",
+      "sha256": "163be142029cea1f3d35f1b568687c6b818f90b80287efc8ede7e5a9a0ff919a",
+      "bytes": 134864
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-04.zip",
+      "sha256": "8b9cfb6e063b7191b268703638538665477c983bac3c484f38886bf993a1ea08",
+      "bytes": 128427
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-05.zip",
+      "sha256": "ad64b725fce01f397114034e1ca245d3741196d6e7adf31d389f79be1075cc61",
+      "bytes": 136194
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-06.zip",
+      "sha256": "e3b6a32d10f427afedc4894f0c8a036f594c130ae5700ca56e3968288a929fc4",
+      "bytes": 130202
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-07.zip",
+      "sha256": "b539140f263bd6f8e6be4f8eaad5a29f0ec239406279996a17fad43920aa1295",
+      "bytes": 131119
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-08.zip",
+      "sha256": "cd25c49f5b4d143d90980de328b86c58cbf59c519b7306190e09fbe3df9ff5b1",
+      "bytes": 131984
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-09.zip",
+      "sha256": "ec433b4649e17f94862bfd0fe0454fb72851addf09ad5049776e5272b06286b3",
+      "bytes": 133953
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-10.zip",
+      "sha256": "764bcb353c0fd4a9609c0c1e3de7e93a780e014a32764e4eb2690be0ca845bb6",
+      "bytes": 136160
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-11.zip",
+      "sha256": "fd7f234b79270b306a867048d3bebf299a95af5eef9c3ce02380e1528b1c0ab3",
+      "bytes": 129447
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2025-11.zip",
+      "sha256": "1104e6b43e98e1a7319b7c1d4aae2cb53862878ae64ea8ea246877d3a67c4a59",
+      "bytes": 131028
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2025-12.zip",
+      "sha256": "bb9c53100e89c43398ba00492b1e6103aba4a03af3eaed692e16b67e7fd698fa",
+      "bytes": 130816
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-01.zip",
+      "sha256": "10377c48fc88a12a69f21f83b3ae033b3c48b47c0adbcb9e551bc86ef94d92bf",
+      "bytes": 130909
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-02.zip",
+      "sha256": "47776e497731a3a7ab380e5b51dd7ca08f5ce8f97ff525ee6ab07f90cd6151ea",
+      "bytes": 119036
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-03.zip",
+      "sha256": "1b2c77a95e642aa1d7678022a90098befa1ce2f0be8231779b848e4f96822fe3",
+      "bytes": 136002
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-04.zip",
+      "sha256": "2e154afdbb31dd5c4e0b6c68307f21cb925e592f74c5dcb89982fc2d16b51f47",
+      "bytes": 128939
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-05.zip",
+      "sha256": "357f53775ab6291d458768c080857c29c21244fdb21d0a1c81bd82f7efeecba1",
+      "bytes": 132368
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-06.zip",
+      "sha256": "3d91cce3066e9662e260396a945ffffd8b721eb4fe50e833100363393f1e2b99",
+      "bytes": 128426
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-07.zip",
+      "sha256": "2a947cbb52f7f5a020d672be9dbccd9097876e18701b0522a3b516c605434e5c",
+      "bytes": 127828
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-08.zip",
+      "sha256": "5834f3d5d4f7b02affd7dbc1d1f1cec853c98fb402a55d9f5b0dcba7d0bc9b71",
+      "bytes": 128917
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-09.zip",
+      "sha256": "1d41d7135412887ff927208bb3676b148b745e2383a7eab76be4d3ad56218505",
+      "bytes": 129407
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-10.zip",
+      "sha256": "673d48e350c68243c97d2edd43bec61d4914eab6ac9a5a3f4c4d7c4bed15a092",
+      "bytes": 131279
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-11.zip",
+      "sha256": "cfba359b2292ae16eafdc883b5eeb3f458393363cb0004bad7b53a3ab230677f",
+      "bytes": 125040
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2025-11.zip",
+      "sha256": "b00e3c0a12eb2606b9faf786a670f2e713277012c1eb0fc243566440e4f95bc1",
+      "bytes": 123206
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2025-12.zip",
+      "sha256": "29e2b82364cc467662887cb0226ae5828a2c559372912eba5a42bf9702b428ee",
+      "bytes": 123420
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-01.zip",
+      "sha256": "a39875fa60548f8c1c6636600a5b195b5126ee08e179770005fda09739faebe2",
+      "bytes": 122711
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-02.zip",
+      "sha256": "c0a0f9b28ff34db7108be1e4dffc2ceb9355a1df98c74c56f770347dce9d404d",
+      "bytes": 109415
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-03.zip",
+      "sha256": "442ef3fff2c5756b954031293942df21297c7ae29629d609d8f8bb8e6c204b70",
+      "bytes": 118401
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-04.zip",
+      "sha256": "a300148eda0b8291eb43975a8f6d9e22dc98c0a16bc411e534af9018058b2254",
+      "bytes": 114993
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-05.zip",
+      "sha256": "1fb74ceb4daf74743883a6034697dadabc8c09ec1992b6d8bc2cedaa0e932393",
+      "bytes": 122561
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-06.zip",
+      "sha256": "df1207dbcb0e84158f2f2d121d6156a601d67017185573d083b9ef60a0706572",
+      "bytes": 117709
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-07.zip",
+      "sha256": "7f3bc0e827e5246c0f660972c88132f8061d966d989eccc310b64bfda1a4ae55",
+      "bytes": 119267
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-08.zip",
+      "sha256": "127e1d75ef183e466b4ed645a507e00239e9e7fc891c5c32f8e7196a8ad8a5d3",
+      "bytes": 116590
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-09.zip",
+      "sha256": "432bfe88d02e04f19a421bf7de6fbd91405acf6a3f4b13d7972439d613f0590d",
+      "bytes": 118618
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-10.zip",
+      "sha256": "81b45f020c1fb14b817345338069c8efc393e1a4430b108a43916b68936c1dfa",
+      "bytes": 126603
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-11.zip",
+      "sha256": "9c7b1275aad3cba7fc43a599c21d45bef60e981345b3c8b92e7c983f2de59ca7",
+      "bytes": 117021
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2025-11.zip",
+      "sha256": "d0a700f437478265bc689d88b6dd1c687aec97f3c0ea0a47edcaf4a00117d107",
+      "bytes": 123009
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2025-12.zip",
+      "sha256": "d3902324bd6ae1aeac71222796315c0cf726585f85c59e988bdac4b73931ac1c",
+      "bytes": 124209
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-01.zip",
+      "sha256": "99ca71b7bf5020dbf6e5a5b9163e6ba8b7b3f4e929dad171d9e5a20fd75dd629",
+      "bytes": 124978
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-02.zip",
+      "sha256": "08ed0faef791ca24a585caa01e40562e0b7bfb8b415056fd34c63be8b365f80b",
+      "bytes": 112438
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-03.zip",
+      "sha256": "7fd60a97afd0712ff16d56bec22930d500e12e2fe2c5485842a7876270db7846",
+      "bytes": 124047
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-04.zip",
+      "sha256": "36edcb48151916eb09c96a34d71c31dca699df34b3afc467468bedafd520332e",
+      "bytes": 118566
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-05.zip",
+      "sha256": "d3f6ae368e2e8951253eca82112293efbf52b7c794aa35bc815afe4011518e2d",
+      "bytes": 125960
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-06.zip",
+      "sha256": "d73148ca4e9400fbee4068da5cecaaadc70b33bd8b01217bb02f46696ce3fcfe",
+      "bytes": 129567
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-07.zip",
+      "sha256": "1c68d9d9c1504ffa864158ae34ac0747f4cc3499ffb74d26c13b94013c74427a",
+      "bytes": 126791
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-08.zip",
+      "sha256": "2c8b456dc6ce28ee4a830b33fa9af7c07b2e3422bcc47fd9d34fe5667abe4942",
+      "bytes": 125918
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-09.zip",
+      "sha256": "2ac9d5dfc3ce943a2ed3fb1eae1ce3daa8778ee98492874ae5b48d1333e5818c",
+      "bytes": 125185
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-10.zip",
+      "sha256": "3f9d2774df2fbb162a9141f1501dda75d87e5a294f32bb701a973fc7318101ef",
+      "bytes": 130229
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-11.zip",
+      "sha256": "470131eb9a8500bd3519468a6015cc7dc4d009dcb4869195eaa2fec9d8b550e0",
+      "bytes": 120626
+    }
+  ],
+  "dailyAggregateTradeArchiveFiles": [
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/1000PEPEUSDT/1000PEPEUSDT-aggTrades-2025-12-09.zip",
+      "sha256": "11b91e78b62160ee9ad94cf4c206b2308d905be742651455be85a5256c516b60",
+      "bytes": 10278587
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/1000SHIBUSDT/1000SHIBUSDT-aggTrades-2025-12-14.zip",
+      "sha256": "3af6530d0cb6993d036663cf0d44b12e4f20b75be0abed4187951daaff0adf60",
+      "bytes": 1134556
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/LINKUSDT/LINKUSDT-aggTrades-2025-12-09.zip",
+      "sha256": "4a7f7af12008faad0a90a01280c60c0580a142cdf5a7938bc7075717e1790b90",
+      "bytes": 3489585
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/SEIUSDT/SEIUSDT-aggTrades-2025-12-09.zip",
+      "sha256": "bb4df069ba1a7fad0a61e133c27b9ee3d1ff721284924d02815e67449397eff8",
+      "bytes": 683275
+    }
+  ],
+  "minutePageSha256": {
+    "1000PEPEUSDT:1765260000000": "05e1067c22fcaef04e4b0a84b1d6641a3035d3e5d3f73752f518b421020d5d3e",
+    "1000SHIBUSDT:1765620000000": "82701bf58de34aa093886b772496ea053b0bf3e011899ee10921f6818eb2b88f",
+    "1000SHIBUSDT:1765680000000": "7bec21f9895f351da097ac85d6f84832112bcfa57619a25cb796c35e34f5565b",
+    "LINKUSDT:1765260000000": "a5d43aceae6ef711aac1cdfd720eec3f55befc1506774e05e3390fdc59148d16",
+    "OPUSDT:1765800000000": "7631f23a771ba96183ed2c7b9fcbe15bd9ffe44d512b42aecb5663d54003a3fa",
+    "SEIUSDT:1765080000000": "4d1960fe6af2f03c77d901464238cd293ab962e3e19acdce65778ba70d8b9c79",
+    "SEIUSDT:1765260000000": "6736e3351ec5d2829f185a45c5dfcae1e15c8130ad15bf60e13669a6476cf165"
+  },
+  "aggregateTradeSha256": {
+    "1000PEPEUSDT:1765296900000": "6d761570f3f9bfef911c74383dbc4d72f354e7463daa00fc8c4002b641ea0ce8",
+    "1000SHIBUSDT:1765693860000": "145dac6548f5c102de6d09738fff7c656d2468588648da9a16dabd5e22d15518",
+    "LINKUSDT:1765295100000": "55801da4154557e4b7c8153268cec6a0f3617a51966b439d8f2b247f646c72ba",
+    "SEIUSDT:1765295460000": "29f3bb9476e4c7ef8162f912f25b30b6f0cfa11fdcc0d6dd7907987270b849d8"
+  },
+  "fundingRateCountByMarketSymbol": {
+    "SOLUSDT": 1095,
+    "ADAUSDT": 1095,
+    "SUIUSDT": 1095,
+    "DOTUSDT": 1095,
+    "SEIUSDT": 1095,
+    "TIAUSDT": 2189,
+    "INJUSDT": 1095,
+    "LINKUSDT": 1095,
+    "TAOUSDT": 2189,
+    "OPUSDT": 1095,
+    "WLDUSDT": 1095,
+    "DOGEUSDT": 1095,
+    "1000PEPEUSDT": 1095,
+    "1000SHIBUSDT": 1095
+  },
+  "usedMinuteCandles": 1039,
+  "aggregateTradeMinutes": 4,
+  "outputSha256": {
+    "tradesCsv": "e1b163e9f35f3c2addd475783602f541a51a48567dd978c9847a6d72a2e541bc",
+    "signalsCsv": "2dee7f382465f8911d4d86183028a911aba1100faa48f73370f37598eaf304e1",
+    "coinSummaryCsv": "c1f4df7d74260f0224f935cabc4a8c7483c7bc7b04d700380fa1bf7f36a578bc",
+    "accountEventsCsv": "f2cd22e59f4c35838938228b5114fc39f00ca38c71c7ca025554ca7498b6f56c"
+  }
+}

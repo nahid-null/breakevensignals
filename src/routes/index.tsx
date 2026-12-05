@@ -6,6 +6,7 @@ import { sentResultSummary, sentSignalSummary } from "@/lib/signal-summary";
 import { fmtSignedUsd, fmtUsd, useCstfSimulator, useSimTrades, useStSimulator } from "@/lib/simulator";
 import { ST_RULES, stMarginFor } from "@/lib/engine/st-account";
 import { cn } from "@/lib/utils";
+import { prompt85Summary } from "@/data/prompt85-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,6 +63,24 @@ function Dashboard() {
         <h1 className="text-2xl font-semibold">Dashboard</h1>
       </div>
 
+      <section className="space-y-3 border-y border-border py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Offline research · CRT + HTF Zones</h2>
+          <Link to="/crt-backtest" className="flex items-center gap-1 text-xs text-primary hover:underline">Open one-year report <ArrowRight className="size-3" /></Link>
+        </div>
+        {prompt85Summary ? (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Tile label="Ending equity" value={fmtUsd(prompt85Summary.finalEquity)} tone={prompt85Summary.finalEquity >= prompt85Summary.startBalance ? "text-long" : "text-short"} />
+            <Tile label="Confirmed signals" value={prompt85Summary.totalSignals} hint={`${prompt85Summary.listedCoinCount} listed coins · 15m`} />
+            <Tile label="Win rate" value={prompt85Summary.winRatePct === null ? "—" : `${prompt85Summary.winRatePct.toFixed(2)}%`} hint={`${prompt85Summary.wins} wins · ${prompt85Summary.losses} losses`} />
+            <Tile label="Maximum drawdown" value={`${prompt85Summary.maxDrawdownPct.toFixed(2)}%`} tone="text-short" />
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">The historical replay is running. Results will appear here after data and trade checks complete.</p>
+        )}
+        <p className="text-xs text-muted-foreground">Frozen historical report only; no live orders, worker activity, or Simulator history are connected.</p>
+      </section>
+
       <section className="space-y-3">
         <h2 className="text-xs uppercase tracking-widest text-muted-foreground">System</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
@@ -101,6 +120,7 @@ function Dashboard() {
           <Tile label={`Open trades (${openList.length}/${ST_RULES.slots})`} value={!simReady ? '—' : openList.length ? openList.map((t) => `${t.symbol.replace('USDT', '')} ${t.side}`).join(' · ') : 'None yet'} tone={openList.length ? undefined : 'text-muted-foreground'} hint="SuperTrend 5 · hl2 · 1.6 · 30m · 75x cross" />
         </div>
       </section>
+
     </div>
   );
 }
