@@ -839,6 +839,22 @@ async function main(): Promise<void> {
   const sourceHash = sha256(originalSource);
   const researchSource = buildPineSource(originalSource);
   const { metadata } = await getExchangeInfo();
+  const onlyPineIndex = process.argv.indexOf('--only-pine');
+  if (onlyPineIndex >= 0) {
+    const targetSymbol = process.argv[onlyPineIndex + 1];
+    const coin = COINS.find((item) => item.marketSymbol === targetSymbol);
+    if (!coin) throw new Error(`Unknown --only-pine symbol: ${targetSymbol ?? '(missing)'}`);
+    const { rows } = await fetchCoin15m(coin);
+    const meta = metadata.get(coin.marketSymbol);
+    if (!meta) throw new Error(`${coin.marketSymbol}: missing contract metadata`);
+    const candleHash = sha256(JSON.stringify(rows));
+    const output = await pineSignals(coin, rows, meta, researchSource);
+    await writeFile(
+      join(DATA_DIR, `${coin.marketSymbol}.pine-signals.json`),
+      JSON.stringify({ sourceHash, candleHash, ...output }),
+    );
+    return;
+  }
   const dataRows = new Map<string, RawRow[]>();
   await mapConcurrent(COINS, 4, async (coin) => {
     const result = await fetchCoin15m(coin);
@@ -852,14 +868,56 @@ async function main(): Promise<void> {
     dataHash[coin.marketSymbol] = sha256(JSON.stringify(rows));
   }
 
+  const readCachedSignals = async (
+    coin: Coin,
+  ): Promise<{ signals: Signal[]; warningCount: number; warnings: string[] } | null> => {
+    const cachePath = join(DATA_DIR, `${coin.marketSymbol}.pine-signals.json`);
+    if (!existsSync(cachePath)) return null;
+    try {
+      const parsed = JSON.parse(await readFile(cachePath, 'utf8')) as {
+        sourceHash?: string;
+        candleHash?: string;
+        signals?: Signal[];
+        warningCount?: number;
+        warnings?: string[];
+      };
+      if (
+        parsed.sourceHash === sourceHash &&
+        parsed.candleHash === dataHash[coin.marketSymbol] &&
+        Array.isArray(parsed.signals) &&
+        typeof parsed.warningCount === 'number' &&
+        Array.isArray(parsed.warnings)
+      ) {
+        return { signals: parsed.signals, warningCount: parsed.warningCount, warnings: parsed.warnings };
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  };
+
+  const missingPineCoins: Coin[] = [];
+  for (const coin of COINS) {
+    if (!(await readCachedSignals(coin))) missingPineCoins.push(coin);
+  }
+  if (missingPineCoins.length > 0) {
+    const scriptPath = fileURLToPath(import.meta.url);
+    await mapConcurrent(missingPineCoins, 4, async (coin) => {
+      const proc = Bun.spawn(['bun', scriptPath, '--only-pine', coin.marketSymbol], {
+        stdout: 'inherit',
+        stderr: 'inherit',
+      });
+      const exitCode = await proc.exited;
+      if (exitCode !== 0) throw new Error(`${coin.marketSymbol}: --only-pine exited with code ${exitCode}`);
+    });
+  }
+
   const allSignals: Signal[] = [];
   let pineWarnings = 0;
   const warningSamples: string[] = [];
   for (const coin of COINS) {
-    const rows = dataRows.get(coin.marketSymbol);
-    const meta = metadata.get(coin.marketSymbol);
-    if (!rows || !meta) throw new Error(`${coin.marketSymbol}: missing candles or contract metadata`);
-    const output = await pineSignals(coin, rows, meta, researchSource);
+    const output = await readCachedSignals(coin);
+    if (!output) throw new Error(`${coin.marketSymbol}: missing verified PineTS signal cache`);
     allSignals.push(...output.signals);
     pineWarnings += output.warningCount;
     warningSamples.push(...output.warnings);
@@ -966,7 +1024,7 @@ async function main(): Promise<void> {
           processSignal(signal, time, signal.entry);
         } else {
           pendingSignals.push(signal);
-          signalRecords.set({
+          signalRecords.set(signal.id, {
             ...signal,
             status: 'QUEUED',
             reason: 'Queued FIFO; will be filled at the first later 15m close when a slot is available',
