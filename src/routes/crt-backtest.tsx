@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Activity, ArrowLeft, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { prompt85Dashboard } from '@/data/prompt85-data';
+import { prompt86Dashboard } from '@/data/prompt86-data';
 
 export const Route = createFileRoute('/crt-backtest')({
   head: () => ({
     meta: [
-      { title: 'CRT + HTF Zones 1-Year Backtest — Crypto Signal Terminal' },
-      { name: 'description', content: 'A frozen one-year Binance USD-M historical replay of the supplied CRT + HTF Zones indicator.' },
-      { property: 'og:title', content: 'CRT + HTF Zones 1-Year Backtest — Crypto Signal Terminal' },
-      { property: 'og:description', content: 'One-year 15-minute indicator results, coin performance, trades, and skipped signals.' },
+      { title: 'CRT + HTF Zones 10x 1-Year Backtest — Crypto Signal Terminal' },
+      { name: 'description', content: 'A frozen one-year Binance USD-M historical replay of the supplied CRT + HTF Zones indicator at 10x simulated leverage.' },
+      { property: 'og:title', content: 'CRT + HTF Zones 10x 1-Year Backtest — Crypto Signal Terminal' },
+      { property: 'og:description', content: 'One-year 15-minute results at 10x leverage, with coin performance, account metrics, and the complete trade ledger.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
@@ -39,7 +39,7 @@ function utc(value: number | null): string {
 }
 
 function CrtBacktest() {
-  const data = prompt85Dashboard;
+  const data = prompt86Dashboard;
   if (!data) {
     return (
       <div className="space-y-4">
@@ -50,7 +50,7 @@ function CrtBacktest() {
           <div className="mb-3 flex items-center gap-2 font-mono text-[10px] text-primary">
             <Activity className="size-3" /> BINANCE USD-M · 15-MINUTE · HISTORICAL RESEARCH
           </div>
-          <h1 className="text-2xl font-semibold">CRT + HTF Zones · 1-year backtest</h1>
+          <h1 className="text-2xl font-semibold">CRT + HTF Zones · 1-year backtest · 10x</h1>
           <p className="mt-2 text-sm text-muted-foreground">The full replay is still being validated. No sample results are shown.</p>
         </div>
       </div>
@@ -95,16 +95,22 @@ function CrtBacktest() {
         </Link>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-85/report.md" download><Download /> Report</a>
+            <a href="/reports/prompt-86/report.md" download><Download /> Report</a>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-85/trades.csv" download><Download /> Trades CSV</a>
+            <a href="/reports/prompt-86/trades.csv" download><Download /> Trades CSV</a>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-85/signals.csv" download><Download /> Signals CSV</a>
+            <a href="/reports/prompt-86/signals.csv" download><Download /> Signals CSV</a>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-85/coin-summary.csv" download><Download /> Coin CSV</a>
+            <a href="/reports/prompt-86/coin-summary.csv" download><Download /> Coin CSV</a>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a href="/reports/prompt-86/account-events.csv" download><Download /> Account events</a>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a href="/reports/prompt-86/result.json" download><Download /> Full results JSON</a>
           </Button>
         </div>
       </div>
@@ -113,7 +119,7 @@ function CrtBacktest() {
         <div className="mb-3 flex items-center gap-2 font-mono text-[10px] text-primary">
           <Activity className="size-3" /> BINANCE USD-M · 15-MINUTE · HISTORICAL RESEARCH
         </div>
-        <h1 className="text-2xl font-semibold">CRT + HTF Zones · 1-year backtest</h1>
+        <h1 className="text-2xl font-semibold">CRT + HTF Zones · 1-year backtest · 10x</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {summary.periodStart} → {summary.periodEnd} UTC · Historical results only; no live orders or Simulator records.
         </p>
@@ -157,11 +163,11 @@ function CrtBacktest() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Trade ledger · {trades.length} positions</h2>
+          <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Trade ledger · {trades.length} positions</h2>
         <div className="overflow-x-auto border-y border-border">
-          <table className="w-full min-w-[1450px] text-xs">
+          <table className="w-full min-w-[2300px] text-xs">
             <thead className="text-left text-muted-foreground">
-              <tr>{['ID', 'Coin', 'Side', 'Signal UTC', 'Signal price', 'Fill UTC', 'Fill price', 'SL', 'TP', 'Exit UTC', 'Exit', 'Result', 'Margin', 'Fees', 'Funding', 'Net'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
+              <tr>{['ID', 'Coin', 'Side', 'Signal UTC', 'Signal price', 'Entry UTC', 'Entry price', 'Exit UTC', 'Exit price', 'Margin', 'Leverage', 'Notional', 'Quantity', 'SL', 'TP', 'Exit reason', 'Gross P&L', 'Entry fee', 'Exit fee', 'Funding net', 'Net P&L', 'Balance after close'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
             </thead>
             <tbody>
               {trades.map((trade) => (
@@ -170,11 +176,16 @@ function CrtBacktest() {
                   <td className={`px-2 py-2 ${trade.side === 'LONG' ? 'text-long' : 'text-short'}`}>{trade.side}</td>
                   <td className="px-2 py-2 whitespace-nowrap">{utc(trade.signalTime)}</td><td className="px-2 py-2">{trade.signalPrice}</td>
                   <td className="px-2 py-2 whitespace-nowrap">{utc(trade.entryTime)}</td><td className="px-2 py-2">{trade.entry}</td>
-                  <td className="px-2 py-2">{trade.stop}</td><td className="px-2 py-2">{trade.target}</td>
                   <td className="px-2 py-2 whitespace-nowrap">{utc(trade.exitTime)}</td><td className="px-2 py-2">{trade.exitPrice ?? '—'}</td>
-                  <td className="px-2 py-2">{trade.exitReason}</td><td className="px-2 py-2">{usd(trade.margin)}</td>
-                  <td className="px-2 py-2">{usd(trade.entryFee + trade.exitFee)}</td><td className="px-2 py-2">{usd(trade.fundingNet)}</td>
+                  <td className="px-2 py-2">{usd(trade.margin)}</td><td className="px-2 py-2">{trade.leverage}x</td>
+                  <td className="px-2 py-2">{usd(trade.notional)}</td><td className="px-2 py-2">{trade.quantity}</td>
+                  <td className="px-2 py-2">{trade.stop}</td><td className="px-2 py-2">{trade.target}</td>
+                  <td className="px-2 py-2">{trade.exitReason}</td>
+                  <td className="px-2 py-2">{trade.gross === null ? '—' : usd(trade.gross)}</td>
+                  <td className="px-2 py-2">{usd(trade.entryFee)}</td><td className="px-2 py-2">{usd(trade.exitFee)}</td>
+                  <td className="px-2 py-2">{usd(trade.fundingNet)}</td>
                   <td className={`px-2 py-2 ${trade.net === null ? 'text-muted-foreground' : trade.net >= 0 ? 'text-long' : 'text-short'}`}>{trade.net === null ? 'OPEN' : usd(trade.net)}</td>
+                  <td className="px-2 py-2">{trade.balanceAfterClose === null ? 'OPEN' : usd(trade.balanceAfterClose)}</td>
                 </tr>
               ))}
             </tbody>

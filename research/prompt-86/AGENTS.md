@@ -1,0 +1,7 @@
+- Keep prompt-86 as offline historical research; never connect its trades to the live worker, Simulator, database, Telegram, or order execution, because this request authorizes only a paper backtest and read-only report.
+- Preserve the uploaded Pine source and plan byte-for-byte; only the 10x leverage differs from prompt-85, and the 14 explicitly listed coins are used while the plan's 15-coin count discrepancy is disclosed.
+- Keep this run separate from prompt-85 outputs and preserve its own frozen inputs, ledger, result, manifest, and typed dashboard snapshot so the earlier 300x study remains auditable.
+- Use Binance USD-M historical candles, timestamped aggregate trades for stop/target event order, actual funding, two slots, dynamic 10% wallet sizing, full shared collateral, and the same documented synthetic maintenance/fee assumptions as prompt-85.
+- Derive displayed post-close balances from the matching exit event in the account ledger, not a second P&L calculation, so trade rows reconcile exactly to shared-account cash.
+- Dashboard reads only the frozen prompt-86 snapshot; never query or write live trading data.
+- Queue confirmed signals FIFO and fill at the first later 15m close when a slot is available, preserving original Pine stop/target levels, because the plan does not define the delayed fill price.

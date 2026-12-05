@@ -1,5 +1,11 @@
 # Independent Crypto Signal Terminal
 
+## prompt-86 — CRT + HTF Zones 1-year USD-M research at 10x
+- [ ] Preserve the newly uploaded plan and byte-identical Pine source; test every explicitly listed coin (14 are named although the plan claims 15).
+- [ ] Re-run the full 15m Binance USD-M study with the prior $10 shared cross account, two slots, dynamic 10% margin, fees/funding and liquidation assumptions; change leverage to exactly 10x.
+- [ ] Verify the indicator's confirmed signal/entry/SL/TP stream matches prompt-85 while recalculating all account outcomes and costs from fresh 10x trades.
+- [ ] Publish the frozen research snapshot, report, trade/signal ledgers and dashboard summary without connecting research to live trading, storage, worker or Telegram.
+
 ## prompt-85 — CRT + HTF Zones 1-year USD-M research
 - [x] Preserve the uploaded Pine source and plan byte-for-byte; use the 14 explicitly listed assets and map PEPE/SHIB to Binance's 1000-unit perpetual contracts.
 - [x] Freeze and validate one year of Binance USD-M 15m candles, then execute only the uploaded indicator's confirmed 15m entries and original ATR-based exits.
