@@ -1,10 +1,17 @@
 # Independent Crypto Signal Terminal
 
 ## prompt-86 — CRT + HTF Zones 1-year USD-M research at 10x
-- [ ] Preserve the newly uploaded plan and byte-identical Pine source; test every explicitly listed coin (14 are named although the plan claims 15).
-- [ ] Re-run the full 15m Binance USD-M study with the prior $10 shared cross account, two slots, dynamic 10% margin, fees/funding and liquidation assumptions; change leverage to exactly 10x.
-- [ ] Verify the indicator's confirmed signal/entry/SL/TP stream matches prompt-85 while recalculating all account outcomes and costs from fresh 10x trades.
-- [ ] Publish the frozen research snapshot, report, trade/signal ledgers and dashboard summary without connecting research to live trading, storage, worker or Telegram.
+- [x] Preserve the newly uploaded plan and byte-identical Pine source; test every explicitly listed coin (14 are named although the plan claims 15).
+- [x] Re-run the full 15m Binance USD-M study with the prior $10 shared cross account, two slots, dynamic 10% margin, fees/funding and liquidation assumptions; change leverage to exactly 10x.
+- [x] Verify the indicator's confirmed signal/entry/SL/TP stream matches prompt-85 while recalculating all account outcomes and costs from fresh 10x trades.
+- [x] Publish the frozen research snapshot, report, trade/signal ledgers and dashboard summary without connecting research to live trading, storage, worker or Telegram.
+
+## prompt-87 — CRT + HTF Zones updated filter, 1-month Binance Spot research
+- [x] Preserve Plan-10 and the updated Pine source byte-for-byte; use the updated strong-zone dominance rules and the 14 explicitly listed coins (the plan says 15).
+- [x] Freeze the last complete 30-day window of Binance Spot 15m candles with a 10,000-bar analysis input, plus lower-timeframe data for exits.
+- [x] Simulate $10 shared cross collateral, two slots, 15% of current balance per entry, 10x, exact confirmed Pine entry/SL/TP, fees, and a documented synthetic maintenance assumption.
+- [x] Resolve stop/target ordering with Binance Spot 1m history; conservatively resolve any same-minute tie and audit liquidations against prior target touches.
+- [x] Publish the frozen report, ledgers, manifest and read-only dashboard snapshot; do not connect research to live trading, worker, Telegram, or stored trade history.
 
 ## prompt-85 — CRT + HTF Zones 1-year USD-M research
 - [x] Preserve the uploaded Pine source and plan byte-for-byte; use the 14 explicitly listed assets and map PEPE/SHIB to Binance's 1000-unit perpetual contracts.

@@ -1,0 +1,6 @@
+- Keep prompt-87 an offline one-month Binance Spot study; never connect its trades to live worker, Simulator, database, Telegram, or order execution.
+- Preserve Plan-10 and the updated Pine upload byte-for-byte; only the 14 explicitly named coins can be tested, and the 15-coin count mismatch must be disclosed.
+- Keep this study's source, candle inputs, ledgers, manifest, and dashboard snapshot separate from prompt-85/86; dashboard reads only the frozen prompt-87 snapshot.
+- Use exact confirmed Pine close entries and Pine stop/target levels; signals with both slots occupied are skipped rather than delayed, to avoid changing their timestamp or fill price.
+- Use 10x, 15% current-balance sizing, two shared cross-collateral slots, 0.05% taker fees per side, and a disclosed 0.5% synthetic maintenance rate; Binance Spot has no leveraged cross-margin product.
+- Resolve 15m stop/target collisions with Spot 1m candles, count unresolved same-minute ties as stop losses, and ensure a trade that exits at target cannot later be reported liquidated.

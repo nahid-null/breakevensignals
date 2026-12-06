@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Activity, ArrowLeft, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { prompt86Dashboard } from '@/data/prompt86-data';
+import { prompt87Dashboard } from '@/data/prompt87-data';
 
 export const Route = createFileRoute('/crt-backtest')({
   head: () => ({
     meta: [
-      { title: 'CRT + HTF Zones 10x 1-Year Backtest — Crypto Signal Terminal' },
-      { name: 'description', content: 'A frozen one-year Binance USD-M historical replay of the supplied CRT + HTF Zones indicator at 10x simulated leverage.' },
-      { property: 'og:title', content: 'CRT + HTF Zones 10x 1-Year Backtest — Crypto Signal Terminal' },
-      { property: 'og:description', content: 'One-year 15-minute results at 10x leverage, with coin performance, account metrics, and the complete trade ledger.' },
+      { title: 'CRT + HTF Zones Updated — 1-Month Spot Backtest — Crypto Signal Terminal' },
+      { name: 'description', content: 'A frozen 30-day Binance Spot replay of the updated CRT + HTF Zones indicator at 10x simulated leverage.' },
+      { property: 'og:title', content: 'CRT + HTF Zones Updated — 1-Month Spot Backtest — Crypto Signal Terminal' },
+      { property: 'og:description', content: '30 days of 15-minute Spot signals with original Pine entries, stops, targets, shared account results, and full trade history.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
@@ -27,7 +27,7 @@ function Metric({ label, value, tone }: { label: string; value: string; tone?: s
 }
 
 function usd(value: number): string {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 }).format(value);
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 6 }).format(value);
 }
 
 function percent(value: number | null): string {
@@ -39,7 +39,7 @@ function utc(value: number | null): string {
 }
 
 function CrtBacktest() {
-  const data = prompt86Dashboard;
+  const data = prompt87Dashboard;
   if (!data) {
     return (
       <div className="space-y-4">
@@ -48,10 +48,10 @@ function CrtBacktest() {
         </Link>
         <div className="border-y border-border py-8">
           <div className="mb-3 flex items-center gap-2 font-mono text-[10px] text-primary">
-            <Activity className="size-3" /> BINANCE USD-M · 15-MINUTE · HISTORICAL RESEARCH
+            <Activity className="size-3" /> BINANCE SPOT · 15-MINUTE · HISTORICAL RESEARCH
           </div>
-          <h1 className="text-2xl font-semibold">CRT + HTF Zones · 1-year backtest · 10x</h1>
-          <p className="mt-2 text-sm text-muted-foreground">The full replay is still being validated. No sample results are shown.</p>
+          <h1 className="text-2xl font-semibold">CRT + HTF Zones Updated · 1-month backtest · 10x</h1>
+          <p className="mt-2 text-sm text-muted-foreground">The replay is still being validated. No sample results are shown.</p>
         </div>
       </div>
     );
@@ -63,26 +63,24 @@ function CrtBacktest() {
     ['Starting balance', usd(summary.startBalance)],
     ['Final balance', usd(summary.finalBalance), summary.finalBalance >= summary.startBalance ? 'text-long' : 'text-short'],
     ['Final equity', usd(summary.finalEquity), summary.finalEquity >= summary.startBalance ? 'text-long' : 'text-short'],
-    ['Total trades', String(summary.totalTrades)],
-    ['Signals', String(summary.totalSignals)],
-    ['Queued at cutoff', String(summary.pendingSignals)],
-    ['Skipped for non-positive balance', String(summary.skippedSignals)],
-    ['Wins / losses', `${summary.wins} / ${summary.losses}`],
+    ['Confirmed signals', String(summary.totalSignals)],
+    ['Executed trades', String(summary.totalTrades)],
+    ['Signals skipped', String(summary.skippedSignals)],
+    ['Wins / losses / breakeven', `${summary.wins} / ${summary.losses} / ${summary.breakevenTrades}`],
     ['Win rate', percent(summary.winRatePct)],
+    ['LONG / SHORT', `${summary.longTrades} / ${summary.shortTrades}`],
     ['Stop-loss hits', String(summary.stopLossHits), 'text-short'],
     ['Take-profit hits', String(summary.takeProfitHits), 'text-long'],
     ['Liquidated positions', String(summary.liquidatedPositions), summary.liquidatedPositions ? 'text-short' : undefined],
     ['Liquidation events', String(summary.liquidationEvents), summary.liquidationEvents ? 'text-short' : undefined],
-    ['LONG / SHORT', `${summary.longTrades} / ${summary.shortTrades}`],
     ['Gross profit', usd(summary.grossProfit), 'text-long'],
     ['Gross loss', usd(summary.grossLoss), 'text-short'],
+    ['Total gross P&L', usd(summary.totalGrossPnl)],
     ['Trading fees', usd(summary.totalTradingFees)],
-    ['Funding net', usd(summary.fundingNet)],
     ['Net P&L at cutoff', usd(summary.totalNetPnl), summary.totalNetPnl >= 0 ? 'text-long' : 'text-short'],
     ['Maximum drawdown', percent(summary.maxDrawdownPct), 'text-short'],
     ['Average net / closed trade', usd(summary.averageNetPerClosedTrade)],
     ['Average duration', summary.averageDurationMinutes === null ? '—' : `${summary.averageDurationMinutes.toFixed(1)} min`],
-    ['Longest win / loss streak', `${summary.maxConsecutiveWins} / ${summary.maxConsecutiveLosses}`],
     ['Open at cutoff', String(summary.openTrades)],
     ['Closed trades', String(closedCount)],
   ] as const;
@@ -94,32 +92,20 @@ function CrtBacktest() {
           <ArrowLeft className="size-4" /> Dashboard
         </Link>
         <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-86/report.md" download><Download /> Report</a>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-86/trades.csv" download><Download /> Trades CSV</a>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-86/signals.csv" download><Download /> Signals CSV</a>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-86/coin-summary.csv" download><Download /> Coin CSV</a>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-86/account-events.csv" download><Download /> Account events</a>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <a href="/reports/prompt-86/result.json" download><Download /> Full results JSON</a>
-          </Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/report.md" download><Download /> Report</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/trades.csv" download><Download /> Trades CSV</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/signals.csv" download><Download /> Signals CSV</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/coin-summary.csv" download><Download /> Coin CSV</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/account-events.csv" download><Download /> Account events</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/result.json" download><Download /> Full results JSON</a></Button>
         </div>
       </div>
 
       <header className="border-y border-border py-5">
         <div className="mb-3 flex items-center gap-2 font-mono text-[10px] text-primary">
-          <Activity className="size-3" /> BINANCE USD-M · 15-MINUTE · HISTORICAL RESEARCH
+          <Activity className="size-3" /> BINANCE SPOT · 15-MINUTE · HISTORICAL RESEARCH
         </div>
-        <h1 className="text-2xl font-semibold">CRT + HTF Zones · 1-year backtest · 10x</h1>
+        <h1 className="text-2xl font-semibold">CRT + HTF Zones Updated · 1-month backtest · 10x</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {summary.periodStart} → {summary.periodEnd} UTC · Historical results only; no live orders or Simulator records.
         </p>
@@ -135,22 +121,22 @@ function CrtBacktest() {
 
       {summary.finalBalance < 0 && (
         <p className="border-l-2 border-short bg-card/40 px-4 py-3 text-sm text-muted-foreground">
-          The final 1-minute mark close left {usd(-summary.finalBalance)} below zero after liquidation. This is a synthetic closeout overshoot; no insurance-fund or bankruptcy-price cap is modeled, and it is not real debt.
+          The synthetic closeout left {usd(-summary.finalBalance)} below zero. No bankruptcy-price or insurance-fund cap is modeled; this is not real debt.
         </p>
       )}
 
       <section className="space-y-3">
         <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Coin-by-coin performance</h2>
         <div className="overflow-x-auto border-y border-border">
-          <table className="w-full min-w-[980px] text-xs">
+          <table className="w-full min-w-[900px] text-xs">
             <thead className="text-left text-muted-foreground">
-              <tr>{['Coin', 'Contract', 'Signals', 'Skipped', 'Queued', 'Trades', 'Wins', 'Losses', 'Stops', 'Targets', 'Liquidated', 'Win rate', 'Net P&L'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
+              <tr>{['Coin', 'Signals', 'Skipped', 'Trades', 'Wins', 'Losses', 'Stops', 'Targets', 'Liquidated', 'Win rate', 'Net P&L'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
             </thead>
             <tbody>
               {coins.map((coin) => (
                 <tr key={coin.requestedSymbol} className="border-t border-border/60 font-mono">
-                  <td className="px-2 py-2 font-sans">{coin.requestedSymbol}</td><td className="px-2 py-2">{coin.marketSymbol}</td>
-                  <td className="px-2 py-2">{coin.signals}</td><td className="px-2 py-2">{coin.skippedSignals}</td><td className="px-2 py-2">{coin.queuedSignals}</td>
+                  <td className="px-2 py-2 font-sans">{coin.requestedSymbol}</td>
+                  <td className="px-2 py-2">{coin.signals}</td><td className="px-2 py-2">{coin.skippedSignals}</td>
                   <td className="px-2 py-2">{coin.totalTrades}</td><td className="px-2 py-2 text-long">{coin.wins}</td>
                   <td className="px-2 py-2 text-short">{coin.losses}</td><td className="px-2 py-2">{coin.stopLossHits}</td>
                   <td className="px-2 py-2">{coin.takeProfitHits}</td><td className="px-2 py-2">{coin.liquidatedPositions}</td>
@@ -163,27 +149,26 @@ function CrtBacktest() {
       </section>
 
       <section className="space-y-3">
-          <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Trade ledger · {trades.length} positions</h2>
+        <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Trade ledger · {trades.length} positions</h2>
         <div className="overflow-x-auto border-y border-border">
-          <table className="w-full min-w-[2300px] text-xs">
+          <table className="w-full min-w-[2200px] text-xs">
             <thead className="text-left text-muted-foreground">
-              <tr>{['ID', 'Coin', 'Side', 'Signal UTC', 'Signal price', 'Entry UTC', 'Entry price', 'Exit UTC', 'Exit price', 'Margin', 'Leverage', 'Notional', 'Quantity', 'SL', 'TP', 'Exit reason', 'Gross P&L', 'Entry fee', 'Exit fee', 'Funding net', 'Net P&L', 'Balance after close'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
+              <tr>{['ID', 'Coin', 'Side', 'Signal UTC', 'Signal price', 'Entry UTC', 'Entry price', 'Exit UTC', 'Exit price', 'Margin', 'Leverage', 'Notional', 'Quantity', 'SL', 'TP', 'Exit reason', 'Gross P&L', 'Entry fee', 'Exit fee', 'Net P&L', 'Balance after close'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
             </thead>
             <tbody>
               {trades.map((trade) => (
                 <tr key={trade.id} className="border-t border-border/60 font-mono">
                   <td className="px-2 py-2">{trade.id}</td><td className="px-2 py-2 font-sans">{trade.requestedSymbol}</td>
                   <td className={`px-2 py-2 ${trade.side === 'LONG' ? 'text-long' : 'text-short'}`}>{trade.side}</td>
-                  <td className="px-2 py-2 whitespace-nowrap">{utc(trade.signalTime)}</td><td className="px-2 py-2">{trade.signalPrice}</td>
-                  <td className="px-2 py-2 whitespace-nowrap">{utc(trade.entryTime)}</td><td className="px-2 py-2">{trade.entry}</td>
+                  <td className="px-2 py-2 whitespace-nowrap">{utc(trade.signalTime)}</td><td className="px-2 py-2">{trade.signalPrice ?? '—'}</td>
+                  <td className="px-2 py-2 whitespace-nowrap">{utc(trade.entryTime)}</td><td className="px-2 py-2">{trade.entry ?? '—'}</td>
                   <td className="px-2 py-2 whitespace-nowrap">{utc(trade.exitTime)}</td><td className="px-2 py-2">{trade.exitPrice ?? '—'}</td>
                   <td className="px-2 py-2">{usd(trade.margin)}</td><td className="px-2 py-2">{trade.leverage}x</td>
                   <td className="px-2 py-2">{usd(trade.notional)}</td><td className="px-2 py-2">{trade.quantity}</td>
-                  <td className="px-2 py-2">{trade.stop}</td><td className="px-2 py-2">{trade.target}</td>
+                  <td className="px-2 py-2">{trade.stop ?? '—'}</td><td className="px-2 py-2">{trade.target ?? '—'}</td>
                   <td className="px-2 py-2">{trade.exitReason}</td>
                   <td className="px-2 py-2">{trade.gross === null ? '—' : usd(trade.gross)}</td>
                   <td className="px-2 py-2">{usd(trade.entryFee)}</td><td className="px-2 py-2">{usd(trade.exitFee)}</td>
-                  <td className="px-2 py-2">{usd(trade.fundingNet)}</td>
                   <td className={`px-2 py-2 ${trade.net === null ? 'text-muted-foreground' : trade.net >= 0 ? 'text-long' : 'text-short'}`}>{trade.net === null ? 'OPEN' : usd(trade.net)}</td>
                   <td className="px-2 py-2">{trade.balanceAfterClose === null ? 'OPEN' : usd(trade.balanceAfterClose)}</td>
                 </tr>
@@ -196,9 +181,9 @@ function CrtBacktest() {
       <section className="space-y-3">
         <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Confirmed signals · {signals.length}</h2>
         <div className="overflow-x-auto border-y border-border">
-          <table className="w-full min-w-[1280px] text-xs">
+          <table className="w-full min-w-[1180px] text-xs">
             <thead className="text-left text-muted-foreground">
-              <tr>{['Signal UTC', 'Coin', 'Side', 'Signal price', 'Fill UTC', 'Fill price', 'SL', 'TP', 'Status', 'Reason', 'Trade'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
+              <tr>{['Signal UTC', 'Coin', 'Side', 'Pine entry', 'Pine SL', 'Pine TP', 'Status', 'Reason', 'Trade'].map((label) => <th key={label} className="px-2 py-2 font-normal">{label}</th>)}</tr>
             </thead>
             <tbody>
               {signals.map((signal) => (
@@ -206,10 +191,9 @@ function CrtBacktest() {
                   <td className="px-2 py-2 whitespace-nowrap">{utc(signal.entryTime)}</td>
                   <td className="px-2 py-2 font-sans">{signal.requestedSymbol}</td>
                   <td className={`px-2 py-2 ${signal.side === 'LONG' ? 'text-long' : 'text-short'}`}>{signal.side}</td>
-                  <td className="px-2 py-2">{signal.entry}</td>
-                  <td className="px-2 py-2 whitespace-nowrap">{utc(signal.executionTime)}</td><td className="px-2 py-2">{signal.executionPrice ?? '—'}</td>
-                  <td className="px-2 py-2">{signal.stop}</td><td className="px-2 py-2">{signal.target}</td>
-                  <td className={`px-2 py-2 ${signal.status === 'OPENED' ? 'text-long' : signal.status === 'QUEUED' ? 'text-waiting' : 'text-short'}`}>{signal.status}</td>
+                  <td className="px-2 py-2">{signal.entry ?? '—'}</td><td className="px-2 py-2">{signal.stop ?? '—'}</td>
+                  <td className="px-2 py-2">{signal.target ?? '—'}</td>
+                  <td className={`px-2 py-2 ${signal.status === 'OPENED' ? 'text-long' : 'text-short'}`}>{signal.status}</td>
                   <td className="px-2 py-2 font-sans">{signal.reason ?? '—'}</td><td className="px-2 py-2">{signal.tradeId ?? '—'}</td>
                 </tr>
               ))}

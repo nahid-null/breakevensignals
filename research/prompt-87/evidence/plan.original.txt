@@ -1,0 +1,329 @@
+# EXECUTE COMPLETE 1-MONTH BACKTEST — STRICT INSTRUCTIONS
+
+## 1. ABSOLUTE REQUIREMENT: NO CHATBOX, NO QUESTION BOX
+
+You must execute this task independently from beginning to end without asking me anything.
+
+**DO NOT CREATE OR DISPLAY:**
+- Any chatbox.
+- Any question box.
+- Any AI assistant input box.
+- Any confirmation dialog.
+- Any additional form.
+- Any popup requesting information.
+- Any preference or configuration questionnaire.
+- Any manual approval or submission step.
+
+Do not ask me questions, do not request confirmation, and do not interrupt the process.
+
+You already have my indicator and all the required settings. Use them directly.
+
+Your responsibility is to configure the existing backtesting system, run the complete backtest, verify the calculations, and display the final results directly on the existing dashboard.
+
+Do not build a new interface. Do not add unnecessary UI elements. Work directly with the existing simulator and dashboard.
+
+## 2. MY INDICATOR — DO NOT MODIFY ITS SOURCE CODE
+
+Use my exact provided indicator script.
+
+**You are strictly prohibited from modifying the indicator itself.**
+
+Do not:
+- Rewrite the indicator.
+- Change its Pine Script source code.
+- Modify signal-generation conditions.
+- Change LONG or SHORT logic.
+- Change entry-price calculations.
+- Change stop-loss calculations.
+- Change take-profit calculations.
+- Add or remove filters.
+- Optimize or simplify the strategy.
+- Replace any indicator components.
+- Use old indicators or previous trading logic.
+
+The indicator must generate exactly the same signals as the original script.
+
+### Only Change This Indicator Setting
+
+Inside my existing indicator settings, there is an option called:
+
+**Max Bars to Analyze**
+
+Its current value is **3,000 candles**.
+
+Change this setting to exactly:
+
+**10,000 candles**
+
+Important:
+- Change only this setting.
+- Do not change any other indicator input.
+- Do not modify the indicator's source code to achieve this.
+- Do not change its calculations or signal behavior.
+- Preserve all other existing indicator settings exactly as they are.
+
+The purpose of this change is to allow the indicator to analyze a larger historical candle window during backtesting.
+
+## 3. BACKTEST PERIOD & TIMEFRAME
+
+- Backtest period: Exactly 1 month.
+- Chart timeframe: 15 minutes (15m).
+- Use my indicator on the 15-minute timeframe.
+- Set Max Bars to Analyze to 10,000.
+- Process historical candles chronologically.
+- Use confirmed indicator signals only.
+- Do not repaint or anticipate signals.
+- Do not use future candles.
+
+The indicator must operate on the actual 15-minute chart. Do not calculate entries using a different timeframe.
+
+## 4. COINS TO BACKTEST
+
+Backtest all 15 coins:
+
+1. SOLUSDT
+2. ADAUSDT
+3. SUIUSDT
+4. DOTUSDT
+5. SEIUSDT
+6. TIAUSDT
+7. INJUSDT
+8. LINKUSDT
+9. TAOUSDT
+10. OPUSDT
+11. WLDUSDT
+12. DOGEUSDT
+13. PEPEUSDT
+14. SHIBUSDT
+
+Do not skip any coin.
+
+## 5. ACCOUNT & TRADING CONFIGURATION
+
+Use these exact settings:
+
+- Starting Main Balance: $10
+- Leverage: 10x
+- Total Trading Slots: 2
+- Margin Per Slot: 15% of current Main Balance
+- Maximum Simultaneous Open Trades: 2
+- Margin Mode: Cross Margin
+- Account Balance: Shared Main Balance
+
+### Dynamic Margin Calculation
+
+Each newly opened trade must use exactly 15% of the current main account balance.
+
+Examples:
+
+| Main Balance | Margin Per New Trade |
+|---|---:|
+| $10 | $1.50 |
+| $12 | $1.80 |
+| $8 | $1.20 |
+| $15 | $2.25 |
+| $20 | $3.00 |
+
+Never use fixed margin.
+
+Recalculate the margin whenever a new trade opens using the latest main balance.
+
+## 6. TWO-SLOT TRADING SYSTEM
+
+Maintain exactly two trading slots across all 15 coins.
+
+- Both slots share the same main balance.
+- Both slots use shared cross-margin collateral.
+- Maximum two simultaneously open trades.
+- Any of the 15 coins can use either available slot.
+- When a valid signal appears and a slot is available, execute the trade.
+- When both slots are occupied, wait until a slot becomes available.
+- When a trade closes, immediately free its slot.
+- Allow the next valid indicator signal to use the available slot.
+- Never exceed two simultaneously open trades.
+- Do not create separate balances for individual coins or slots.
+
+## 7. BINANCE SPOT HISTORICAL DATA — MANDATORY
+
+Use genuine Binance Spot historical market data.
+
+I will compare your results directly against TradingView, so historical price accuracy is extremely important.
+
+Requirements:
+
+- Use actual Binance Spot OHLCV historical data.
+- Use 15-minute candles.
+- Use Binance Spot prices, NOT Binance Futures prices.
+- Do not use TradingView as the historical data source.
+- Do not mix Spot and Futures historical prices.
+- Use the correct historical candle timestamps.
+- Match candle open, high, low, close, and volume accurately.
+- Do not fabricate, estimate, or backfill missing prices.
+- Do not use future data.
+- Do not silently skip missing candles.
+
+This is a simulation. Use 10x leverage in the backtesting engine even though the historical data comes from Binance Spot.
+
+## 8. EXACT ENTRY, STOP-LOSS & TAKE-PROFIT EXECUTION
+
+This is a critical requirement.
+
+Follow the original indicator's trading signals and price levels exactly.
+
+For every trade:
+
+1. Detect the actual LONG or SHORT signal generated by my indicator on the 15-minute chart.
+2. Identify the exact signal confirmation timestamp.
+3. Enter at the exact price specified by the indicator's original execution logic.
+4. Set Stop Loss at the exact indicator-generated Stop Loss price.
+5. Set Take Profit at the exact indicator-generated Take Profit price.
+6. Close the trade when its original Stop Loss or Take Profit condition is reached.
+7. Never manually change these prices.
+8. Never substitute a different entry price.
+9. Never create your own entry, SL, or TP calculations.
+
+**Important signal timing rule:**
+
+If the indicator confirms an entry only after a 15-minute candle closes, execute the trade at that confirmed signal time.
+
+Do not use an earlier historical label timestamp as the actual entry time if the signal was confirmed later.
+
+Do not backdate, shift, or anticipate entries.
+
+If both Stop Loss and Take Profit are touched within the same 15-minute candle, use lower-timeframe Binance Spot historical data to establish which level was reached first. Never guess.
+
+## 9. CROSS-MARGIN & PROFIT/LOSS CALCULATIONS
+
+- Use exactly 10x leverage.
+- Use exactly 15% of the current main balance as margin for each new trade.
+- Calculate position size using margin multiplied by leverage.
+- Both slots must share the same account equity.
+- Calculate LONG and SHORT profits correctly.
+- Include applicable trading fees.
+- Update the main balance after every completed trade.
+- Calculate subsequent trade margins dynamically.
+- Use shared cross-margin collateral for liquidation calculations.
+- Do not use isolated-margin calculations.
+- Do not artificially force liquidation.
+- Do not treat each slot as an independent account.
+
+## 10. FINAL BACKTEST REPORT
+
+After the complete 1-month backtest, display the actual calculated results directly on the existing dashboard.
+
+### Main Account Results
+
+Show:
+
+1. Initial Main Balance.
+2. Final Main Balance.
+3. Total Net Profit/Loss.
+4. Total Gross Profit.
+5. Total Gross Loss.
+6. Total Trading Fees.
+7. Total Indicator Signals.
+8. Total Executed Trades.
+9. Total LONG Trades.
+10. Total SHORT Trades.
+11. Total Winning Trades.
+12. Total Losing Trades.
+13. Total Stop-Loss Hits.
+14. Total Take-Profit Hits.
+15. Total Liquidations.
+16. Overall Win Rate (%).
+
+### Coin-by-Coin Results
+
+For all 15 coins, show:
+
+- Coin Name.
+- Total Signals.
+- Executed Trades.
+- Winning Trades.
+- Losing Trades.
+- Stop-Loss Hits.
+- Take-Profit Hits.
+- Net Profit/Loss.
+
+### Complete Trade History
+
+For every executed trade, show:
+
+- Coin.
+- Direction (LONG/SHORT).
+- Entry Timestamp.
+- Entry Price.
+- Stop-Loss Price.
+- Take-Profit Price.
+- Exit Timestamp.
+- Exit Price.
+- Margin Used.
+- Leverage.
+- Position Size.
+- Exit Reason.
+- Gross P&L.
+- Trading Fees.
+- Net P&L.
+- Main Balance After Trade.
+
+## 11. VERIFY EVERYTHING BEFORE DISPLAYING RESULTS
+
+Before presenting the final report, verify:
+
+- The original indicator script was not modified.
+- Only Max Bars to Analyze was changed from 3,000 to 10,000.
+- All other indicator settings remain unchanged.
+- The chart timeframe is 15 minutes.
+- The backtest covers the complete 1-month period.
+- All 15 coins were processed.
+- Binance Spot historical data was used.
+- Entry timestamps match confirmed indicator signals.
+- Entry prices match the indicator's execution logic.
+- Stop-loss prices match the indicator.
+- Take-profit prices match the indicator.
+- Leverage is exactly 10x.
+- There are exactly two trading slots.
+- Each new trade uses 15% of the latest main balance.
+- Cross-margin calculations use shared account equity.
+- All displayed results come from the actual completed backtest.
+
+If any historical data is missing or any signal cannot be verified, report the exact issue instead of inventing results.
+
+## 12. FINAL EXECUTION INSTRUCTIONS
+
+Do not ask me anything.
+
+Do not create any chatbox, question box, form, popup, confirmation dialog, or additional input interface.
+
+Do not ask for permission to start.
+
+Do not ask me to configure anything manually.
+
+Do not modify my indicator source code.
+
+Do not change any indicator setting except Max Bars to Analyze, which must be set to 10,000.
+
+Do not reuse previous backtest results.
+
+Run a fresh, complete 1-month backtest using the exact configuration below.
+
+### FINAL CONFIGURATION
+
+- Indicator: My original provided indicator, unchanged.
+- Max Bars to Analyze: 10,000 candles.
+- Timeframe: 15 minutes.
+- Backtest Period: 1 month.
+- Historical Data: Binance Spot.
+- Coins: All 15 specified coins.
+- Initial Main Balance: $10.
+- Leverage: 10x.
+- Trading Slots: 2.
+- Margin Per Slot: 15% of current Main Balance.
+- Margin Mode: Shared Cross Margin.
+- Entry: Exact confirmed indicator entry.
+- Stop Loss: Exact indicator SL.
+- Take Profit: Exact indicator TP.
+
+**EXECUTE THE BACKTEST DIRECTLY. COMPLETE THE CALCULATIONS. VERIFY THE RESULTS. DISPLAY THE FINAL REPORT ON THE EXISTING DASHBOARD.**
+
+NO CHATBOX. NO QUESTION BOX. NO QUESTIONS. NO CONFIRMATION. NO UNNECESSARY INTERACTION.
