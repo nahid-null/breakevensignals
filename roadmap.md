@@ -1,5 +1,11 @@
 # Independent Crypto Signal Terminal
 
+## prompt-88 — fresh CRT + HTF Zones 1-month Spot research
+- [x] Preserve the uploaded Plan-11 and Pine source byte-for-byte; isolate the $50, 10x, 10-slot, 3% dynamic-margin rules and add focused tests.
+- [ ] Download and validate fresh Binance Spot 15m/1m candles for all 14 named coins; replay the latest complete 30-day window with exact 1h/4h contexts.
+- [ ] Verify ledgers, shared-collateral accounting, liquidation/target ordering, and the final frozen report; update the existing research dashboard only.
+- [ ] Run focused tests, verify the report in the app, and commit the completed research/dashboard update without touching live trading.
+
 ## prompt-86 — CRT + HTF Zones 1-year USD-M research at 10x
 - [x] Preserve the newly uploaded plan and byte-identical Pine source; test every explicitly listed coin (14 are named although the plan claims 15).
 - [x] Re-run the full 15m Binance USD-M study with the prior $10 shared cross account, two slots, dynamic 10% margin, fees/funding and liquidation assumptions; change leverage to exactly 10x.

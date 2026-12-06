@@ -6,7 +6,7 @@ import { sentResultSummary, sentSignalSummary } from "@/lib/signal-summary";
 import { fmtSignedUsd, fmtUsd, useCstfSimulator, useSimTrades, useStSimulator } from "@/lib/simulator";
 import { ST_RULES, stMarginFor } from "@/lib/engine/st-account";
 import { cn } from "@/lib/utils";
-import { prompt87V2Summary } from "@/data/prompt87-v2-data";
+import { prompt88Summary } from "@/data/prompt88-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,18 +65,18 @@ function Dashboard() {
 
       <section className="space-y-3 border-y border-border py-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Offline research · CRT + HTF Zones Updated · Spot · 10x · corrected</h2>
-          <Link to="/crt-backtest" className="flex items-center gap-1 text-xs text-primary hover:underline">Open corrected 1-month report <ArrowRight className="size-3" /></Link>
+          <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Offline research · CRT + HTF Zones Updated · Spot · 10x · 10 slots</h2>
+          <Link to="/crt-backtest" className="flex items-center gap-1 text-xs text-primary hover:underline">Open fresh 1-month report <ArrowRight className="size-3" /></Link>
         </div>
-        {prompt87V2Summary ? (
+        {prompt88Summary ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Tile label="Ending equity" value={fmtUsd(prompt87V2Summary.finalEquity)} tone={prompt87V2Summary.finalEquity >= prompt87V2Summary.startBalance ? "text-long" : "text-short"} />
-            <Tile label="Confirmed signals" value={prompt87V2Summary.totalSignals} hint={`${prompt87V2Summary.listedCoinCount} listed coins · 10x · 15m`} />
-            <Tile label="Win rate" value={prompt87V2Summary.winRatePct === null ? "—" : `${prompt87V2Summary.winRatePct.toFixed(2)}%`} hint={`${prompt87V2Summary.wins} wins · ${prompt87V2Summary.losses} losses`} />
-            <Tile label="Maximum drawdown" value={`${prompt87V2Summary.maxDrawdownPct.toFixed(2)}%`} tone="text-short" />
+            <Tile label="Ending equity" value={fmtUsd(prompt88Summary.finalEquity)} tone={prompt88Summary.finalEquity >= prompt88Summary.startBalance ? "text-long" : "text-short"} />
+            <Tile label="Confirmed signals" value={prompt88Summary.totalSignals} hint={`${prompt88Summary.listedCoinCount} listed coins · 10x · 15m`} />
+            <Tile label="Win rate" value={prompt88Summary.winRatePct === null ? "—" : `${prompt88Summary.winRatePct.toFixed(2)}%`} hint={`${prompt88Summary.wins} wins · ${prompt88Summary.losses} losses`} />
+            <Tile label="Maximum drawdown" value={`${prompt88Summary.maxDrawdownPct.toFixed(2)}%`} tone="text-short" />
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">The one-month Spot replay is being validated. Results will appear here after candle and trade checks pass.</p>
+          <p className="text-sm text-muted-foreground">The fresh one-month Spot replay is being validated. Results will appear here after candle and trade checks pass.</p>
         )}
         <p className="text-xs text-muted-foreground">Frozen historical report only; no live orders, worker activity, or Simulator history are connected.</p>
       </section>

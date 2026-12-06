@@ -1,0 +1,7 @@
+- Keep prompt-88 as an offline, one-month Binance Spot replay; never connect its trades to live worker, Simulator, database, Telegram, or order execution.
+- Preserve Plan-11 and the uploaded Pine source byte-for-byte; test only the 14 named coins and disclose that the older Plan-10 count mismatch listed 14.
+- Keep prompt-88 data, signals, ledgers, manifest, and dashboard snapshot separate from prompt-85/86/87; the dashboard must read only the frozen prompt-88 snapshot.
+- Use confirmed Pine close entries and Pine stop/target levels; skip signals when all 10 slots are occupied, without delaying them.
+- Use $50 start, 10x, 3% current-cash sizing, 10 shared cross-collateral slots, and the previous study's 0.05% per-side taker fee and 0.5% synthetic maintenance assumptions.
+- Use Spot 1m candles for exits, resolve same-minute stop/target ties as stop losses, and ensure target exits cannot later be reported liquidated.
+- PineTS must receive exact 15m candles and UTC-aligned 1h/4h OHLC for request.security; fail on missing execution data.
