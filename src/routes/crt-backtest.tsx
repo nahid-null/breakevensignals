@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Activity, ArrowLeft, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { prompt87Dashboard } from '@/data/prompt87-data';
+import { prompt87V2Dashboard } from '@/data/prompt87-v2-data';
 
 export const Route = createFileRoute('/crt-backtest')({
   head: () => ({
     meta: [
-      { title: 'CRT + HTF Zones Updated — 1-Month Spot Backtest — Crypto Signal Terminal' },
-      { name: 'description', content: 'A frozen 30-day Binance Spot replay of the updated CRT + HTF Zones indicator at 10x simulated leverage.' },
-      { property: 'og:title', content: 'CRT + HTF Zones Updated — 1-Month Spot Backtest — Crypto Signal Terminal' },
-      { property: 'og:description', content: '30 days of 15-minute Spot signals with original Pine entries, stops, targets, shared account results, and full trade history.' },
+      { title: 'CRT + HTF Zones Updated — Corrected 1-Month Spot Backtest — Crypto Signal Terminal' },
+      { name: 'description', content: 'A corrected 30-day Binance Spot replay using the original 15-minute indicator and distinct 1-hour and 4-hour candles.' },
+      { property: 'og:title', content: 'CRT + HTF Zones Updated — Corrected 1-Month Spot Backtest — Crypto Signal Terminal' },
+      { property: 'og:description', content: 'Corrected 30-day Spot signals, exact Pine entries and levels, shared account results, and full trade history.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
@@ -39,7 +39,7 @@ function utc(value: number | null): string {
 }
 
 function CrtBacktest() {
-  const data = prompt87Dashboard;
+  const data = prompt87V2Dashboard;
   if (!data) {
     return (
       <div className="space-y-4">
@@ -50,7 +50,7 @@ function CrtBacktest() {
           <div className="mb-3 flex items-center gap-2 font-mono text-[10px] text-primary">
             <Activity className="size-3" /> BINANCE SPOT · 15-MINUTE · HISTORICAL RESEARCH
           </div>
-          <h1 className="text-2xl font-semibold">CRT + HTF Zones Updated · 1-month backtest · 10x</h1>
+          <h1 className="text-2xl font-semibold">CRT + HTF Zones Updated · Corrected 1-month backtest · 10x</h1>
           <p className="mt-2 text-sm text-muted-foreground">The replay is still being validated. No sample results are shown.</p>
         </div>
       </div>
@@ -92,12 +92,12 @@ function CrtBacktest() {
           <ArrowLeft className="size-4" /> Dashboard
         </Link>
         <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/report.md" download><Download /> Report</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/trades.csv" download><Download /> Trades CSV</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/signals.csv" download><Download /> Signals CSV</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/coin-summary.csv" download><Download /> Coin CSV</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/account-events.csv" download><Download /> Account events</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87/result.json" download><Download /> Full results JSON</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87-v2/report.md" download><Download /> Report</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87-v2/trades.csv" download><Download /> Trades CSV</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87-v2/signals.csv" download><Download /> Signals CSV</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87-v2/coin-summary.csv" download><Download /> Coin CSV</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87-v2/account-events.csv" download><Download /> Account events</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="/reports/prompt-87-v2/result.json" download><Download /> Full results JSON</a></Button>
         </div>
       </div>
 
@@ -105,7 +105,7 @@ function CrtBacktest() {
         <div className="mb-3 flex items-center gap-2 font-mono text-[10px] text-primary">
           <Activity className="size-3" /> BINANCE SPOT · 15-MINUTE · HISTORICAL RESEARCH
         </div>
-        <h1 className="text-2xl font-semibold">CRT + HTF Zones Updated · 1-month backtest · 10x</h1>
+        <h1 className="text-2xl font-semibold">CRT + HTF Zones Updated · Corrected 1-month backtest · 10x</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {summary.periodStart} → {summary.periodEnd} UTC · Historical results only; no live orders or Simulator records.
         </p>

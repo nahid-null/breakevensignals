@@ -4,3 +4,5 @@
 - Use exact confirmed Pine close entries and Pine stop/target levels; signals with both slots occupied are skipped rather than delayed, to avoid changing their timestamp or fill price.
 - Use 10x, 15% current-balance sizing, two shared cross-collateral slots, 0.05% taker fees per side, and a disclosed 0.5% synthetic maintenance rate; Binance Spot has no leveraged cross-margin product.
 - Resolve 15m stop/target collisions with Spot 1m candles, count unresolved same-minute ties as stop losses, and ensure a trade that exits at target cannot later be reported liquidated.
+- PineTS must receive the exact 15m chart series and UTC-aligned 1h/4h OHLC series for `request.security`; reusing 15m bars in higher-timeframe contexts invents signals.
+- Keep the v1 replay immutable; write corrected outputs under `v2`, and retain 100 complete 4h bars plus UTC-boundary alignment as warmup outside the latest 10,000 analyzed 15m bars.

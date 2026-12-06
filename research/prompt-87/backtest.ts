@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { Indicator, PineTS, type ISymbolInfo } from 'pinets';
+import { createPineMarketDataProvider } from '../../src/lib/parity/pine-market-data';
 import {
   exitTouches,
   grossPnl,
@@ -37,14 +38,21 @@ const DAY = 24 * 60 * MINUTE;
 const WINDOW_END = Date.UTC(2026, 11, 6, 11, 45, 0);
 const WINDOW_START = WINDOW_END - 30 * DAY;
 const ANALYSIS_BARS = 10_000;
-const DATA_START = WINDOW_END - ANALYSIS_BARS * TF;
+const ANALYSIS_START = WINDOW_END - ANALYSIS_BARS * TF;
+const HTF_TIMEFRAME_MS = 4 * 60 * MINUTE;
+const HTF_WARMUP_BARS = 100 * (HTF_TIMEFRAME_MS / TF);
+const HTF_ALIGNMENT_BARS = Math.floor((ANALYSIS_START % HTF_TIMEFRAME_MS) / TF);
+const MTF_WARMUP_BARS = HTF_WARMUP_BARS + HTF_ALIGNMENT_BARS;
+const DATA_START = ANALYSIS_START - MTF_WARMUP_BARS * TF;
 const SPOT_API = 'https://api.binance.com';
 const ARCHIVE_ROOT = 'https://data.binance.vision/data/spot/monthly/klines';
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(ROOT, 'data');
+const V2_DIR = join(ROOT, 'v2');
+const DATA_DIR = join(V2_DIR, 'data');
 const ARCHIVE_CACHE = '/tmp/prompt87-spot-archives';
-const PUBLIC_DIR = join(process.cwd(), 'public/reports/prompt-87');
+const PUBLIC_DIR = join(process.cwd(), 'public/reports/prompt-87-v2');
 const REFRESH = process.argv.includes('--refresh');
+const PINE_PROVIDER_VERSION = 'timeframe-aware-utc-grid-v1';
 const iso = (time: number) => new Date(time).toISOString().replace('.000Z', 'Z');
 const round = (value: number, digits = 10) => Number(value.toFixed(digits));
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
@@ -458,7 +466,7 @@ async function pineSignals(
     close: candle.close,
     volume: candle.volume,
     openTime: candle.time,
-    closeTime: candle.time + TF - 1,
+    closeTime: candle.time + TF,
     quoteAssetVolume: 0,
     numberOfTrades: 0,
     takerBuyBaseAssetVolume: 0,
@@ -475,7 +483,7 @@ async function pineSignals(
     currency: 'USDT',
     basecurrency: data.baseAsset,
   } as unknown as ISymbolInfo;
-  const provider = { async getMarketData() { return bars; }, async getSymbolInfo() { return symbolInfo; }, configure() {} };
+  const provider = createPineMarketDataProvider({ symbolInfo, chartTimeframe: '15', chartBars: bars });
   const runtime = new PineTS(provider, data.symbol, '15', bars.length, bars[0]?.openTime, bars.at(-1)?.closeTime);
   runtime.setAlertMode('all');
   const context = await runtime.run(new Indicator(source, { 'Max Bars To Analyze': ANALYSIS_BARS }));
@@ -590,10 +598,11 @@ function buildReport(result: {
   ]);
   const warnings = result.pineWarningSamples.length ? result.pineWarningSamples.map((warning) => `- ${warning}`).join('\n') : 'No PineTS runtime warnings were returned.';
   const assumptions = result.assumptions.map((item) => `- ${item}`).join('\n');
-  return `# CRT + HTF Zones Updated — 1-Month Binance Spot Backtest (10x)
+  return `# CRT + HTF Zones Updated — 1-Month Binance Spot Backtest (10x, MTF-corrected v2)
 
 **Period:** ${s['periodStart']} to ${s['periodEnd']} UTC (30 complete days)  
 **Chart:** Binance Spot 15-minute candles; 10,000-bar analysis input  
+**Signal context:** Separate UTC-aligned 1-hour and 4-hour candles are used for the indicator's higher-timeframe requests; 1,615 earlier 15-minute candles warm the zone state but are outside the 10,000-bar entry window.  
 **Status:** Offline historical research only. No live trades, Simulator records, worker, Telegram, or order execution were changed.
 
 ## Account results
@@ -663,6 +672,9 @@ async function main(): Promise<void> {
   if (!plan.includes('Margin Per Slot: 15% of current Main Balance') || !plan.includes('Max Bars to Analyze')) {
     throw new Error('The preserved Plan-10 does not match the requested account and history settings');
   }
+  if (!originalSource.includes('maxHTFBars = 100')) {
+    throw new Error('The preserved Pine source no longer has the 100-HTF-bar zone history limit used for warmup sizing');
+  }
   const sourceHash = sha256(originalSource);
   const planHash = sha256(plan);
   const researchSource = buildResearchSource(originalSource);
@@ -694,7 +706,7 @@ async function main(): Promise<void> {
     };
     candleDataSha256BySymbol[symbol] = candleHashes;
     const cachePath = join(DATA_DIR, `${symbol}.pine-signals.json`);
-    let cached: { sourceHash?: string; candleHash?: string; signals?: Signal[]; warningCount?: number; warnings?: string[] } | null = null;
+    let cached: { sourceHash?: string; candleHash?: string; providerVersion?: string; signals?: Signal[]; warningCount?: number; warnings?: string[] } | null = null;
     if (!REFRESH && existsSync(cachePath)) {
       try {
         cached = JSON.parse(await readFile(cachePath, 'utf8')) as typeof cached;
@@ -703,11 +715,12 @@ async function main(): Promise<void> {
       }
     }
     const output = cached?.sourceHash === sourceHash && cached.candleHash === candleHashes.bars15m
+      && cached.providerVersion === PINE_PROVIDER_VERSION
       && Array.isArray(cached.signals) && typeof cached.warningCount === 'number' && Array.isArray(cached.warnings)
       ? { signals: cached.signals, warningCount: cached.warningCount, warnings: cached.warnings }
       : await pineSignals(data, researchSource);
     if (output !== cached) {
-      await writeFile(cachePath, JSON.stringify({ sourceHash, candleHash: candleHashes.bars15m, ...output }));
+      await writeFile(cachePath, JSON.stringify({ sourceHash, candleHash: candleHashes.bars15m, providerVersion: PINE_PROVIDER_VERSION, ...output }));
     }
     allSignals.push(...output.signals);
     pineWarnings += output.warningCount;
@@ -794,7 +807,7 @@ async function main(): Promise<void> {
       signalRecords.set(signal.id, { ...signal, status: 'SKIPPED', reason: reasonText, tradeId: null, executionTime: null, executionPrice: null });
       return;
     }
-    const id = `P87-${String(++tradeSequence).padStart(5, '0')}`;
+    const id = `P87V2-${String(++tradeSequence).padStart(5, '0')}`;
     const position: TradeRecord = {
       id,
       signalId: signal.id,
@@ -1022,7 +1035,9 @@ async function main(): Promise<void> {
   }));
   const assumptions = [
     'Plan-10 claims 15 coins but names only 14. Exactly SOLUSDT, ADAUSDT, SUIUSDT, DOTUSDT, SEIUSDT, TIAUSDT, INJUSDT, LINKUSDT, TAOUSDT, OPUSDT, WLDUSDT, DOGEUSDT, PEPEUSDT, and SHIBUSDT were tested.',
-    'The period is frozen to 2026-11-06 11:45 through 2026-12-06 11:45 UTC, exactly 30 days ending at the latest fully closed 15m boundary when the request arrived at 11:50 UTC. The Pine input is externally set to 10,000 bars; exactly 10,000 Spot 15m bars are frozen for analysis.',
+    `The period is frozen to 2026-11-06 11:45 through 2026-12-06 11:45 UTC, exactly 30 days ending at the latest fully closed 15m boundary when the request arrived at 11:50 UTC. The Pine input is externally set to 10,000 bars. An additional ${MTF_WARMUP_BARS} earlier 15m candles provide complete 1h/4h context and are outside the 10,000-bar entry window.`,
+    'PineTS receives the actual 15m chart series and separate UTC-aligned 1h/4h OHLC candles for request.security. Incomplete higher-timeframe candles are omitted, and no 15m series is reused as 1h or 4h data.',
+    'The earlier v1 replay incorrectly returned 15m candles for every requested timeframe. Its frozen files remain preserved for audit; this v2 run uses the corrected timeframe-aware data provider.',
     'Signals are evaluated at confirmed 15m closes. Entry price, stop, and target are read directly from the uploaded Pine source and entry is required to equal that bar close. If both slots are occupied at signal time, the signal is skipped rather than delayed or backdated; the plan forbids shifted fills but does not define a delayed fill price.',
     'Binance Spot does not provide 10x cross-margin trading. The report therefore uses a synthetic paper account with 10x leverage, 15% of the current cash balance allocated per new position, two shared slots, and all account equity available as shared collateral.',
     `Trading fees are modeled at ${(RULES.takerFeeRate * 100).toFixed(2)}% taker per side. Synthetic maintenance is ${(RULES.syntheticMaintenanceRate * 100).toFixed(2)}% of marked notional. These values are assumptions because Plan-10 does not set fee or maintenance rates. No funding applies to Spot; slippage, liquidation penalty, and exchange-specific bankruptcy rules are not modeled.`,
@@ -1030,7 +1045,7 @@ async function main(): Promise<void> {
     'Cross liquidation is tested against shared wallet equity at each 1m candle close after that minute’s Pine stop/target exits. A trade that reaches its target before the liquidation check is removed from the open account first. Later signals can use the remaining balance after a liquidation. Intraminute cross-liquidation timing is unavailable from minute candles and may differ.',
     'Maximum drawdown uses 1m close equity. Positions still open at the cutoff remain open; final balance is cash and final equity includes unrealized P&L.',
     'The exact uploaded Pine source is immutable. The PineTS execution copy adds extraction plots and removes only the chart-timeframe guard that is re-evaluated in nested security calls; only the Max Bars To Analyze input is overridden, and all other original input defaults remain unchanged.',
-    'PineTS is a local Pine interpreter, not an independent TradingView export. No exported TradingView signal list was supplied for full bar-by-bar certification.',
+    'PineTS is a local Pine interpreter, not an independent TradingView export. The three uploaded LINKUSDT, SEIUSDT, and DOTUSDT screenshots were used for targeted review, but no complete TradingView signal export was supplied for full bar-by-bar certification.',
   ];
   await captureCachedArchiveHashes();
   const archiveList = [...archiveHashes.values()].sort((left, right) => left.url.localeCompare(right.url));
@@ -1066,7 +1081,7 @@ async function main(): Promise<void> {
     accountEventsCsv: sha256(eventsCsv),
   };
   const manifest = {
-    study: 'prompt-87 CRT + HTF Zones Updated, 1-month Binance Spot',
+    study: 'prompt-87-v2 CRT + HTF Zones Updated, 1-month Binance Spot',
     source: 'Official Binance Spot klines only',
     dataEndpoints: {
       monthlyArchives: ARCHIVE_ROOT,
@@ -1077,11 +1092,13 @@ async function main(): Promise<void> {
     requestReceivedAt: '2026-12-06T11:50:00Z',
     periodStart: iso(WINDOW_START),
     periodEnd: iso(WINDOW_END),
-    analysisDataStart: iso(DATA_START),
+    marketDataStart: iso(DATA_START),
+    analysisDataStart: iso(ANALYSIS_START),
+    mtfWarmupBars: MTF_WARMUP_BARS,
     timeframe: '15m',
     executionTimeframe: '1m',
     analysisBars: ANALYSIS_BARS,
-    expected15mBarsPerCoin: ANALYSIS_BARS,
+    expected15mBarsPerCoin: ANALYSIS_BARS + MTF_WARMUP_BARS,
     expected1mBarsPerCoin: (WINDOW_END - WINDOW_START) / MINUTE,
     requestedCoins: [...COINS],
     requestedCoinCount: 15,
@@ -1092,11 +1109,11 @@ async function main(): Promise<void> {
     candleDataSha256BySymbol,
     monthlyArchiveFiles: archiveList,
     exchangeInfoServerTime: info.serverTime,
-    runtimeShim: 'Removed only the source timeframe validation guard for PineTS nested request.security compatibility; appended extraction plots. Original source was not rewritten.',
+    runtimeShim: 'Removed only the source timeframe validation guard in the research copy and appended extraction plots. The provider serves real 15m chart bars and UTC-aligned 1h/4h aggregates to nested request.security calls. Original source was not rewritten.',
     outputSha256: outputSha,
   };
   const result = {
-    study: 'prompt-87 CRT + HTF Zones Updated',
+    study: 'prompt-87-v2 CRT + HTF Zones Updated',
     summary,
     settings: {
       mainBalanceStart: RULES.startingBalance,
@@ -1135,6 +1152,7 @@ async function main(): Promise<void> {
   };
   const dashboardData = { summary, settings: result.settings, coins: coinSummary, trades: serializedTrades, signals: serializedSignals, assumptions };
   const report = buildReport({ summary, settings: result.settings, coins: coinSummary, trades: serializedTrades, signals: serializedSignals, liquidations: result.liquidations, assumptions, pineWarningSamples });
+  const snapshotSource = `import type { Prompt87Dashboard } from './prompt87-types';\n\nexport const prompt87V2Dashboard: Prompt87Dashboard = ${JSON.stringify(dashboardData, null, 2)};\n`;
   const outputs: Record<string, string> = {
     'trades.csv': tradesCsv,
     'signals.csv': signalsCsv,
@@ -1147,9 +1165,10 @@ async function main(): Promise<void> {
   };
   await mkdir(PUBLIC_DIR, { recursive: true });
   for (const [filename, contents] of Object.entries(outputs)) {
-    await writeFile(join(ROOT, filename), contents);
+    await writeFile(join(V2_DIR, filename), contents);
     if (filename !== 'dashboard.json') await writeFile(join(PUBLIC_DIR, filename), contents);
   }
+  await writeFile(join(process.cwd(), 'src/data/prompt87-v2-snapshot.ts'), snapshotSource);
   console.log(`Completed: ${summary.totalSignals} confirmed signals, ${summary.totalTrades} opened trades, ending equity $${summary.finalEquity}`);
 }
 

@@ -1,0 +1,15 @@
+coin,signals,skipped_signals,trades,open,wins,losses,stop_loss_hits,take_profit_hits,liquidated_positions,win_rate_pct,net_pnl_usd,trading_fees_usd
+SOLUSDT,0,0,0,0,0,0,0,0,0,,0,0
+ADAUSDT,1,0,1,0,1,0,0,1,0,100,0.43882043,0.0147732
+SUIUSDT,1,0,1,0,1,0,0,1,0,100,0.51787571,0.01538036
+DOTUSDT,1,1,0,0,0,0,0,0,0,,0,0
+SEIUSDT,0,0,0,0,0,0,0,0,0,,0,0
+TIAUSDT,1,1,0,0,0,0,0,0,0,,0,0
+INJUSDT,0,0,0,0,0,0,0,0,0,,0,0
+LINKUSDT,1,1,0,0,0,0,0,0,0,,0,0
+TAOUSDT,1,0,1,0,1,0,0,1,0,100,0.51334301,0.01472472
+OPUSDT,0,0,0,0,0,0,0,0,0,,0,0
+WLDUSDT,0,0,0,0,0,0,0,0,0,,0,0
+DOGEUSDT,1,1,0,0,0,0,0,0,0,,0,0
+PEPEUSDT,0,0,0,0,0,0,0,0,0,,0,0
+SHIBUSDT,1,1,0,0,0,0,0,0,0,,0,0

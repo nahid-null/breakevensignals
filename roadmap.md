@@ -13,6 +13,12 @@
 - [x] Resolve stop/target ordering with Binance Spot 1m history; conservatively resolve any same-minute tie and audit liquidations against prior target touches.
 - [x] Publish the frozen report, ledgers, manifest and read-only dashboard snapshot; do not connect research to live trading, worker, Telegram, or stored trade history.
 
+## prompt-87 correction — TradingView screenshot mismatch audit
+- [x] Reproduce the first LINK, SEI, and DOT stop-loss discrepancies from the uploaded charts.
+- [x] Route exact Binance Spot 15m and UTC-aligned 1h/4h OHLC data to PineTS so `request.security` never reuses 15m candles in higher-timeframe contexts; preserve the original Pine and study settings.
+- [x] Add regression checks for correct 1h/4h candles and reject missing lower-timeframe data instead of silently reusing the chart series.
+- [x] Rerun the full 30-day study and update the preview only after validation while preserving the original report as audit evidence.
+
 ## prompt-85 — CRT + HTF Zones 1-year USD-M research
 - [x] Preserve the uploaded Pine source and plan byte-for-byte; use the 14 explicitly listed assets and map PEPE/SHIB to Binance's 1000-unit perpetual contracts.
 - [x] Freeze and validate one year of Binance USD-M 15m candles, then execute only the uploaded indicator's confirmed 15m entries and original ATR-based exits.

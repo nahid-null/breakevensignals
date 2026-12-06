@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { Indicator, PineTS, type ISymbolInfo } from 'pinets';
+import { createPineMarketDataProvider } from '../../src/lib/parity/pine-market-data';
 import { aggregateTradesForMinute, indexDailyAggregateTrades, type AggregateTrade } from './agg-archive';
 import {
   exitTouches,
@@ -493,7 +494,7 @@ async function pineSignals(coin: Coin, rows: RawRow[], meta: ChartMetadata, sour
     close: candle.close,
     volume: candle.volume,
     openTime: candle.time,
-    closeTime: candle.time + TF - 1,
+    closeTime: candle.time + TF,
     quoteAssetVolume: 0,
     numberOfTrades: 0,
     takerBuyBaseAssetVolume: 0,
@@ -511,7 +512,7 @@ async function pineSignals(coin: Coin, rows: RawRow[], meta: ChartMetadata, sour
     currency: 'USDT',
     basecurrency: meta.symbol.baseAsset,
   } as unknown as ISymbolInfo;
-  const provider = { async getMarketData() { return bars; }, async getSymbolInfo() { return symbolInfo; }, configure() {} };
+  const provider = createPineMarketDataProvider({ symbolInfo, chartTimeframe: '15', chartBars: bars });
   const runtime = new PineTS(provider, coin.marketSymbol, '15', bars.length, bars[0]?.openTime, bars.at(-1)?.closeTime);
   runtime.setAlertMode('all');
   const indicator = new Indicator(source, {
@@ -1300,6 +1301,7 @@ async function main(): Promise<void> {
       'Maximum drawdown is sampled from 1m mark closes; brief intraminute equity excursions are not included.',
       'Trades still open at the cutoff remain open. Final main balance is wallet cash; final equity also includes unrealized P&L on open positions.',
       'The provided Pine file is preserved byte-for-byte. The local PineTS execution copy removes only the chart-timeframe validation block that is incorrectly re-entered inside nested request.security contexts and widens the historical-bar cap to cover the required year; no CRT, entry, stop, or target conditions were changed.',
+      'PineTS receives the actual 15m chart candles plus separate UTC-aligned 1h/4h candles for request.security; the old provider that repeated 15m bars across requested timeframes is no longer used.',
       'PineTS output is a local interpreter replay, not an independent TradingView export. No matching TradingView alert export was provided for bar-by-bar certification.',
     ],
     dataManifest: manifest,

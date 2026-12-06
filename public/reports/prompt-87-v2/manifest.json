@@ -1,0 +1,337 @@
+{
+  "study": "prompt-87-v2 CRT + HTF Zones Updated, 1-month Binance Spot",
+  "source": "Official Binance Spot klines only",
+  "dataEndpoints": {
+    "monthlyArchives": "https://data.binance.vision/data/spot/monthly/klines",
+    "currentOrMissingArchiveFallback": "https://api.binance.com/api/v3/klines"
+  },
+  "sourceSha256": "68bc13fad7ce5c8d1eae5c6e83d60c0ab2d210cae648b73d4236a557e8951f48",
+  "planSha256": "f89e9463acde452ed3ff210e17cb5703b95bd447d29f0cf1aac61c56f92ba9af",
+  "requestReceivedAt": "2026-12-06T11:50:00Z",
+  "periodStart": "2026-11-06T11:45:00Z",
+  "periodEnd": "2026-12-06T11:45:00Z",
+  "marketDataStart": "2026-08-07T12:00:00Z",
+  "analysisDataStart": "2026-08-24T07:45:00Z",
+  "mtfWarmupBars": 1615,
+  "timeframe": "15m",
+  "executionTimeframe": "1m",
+  "analysisBars": 10000,
+  "expected15mBarsPerCoin": 11615,
+  "expected1mBarsPerCoin": 43200,
+  "requestedCoins": [
+    "SOLUSDT",
+    "ADAUSDT",
+    "SUIUSDT",
+    "DOTUSDT",
+    "SEIUSDT",
+    "TIAUSDT",
+    "INJUSDT",
+    "LINKUSDT",
+    "TAOUSDT",
+    "OPUSDT",
+    "WLDUSDT",
+    "DOGEUSDT",
+    "PEPEUSDT",
+    "SHIBUSDT"
+  ],
+  "requestedCoinCount": 15,
+  "processedCoinCount": 14,
+  "inputOverrides": {
+    "Max Bars To Analyze": 10000
+  },
+  "originalPineInputsUnchanged": true,
+  "coinOrder": [
+    "SOLUSDT",
+    "ADAUSDT",
+    "SUIUSDT",
+    "DOTUSDT",
+    "SEIUSDT",
+    "TIAUSDT",
+    "INJUSDT",
+    "LINKUSDT",
+    "TAOUSDT",
+    "OPUSDT",
+    "WLDUSDT",
+    "DOGEUSDT",
+    "PEPEUSDT",
+    "SHIBUSDT"
+  ],
+  "candleDataSha256BySymbol": {
+    "SOLUSDT": {
+      "bars15m": "2e3df92d0f725b55a8bee0f8d2f7653dd848644c319f97b467231324305dd785",
+      "bars1m": "453a22737cb5c314669f5457cbe644cfa280252e0186a667963e4cdbc0e7d88c"
+    },
+    "ADAUSDT": {
+      "bars15m": "a5c17544154551e920417057f952c1811a646fe7d0cd2f0e6b9407d0b8f6841f",
+      "bars1m": "e88c66aa9bd0083730a35d69d0548e2b1909c1e16b4112f389f49a3d92ef27cc"
+    },
+    "SUIUSDT": {
+      "bars15m": "ed9808407241b92772bd436e61a21d062dd71a3a752001d6166b3f395511b520",
+      "bars1m": "9db9690f19004b1f7e8e6739d9c6df9747aec05c0fe9a4ff6247030f15a058f3"
+    },
+    "DOTUSDT": {
+      "bars15m": "3c323470e7fda41397eb0467694b7b47c117bad831859c13e48909e2ebe742d8",
+      "bars1m": "8654434cbab1e2bd7565840bc8787ac3188f9c50da03fb86dd0a11e8ddc5bc03"
+    },
+    "SEIUSDT": {
+      "bars15m": "807069e852d3cd9f080dfefdbca49c0e006d5ccf729efb6ce17d93b2d67580a2",
+      "bars1m": "8714659642eebaf84c4999543da6556ed433bde6b5f304430285b7b609815af6"
+    },
+    "TIAUSDT": {
+      "bars15m": "9a346003d9c9c1766ca930917577a5abad20a8d95bf8ec297f7dbbb8d0cbaa5c",
+      "bars1m": "a98eec9c518cd5e16a8cae103cb5b2697c5f4ec39ab3d4d1b73062b6a62eec67"
+    },
+    "INJUSDT": {
+      "bars15m": "83c435f6360eada337f102b18f657e2d1258f5f2b6654c14eb7339a758b86836",
+      "bars1m": "491ae99c65aa1355df87f90c750c812618d795069aea1dead304273b87978387"
+    },
+    "LINKUSDT": {
+      "bars15m": "e112bd867259e7986898951495d736358c973e78a4618082e031aa3975741e71",
+      "bars1m": "73cadb0b7c052c04b78a95d80e8a4a89e74907b7562642b2822d5425339aa1c8"
+    },
+    "TAOUSDT": {
+      "bars15m": "1e435af675578f70791f6738c9671cc66d504df92dfe318bb2dfdd9286dece7f",
+      "bars1m": "6f90dde672817ce187c177b7d8f2ec5e806a0b1a6932cdf295484d7174e1af53"
+    },
+    "OPUSDT": {
+      "bars15m": "9ba10b3c40039984a02b5c85d46d9c1c60a8d5cade59807edb9d661580c216bc",
+      "bars1m": "4703571f661ca4b65e70df37fbb8c758f66e9c06d69af388afcc9099f437ee14"
+    },
+    "WLDUSDT": {
+      "bars15m": "e76124205cffed5d8109286918c72e15567a4023973606ae4c2dd3e0debfd303",
+      "bars1m": "b3b844f976d7ee73811501017f970f7431fb14785d6b4d5da8c1b372daf23f8b"
+    },
+    "DOGEUSDT": {
+      "bars15m": "ade367d3f0014c43b7e69f741e0a687564dd67eb907c0bb2fcf034d1b42adbe2",
+      "bars1m": "8f63101ba14d064130123d8675f26b6fbd48c7869fe5588088fba9ff841c4c04"
+    },
+    "PEPEUSDT": {
+      "bars15m": "05d12b4afd01e3512ed5424b8acd449c4bbba3846c99a6946b295a5c89914497",
+      "bars1m": "17d26d28a3a1c4ecf1eaae3936499d21aefc70bcce68f86fd2e597badce5e31e"
+    },
+    "SHIBUSDT": {
+      "bars15m": "866515de24d33f3ded4c595d509e0ba2e094eeb88a11ee6eedc96655bb3ad871",
+      "bars1m": "9ec2ee3d5a664eac8a01a4e41a3ce8644cc0ad07f7355e58ae405ca5496ba5bc"
+    }
+  },
+  "monthlyArchiveFiles": [
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-08.zip",
+      "sha256": "89ee1e50e92039b70c4d693bdd12af82fc35251708234f7b14f1b23d95cb1353",
+      "bytes": 128767
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-09.zip",
+      "sha256": "10715ea8fd38c5557f88d61313f13e7635e916d0d6eb688302e8e02c9accd6d9",
+      "bytes": 127805
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/15m/ADAUSDT-15m-2026-10.zip",
+      "sha256": "242ccde6eb5862a926c7ffa4cd4cda4c322142b456ad037a4279133046f5e33c",
+      "bytes": 129213
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-08.zip",
+      "sha256": "b821ded1dae0cbb16f968a09d66b833e3a07475d5f888ec942888df7d34eb0b2",
+      "bytes": 131526
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-09.zip",
+      "sha256": "cf25d4eb07a01a91ac97a30b5635cfc97a92fd9c24bb09015e734679f7574ecc",
+      "bytes": 132366
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/15m/DOGEUSDT-15m-2026-10.zip",
+      "sha256": "586cdacd2f4aa09fdfa976dce4ec6b1871219b0a360f42ab4d4ef92deb65e930",
+      "bytes": 133175
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-08.zip",
+      "sha256": "d691b559a036df6d4b394baa52e525557544f1fdc3871db3df47e62470b848d2",
+      "bytes": 118938
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-09.zip",
+      "sha256": "81e46f64b3e66ecb3785ec31b676222abae03e2dfb21c4898fbf5ac276934f13",
+      "bytes": 123454
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/15m/DOTUSDT-15m-2026-10.zip",
+      "sha256": "389b1f45c4b110316b34369f1eee4709db8a37c232e616533be759d36fc20767",
+      "bytes": 125912
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-08.zip",
+      "sha256": "e2284c47b31dc343fda4fb4b7c1385e468f0a902701d8103c0ec9f3faf085d02",
+      "bytes": 125875
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-09.zip",
+      "sha256": "8137e1948c0390cca8fdc7bc4e966cb228484c082be0f818bca9f0f8aea0deef",
+      "bytes": 127735
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/15m/INJUSDT-15m-2026-10.zip",
+      "sha256": "167b9d15094d9592391d560eb473a9303e61a399ae57fca6c42e34c964e95418",
+      "bytes": 132043
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-08.zip",
+      "sha256": "eddf390061a158e91d0ba40a3d2c63f3f5f34fc2b3f81edc37ed007c456a4920",
+      "bytes": 131886
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-09.zip",
+      "sha256": "8a6c0a46361c93d7125f851028bc0436cf6d6593280f61247ce134f3256fbdc2",
+      "bytes": 131619
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/15m/LINKUSDT-15m-2026-10.zip",
+      "sha256": "be526dab8ca7cd4495dcf3bdd58c74a134a609c7ae550ed28f60bcdd2025e38c",
+      "bytes": 133050
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-08.zip",
+      "sha256": "a8b6fbaea7885e96e75bdd98f366b24047fe9716f6f31b5939c3a023d2d9813b",
+      "bytes": 124747
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-09.zip",
+      "sha256": "a5decf5ce9b6919c450ed1a918434945ad021f6c35ec856dbbed8e0cac1c98c9",
+      "bytes": 128843
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/15m/OPUSDT-15m-2026-10.zip",
+      "sha256": "4da95529cdc358280a1fb9c1c7aabe0679485bfd9efb8552500aec2204bf55d6",
+      "bytes": 132198
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/15m/PEPEUSDT-15m-2026-08.zip",
+      "sha256": "83a61909a8ef9a7a2ec5b7ba53bd1d25e34ff3b0df30c668f8c5799d45ea65ea",
+      "bytes": 135446
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/15m/PEPEUSDT-15m-2026-09.zip",
+      "sha256": "28bc95255aa769e7f1826c2781ca99c2f2dc95257cfbe1c906c61077e3092e30",
+      "bytes": 135404
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/15m/PEPEUSDT-15m-2026-10.zip",
+      "sha256": "f2c877a782505aec877d134efa32021872619408174b4576433ac748e8a03818",
+      "bytes": 140658
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-08.zip",
+      "sha256": "6f8f002aa756989828f57ada7989cf9a94c20cb0711b0104bc98b08b65bf7538",
+      "bytes": 125056
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-09.zip",
+      "sha256": "762e65d0ef0b2ccf546115fa2e96af99e94c8461e3e89bea9ee37da18a515753",
+      "bytes": 129700
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/15m/SEIUSDT-15m-2026-10.zip",
+      "sha256": "dde7c0a427d3f4bac326b9ad94a1bd7097d4c5aa8aa674a57c42cec4be1d6c9d",
+      "bytes": 133195
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/15m/SHIBUSDT-15m-2026-08.zip",
+      "sha256": "4d59f2c8f60a693fdb9e6be86cd303385c3847685e623e3443c9c97f022c3697",
+      "bytes": 131605
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/15m/SHIBUSDT-15m-2026-09.zip",
+      "sha256": "13043bb224b4f8fe28e0ccf177f10f602add7ae3211661b1fdb71d56fdaa2303",
+      "bytes": 129652
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/15m/SHIBUSDT-15m-2026-10.zip",
+      "sha256": "18630f7cc78aa4aee1d08f4e3bcae228025fbaec0866bad5147e202f001c41c3",
+      "bytes": 130596
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-08.zip",
+      "sha256": "2afcd57a077f5694d6da7f94518499561a41e67cd99d847bb4968acd9db98450",
+      "bytes": 138983
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-09.zip",
+      "sha256": "6cab6dc48b598e7d1b503e5a38356c6dce3f04f95cb006c98ebc324001af7b54",
+      "bytes": 138208
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/15m/SOLUSDT-15m-2026-10.zip",
+      "sha256": "0545f51a11186edd831a60a3abfa75a8092d0e1f171da736aa6a80334a83a6b8",
+      "bytes": 140894
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-08.zip",
+      "sha256": "5038ed7fa2b926506a93aeedc17d6732bc5b51a9f18f2f4198caf2747948f043",
+      "bytes": 130603
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-09.zip",
+      "sha256": "d984f58dc100ffcb5ff26365a4a4df190709c401685ee3390bd6c4713c75730f",
+      "bytes": 133969
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/15m/SUIUSDT-15m-2026-10.zip",
+      "sha256": "a4b274c2b1b531ec422430cd772b11873d1ffd204393ce9022b4b12625aba9d9",
+      "bytes": 136088
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-08.zip",
+      "sha256": "7aba5dec4c1d163154f232f537fc932ef12f572ac11882b2744ecf6f90ca7ba2",
+      "bytes": 128303
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-09.zip",
+      "sha256": "ae1d4174038ce7b9762b1d7c8a4bdf8bcc0151350eb2bb247feb91dd14849568",
+      "bytes": 130067
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/15m/TAOUSDT-15m-2026-10.zip",
+      "sha256": "ae635eb17c650ff3b0880b2d6d1e316a77a5470337d6e98f9315de42a3ef55f2",
+      "bytes": 131855
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-08.zip",
+      "sha256": "44111cb747531e91419ed1ded8bb57b9372bb3fd845dc7b1157cb210cd9ebb88",
+      "bytes": 127890
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-09.zip",
+      "sha256": "14d52a66bce00e3282ac7fc99b8975afae118fd9cb608605dbaa2a6d13391a69",
+      "bytes": 130429
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/15m/TIAUSDT-15m-2026-10.zip",
+      "sha256": "b55c6668732d51f8405812296e3702ab267abc78aeb7ff5f7321ab065ef2e0e5",
+      "bytes": 138393
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-08.zip",
+      "sha256": "eeee5be49d77fb36e6026c4f023c5117c18b7ace6519e6d599e6768ea729657c",
+      "bytes": 130170
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-09.zip",
+      "sha256": "dec084fd2f90da1aad3dbab4d8ff06c3b8e61657f1e1506e81b7ab55623ea97a",
+      "bytes": 130634
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/15m/WLDUSDT-15m-2026-10.zip",
+      "sha256": "7d38c20a1f010d04bd30dc53763906f7db3dd33b20767dd3750492fa0333b75c",
+      "bytes": 135991
+    }
+  ],
+  "exchangeInfoServerTime": 1796558247046,
+  "runtimeShim": "Removed only the source timeframe validation guard in the research copy and appended extraction plots. The provider serves real 15m chart bars and UTC-aligned 1h/4h aggregates to nested request.security calls. Original source was not rewritten.",
+  "outputSha256": {
+    "tradesCsv": "3270f2e6626f64efab4e72300e92bd1c8da1c267a37967d3a3a56d52f56b6d71",
+    "signalsCsv": "34cdb7e8a35299e479aa5718979435a8ae5575080731c275d5c80a28bcd657fe",
+    "coinSummaryCsv": "6e6b183ea97bfa96e4383901abcba55a6a81ce881f8bae8f6fb73fbcb64e3702",
+    "accountEventsCsv": "21b421244c77fd243aec8a96216e15fdaf688761381b39b170df57a5c131e8f3"
+  }
+}

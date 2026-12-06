@@ -1,0 +1,1 @@
+- PineTS runs must use `createPineMarketDataProvider`: it supplies complete UTC-grid higher-timeframe candles and fails on unavailable lower-timeframe data instead of reusing chart candles, preventing fabricated parity signals.
