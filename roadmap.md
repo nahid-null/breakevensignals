@@ -1,5 +1,12 @@
 # Independent Crypto Signal Terminal
 
+## Plan-12 — Telegram live signal delivery
+- [x] Format and queue only new native LONG/SHORT entry signals through the existing durable Telegram outbox; keep recovery and historical events silent.
+- [x] Enable the existing LONG/SHORT entry notification switches without changing other trading or notification settings.
+- [x] Update the Settings button label, verify Telegram channel permissions, and send one real test message through the app.
+- [x] Run focused notification tests and confirm the integration remains separate from strategy and Simulator behavior.
+- [ ] Confirm the queued production publication completes, then observe the next genuine signal; no production signal was fabricated for testing.
+
 ## prompt-88 — fresh CRT + HTF Zones 1-month Spot research
 - [x] Preserve the uploaded Plan-11 and Pine source byte-for-byte; isolate the $50, 10x, 10-slot, 3% dynamic-margin rules and add focused tests.
 - [x] Download and validate fresh Binance Spot 15m/1m candles for all 14 named coins; replay the latest complete 30-day window with exact 1h/4h contexts.

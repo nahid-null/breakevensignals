@@ -34,6 +34,7 @@ use the editor.
 - Tag warmup adoption and recovery separately, suppress their notifications, and keep replayed closed trades out of live history so historical events cannot masquerade as live execution.
 - Browser roles get no table or function access; dashboard reads go through fixed read-only server functions in `src/lib/dashboard.functions.ts` and all writes through server code, because the site is private and the data must not be reachable with the browser key; retained legacy receipts must never receive new signal traffic.
 - Telegram goes through the connector gateway (`src/lib/telegram.server.ts`); chat target comes from the `TELEGRAM_CHAT_ID` secret.
+- Queue only confirmed native live entry signals for Telegram; keep warmup, recovery, and adopted history silent to prevent replay alerts.
 - Test transaction behavior against migrations in isolated PostgreSQL, never production test trades, because persistent history must remain genuine.
 - Persist service runtime identity and release only the owning lease on shutdown so temporary checks cannot be mistaken for production or block restarts.
 - Derive displayed trade trigger levels from original risk and signal timestamps from entry/breakeven/exit times so replay processing time cannot masquerade as detection time.

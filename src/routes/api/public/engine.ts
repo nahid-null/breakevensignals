@@ -4,6 +4,7 @@ import { commitSchema, heartbeatSchema, marketSchema, eventSource } from "@/lib/
 import type { Json } from "@/integrations/supabase/types";
 import { robotCommitSchema } from "@/lib/robot/protocol";
 import { robotFillMessages, robotOpenMessage } from "@/lib/robot/telegram-format";
+import { formatLiveEntrySignalMessage } from "@/lib/telegram-format";
 
 export const Route = createFileRoute("/api/public/engine")({
   server: { handlers: { POST: async ({ request }) => {
@@ -75,9 +76,10 @@ export const Route = createFileRoute("/api/public/engine")({
       }
       if (base.data.action === "commit") {
         const data = commitSchema.parse(base.data.data);
-        // Telegram now carries only Simulator trade results; signal events never queue a message.
+        // Only fresh confirmed entries notify; adopted, warmup, and recovery events stay silent.
         const events = data.events.map((e) => ({ ...e,
-          source: e.adopted ? 'historical' : eventSource(data.mode), telegram_message: '' }));
+          source: e.adopted ? 'historical' : eventSource(data.mode),
+          telegram_message: formatLiveEntrySignalMessage(e, data.mode) }));
         // prompt-74: OB STRONG / OB + VP no longer open Simulator trades (legacy open trades still settle via spot_candle).
         const { data: result, error } = await supabaseAdmin.rpc("commit_engine_candle", { p: { ...data, events, simulator_entries: [] } as Json });
         if (error) throw error;

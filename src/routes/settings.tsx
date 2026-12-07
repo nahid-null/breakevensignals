@@ -54,7 +54,7 @@ function SettingsPage() {
     try {
       const r = await sendTestTelegram();
       await qc.invalidateQueries({ queryKey: ['telegram_logs'] });
-      if (r.ok) toast.success("Test message delivered to Telegram");
+      if (r.ok) toast.success("Test message delivered to your Telegram channel");
       else toast.error("error" in r ? String(r.error) : "Failed");
     } catch { toast.error('Telegram test failed'); }
     finally { setTesting(false); }
@@ -91,7 +91,7 @@ function SettingsPage() {
         </section>
         <section className="space-y-3 py-4">
           <h2 className="text-xs uppercase tracking-widest text-muted-foreground">Telegram connection</h2>
-          <div className="flex flex-wrap items-center gap-3"><Button onClick={test} disabled={testing}><Send className="h-4 w-4" /> Send test notification</Button><StatusBadge value={st.telegram} /></div>
+          <div className="flex flex-wrap items-center gap-3"><Button onClick={test} disabled={testing}><Send className="h-4 w-4" /> Send Test Message</Button><StatusBadge value={st.telegram} /></div>
           <div className="flex items-center justify-between text-sm text-muted-foreground">Private engine credential <StatusBadge value={st.health?.engineConfigured ? 'CONNECTED' : 'NOT CONFIGURED'} /></div>
         </section>
       </div>

@@ -77,3 +77,11 @@ export function formatNormalSignalMessage(e: BreakevenInfo): string {
     `🕒 TIME: ${ts}`,
   ].join("\n");
 }
+
+export function formatLiveEntrySignalMessage(
+  e: BreakevenInfo & { event: string; adopted?: boolean | undefined },
+  mode: "live" | "warmup" | "recovery",
+): string {
+  if (mode !== "live" || e.event !== "entry_confirmed" || e.adopted === true) return "";
+  return formatNormalSignalMessage(e);
+}

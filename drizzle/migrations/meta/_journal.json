@@ -351,6 +351,13 @@
       "when": 1795760536505,
       "tag": "0049_supertrend_simulator",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1796621479117,
+      "tag": "0050_enable_native_live_signal_telegram",
+      "breakpoints": true
     }
   ]
 }
