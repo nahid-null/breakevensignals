@@ -5,7 +5,8 @@
 - [x] Enable the existing LONG/SHORT entry notification switches without changing other trading or notification settings.
 - [x] Update the Settings button label, verify Telegram channel permissions, and send one real test message through the app.
 - [x] Run focused notification tests and confirm the integration remains separate from strategy and Simulator behavior.
-- [ ] Confirm the queued production publication completes, then observe the next genuine signal; no production signal was fabricated for testing.
+- [x] Confirm production publication and send a labeled test message through the published Settings page; database delivery status is SENT.
+- [ ] Observe a genuine native live entry signal after publication and verify it is posted; do not fabricate a production signal.
 
 ## prompt-88 — fresh CRT + HTF Zones 1-month Spot research
 - [x] Preserve the uploaded Plan-11 and Pine source byte-for-byte; isolate the $50, 10x, 10-slot, 3% dynamic-margin rules and add focused tests.
