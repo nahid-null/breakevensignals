@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { readBot, requestLiveTrading, saveBinanceKeys, setBotFlags, testBinanceConnection } from "@/lib/bot.functions";
+import { readBot, requestLiveTrading, saveBinanceKeys, setBotFlags } from "@/lib/bot.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/bot")({
   head: () => ({ meta: [
     { title: "Futures Bot — Crypto Signal Terminal" },
-    { name: "description", content: "Binance USDT-M Futures bot driven only by the latest CRT HTF Zones indicator on 15m: 10 shared slots, 2% risk, smart leverage, paper mode first." },
+    { name: "description", content: "Binance USDT-M Futures bot driven only by the latest CRT HTF Zones indicator on 15m: 10 shared slots, 2% risk, smart leverage, real trading with one ON/OFF switch." },
   ] }),
   component: BotPage,
 });
@@ -35,8 +35,7 @@ function BotPage() {
   const q = useQuery({ queryKey: ["bot"], queryFn: () => read(), refetchInterval: 15_000 });
   const flags = useMutation({ mutationFn: useServerFn(setBotFlags), onSuccess: () => qc.invalidateQueries({ queryKey: ["bot"] }), onError: (e) => toast.error(e.message) });
   const saveKeys = useMutation({ mutationFn: useServerFn(saveBinanceKeys), onSuccess: (r: { ok: boolean; error?: string | null }) => { qc.invalidateQueries({ queryKey: ["bot"] }); r.ok ? toast.success("Binance key saved and verified") : toast.error(`Key saved, but check failed: ${r.error}`); }, onError: (e) => toast.error(e.message) });
-  const test = useMutation({ mutationFn: useServerFn(testBinanceConnection), onSuccess: (r: { ok: boolean; error?: string | null }) => { qc.invalidateQueries({ queryKey: ["bot"] }); r.ok ? toast.success("Binance connection OK") : toast.error(r.error ?? "Check failed"); }, onError: (e) => toast.error(e.message) });
-  const live = useMutation({ mutationFn: useServerFn(requestLiveTrading), onSuccess: () => qc.invalidateQueries({ queryKey: ["bot"] }), onError: (e) => toast.error(e.message) });
+  const live = useMutation({ mutationFn: useServerFn(requestLiveTrading), onSuccess: (r: { ok: boolean; checks: { name: string; ok: boolean; detail?: string | undefined }[] }) => { qc.invalidateQueries({ queryKey: ["bot"] }); if (!r.ok) toast.error("Live Trading stays OFF — see the failed checks"); }, onError: (e) => toast.error(e.message) });
   const [apiKey, setApiKey] = useState(""); const [apiSecret, setApiSecret] = useState("");
 
   if (q.isLoading) return <p className="p-6 text-sm text-muted-foreground">Loading bot…</p>;
@@ -50,7 +49,9 @@ function BotPage() {
   const months = Object.entries(d.closed.reduce<Record<string, { n: number; w: number; net: number }>>((m, t) => {
     const k = (t.closed_at ?? "").slice(0, 7); const r = (m[k] ??= { n: 0, w: 0, net: 0 }); r.n++; if (Number(t.net_pnl) > 0) r.w++; r.net += Number(t.net_pnl); return m; }, {}));
   const unsupported = d.symbols.filter((x) => !x.supported);
-  const check = d.credentials?.check_result as { ok?: boolean; error?: string | null; walletBalance?: number | null; futuresEnabled?: boolean | null; withdrawalsDisabled?: boolean | null } | null;
+  const check = d.credentials?.check_result as { ok?: boolean; error?: string | null; walletBalance?: number | null; futuresEnabled?: boolean | null; withdrawalsDisabled?: boolean | null;
+    ipRestricted?: boolean | null; oneWayMode?: boolean | null; checkedFrom?: string | null; checkedAt?: string } | null;
+  const liveOn = s.mode === "REAL" && s.trading_enabled && !!s.real_authorized_at;
   const scanFresh = !!d.scanner.last_scan_at && Date.now() - Date.parse(d.scanner.last_scan_at) < 20 * 60_000;
 
   return (
@@ -58,13 +59,13 @@ function BotPage() {
       <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div className="min-w-0"><h1 className="truncate text-xl font-semibold">Binance Futures Bot</h1>
           <p className="text-xs text-muted-foreground">Latest CRT HTF Zones indicator only · 15m chart with its 1h/4h zones · {d.symbols.filter((x) => x.supported).length} coins</p></div>
-        <span className={cn("shrink-0 rounded px-2 py-1 font-mono text-xs", s.mode === "REAL" ? "bg-short/20 text-short" : "bg-primary/20 text-primary")}>{s.mode === "REAL" ? "REAL MONEY" : "PAPER MODE"}</span>
+        <span className={cn("shrink-0 rounded px-2 py-1 font-mono text-xs", liveOn ? "bg-short/20 text-short" : "bg-waiting/20 text-waiting")}>{liveOn ? "LIVE TRADING ON" : "LIVE TRADING OFF"}</span>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card title="Account" className="lg:col-span-2">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <Stat label="Balance (realized)" value={usd(bal)} />
+            <Stat label="Binance wallet" value={usd(bal)} />
             <Stat label="Locked margin" value={usd(locked)} />
             <Stat label="Free margin" value={usd(bal - locked)} />
             <Stat label="Open risk" value={`${usd(openRisk)} (${bal ? ((openRisk / bal) * 100).toFixed(1) : 0}%)`} />
@@ -73,7 +74,7 @@ function BotPage() {
             <Stat label="Risk per trade" value={`${(Number(s.risk_pct) * (dd >= Number(s.drawdown_reduce_pct) ? 50 : 100)).toFixed(1)}%`} />
             <Stat label="Closed trades" value={`${d.closed.length} (${wins} won)`} />
           </div>
-          {s.mode === "PAPER" && <p className="mt-3 text-xs text-muted-foreground">Paper balance is simulated. Real trading uses your Binance balance once you connect it and turn Live Trading on.</p>}
+          <p className="mt-3 text-xs text-muted-foreground">Balance is your real Binance USDT-M Futures wallet, read by the always-on service every 2 minutes.</p>
         </Card>
         <Card title="Controls">
           <div className="space-y-3">
@@ -81,9 +82,11 @@ function BotPage() {
               {s.emergency_stop ? "Turn off Emergency STOP" : "EMERGENCY STOP"}</Button>
             <p className="text-xs text-muted-foreground">{s.emergency_stop ? "STOP is on: new signals are recorded but no trades open." : "STOP blocks new trades at once. Scanning continues."}</p>
             <div className="border-t border-border pt-3">
-              <div className="mb-2 text-sm">Live Trading: <b className={s.mode === "REAL" ? "text-short" : ""}>{s.mode === "REAL" ? "ON" : "OFF"}</b></div>
-              <Button variant="outline" className="w-full" disabled={live.isPending} onClick={() => live.mutate({ data: { on: s.mode !== "REAL" } })}>
-                {s.mode === "REAL" ? "Turn Live Trading OFF" : "Run pre-flight & turn Live Trading ON"}</Button>
+              <div className="mb-2 text-sm">Live Trading: <b className={liveOn ? "text-short" : "text-waiting"}>{liveOn ? "ON — real orders" : "OFF"}</b></div>
+              <Button variant={liveOn ? "outline" : "destructive"} className="w-full" disabled={live.isPending}
+                onClick={() => { if (!liveOn && !window.confirm("Turn Live Trading ON? New signals will place REAL orders with your Binance money.")) return; live.mutate({ data: { on: !liveOn } }); }}>
+                {liveOn ? "Turn Live Trading OFF" : "Turn Live Trading ON"}</Button>
+              <p className="mt-2 text-xs text-muted-foreground">{liveOn ? "OFF stops new real orders at once. Open positions keep their stop-loss and target on Binance." : "ON runs the safety checks first. Until then signals are recorded and sent to Telegram, but no orders are placed."}</p>
               {live.data && !live.data.ok && live.data.checks.length > 0 && (
                 <ul className="mt-2 space-y-1 text-xs">{live.data.checks.map((c) => <li key={c.name} className={c.ok ? "text-long" : "text-short"}>{c.ok ? "✓" : "✗"} {c.name}{c.detail ? ` — ${c.detail}` : ""}</li>)}
                   <li className="text-muted-foreground">Live Trading stays OFF until every check passes.</li></ul>)}
@@ -111,9 +114,19 @@ function BotPage() {
             {d.keyConfigured ? <>Binance key stored privately · {!d.credentials?.check_result ? <span className="text-muted-foreground">not checked yet</span> : check?.ok ? <span className="text-long">verified {time(d.credentials.verified_at)}</span> : <span className="text-short">{check?.error ?? "not verified"}</span>}
               {check?.walletBalance != null && <> · Futures wallet {usd(check.walletBalance)}</>}</> : <span className="text-muted-foreground">No Binance key saved.</span>}
           </div>
-          {d.keyConfigured ? <div className="space-y-2">
-            <Button type="button" variant="outline" disabled={test.isPending} onClick={() => test.mutate(undefined)}>Test connection</Button>
-            <p className="text-xs text-muted-foreground">The key is never shown on this site. Testing it only reads your account and places no orders.</p>
+          {d.keyConfigured ? <div className="space-y-2 text-xs">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <Stat label="Futures" value={check?.futuresEnabled == null ? "—" : check.futuresEnabled ? "On" : "Off"} className={check?.futuresEnabled ? "text-long text-sm" : "text-short text-sm"} />
+              <Stat label="Withdrawals" value={check?.withdrawalsDisabled == null ? "—" : check.withdrawalsDisabled ? "Off" : "On"} className={check?.withdrawalsDisabled ? "text-long text-sm" : "text-short text-sm"} />
+              <Stat label="Trusted IPs only" value={check?.ipRestricted == null ? "—" : check.ipRestricted ? "Yes" : "No"} className="text-sm" />
+              <Stat label="Position mode" value={check?.oneWayMode == null ? "—" : check.oneWayMode ? "One-way" : "Hedge"} className={check?.oneWayMode === false ? "text-short text-sm" : "text-sm"} />
+            </div>
+            <div className="rounded border border-border p-2">
+              <div className="text-muted-foreground">Always-on service IP (what Binance sees)</div>
+              <div className="font-mono text-base">{check?.checkedFrom ?? "not reported yet"}</div>
+              <p className="mt-1 text-muted-foreground">If your key uses "Restrict access to trusted IPs only", this IP must be on the list. Your home Wi-Fi IP alone is not enough — the bot trades from this server. On Railway's free/Hobby plan this IP can change after a redeploy; a fixed IP needs Railway's Static Outbound IPs (Pro plan).</p>
+            </div>
+            <p className="text-muted-foreground">Checked automatically every 2 minutes from the always-on service{check?.checkedAt ? ` · last ${time(check.checkedAt)}` : ""}. The key is never shown on this site; checks place no orders.</p>
           </div> : <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); saveKeys.mutate({ data: { apiKey, apiSecret } }, { onSettled: () => { setApiKey(""); setApiSecret(""); } }); }}>
             <label className="block text-xs" htmlFor="bk">Binance API Key</label>
             <Input id="bk" autoComplete="off" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="Paste API Key" />

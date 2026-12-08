@@ -70,7 +70,9 @@ export class BinanceFuturesExchange implements Exchange {
     return this.call("GET", "/fapi/v1/order", { symbol, origClientOrderId: clientId }).catch(() => null);
   }
   private toFill(o: any): Fill {
-    return { orderId: String(o.orderId), status: o.status, executedQty: Number(o.executedQty), avgPrice: Number(o.avgPrice) };
+    const qty = Number(o.executedQty);
+    const avg = Number(o.avgPrice) > 0 ? Number(o.avgPrice) : qty > 0 && Number(o.cumQuote) > 0 ? Number(o.cumQuote) / qty : 0;
+    return { orderId: String(o.orderId), status: o.status, executedQty: qty, avgPrice: avg };
   }
 
   async marketOpen(symbol: string, side: "LONG" | "SHORT", qty: number, clientId: string): Promise<Fill> {
@@ -87,16 +89,32 @@ export class BinanceFuturesExchange implements Exchange {
     }
   }
 
-  async placeStop(symbol: string, side: "LONG" | "SHORT", qty: number, stop: number, clientId: string) {
-    this.guard();
+  /** Conditional orders live in Binance's Algo service since 2025-12 (/fapi/v1/order answers -4120 for STOP_MARKET). */
+  private async placeConditional(type: "STOP_MARKET" | "TAKE_PROFIT_MARKET", symbol: string, side: "LONG" | "SHORT", qty: number, trigger: number, clientId: string) {
     const f = await this.filters(symbol);
-    const px = Number((Math.round(stop / f.tickSize) * f.tickSize).toFixed(10));
+    const px = Number((Math.round(trigger / f.tickSize) * f.tickSize).toFixed(10));
     try {
-      const o = await this.call("POST", "/fapi/v1/order", { symbol, side: side === "LONG" ? "SELL" : "BUY", type: "STOP_MARKET", stopPrice: px, quantity: qty, reduceOnly: true, workingType: "MARK_PRICE", newClientOrderId: clientId });
-      const check = await this.byClientId(symbol, clientId);
-      return check && ["NEW", "PARTIALLY_FILLED"].includes(check.status) ? { orderId: String(o.orderId) } : null;
-    } catch { return null; }
+      await this.call("POST", "/fapi/v1/algoOrder", { algoType: "CONDITIONAL", symbol, side: side === "LONG" ? "SELL" : "BUY", type, triggerPrice: px, quantity: qty,
+        reduceOnly: true, workingType: "MARK_PRICE", priceProtect: true, clientAlgoId: clientId });
+    } catch { /* confirm with Binance below: a timed-out request may still have been accepted */ }
+    const check = await this.algoOrder(clientId);
+    return check && check.algoStatus === "NEW" ? { orderId: String(check.algoId) } : null;
   }
+  /** Stop-loss for the filled quantity, verified as live on Binance; null means the position is unprotected. */
+  async placeStop(symbol: string, side: "LONG" | "SHORT", qty: number, stop: number, clientId: string) {
+    this.guard(); return this.placeConditional("STOP_MARKET", symbol, side, qty, stop, clientId);
+  }
+  async placeTakeProfit(symbol: string, side: "LONG" | "SHORT", qty: number, target: number, clientId: string) {
+    this.guard(); return this.placeConditional("TAKE_PROFIT_MARKET", symbol, side, qty, target, clientId);
+  }
+  async algoOrder(clientAlgoId: string): Promise<{ algoId: number; algoStatus: string } | null> {
+    return this.call("GET", "/fapi/v1/algoOrder", { clientAlgoId }).catch(() => null);
+  }
+  /** Removes leftover stop/target orders once a position is gone (allowed even with entries off). */
+  cancelAllAlgo(symbol: string) { return this.call("DELETE", "/fapi/v1/algoOpenOrders", { symbol }); }
+  userTrades(symbol: string, startTime: number) { return this.call("GET", "/fapi/v1/userTrades", { symbol, startTime, limit: 1000 }) as Promise<{ side: string; price: string; qty: string; realizedPnl: string; commission: string; commissionAsset: string; time: number }[]>; }
+  forceOrders(symbol: string, startTime: number) { return this.call("GET", "/fapi/v1/forceOrders", { symbol, startTime }) as Promise<unknown[]>; }
+  lastPrice(symbol: string) { return this.call("GET", "/fapi/v1/ticker/price", { symbol }, false).then((r: { price: string }) => Number(r.price)); }
 
   async marketClose(symbol: string, side: "LONG" | "SHORT", qty: number, clientId: string): Promise<Fill> {
     // Closing is allowed even when new entries are disabled: protection must never be blocked.

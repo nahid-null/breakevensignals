@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/engine")({
     let input: unknown;
     try { const text = await request.text(); if (text.length > 150_000) return new Response('Too large', { status: 413 }); input = JSON.parse(text); }
     catch { return Response.json({ error: "Invalid JSON" }, { status: 400 }); }
-    const base = z.object({ action: z.enum(["heartbeat", "state", "commit", "market", "deliveries", 'stop', 'market-state', 'robot-state', 'robot-commit', 'cstf-state', 'cstf-commit', 'cstf-status', 'st-state', 'st-commit', 'st-status', 'bot-state', 'bot-commit']), data: z.unknown() }).safeParse(input);
+    const base = z.object({ action: z.enum(["heartbeat", "state", "commit", "market", "deliveries", 'stop', 'market-state', 'robot-state', 'robot-commit', 'cstf-state', 'cstf-commit', 'cstf-status', 'st-state', 'st-commit', 'st-status', 'bot-state', 'bot-commit', 'bot-keys']), data: z.unknown() }).safeParse(input);
     if (!base.success) return Response.json({ error: "Invalid request" }, { status: 422 });
     // Plan-15: the latest-indicator futures bot is the only active trading system. Earlier scanners and Simulators may
     // still read their saved state, but can no longer save signals, prices, trades or messages (history stays intact).
@@ -26,6 +26,10 @@ export const Route = createFileRoute("/api/public/engine")({
       if (base.data.action === 'bot-state') {
         const { readBotState } = await import('@/lib/futures-bot/store.server');
         return Response.json(await readBotState());
+      }
+      if (base.data.action === 'bot-keys') {
+        const { botKeys } = await import('@/lib/futures-bot/store.server');
+        return Response.json({ keys: botKeys() }, { headers: { 'cache-control': 'no-store' } });
       }
       if (base.data.action === 'bot-commit') {
         const { botCommit } = await import('@/lib/futures-bot/store.server');

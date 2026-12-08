@@ -28,6 +28,12 @@ export const botCommitSchema = z.object({
   scanner: z.object({ status: z.enum(["STARTING", "SCANNING", "WAITING", "ERROR"]), last_scan_at: z.string().datetime().nullable(),
     last_bar_close: z.string().datetime().nullable(), scanned: z.number().int().min(0), failed: z.number().int().min(0),
     scan_ms: z.number().int().min(0).nullable(), error: z.string().max(400).nullable() }).optional(),
+  /** Plan-17: real Binance Futures wallet (source of truth for the balance) and the service's own key check + outbound IP. */
+  wallet: z.object({ balance: num.nonnegative(), available: num }).optional(),
+  link: z.object({ ok: z.boolean(), checkedAt: z.string().datetime(), futuresEnabled: z.boolean().nullable(), withdrawalsDisabled: z.boolean().nullable(),
+    canTrade: z.boolean().nullable(), walletBalance: num.nullable(), availableBalance: num.nullable(), openPositions: z.number().int().nullable(),
+    error: z.string().max(300).nullable(), ipRestricted: z.boolean().nullable().optional(), oneWayMode: z.boolean().nullable().optional(),
+    checkedFrom: z.string().max(60).nullable().optional() }).optional(),
   symbols: z.array(z.object({ symbol: z.string().max(30), requested: z.string().max(30), supported: z.boolean(), reason: z.string().max(200).nullable(),
     tick: num.nullable(), step: num.nullable(), min_qty: num.nullable(), max_qty: num.nullable(), min_notional: num.nullable() })).max(300).optional(),
 });
@@ -42,4 +48,10 @@ export interface BotStateResponse {
   open: { id: number; signal_id: string; slot: number; symbol: string; direction: "LONG" | "SHORT"; entry_price: number; stop_price: number;
     target_price: number | null; qty: number; margin: number; risk_amount: number; fees: number; leverage: number | null; opened_at: string }[];
   last_bar_close: string | null;
+}
+
+/** Real orders are allowed only while the owner's switch is ON with recorded authorization and Emergency STOP is off. */
+export function isLiveOn(st: Pick<BotStateResponse, "settings">): boolean {
+  const s = st.settings;
+  return s.mode === "REAL" && s.trading_enabled && !!s.real_authorized_at && !s.emergency_stop;
 }

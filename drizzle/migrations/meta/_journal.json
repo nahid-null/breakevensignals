@@ -379,6 +379,13 @@
       "when": 1796740888902,
       "tag": "0053_bot_slot_snapshot_contents",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796749336736,
+      "tag": "0054_bot_real_mode_only",
+      "breakpoints": true
     }
   ]
 }

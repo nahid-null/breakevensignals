@@ -24,6 +24,17 @@ export async function botCommit(input: unknown) {
   const ids = p.closes.map((c) => c.trade_id);
   const trades = ids.length ? await a.from("bot_trades").select("id, symbol, direction, slot, entry_price, mode, opened_at").in("id", ids) : { data: [], error: null };
   if (trades.error) throw trades.error;
+  if (p.wallet) {
+    // Binance is the source of truth for the real balance; peak only ever rises.
+    const cur = await a.from("bot_account").select("peak_balance").eq("mode", "REAL").maybeSingle();
+    if (cur.error) throw cur.error;
+    const r = await a.from("bot_account").upsert({ mode: "REAL", realized_balance: p.wallet.balance, peak_balance: Math.max(Number(cur.data?.peak_balance ?? 0), p.wallet.balance), updated_at: new Date().toISOString() });
+    if (r.error) throw r.error;
+  }
+  if (p.link) {
+    const r = await a.from("bot_credentials").update({ check_result: p.link as unknown as Json, verified_at: p.link.ok ? p.link.checkedAt : null }).eq("id", 1);
+    if (r.error) throw r.error;
+  }
   const byId = new Map((trades.data ?? []).map((t) => [t.id, t]));
   const payload = {
     instance_id: p.instance_id,
@@ -38,4 +49,10 @@ export async function botCommit(input: unknown) {
   const { drainTelegram } = await import("@/lib/telegram.server");
   await drainTelegram().catch(() => undefined);
   return data as { ok: boolean; applied?: number; closed?: number; error?: string };
+}
+
+/** Plan-17: the always-on service signs Binance requests from its own (allow-listed) IP, so it receives the owner's key over the authenticated engine API. Never sent to a browser. */
+export function botKeys(): { apiKey: string; secret: string } | null {
+  const apiKey = process.env["BINANCE_API_KEY"]?.trim(); const secret = process.env["BINANCE_API_SECRET"]?.trim();
+  return apiKey && secret ? { apiKey, secret } : null;
 }

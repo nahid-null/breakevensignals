@@ -1,15 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bot, Activity, BookOpen, CandlestickChart, History, Send, Settings, HeartPulse, List, Wallet, LineChart, ChevronDown, GitCompare, FlaskConical } from "lucide-react";
+import { Bot, Activity, BookOpen, History, Send, Settings, HeartPulse, List, LineChart, ChevronDown, GitCompare, FlaskConical } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useRealtimeSync, useStatuses, fmtTime } from "@/lib/data";
 import { StatusBadge } from "./StatusBadge";
 
 const NAV = [
-  { to: "/", label: "Dashboard", icon: Activity },
   { to: "/bot", label: "Futures Bot", icon: Bot },
-  { to: "/simulator", label: "Simulator", icon: Wallet },
-  { to: "/forex", label: "Forex Simulator", icon: CandlestickChart },
 ] as const;
 const MORE = [
   { to: "/backtest", label: "Filter Backtest", icon: FlaskConical },
@@ -63,7 +60,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               key={to}
               to={to}
-              activeOptions={{ exact: to === "/" }}
               className="flex items-center gap-1.5 whitespace-nowrap rounded px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               activeProps={{ className: "bg-accent text-foreground" }}
             >

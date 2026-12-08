@@ -59,34 +59,25 @@ export const saveBinanceKeys = createServerFn({ method: "POST" })
     return check;
   });
 
-export const testBinanceConnection = createServerFn({ method: "POST" }).handler(async () => {
-  await guard(); const a = await db();
-  const { decrypt, encrypt, checkBinance, projectKeys } = await import("@/lib/futures-bot/credentials.server");
-  const secretKeys = projectKeys();
-  if (secretKeys) {
-    // The project-secret key is checked read-only and kept encrypted alongside its result; no part of it is returned.
-    const check = await checkBinance(secretKeys.apiKey, secretKeys.secret);
-    must(await a.from("bot_credentials").upsert({ id: 1, api_key_enc: encrypt(secretKeys.apiKey), api_secret_enc: encrypt(secretKeys.secret), key_hint: "",
-      check_result: check as unknown as Json, verified_at: check.ok ? check.checkedAt : null, updated_at: new Date().toISOString() }));
-    return check;
-  }
-  const row = must(await a.from("bot_credentials").select("api_key_enc, api_secret_enc").eq("id", 1).maybeSingle());
-  if (!row) return { ok: false, error: "No Binance key saved yet" } as const;
-  const check = await checkBinance(decrypt(row.api_key_enc), decrypt(row.api_secret_enc));
-  must(await a.from("bot_credentials").update({ check_result: check as unknown as Json, verified_at: check.ok ? check.checkedAt : null }).eq("id", 1));
-  return check;
-});
-
-/** Live Trading switch. Pre-flight checks must all pass; this release refuses to switch on because real execution is not yet wired into the always-on service. */
+/** Plan-17: the single real-trading switch. ON runs every pre-flight check, then records the owner's authorization; OFF stops new real orders at once
+ * (open positions keep their stop-loss and target on Binance). The key itself is checked by the always-on service from its own IP. */
 export const requestLiveTrading = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ on: z.boolean() }).parse(d))
   .handler(async ({ data }) => {
-    await guard(); const a = await db();
+    await guard(); const a = await db(); const now = new Date().toISOString();
+    const notify = async (id: string, msg: string) => {
+      must(await a.from("telegram_logs").insert({ event_id: id, message: msg }));
+      const { drainTelegram } = await import("./telegram.server"); await drainTelegram().catch(() => undefined);
+    };
     if (!data.on) {
-      must(await a.from("bot_settings").update({ mode: "PAPER", updated_at: new Date().toISOString() }).eq("id", 1));
-      return { ok: true, checks: [] as { name: string; ok: boolean }[] };
+      must(await a.from("bot_settings").update({ mode: "REAL", trading_enabled: false, real_authorized_at: null, updated_at: now }).eq("id", 1));
+      await notify(`bot-live-off-${Date.now()}`, "⏸️ LIVE TRADING turned OFF from the dashboard. No new real orders will be placed. Open positions keep their stop-loss and target on Binance.");
+      return { ok: true, checks: [] as { name: string; ok: boolean; detail?: string | undefined }[] };
     }
     const { preflight } = await import("@/lib/futures-bot/preflight.server");
     const checks = await preflight();
-    return { ok: false, checks };
+    if (!checks.every((c) => c.ok)) return { ok: false, checks };
+    must(await a.from("bot_settings").update({ mode: "REAL", trading_enabled: true, real_authorized_at: now, updated_at: now }).eq("id", 1));
+    await notify(`bot-live-on-${Date.now()}`, "🔴 LIVE TRADING turned ON from the dashboard. New signals will now place REAL orders on Binance USDT-M Futures with your rules (2% risk, 10 slots, 12% max open risk, stop-loss on Binance).");
+    return { ok: true, checks };
   });

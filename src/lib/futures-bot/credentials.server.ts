@@ -33,7 +33,9 @@ async function signed(base: string, path: string, apiKey: string, secret: string
 }
 
 export interface ConnectionCheck { ok: boolean; checkedAt: string; futuresEnabled: boolean | null; withdrawalsDisabled: boolean | null;
-  canTrade: boolean | null; walletBalance: number | null; availableBalance: number | null; openPositions: number | null; error: string | null }
+  canTrade: boolean | null; walletBalance: number | null; availableBalance: number | null; openPositions: number | null; error: string | null;
+  /** Plan-17: whether the key is limited to trusted IPs, and whether the account uses One-way position mode (required). */
+  ipRestricted?: boolean | null; oneWayMode?: boolean | null; checkedFrom?: string | null }
 
 /** Read-only checks: account, permissions and balances. Places no orders. */
 export async function checkBinance(apiKey: string, secret: string): Promise<ConnectionCheck> {
@@ -42,6 +44,7 @@ export async function checkBinance(apiKey: string, secret: string): Promise<Conn
   try {
     // Permissions first, so a key without Futures access gets a clear reason instead of Binance's generic 401.
     const r = await signed("https://api.binance.com", "/sapi/v1/account/apiRestrictions", apiKey, secret);
+    out.ipRestricted = r["ipRestrict"] === true;
     out.futuresEnabled = r["enableFutures"] === true; out.withdrawalsDisabled = r["enableWithdrawals"] === false;
     if (!out.futuresEnabled) { out.error = "Futures permission is not enabled on this key — turn on \"Enable Futures\" in Binance API Management"; return out; }
     if (!out.withdrawalsDisabled) { out.error = "Withdrawals are enabled on this key — turn them off"; return out; }
@@ -50,8 +53,11 @@ export async function checkBinance(apiKey: string, secret: string): Promise<Conn
     const usdt = (acct["assets"] as { asset: string; walletBalance: string; availableBalance: string }[] | undefined)?.find((a) => a.asset === "USDT");
     out.walletBalance = usdt ? Number(usdt.walletBalance) : 0; out.availableBalance = usdt ? Number(usdt.availableBalance) : 0;
     out.openPositions = ((acct["positions"] as { positionAmt: string }[] | undefined) ?? []).filter((p) => Number(p.positionAmt) !== 0).length;
-    out.ok = out.canTrade && out.futuresEnabled && out.withdrawalsDisabled;
-    if (!out.ok) out.error = !out.futuresEnabled ? "Futures permission is not enabled on this key" : !out.withdrawalsDisabled ? "Withdrawals are enabled on this key — turn them off" : "Account cannot trade";
+    const dual = await signed("https://fapi.binance.com", "/fapi/v1/positionSide/dual", apiKey, secret);
+    out.oneWayMode = dual["dualSidePosition"] === false;
+    out.ok = out.canTrade && out.futuresEnabled && out.withdrawalsDisabled && out.oneWayMode;
+    if (!out.ok) out.error = !out.futuresEnabled ? "Futures permission is not enabled on this key" : !out.withdrawalsDisabled ? "Withdrawals are enabled on this key — turn them off"
+      : !out.canTrade ? "Account cannot trade" : "Binance Futures is in Hedge mode — switch Position Mode to One-way in Futures preferences";
   } catch (e) { out.error = e instanceof Error ? e.message.slice(0, 300) : "Connection failed"; }
   return out;
 }

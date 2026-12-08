@@ -1,13 +1,18 @@
 // Always-on futures bot loop (Plan-13/15): the latest indicator is the ONLY signal source.
 // Every closed 15m bar: scan all verified coins, record every confirmed signal with an outcome, execute in the
-// current mode (PAPER only until real trading is separately authorized), and manage open trades minute by minute.
+// current mode, and manage open trades minute by minute. Plan-17: REAL only; real orders are placed only while the owner's
+// Live Trading switch is ON (trading_enabled + recorded authorization) and Emergency STOP is off.
 import { binanceFetch, BINANCE_REST, BINANCE_WS } from "../binance";
 import WebSocket from "../websocket";
 import { runLatestIndicator, loadSource, type Bar15, type LatestSignal } from "./latest-indicator";
 import { REQUESTED_SYMBOLS, verifySymbols, type ExchangeSymbol, type SymbolCheck } from "../../src/lib/futures-bot/symbols";
 import { BotEngine, type Exchange, type Fill } from "../../src/lib/futures-bot/engine";
 import { DEFAULT_SETTINGS, freeMargin, liquidationPrice, lockedMargin, type AccountState, type Bracket, type BotSettings, type SymbolFilters } from "../../src/lib/futures-bot/risk";
-import type { BotClose, BotCommit, BotSignalRow, BotStateResponse } from "../../src/lib/futures-bot/protocol";
+import { isLiveOn, type BotClose, type BotCommit, type BotSignalRow, type BotStateResponse } from "../../src/lib/futures-bot/protocol";
+import { BinanceFuturesExchange } from "../../src/lib/futures-bot/binance-futures.server";
+import { checkBinance } from "../../src/lib/futures-bot/credentials.server";
+
+const cid = (prefix: string, id: string) => `${prefix}-${id}`.slice(0, 36);
 
 export interface BotHost { app<T>(action: string, data: unknown): Promise<T>; instance: string; leaseOwned: boolean;
   botStatus: { status: string; error: string | null }; botLink: { binanceOkAt: number; wsMessageAt: number } }
@@ -30,7 +35,27 @@ class LivePaperExchange implements Exchange {
   async positionQty() { return 0; }
 }
 
+/** Real Binance USDT-M orders. Sizing inputs (filters, brackets) come from the bot's verified market data. */
+class LiveBinanceExchange implements Exchange {
+  readonly mode = "REAL" as const;
+  constructor(private bot: FuturesBotService, readonly api: BinanceFuturesExchange) {}
+  filters(s: string) { return Promise.resolve(this.bot.filtersFor(s)); }
+  brackets(s: string) { return Promise.resolve(this.bot.bracketsFor(s)); }
+  setLeverage(s: string, lev: number) { return this.api.prepareSymbol(s, lev); }
+  async marketOpen(symbol: string, side: "LONG" | "SHORT", qty: number, clientId: string): Promise<Fill> {
+    const f = await this.api.marketOpen(symbol, side, qty, clientId);
+    return f.executedQty > 0 && !(f.avgPrice > 0) ? { ...f, avgPrice: await this.bot.price(symbol) } : f;
+  }
+  placeStop(symbol: string, side: "LONG" | "SHORT", qty: number, stop: number, clientId: string) { return this.api.placeStop(symbol, side, qty, stop, clientId); }
+  marketClose(symbol: string, side: "LONG" | "SHORT", qty: number, clientId: string) { return this.api.marketClose(symbol, side, qty, clientId); }
+  positionQty(symbol: string, side: "LONG" | "SHORT") { return this.api.positionQty(symbol, side); }
+}
+
 export class FuturesBotService {
+  /** True only while the owner's Live Trading switch is ON, authorization is recorded and Emergency STOP is off. */
+  private liveOn = false;
+  private keys: { apiKey: string; secret: string } | null = null; private keysAt = 0; private client: BinanceFuturesExchange | null = null;
+  private linkAt = 0; private outboundIp: string | null = null; private ipAt = 0; private lastStopCheck = new Map<number, number>();
   private running = false; private timer: ReturnType<typeof setTimeout> | null = null; private busy = false;
   private readonly abort = new AbortController();
   private symbols: SymbolCheck[] = []; private symbolsAt = 0;
@@ -78,7 +103,7 @@ export class FuturesBotService {
     const p = Number(r?.price); if (!(p > 0)) throw new Error(`${s}: no live price`); return p;
   }
 
-  private async commit(p: Omit<BotCommit, "instance_id">) {
+  private async commit(p: Omit<BotCommit, "instance_id" | "signals" | "closes" | "alerts"> & Partial<Pick<BotCommit, "signals" | "closes" | "alerts">>) {
     const r = await this.host.app<{ ok: boolean; error?: string }>("bot-commit", { instance_id: this.host.instance, signals: [], closes: [], alerts: [], ...p });
     if (!r.ok) throw new Error(`Bot commit refused: ${r.error ?? "unknown"}`);
   }
@@ -115,18 +140,17 @@ export class FuturesBotService {
     try {
       const st = await this.host.app<BotStateResponse>("bot-state", {});
       const mode = st.settings.mode;
-      if (mode === "REAL" && !st.settings.real_authorized_at) throw new Error("REAL mode without recorded authorization — refusing to trade");
-      if (mode === "REAL") throw new Error("Real order execution is not switched on in this worker release");
+      this.liveOn = isLiveOn(st);
       await this.refreshMarketData(mode);
       if (Date.now() - this.host.botLink.binanceOkAt > 45_000) await this.rest("/fapi/v1/time");   // keeps the Binance light honest between scans
-      await this.manage(st);
+      if (mode === "REAL") { await this.refreshLink(mode); await this.manageReal(st); } else await this.manage(st);
       const latestClose = Math.floor(Date.now() / TF) * TF;
       if (this.lastBarClose === null) this.lastBarClose = st.last_bar_close ? Date.parse(st.last_bar_close) : null;
       if (this.lastBarClose === null) {
         // First start: begin from the current bar; historical signals are never executed or announced.
         this.lastBarClose = latestClose;
         await this.commit({ mode, scanner: { status: "WAITING", last_scan_at: null, last_bar_close: new Date(latestClose).toISOString(), scanned: 0, failed: 0, scan_ms: null, error: null },
-          alerts: [{ kind: "BOT_STARTED", event_id: `bot-started-${latestClose}`, notify: true, detail: `🤖 Futures bot started in ${mode} mode. Scanning ${this.symbols.filter((s) => s.supported).length} coins on every closed 15m bar (latest indicator only). Real trading: OFF.` }] });
+          alerts: [{ kind: "BOT_STARTED", event_id: `bot-started-${latestClose}`, notify: true, detail: `🤖 Futures bot started in ${mode} mode. Scanning ${this.symbols.filter((s) => s.supported).length} coins on every closed 15m bar (latest indicator only). Live Trading: ${this.liveOn ? "ON — real orders" : "OFF — signals are recorded, no orders"}.` }] });
       } else if (latestClose > this.lastBarClose && Date.now() - latestClose >= 5_000) {
         await this.scan(st, latestClose);
       }
@@ -187,12 +211,23 @@ export class FuturesBotService {
     const record = (row: BotSignalRow, alerts: BotCommit["alerts"] = []) => this.commit({ mode, signals: [row], alerts, snapshot: { reason: row.trade ? "Trade opened" : "Signal recorded" } });
     const skip = (outcome: BotSignalRow["outcome"], reason: string) => record({ ...base, result: outcome === "Safety Restricted" ? "SKIPPED" : "FAILED", skip_reason: reason, outcome });
     if (missedReason) return skip("Technical Error", missedReason);
-    if (!st.settings.trading_enabled || st.settings.emergency_stop) return skip("Safety Restricted", st.settings.emergency_stop ? "Emergency STOP is on" : "Trading switched off");
+    if (st.settings.emergency_stop) return skip("Safety Restricted", "Emergency STOP is on");
+    if (!st.settings.trading_enabled || (mode === "REAL" && !st.settings.real_authorized_at)) return skip("Safety Restricted", "Live Trading is OFF");
+    let exchange: Exchange = new LivePaperExchange(this);
+    if (mode === "REAL") {
+      // Real balance and orders: Binance is the source of truth for the wallet used in sizing.
+      try {
+        const api = await this.api(); exchange = new LiveBinanceExchange(this, api);
+        const w = await this.wallet(api); acct.realizedBalance = w.balance; acct.peakBalance = Math.max(acct.peakBalance, w.balance);
+        base.balance = w.balance; base.free = freeMargin(acct);
+        if (!(w.balance > 0)) return skip("Safety Restricted", "Binance Futures wallet has no USDT balance");
+      } catch (e) { return skip("Technical Error", `Binance account unavailable: ${e instanceof Error ? e.message : e}`); }
+    }
     let now: number;
     try { now = await this.price(sig.symbol); } catch (e) { return skip("Technical Error", `No live price: ${e instanceof Error ? e.message : e}`); }
     if ((sig.side === "LONG" && (now <= sig.stop || now >= sig.target)) || (sig.side === "SHORT" && (now >= sig.stop || now <= sig.target)))
       return skip("Safety Restricted", `Price ${now} already beyond the signal's stop or target`);
-    const engine = new BotEngine(acct, cfg, new LivePaperExchange(this), () => true);
+    const engine = new BotEngine(acct, cfg, exchange, () => mode !== "REAL" || this.liveOn);
     let ev;
     try { ev = await engine.submit({ id: sig.id, symbol: sig.symbol, side: sig.side, entry: now, stop: sig.stop, time: sig.confirmedAt }); }
     catch (e) { return skip("Technical Error", `Execution error: ${e instanceof Error ? e.message : e}`); }
@@ -202,10 +237,102 @@ export class FuturesBotService {
       [{ kind: "STOP_FAILED", event_id: `bot-stopfail-${sig.id}`, notify: true, detail: `🚨 URGENT: stop-loss failed for ${sig.symbol} ${sig.side}. Emergency close ${ev.closed ? "completed" : `INCOMPLETE — ${ev.residualQty} still open, check Binance now`}.` }]);
     if (ev.type !== "OPENED") return;
     const t = ev.trade;
+    if (exchange instanceof LiveBinanceExchange) {
+      // Exchange-side take profit; if Binance refuses it, manageReal closes at market when the target is reached.
+      const tp = await exchange.api.placeTakeProfit(t.symbol, t.side, t.qty, sig.target, cid("t", sig.id)).catch(() => null);
+      if (!tp) ev.notes.push("Take-profit not accepted by Binance; the bot closes at the target itself");
+    }
     const liq = liquidationPrice(t.side, t.entry, t.qty, t.margin, this.bracketsFor(t.symbol)[0]?.mmr ?? cfg.maintenanceMarginRate);
     return record({ ...base, result: "OPENED", skip_reason: null, outcome: "Executed", trade: { slot: t.slot, entry: t.entry, stop: t.stop, target: sig.target, qty: t.qty,
       notional: t.qty * t.entry, margin: t.margin, risk: t.riskAmount, leverage: ev.leverage, liquidation: liq, notes: ev.notes, entry_order_id: ev.orderId, stop_order_id: ev.stopOrderId,
       fees: t.qty * t.entry * TAKER, opened_at: new Date().toISOString() } });
+  }
+
+  /** Signed Binance client. Keys: Railway variables if set, otherwise the project secret over the authenticated engine API (refreshed so a changed key applies). */
+  private async api(): Promise<BinanceFuturesExchange> {
+    if (!this.client || Date.now() - this.keysAt > 10 * MIN) {
+      const env = process.env["BINANCE_API_KEY"]?.trim() && process.env["BINANCE_API_SECRET"]?.trim() ? { apiKey: process.env["BINANCE_API_KEY"]!.trim(), secret: process.env["BINANCE_API_SECRET"]!.trim() } : null;
+      const keys = env ?? (await this.host.app<{ keys: { apiKey: string; secret: string } | null }>("bot-keys", {})).keys;
+      if (!keys) throw new Error("No Binance API key saved");
+      if (!this.client || keys.apiKey !== this.keys?.apiKey || keys.secret !== this.keys?.secret) this.client = new BinanceFuturesExchange(keys.apiKey, keys.secret, () => this.liveOn);
+      this.keys = keys; this.keysAt = Date.now();
+    }
+    return this.client;
+  }
+  private async wallet(api: BinanceFuturesExchange) {
+    const acct = await api.account() as { assets?: { asset: string; walletBalance: string; availableBalance: string }[] };
+    const usdt = acct.assets?.find((a) => a.asset === "USDT");
+    return { balance: Number(usdt?.walletBalance ?? 0), available: Number(usdt?.availableBalance ?? 0) };
+  }
+  /** The service's own public IP (what Binance sees) — shown on the website for the key's trusted-IP list. */
+  private async ip(): Promise<string | null> {
+    if (Date.now() - this.ipAt > 10 * MIN) {
+      this.ipAt = Date.now();
+      try { const r = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(8_000) }); this.outboundIp = ((await r.json()) as { ip?: string }).ip ?? null; } catch { /* keep last */ }
+    }
+    return this.outboundIp;
+  }
+  /** Every 2 minutes: read-only key check from this server's IP, plus the real wallet balance. Never throws. */
+  private async refreshLink(mode: "PAPER" | "REAL") {
+    if (Date.now() - this.linkAt < 2 * MIN) return; this.linkAt = Date.now();
+    const checkedFrom = await this.ip();
+    try {
+      const api = await this.api(); const keys = this.keys!;
+      const link = { ...(await checkBinance(keys.apiKey, keys.secret)), checkedFrom };
+      await this.commit({ mode, link, ...(link.walletBalance !== null && link.availableBalance !== null ? { wallet: { balance: link.walletBalance, available: link.availableBalance } } : {}) });
+      void api;
+    } catch (e) {
+      await this.commit({ mode, link: { ok: false, checkedAt: new Date().toISOString(), futuresEnabled: null, withdrawalsDisabled: null, canTrade: null, walletBalance: null,
+        availableBalance: null, openPositions: null, error: (e instanceof Error ? e.message : String(e)).slice(0, 300), checkedFrom } }).catch(() => undefined);
+    }
+  }
+
+  /** Real positions: Binance holds the stop and target. Each minute confirm the stop is live, close at target if Binance has no TP, and record closes from Binance fills. */
+  private async manageReal(st: BotStateResponse) {
+    if (!st.open.length) return;
+    const api = await this.api(); const closes: BotClose[] = []; const alerts: BotCommit["alerts"] = [];
+    for (const t of st.open) {
+      const side = t.direction; const qty = await api.positionQty(t.symbol, side);
+      if (qty > 0) {
+        if (Date.now() - (this.lastStopCheck.get(t.id) ?? 0) >= MIN) {
+          this.lastStopCheck.set(t.id, Date.now());
+          const stop = await api.algoOrder(cid("s", t.signal_id));
+          if (!stop || !["NEW", "TRIGGERING", "TRIGGERED"].includes(stop.algoStatus)) {
+            const again = await api.placeStop(t.symbol, side, qty, Number(t.stop_price), cid("r", `${t.signal_id}-${Math.floor(Date.now() / MIN)}`)).catch(() => null);
+            if (!again) {
+              await api.marketClose(t.symbol, side, qty, cid("xr", t.signal_id)).catch(() => null);
+              alerts.push({ kind: "STOP_FAILED", event_id: `bot-stoplost-${t.id}`, notify: true, detail: `🚨 URGENT: the stop-loss for ${t.symbol} ${side} was no longer on Binance and could not be replaced. The bot sent an emergency market close — check Binance now.` });
+            }
+          }
+        }
+        const target = t.target_price === null ? null : Number(t.target_price);
+        if (target !== null) {
+          const now = await this.price(t.symbol);
+          if (side === "LONG" ? now >= target : now <= target) {
+            const tp = await api.algoOrder(cid("t", t.signal_id));
+            if (!tp || !["NEW", "TRIGGERING", "TRIGGERED", "FINISHED"].includes(tp.algoStatus)) await api.marketClose(t.symbol, side, qty, cid("tx", t.signal_id)).catch(() => null);
+          }
+        }
+        continue;
+      }
+      // Position is gone on Binance: record the real result from Binance's own fills.
+      const since = Date.parse(t.opened_at) - 5_000;
+      const fills = await api.userTrades(t.symbol, since);
+      const exitSide = side === "LONG" ? "SELL" : "BUY"; const exits = fills.filter((f) => f.side === exitSide);
+      const exitQty = exits.reduce((a, f) => a + Number(f.qty), 0);
+      const exitPx = exitQty > 0 ? exits.reduce((a, f) => a + Number(f.price) * Number(f.qty), 0) / exitQty : await this.price(t.symbol);
+      const gross = fills.reduce((a, f) => a + Number(f.realizedPnl), 0);
+      const fees = fills.filter((f) => f.commissionAsset === "USDT").reduce((a, f) => a + Number(f.commission), 0);
+      const funding = ((await api.income({ symbol: t.symbol, incomeType: "FUNDING_FEE", startTime: since }).catch(() => [])) as { income: string }[]).reduce((a, r) => a + Number(r.income), 0);
+      const [stop, tp, forced] = await Promise.all([api.algoOrder(cid("s", t.signal_id)), api.algoOrder(cid("t", t.signal_id)), api.forceOrders(t.symbol, since).catch(() => [])]);
+      const hit = (o: { algoStatus: string } | null) => !!o && ["TRIGGERED", "FINISHED"].includes(o.algoStatus);
+      const reason: BotClose["reason"] = forced.length ? "Liquidation" : hit(stop) ? "Stop loss" : hit(tp) ? "Take profit" : "Manual close";
+      await api.cancelAllAlgo(t.symbol).catch(() => undefined);   // never leave a stray reduce-only order behind
+      const lastAt = exits.length ? Math.max(...exits.map((f) => f.time)) : Date.now();
+      closes.push({ trade_id: t.id, exit: exitPx, gross, fees, funding, net: gross - fees + funding, reason, closed_at: new Date(lastAt).toISOString() });
+    }
+    if (closes.length || alerts.length) await this.commit({ mode: "REAL", closes, alerts, ...(closes.length ? { snapshot: { reason: "Trade closed" } } : {}) });
+    if (closes.length) { const w = await this.wallet(api); await this.commit({ mode: "REAL", wallet: w }); }
   }
 
   /** Paper exits from closed 1m Binance candles: stop first when a minute touches both (conservative). */
@@ -233,3 +360,4 @@ export class FuturesBotService {
     if (closes.length) await this.commit({ mode: st.settings.mode, closes, snapshot: { reason: "Trade closed" } });
   }
 }
+
