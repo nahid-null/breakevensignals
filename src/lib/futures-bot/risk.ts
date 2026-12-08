@@ -115,7 +115,7 @@ export interface SizingInput {
   stop: number;
   filters: SymbolFilters;
   mmr?: number;
-  brackets?: Bracket[];
+  brackets?: Bracket[] | undefined;
 }
 
 export type SizingResult =
@@ -186,7 +186,7 @@ export function sizeTrade(s: AccountState, cfg: BotSettings, inp: SizingInput, n
   const max = Math.max(1, ...(inp.brackets ?? []).map((b) => b.maxLeverage), inp.brackets?.length ? 1 : cfg.leverage);
   let best: Extract<SizingResult, { ok: true }> | null = null; let firstFail: SizingResult | null = null;
   const score = (r: Extract<SizingResult, { ok: true }>) => [r.notes.includes("Margin Limited") ? 1 : 0, -r.riskAmount, Math.abs(r.leverage - cfg.leverage), r.leverage];
-  const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1e-12) return a[i] < b[i]; return false; };
+  const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (Math.abs(a[i]! - b[i]!) > 1e-12) return a[i]! < b[i]!; return false; };
   for (let lev = 1; lev <= max; lev++) {
     const r = sizeAt(s, cfg, inp, now, lev);
     if (!r.ok) { if (!firstFail || lev === Math.min(cfg.leverage, max)) firstFail = r; if (r.reason === "No free slot") return r; continue; }

@@ -1,5 +1,5 @@
 // Pre-flight checks before Live Trading may be switched on. All must pass; nothing here places orders.
-export async function preflight(): Promise<{ name: string; ok: boolean; detail?: string }[]> {
+export async function preflight(): Promise<{ name: string; ok: boolean; detail?: string | undefined }[]> {
   const { supabaseAdmin: a } = await import("@/integrations/supabase/client.server");
   const [cred, scanner, control, settings] = await Promise.all([
     a.from("bot_credentials").select("check_result, verified_at").eq("id", 1).maybeSingle(),

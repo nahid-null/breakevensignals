@@ -32,7 +32,10 @@ export const setBotFlags = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ emergency_stop: z.boolean().optional(), trading_enabled: z.boolean().optional() }).parse(d))
   .handler(async ({ data }) => {
     await guard(); const a = await db();
-    must(await a.from("bot_settings").update({ ...data, updated_at: new Date().toISOString() }).eq("id", 1));
+    const patch: { emergency_stop?: boolean; trading_enabled?: boolean; updated_at: string } = { updated_at: new Date().toISOString() };
+    if (data.emergency_stop !== undefined) patch.emergency_stop = data.emergency_stop;
+    if (data.trading_enabled !== undefined) patch.trading_enabled = data.trading_enabled;
+    must(await a.from("bot_settings").update(patch).eq("id", 1));
     if (data.emergency_stop !== undefined) {
       const msg = data.emergency_stop ? "🛑 EMERGENCY STOP turned ON from the dashboard. No new trades will open." : "▶️ Emergency STOP turned OFF from the dashboard. New signals can open trades again.";
       must(await a.from("telegram_logs").insert({ event_id: `bot-estop-${Date.now()}`, message: msg }));
