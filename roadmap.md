@@ -1,8 +1,7 @@
-# Roadmap — Binance USDT-M Futures bot (Plan-13/15; PAPER first, Live switch off)
-Done: latest indicator runner (15m + 1h/4h), Plan-13 risk rules (no daily/streak stops, drawdown 1% risk, smart leverage from Binance brackets), coin check (135 of 138 tradable), always-on scan loop + paper execution/exits, atomic bot_commit, Telegram receipts/alerts, /bot dashboard, encrypted key form, pre-flight, emergency STOP, old systems retired (history kept).
+# Roadmap — Binance USDT-M Futures bot (REAL-only, Live Trading switch starts OFF)
+Done: latest indicator scanner (15m + 1h/4h) on 135 coins, risk/slot rules, Telegram receipts, /bot dashboard, Plan-17: new key saved privately, paper mode removed, Live Trading ON/OFF switch with pre-flight, real order execution in the worker (entry, Binance Algo stop-loss + take-profit, stop watchdog, close records from Binance fills, wallet sync), worker IP shown on /bot, Dashboard/Simulator/Forex pages removed and their old records deleted.
 Open:
-- Plan-16: Binance key saved privately but Futures permission is OFF on it — waits on the owner enabling "Enable Futures" on Binance, then Test connection.
-- Plan-16: status-bar fixes reach Railway on its next deploy of this commit; confirm SCANNER RUNNING / BINANCE + WEBSOCKET CONNECTED after it.
-- Hosted worker must be redeployed with this code (waits on the user's hosting redeploy) and the app published; then confirm the first live 15m scan on the dashboard.
-- Real order execution in the worker (decrypt key, place orders/stops via binance-futures.server, reconcile with Binance) — waits on the user's Binance key; Live switch stays fail-closed until then.
-- Funding fees in paper results (currently 0).
+- Redeploy the always-on service on Railway with this commit (waits on the owner) and publish the site.
+- Binance key accepts only the owner's Wi-Fi IP: the Railway service IP (shown on /bot after redeploy) must be added to the key's trusted IPs; a permanent IP needs Railway Pro Static Outbound IPs (owner's choice/cost).
+- After that: confirm the service's key check is green on /bot, then the owner turns Live Trading ON.
+- Untracked Binance positions (opened by hand) are not yet alerted.
