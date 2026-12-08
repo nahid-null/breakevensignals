@@ -1,0 +1,389 @@
+# FINAL IMPLEMENTATION INSTRUCTIONS — LIVE BINANCE FUTURES BOT
+
+Implement and complete the existing trading bot in my current website/project. Do not create a separate project or replace the existing architecture unnecessarily. I am now ready to connect my Binance account and complete the live-trading setup. Build the complete live integration, and guide me through the required secure Binance API connection inside the website.
+
+## 1. HIGHEST PRIORITY: USE ONLY THE NEWLY ATTACHED LATEST INDICATOR
+
+- Use ONLY the latest indicator file attached with my instructions. It is the sole authorized source of trading signals.
+- Inspect its complete source code, LONG/SHORT conditions, candle confirmation, settings, calculations, alerts, dependencies and timeframe requirements.
+- Completely disable and disregard every previous indicator, strategy, signal generator, old filter, entry/exit condition and old simulator/backtest logic.
+- Do not modify, simplify, optimize or reinterpret the indicator's original trading conditions.
+- Reproduce its calculations exactly in the backend and verify that backend signals match the indicator.
+- If the attached indicator is missing, incomplete or cannot be integrated without changing its logic, report the problem. Never silently use an old indicator as a replacement.
+
+### Timeframe and MTF requirements
+
+- The primary chart and signal timeframe MUST be **15 minutes (15m)**.
+- Inspect the newly attached indicator and preserve every higher-timeframe dependency it actually requires, including its required hourly connections such as 1H and 4H where applicable.
+- Do not blindly copy old indicator settings. Follow the actual MTF requirements of the newly attached file.
+- Synchronize 15m candles and higher-timeframe data correctly.
+- Respect confirmed candle requirements. Never use future data, lookahead or repainting.
+- Detect signals only when the original indicator's confirmation conditions are satisfied.
+
+## 2. SMART DYNAMIC LEVERAGE SYSTEM — DO NOT SKIP A SIGNAL JUST BECAUSE OF LEVERAGE OR MARGIN
+
+Build a proper intelligent leverage calculator. Do not use one fixed leverage for every trade.
+
+My preferred starting leverage is 5x, but the system must dynamically calculate the most suitable Binance-supported leverage for each signal.
+
+When a confirmed signal arrives:
+
+1. Calculate the entry price, stop-loss distance, intended dollar risk, position notional and required margin.
+2. Check available free margin, existing locked margin, Binance leverage brackets, maintenance margin tiers, liquidation price, exchange limits and the total risk of open positions.
+3. Calculate which leverage level is most suitable for that particular trade.
+4. If 5x does not provide a suitable margin requirement, evaluate higher Binance-supported leverage levels automatically.
+5. Select the highest suitable leverage that still passes the actual liquidation-distance and risk checks.
+6. Set the selected leverage on Binance before placing the order, and verify that Binance accepted the setting.
+7. Recalculate quantity and margin after leverage selection.
+8. If necessary, reduce the position size so the trade can fit within available free margin and the risk limits.
+
+**Important:** Higher leverage must never automatically increase the intended dollar risk. Leverage changes the margin requirement, not the underlying risk of a position with the same notional and stop distance. Calculate liquidation risk using Binance's actual maintenance-margin tiers, not a generic estimate.
+
+The goal is to make the best possible safe execution attempt for every valid signal. Do not reject a signal merely because the preferred leverage or original position size does not fit.
+
+If a trade cannot be opened because of a genuine Binance restriction, insufficient collateral, minimum order quantity, liquidation safety or another mandatory safety condition, record the exact reason and notify me. Never falsely report an order as successful.
+
+## 3. NEVER SILENTLY MISS OR IGNORE A VALID SIGNAL
+
+This is a critical requirement.
+
+- Continuously monitor every confirmed 15m candle and all required MTF confirmations.
+- Detect every valid LONG and SHORT signal from the latest indicator.
+- Every confirmed signal must receive a unique ID and be recorded persistently.
+- Process each signal exactly once. Prevent duplicate orders without losing separate valid signals.
+- Do not silently ignore, forget, overwrite or lose a confirmed signal.
+- Immediately evaluate every signal and attempt execution using the Smart Dynamic Leverage System.
+- Do not queue a delayed entry if the original entry is no longer valid.
+- Record every signal as one of: Executed, Exchange Rejected, Safety Restricted, or Technical Error.
+- Send an alert whenever a valid signal cannot be executed, including the exact reason.
+
+**Target: ZERO SILENT SIGNAL LOSS.** Every confirmed signal must be detected, evaluated, recorded and reported.
+
+## 4. REMOVE LOSS-STREAK AND DAILY TRADING SHUTDOWNS
+
+I do NOT want the bot to stop trading for the rest of the day after four consecutive losses or because a daily loss threshold has been reached.
+
+Remove these automatic trading pauses:
+
+- No shutdown after 4 consecutive losses.
+- No 6-hour pause after 5 consecutive losses.
+- No daily trading shutdown based only on reaching a daily loss percentage.
+- Do not disable the scanner or stop evaluating new valid signals because of a losing streak.
+
+The bot must continue scanning and evaluating new valid signals continuously, including after consecutive losses.
+
+Instead of stopping after losses, use adaptive risk management:
+- Reduce position risk when the account is in drawdown.
+- Recalculate position size using the latest realized balance.
+- Recalculate available margin and total portfolio risk before every order.
+- Continue attempting valid trades within the remaining safety limits.
+
+Keep emergency protections against actual exchange, margin and liquidation risks. Never bypass Binance restrictions or mandatory safety checks just to force an order.
+
+## 5. BALANCE, POSITION SIZING AND RISK MANAGEMENT
+
+Use one shared Binance USDT-M Futures wallet balance.
+
+- Starting balance must come from the actual connected Binance account, not a hard-coded $10 or $20.
+- Use realized balance for position sizing. Do not treat unrealized profit as realized balance.
+- Default intended risk: 2% of current realized balance per trade.
+- Maximum combined open-trade risk: 12% of current balance.
+- Maximum position notional: $20,000 per trade.
+- Maximum 10 simultaneous trade slots.
+- One open trade per slot.
+- Allocate the lowest-numbered available slot first.
+- All slots share the same account balance and available collateral.
+- Never count locked margin as available free margin.
+- Recalculate balance, free margin, locked margin, position quantity and risk after every trade opening or closing.
+- When a position closes, update the balance using actual Binance realized PnL, fees and funding.
+- Free its margin and slot correctly without affecting other open trades.
+
+If the full intended position cannot fit:
+- Reduce its quantity and recalculate actual risk.
+- Use available free margin without exceeding the combined risk limit.
+- Never double-count collateral.
+- Respect Binance minimum notional, quantity step, tick size and precision.
+- Round quantity down to the valid exchange step.
+
+If Binance's minimum order size would exceed the permitted risk ceiling, do not force the order. Record and report the exact restriction.
+
+## 6. STOP-LOSS AND LIQUIDATION PROTECTION
+
+- Preserve the stop-loss calculated by the latest indicator or its explicitly defined strategy rules.
+- Place the stop-loss protection on Binance after the entry is filled.
+- Protect the actual filled quantity, including partial fills.
+- If stop-loss placement fails, immediately attempt to close the unprotected position at market and send an urgent Telegram alert.
+- Reconcile partial fills, rejected orders and emergency close results.
+- Calculate the actual estimated liquidation price using Binance's maintenance-margin tiers and position details.
+- Maintain the existing liquidation-distance safety requirement: liquidation must be at least 3 times farther from entry than the stop-loss distance.
+- If a leverage choice fails this test, evaluate another suitable leverage and/or reduce position size.
+- Never remove stop-loss or liquidation protection to force a trade.
+
+## 7. DRAWDOWN PROTECTION
+
+Keep adaptive drawdown management:
+
+- At 10% drawdown from the highest recorded account balance, reduce intended per-trade risk from 2% to 1%.
+- Continue scanning and evaluating valid signals with the reduced risk.
+- At 20% drawdown, trigger a critical account-risk alert and require a clear account-risk review before restoring normal risk settings.
+- Do not silently reset drawdown records or risk settings.
+
+Do not reintroduce a daily loss shutdown or consecutive-loss pause.
+
+## 8. LIVE BINANCE USDT-M FUTURES CONNECTION
+
+I am ready to connect Binance now. Build the complete live connection and secure setup inside my existing website.
+
+Requirements:
+
+- Connect to Binance USDT-M Perpetual Futures using the official Binance API.
+- Provide a secure API configuration page in the admin/dashboard.
+- Allow me to enter my Binance API Key and Secret through a secure, protected form.
+- Never expose API credentials in frontend code, browser storage, logs, Telegram messages or public database records.
+- Store credentials encrypted and access them only from the secure backend.
+- Require Futures trading permission for the API connection.
+- Do not request or enable withdrawal permission. Withdrawal access must remain disabled.
+- Verify API authentication, account access, USDT-M Futures permissions, wallet balance, positions, open orders, exchange information, leverage brackets and trading availability.
+- Implement proper API error handling, rate-limit handling, request signing, timestamp synchronization and connection monitoring.
+- Before retrying an order after a timeout, query Binance to determine whether the original order was accepted. Never create duplicate orders.
+- Reconcile the bot's records with Binance as the source of truth at startup and periodically.
+- Support market entries, stop-loss orders, partial fills, cancellations and emergency position closures.
+- Add a clear connection status and API health indicator to the dashboard.
+
+### Live trading activation
+
+Build and test the complete live-trading infrastructure now.
+
+- Keep Paper Mode available for testing.
+- Provide a deliberate Live Trading ON/OFF control.
+- Do not send real orders until I have connected the API, passed the live pre-flight checks and explicitly enabled Live Trading.
+- Once I enable Live Trading, use the same verified indicator, signal processing, position sizing, leverage calculation and risk-management logic.
+- Never switch to live trading automatically.
+
+## 9. COINS TO SCAN CONTINUOUSLY
+
+Scan the following coin list continuously for valid signals from the latest indicator. These are the coins I want monitored.
+
+First, verify every symbol against Binance USDT-M Futures exchange information. Normalize obvious incomplete symbols such as `JTOUSD` to `JTOUSDT` and `NEARUS` to `NEARUSDT` only when the intended Binance contract is confirmed. Remove duplicate entries. Do not silently invent or substitute a different coin. If a symbol is not currently supported for USDT-M Futures, show it in an invalid/unsupported-symbol list and notify me.
+
+Use the following unique symbol list:
+
+JTOUSDT  
+NEARUSDT  
+DOGEUSDT  
+LINKUSDT  
+BNBUSDT  
+PEPEUSDT  
+ADAUSDT  
+AVAXUSDT  
+ENAUSDT  
+LTCUSDT  
+UNIUSDT  
+TAOUSDT  
+INJUSDT  
+FETUSDT  
+XLMUSDT  
+ALGOUSDT  
+HBARUSDT  
+ARBUSDT  
+DOTUSDT  
+ONDOUSDT  
+ZROUSDT  
+JUPUSDT  
+RENDERUSDT  
+WLDUSDT  
+BCHUSDT  
+ICPUSDT  
+CRVUSDT  
+FILUSDT  
+OPUSDT  
+SEIUSDT  
+XPLUSDT  
+SHIBUSDT  
+ATOMUSDT  
+RAYUSDT  
+VETUSDT  
+TIAUSDT  
+ZKUSDT  
+MEWUSDT  
+LISTAUSDT  
+BANANAUSDT  
+RAREUSDT  
+GUSDT  
+SYNUSDT  
+PENGUUSDT  
+LUMIAUSDT  
+BIOUSDT  
+ARCUSDT  
+TRUMPUSDT  
+HEIUSDT  
+KAITOUSDT  
+REDUSDT  
+MUBARAKUSDT  
+BRUSDT  
+CAKEUSDT  
+MEMEUSDT  
+WIFUSDT  
+MANTAUSDT  
+RONINUSDT  
+DYMUSDT  
+GLMUSDT  
+PORTALUSDT  
+BOMEUSDT  
+TURBOUSDT  
+SUNUSDT  
+FLUXUSDT  
+RPLUSDT  
+POLUSDT  
+FIDAUSDT  
+CATIUSDT  
+EIGENUSDT  
+DIAUSDT  
+SANTOSUSDT  
+CETUSUSDT  
+COWUSDT  
+PNUTUSDT  
+ACTUSDT  
+THEUSDT  
+MORPHOUSDT  
+AEROUSDT  
+ORCAUSDT  
+MOVEUSDT  
+AVAUSDT  
+VANAUSDT  
+USUALUSDT  
+KMNOUSDT  
+CGPTUSDT  
+AIXBTUSDT  
+HIVEUSDT  
+DEXEUSDT  
+PHAUSDT  
+COOKIEUSDT  
+PROMUSDT  
+SUSDT  
+SOLVUSDT  
+BERAUSDT  
+LAYERUSDT  
+GPSUSDT  
+SHELLUSDT  
+TUTUSDT  
+BABYUSDT  
+STOUSDT  
+BANKUSDT  
+HYPERUSDT  
+JSTUSDT  
+SIGNUSDT  
+NILUSDT  
+PUNDIXUSDT  
+DOLOUSDT  
+SXTUSDT  
+ALPINEUSDT  
+ASRUSDT  
+SYRUPUSDT  
+OGUSDT  
+AUSDT  
+SOPHUSDT  
+FUSDT  
+NEWTUSDT  
+SLPUSDT  
+TREEUSDT  
+PROVEUSDT  
+HUMAUSDT  
+LAUSDT  
+SPKUSDT  
+LINEAUSDT  
+HOMEUSDT  
+SKYUSDT  
+AVNTUSDT  
+HOLOUSDT  
+ASTERUSDT  
+MONUSDT  
+YBUSDT  
+METUSDT  
+EULUSDT  
+KITEUSDT  
+NIGHTUSDT  
+ZAMAUSDT  
+FOGOUSDT  
+FRAXUSDT
+
+All verified supported symbols must be scanned continuously on the 15m timeframe with the exact MTF requirements of the newly attached indicator.
+
+## 10. TELEGRAM NOTIFICATIONS
+
+Use only my already-connected Telegram bot. Do not add email notifications or another notification service.
+
+Send notifications for:
+- Every opened LONG or SHORT trade.
+- Coin, direction, entry price, stop-loss, quantity, selected leverage and slot.
+- Position closure, realized PnL, fees and updated balance.
+- Every signal that could not be executed, with the exact reason.
+- Binance connection failures and API errors.
+- Stop-loss placement failures and emergency closures.
+- Critical margin, liquidation and account-risk warnings.
+- Live Trading activation/deactivation.
+
+Prevent duplicate Telegram messages for the same event.
+
+## 11. DASHBOARD AND ADMIN CONTROLS
+
+Complete the existing website dashboard with:
+
+- Binance connection status.
+- Paper/Live Trading mode and explicit Live Trading ON/OFF control.
+- Current wallet balance and available USDT balance.
+- Realized PnL and unrealized PnL shown separately.
+- Current leverage and margin information.
+- All 10 shared slots and their current status.
+- Open positions, entry prices, stop-losses, quantities and liquidation estimates.
+- Live signal feed showing every detected LONG/SHORT signal.
+- Executed, rejected, safety-restricted and technical-error signal history.
+- Per-trade leverage and position-size calculations.
+- Daily and monthly trade reports.
+- Win rate, loss rate, total trades, net realized PnL, fees and funding.
+- Current combined open risk and remaining risk capacity.
+- Scanned, supported and unsupported coin lists.
+- Emergency STOP control to prevent new orders and manage existing positions according to the selected emergency action.
+
+## 12. RELIABILITY, TESTING AND FINAL VERIFICATION
+
+- The scanner must run as a reliable always-on backend service, not depend on the website remaining open in a browser.
+- Evaluate every newly closed 15m candle and all required higher-timeframe confirmations.
+- Prevent duplicate processing while ensuring no valid confirmed signal is silently lost.
+- Serialize simultaneous signals and update slot/margin state atomically.
+- Persist all signal, order, position, balance and slot records across restarts.
+- Recover and reconcile actual Binance positions and open orders after a restart.
+- Handle partial fills, rejected orders, API timeouts, rate limits and connection interruptions.
+- Test dynamic leverage selection, margin calculations, position sizing, stop placement, liquidation-distance checks, simultaneous signals, duplicate prevention, restart recovery and emergency partial closes.
+- Test the complete Paper Mode workflow before live activation.
+- Clearly distinguish simulated tests from actual Binance integration tests. Never claim a live test passed if no real Binance test was performed.
+
+## 13. FINAL ACCEPTANCE REQUIREMENTS
+
+Do not consider this project complete just because the dashboard looks finished.
+
+The completed system must:
+1. Use only my newly attached latest indicator.
+2. Scan the verified coin list continuously.
+3. Use 15m signals and the indicator's exact MTF requirements.
+4. Detect, record and report every confirmed valid signal.
+5. Use Smart Dynamic Leverage and automatic position-size adjustment.
+6. Avoid loss-streak and daily-loss trading shutdowns.
+7. Preserve actual margin, stop-loss, liquidation and combined-risk protections.
+8. Connect securely to my Binance USDT-M Futures account.
+9. Execute real orders only after I explicitly enable Live Trading.
+10. Send trade receipts and important alerts through my existing Telegram bot.
+11. Recover correctly after server restarts and reconcile with Binance.
+
+Before making changes, inspect the existing project and identify what is already implemented. Reuse working components, fix incomplete or incorrect parts, and do not create duplicate engines or dashboards.
+
+After implementation, give me a clear report showing:
+- What is fully completed.
+- What has been tested and the actual test results.
+- Whether Binance API connection is successful.
+- How many requested symbols are supported and how many are unsupported.
+- Whether the scanner is running continuously.
+- Whether Telegram notifications work.
+- Exactly what I need to do in the website to connect Binance and activate live trading.
+
+Do not ask unnecessary questions or open a chat/question box. Implement everything that can be completed from these instructions, and clearly identify only the genuine information or action that must come from me.
