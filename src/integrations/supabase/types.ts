@@ -139,6 +139,280 @@ export type Database = {
         }
         Relationships: []
       }
+      bot_incidents: {
+        Row: {
+          created_at: string
+          detail: string
+          id: number
+          kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail: string
+          id?: number
+          kind: string
+        }
+        Update: {
+          created_at?: string
+          detail?: string
+          id?: number
+          kind?: string
+        }
+        Relationships: []
+      }
+      bot_settings: {
+        Row: {
+          daily_loss_limit_pct: number
+          drawdown_halt_pct: number
+          drawdown_reduce_pct: number
+          emergency_stop: boolean
+          id: number
+          leverage: number
+          loss_pause_hours: number
+          max_consecutive_losses: number
+          max_notional: number
+          max_open_risk_pct: number
+          max_slots: number
+          min_qty_max_risk_pct: number
+          mode: string
+          paper_start_balance: number
+          paused_until: string | null
+          real_authorized_at: string | null
+          risk_pct: number
+          trading_enabled: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          daily_loss_limit_pct?: number
+          drawdown_halt_pct?: number
+          drawdown_reduce_pct?: number
+          emergency_stop?: boolean
+          id?: number
+          leverage?: number
+          loss_pause_hours?: number
+          max_consecutive_losses?: number
+          max_notional?: number
+          max_open_risk_pct?: number
+          max_slots?: number
+          min_qty_max_risk_pct?: number
+          mode?: string
+          paper_start_balance?: number
+          paused_until?: string | null
+          real_authorized_at?: string | null
+          risk_pct?: number
+          trading_enabled?: boolean
+          updated_at?: string
+        }
+        Update: {
+          daily_loss_limit_pct?: number
+          drawdown_halt_pct?: number
+          drawdown_reduce_pct?: number
+          emergency_stop?: boolean
+          id?: number
+          leverage?: number
+          loss_pause_hours?: number
+          max_consecutive_losses?: number
+          max_notional?: number
+          max_open_risk_pct?: number
+          max_slots?: number
+          min_qty_max_risk_pct?: number
+          mode?: string
+          paper_start_balance?: number
+          paused_until?: string | null
+          real_authorized_at?: string | null
+          risk_pct?: number
+          trading_enabled?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      bot_signals: {
+        Row: {
+          balance_at_signal: number | null
+          created_at: string
+          direction: string
+          entry_price: number | null
+          free_margin: number | null
+          id: number
+          locked_margin: number | null
+          mode: string
+          open_trades: number | null
+          result: string
+          signal_id: string
+          signal_time: string
+          skip_reason: string | null
+          stop_pct: number | null
+          stop_price: number | null
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance_at_signal?: number | null
+          created_at?: string
+          direction: string
+          entry_price?: number | null
+          free_margin?: number | null
+          id?: number
+          locked_margin?: number | null
+          mode: string
+          open_trades?: number | null
+          result: string
+          signal_id: string
+          signal_time: string
+          skip_reason?: string | null
+          stop_pct?: number | null
+          stop_price?: number | null
+          symbol: string
+        }
+        Update: {
+          balance_at_signal?: number | null
+          created_at?: string
+          direction?: string
+          entry_price?: number | null
+          free_margin?: number | null
+          id?: number
+          locked_margin?: number | null
+          mode?: string
+          open_trades?: number | null
+          result?: string
+          signal_id?: string
+          signal_time?: string
+          skip_reason?: string | null
+          stop_pct?: number | null
+          stop_price?: number | null
+          symbol?: string
+        }
+        Relationships: []
+      }
+      bot_slot_snapshots: {
+        Row: {
+          balance: number
+          created_at: string
+          free_margin: number
+          id: number
+          locked_margin: number
+          mode: string
+          reason: string
+          slots: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          balance: number
+          created_at?: string
+          free_margin: number
+          id?: number
+          locked_margin: number
+          mode: string
+          reason: string
+          slots: NonNullable<Json>
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          free_margin?: number
+          id?: number
+          locked_margin?: number
+          mode?: string
+          reason?: string
+          slots?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      bot_trades: {
+        Row: {
+          balance_after: number | null
+          close_reason: string | null
+          closed_at: string | null
+          direction: string
+          entry_order_id: string | null
+          entry_price: number
+          exit_price: number | null
+          fees: number
+          funding: number
+          gross_pnl: number | null
+          id: number
+          margin: number
+          mode: string
+          net_pnl: number | null
+          notes: string[]
+          notional: number
+          opened_at: string
+          qty: number
+          risk_amount: number
+          signal_id: string
+          slot: number
+          status: string
+          stop_order_id: string | null
+          stop_price: number
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance_after?: number | null
+          close_reason?: string | null
+          closed_at?: string | null
+          direction: string
+          entry_order_id?: string | null
+          entry_price: number
+          exit_price?: number | null
+          fees?: number
+          funding?: number
+          gross_pnl?: number | null
+          id?: number
+          margin: number
+          mode: string
+          net_pnl?: number | null
+          notes?: string[]
+          notional: number
+          opened_at?: string
+          qty: number
+          risk_amount: number
+          signal_id: string
+          slot: number
+          status?: string
+          stop_order_id?: string | null
+          stop_price: number
+          symbol: string
+        }
+        Update: {
+          balance_after?: number | null
+          close_reason?: string | null
+          closed_at?: string | null
+          direction?: string
+          entry_order_id?: string | null
+          entry_price?: number
+          exit_price?: number | null
+          fees?: number
+          funding?: number
+          gross_pnl?: number | null
+          id?: number
+          margin?: number
+          mode?: string
+          net_pnl?: number | null
+          notes?: string[]
+          notional?: number
+          opened_at?: string
+          qty?: number
+          risk_amount?: number
+          signal_id?: string
+          slot?: number
+          status?: string
+          stop_order_id?: string | null
+          stop_price?: number
+          symbol?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bot_trades_signal_id_fkey"
+            columns: ["signal_id"]
+            isOneToOne: true
+            referencedRelation: "bot_signals"
+            referencedColumns: ["signal_id"]
+          },
+        ]
+      }
       cstf_account: {
         Row: {
           checked_at: string | null

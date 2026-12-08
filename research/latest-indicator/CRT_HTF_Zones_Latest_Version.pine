@@ -1,0 +1,1031 @@
+// This Pine Script™ code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// CRT signals are taken ONLY when the liquidity sweep happens inside a matching HTF Order Block / FVG
+// (CRT logic originally by fluxchart, HTF zone logic merged in)
+
+//@version=5
+indicator("CRT + HTF Zones (OB / FVG Sweep Filter)", shorttitle = "CRT+HTF Zones", overlay = true, max_boxes_count = 500, max_labels_count = 500, max_lines_count = 500, max_bars_back = 100)
+
+//#region Constants
+showLastXFVGs = 2
+maxOrderBlocks = 5
+maxBarsBack = 50
+atrLen = 10
+deleteUntouchedAfterXBars = 200
+maxATRMult = 3.5
+maxCRT = 75
+atrLenCRT = 50
+maxArrCount = 200
+lblSize = size.small
+//#endregion
+
+//#region Settings
+higherTF = input.timeframe("240", "Higher Timeframe", group = "General Configuration", tooltip = "M15 -> H4 is recommended.\n\nAll Recommended Timeframes :\nWeekly -> Monthly\nDaily -> Weekly\nH4 -> Daily\nM15 -> H4\nM3 -> M30")
+bulkyCandleATRStr = input.string("Big", "HTF Candle Size", options = ["Big", "Normal", "Small"], group = "General Configuration", tooltip = "The size of the higher timeframe candle. A candle will be considered eligible for CRT if its range obeys this setting.")
+bulkyCandleATR = bulkyCandleATRStr == "Big" ? 2.1 : bulkyCandleATRStr == "Normal" ? 1.6 : 1.3
+entryMode = input.string("FVGs", "Entry Mode", ["FVGs", "Order Blocks"], group = "General Configuration")
+requireRetracement = input.bool(false, "Require Retracement", tooltip = "A retracement to the FVG or Order Block will be required for entry confirmation if enabled.", group = "General Configuration")
+showHTFLines = input.bool(true, "Show HTF Candle Lines", group = "General Configuration")
+maxBarsToAnalyze = input.int(10000, "Max Bars To Analyze", minval = 300, maxval = 20000, group = "General Configuration", tooltip = "Lower value = faster script (needed for the free plan's execution time limit). If you still get a timeout error, reduce this.")
+
+fvgSensitivityText = input.string("High", "FVG Detection Sensitivity", options = ["All", "Extreme", "High", "Normal", "Low"], group = "Fair Value Gaps")
+showFVG = input.bool(true, "Show FVGs", group = "Fair Value Gaps")
+
+swingLength = input.int(10, "Swing Length", minval = 3, maxval = 45, tooltip = "Swing length is used when finding order block formations. Smaller values will result in finding smaller order blocks.", group = "Order Blocks")
+showOB = input.bool(true, "Show Order Blocks", group = "Order Blocks")
+
+showTPSL = input.bool(true, "Enabled", group = "TP / SL")
+tpslMethod = input.string("Dynamic", "TP / SL Method", options = ["Dynamic", "Fixed"], group = "TP / SL")
+riskAmount = input.string("High", "Dynamic Risk", options = ["Highest", "High", "Normal", "Low", "Lowest"], group = "TP / SL", tooltip = "The risk amount when Dynamic TP / SL method is selected.\n\nDifferent assets may have different volatility so changing this setting may result in change of performance of the indicator.")
+slATRMult = riskAmount == "Highest" ? 10.0 : riskAmount == "High" ? 8.0 : riskAmount == "Normal" ? 6.5 : riskAmount == "Low" ? 5.0 : riskAmount == "Lowest" ? 3.0 : 6.5
+rrRatio = input.float(2.0, "Risk : Reward (TP distance = X times SL distance)", minval = 0.1, step = 0.25, group = "TP / SL", tooltip = "2.0 = 1:2. Take profit distance is always 2 times the stop loss distance, for both the Dynamic and the Fixed method.")
+slPercent = input.float(0.4, "Fixed Stop Loss %", step = 0.1, group = "TP / SL", tooltip = "Only used when TP / SL Method = Fixed. Take profit % is calculated automatically as Stop Loss % x Risk : Reward.")
+tpPercent = slPercent * rrRatio
+
+backtestDisplayEnabled = input.bool(true, "Enabled", group = "Backtesting Dashboard")
+backtestingLocation = input.string("Top Center", "Position", options = ["Top Right", "Right Center", "Top Center"], group = "Backtesting Dashboard")
+screenerColor = input.color(#1B1F2B, "Background", group = "Backtesting Dashboard")
+
+buyAlertEnabled = input.bool(true, "Buy Signal", inline = "BS", group = "Alerts")
+sellAlertEnabled = input.bool(true, "Sell Signal", inline = "BS", group = "Alerts")
+tpAlertEnabled = input.bool(true, "Take-Profit Signal", inline = "TS", group = "Alerts")
+slAlertEnabled = input.bool(true, "Stop-Loss Signal ", inline = "TS", group = "Alerts")
+
+dbgTPSLVersion = input.string("Default", "TP / SL Layout", options = ["Default", "Alternative"], group = "Visuals")
+fvgBullColor = input(#08998180, "Bullish FVG", inline = "fvgColor", group = "Visuals")
+fvgBearColor = input(#f2364680, "Bearish FVG", inline = "fvgColor", group = "Visuals")
+highColor = input.color(#089981, "Buy", inline = "colors", group = "Visuals")
+lowColor = input.color(#f23646, "Sell", inline = "colors", group = "Visuals")
+textColor = input.color(#ffffff, "Text", inline = "colors", group = "Visuals")
+bullOrderBlockColor = #08998180
+bearOrderBlockColor = #f2364680
+//#endregion
+
+//#region HTF Zone Settings (sweep filter)
+grpZ = "HTF Zones (Sweep Filter)"
+tf1 = input.timeframe("240", "Zone Timeframe 1", group = grpZ, tooltip = "Default 4 hour. Must be equal or higher than the chart timeframe.")
+useTF1 = input.bool(true, "Use Timeframe 1", group = grpZ)
+tf2 = input.timeframe("60", "Zone Timeframe 2", group = grpZ, tooltip = "Default 1 hour.")
+useTF2 = input.bool(true, "Use Timeframe 2", group = grpZ)
+showHTFOB = input.bool(true, "Use Order Blocks", group = grpZ)
+showHTFFVG = input.bool(true, "Use FVGs", group = grpZ)
+sweepRule = input.string("Wick Overlaps Zone", "Sweep Rule", options = ["Wick Overlaps Zone", "Sweep Point Inside Zone", "Swept Level Inside Zone"], group = grpZ, tooltip = "Wick Overlaps Zone (default): any part of the sweep candle touches a matching zone.\n\nSweep Point Inside Zone (strict): for a BUY the lowest point of the sweep candle must be inside a bullish zone, for a SELL the highest point must be inside a bearish zone.\n\nSwept Level Inside Zone: the swept HTF high / low price itself is inside the zone.")
+blockConflict = input.bool(true, "Block If Sweep Also Touches Opposite Zone", group = grpZ, tooltip = "ON: a BUY is blocked when the sweep point is also inside a bearish zone, and a SELL is blocked when it is also inside a bullish zone.")
+maxZoneATR = input.float(2.0, "Max Order Block Size (x HTF ATR)", minval = 0.5, step = 0.25, group = grpZ, tooltip = "Very big order blocks would make the zone filter meaningless, so bigger ones are ignored.")
+maxBarsAfterSweep = input.int(40, "Max Bars From Sweep To Entry (0 = off)", minval = 0, group = grpZ, tooltip = "If the 15m entry confirmation does not come within this many chart bars after the sweep, the setup is cancelled (old setups gave late, unrelated entries).")
+cancelOnBreak = input.bool(true, "Cancel Setup If Price Closes Beyond Sweep Point", group = grpZ, tooltip = "BUY setup is cancelled if price closes below the sweep low. SELL setup is cancelled if price closes above the sweep high.")
+useDominance = input.bool(true, "Strong Zone Filter (Block Weak Zone vs Bigger Opposite Zone)", group = grpZ, tooltip = "ON: a BUY is skipped if a much bigger bearish zone is still active ABOVE the sweep point. A SELL is skipped if a much bigger bullish zone is still active BELOW the sweep point. Only signals from a strong zone are kept.")
+domRatio = input.float(2.0, "Opposite Zone Is 'Bigger' When Size >= X Times", minval = 1.0, step = 0.25, group = grpZ, tooltip = "Example 2.0: the opposite zone must be at least 2x taller than the zone that was swept to block the signal.")
+maxOppDist = input.float(0.0, "Max Distance To Opposite Zone % (0 = any distance)", minval = 0.0, step = 0.5, group = grpZ, tooltip = "0 = a big opposite zone blocks the signal no matter how far away it is. Example 5 = only opposite zones within 5% of the sweep point are considered.")
+useConfluence = input.bool(true, "Zone Confluence Filter (Need Many Zones)", group = grpZ, tooltip = "ON: a signal is taken only when MANY active zones of the same direction are stacked around the sweep point. A BUY needs several bullish zones (OB + FVG, both timeframes). A SELL needs several bearish zones. A lonely single zone is skipped.")
+minConfluence = input.int(6, "Min Number Of Zones (Confluence)", minval = 1, maxval = 20, group = grpZ, tooltip = "How many active same-direction zones must be at / near the sweep point. 1 = no confluence needed, 2 = two zones, 6 = six zones (default), higher = fewer but stronger signals. The label on every signal shows Zones: N so you can tune this number.")
+clusterDist = input.float(5.0, "Zone Cluster Radius % (zones around / above / below)", minval = 0.0, step = 0.5, group = grpZ, tooltip = "A same-direction zone is counted when the sweep point is inside it OR when it is within this % distance of the sweep point (above or below). Example for a SELL: 4 bearish zones stacked above / around the sweep = strong. Only 1 lonely zone = skipped.")
+useTrendFilter = input.bool(false, "Trend Filter (Trade With Zone Timeframe 1 Structure)", group = grpZ, tooltip = "ON: BUY only when the Zone Timeframe 1 (4H) market structure is bullish (last structure break was UP). SELL only when it is bearish (last break was DOWN). Counter-trend signals are skipped, even if many zones are stacked.")
+showSkipped = input.bool(true, "Show Why A Setup Was Skipped (grey labels)", group = grpZ, tooltip = "Draws a small grey label on every rejected sweep (or cancelled setup) with the exact reason. Turn OFF when you do not need it.")
+drawZones = input.bool(true, "Draw HTF Zones On Chart", group = grpZ)
+swingLen = input.int(3, "Swing Length (HTF candles)", minval = 1, maxval = 10, group = grpZ, tooltip = "Used to find swing highs / lows for Order Block detection.")
+minFVGSize = input.float(0.0, "Min FVG Size (x HTF ATR)", minval = 0.0, step = 0.05, group = grpZ, tooltip = "0 = use every FVG. Increase (for example 0.2) to ignore tiny FVGs.")
+maxZones = input.int(6, "Max Zones Per Type Per Timeframe", minval = 1, maxval = 30, group = grpZ)
+showMitigated = input.bool(false, "Keep Mitigated Zones Visible", group = grpZ, tooltip = "OFF = a zone disappears after price closes through it. Mitigated zones are never used as a sweep filter.")
+fullNames = input.bool(false, "Use Full Names (Order Block)", group = grpZ)
+htfBullColor = input.color(#089981, "Bullish Zone", inline = "zc", group = grpZ)
+htfBearColor = input.color(#f23646, "Bearish Zone", inline = "zc", group = grpZ)
+zoneTransp = input.int(80, "Zone Transparency", minval = 0, maxval = 100, group = grpZ)
+maxHTFBars = 100
+//#endregion
+
+var bool tfCheck = false
+if not tfCheck
+    if timeframe.in_seconds() > timeframe.in_seconds(higherTF)
+        runtime.error("Higher timeframe must be higher than current timeframe. (Example: chart M15 -> Higher Timeframe H4)")
+    if useTF1 and timeframe.in_seconds(tf1) < timeframe.in_seconds()
+        runtime.error("Zone Timeframe 1 must be equal or higher than the chart timeframe. Example: chart 15m, Zone Timeframe 1 = 4H.")
+    if useTF2 and timeframe.in_seconds(tf2) < timeframe.in_seconds()
+        runtime.error("Zone Timeframe 2 must be equal or higher than the chart timeframe. Example: chart 15m, Zone Timeframe 2 = 1H.")
+    tfCheck := true
+
+fvgSensitivity = fvgSensitivityText == "All" ? 100.0 : fvgSensitivityText == "Extreme" ? 6.0 : fvgSensitivityText == "High" ? 2.0 : fvgSensitivityText == "Normal" ? 1.5 : 1.0
+tfMs = timeframe.in_seconds() * 1000
+
+//#region Types
+type FVGInfo
+    float top
+    float bottom
+    bool isBull
+    int startTime
+    int startBarIndex
+    int endBarIndex
+    int endTime
+    int lastTouched
+    bool ended = false
+
+type orderBlockInfo
+    float top
+    float bottom
+    string obType
+    int startTime
+    bool breaker = false
+    int breakTime
+
+type obSwing
+    int x = na
+    float y = na
+    bool crossed = false
+
+type Zone
+    float top
+    float bottom
+    bool isBull
+    bool isOB
+    int startTime
+    int endTime
+    box bx
+    label lb
+    string txt
+
+type CRT
+    string state
+    int startTime
+    string overlapDirection
+    int bulkyTimeLow
+    int bulkyTimeHigh
+    float bulkyHigh
+    float bulkyLow
+    int breakTime
+    FVGInfo fvg
+    int fvgEndTime
+    orderBlockInfo ob
+    float slTarget
+    float tpTarget
+    string entryType
+    int entryTime
+    int exitTime
+    float entryPrice
+    float exitPrice
+    string zoneTxt
+    float zoneTop
+    float zoneBottom
+    int zoneStart
+    float sweepPx
+    array<Zone> confZones
+
+type HTFState
+    array<float> o
+    array<float> h
+    array<float> l
+    array<float> c
+    array<int> t
+    array<Zone> obs
+    array<Zone> fvgs
+    float swHighP = na
+    int swHighT = na
+    bool swHighCrossed = true
+    float swLowP = na
+    int swLowT = na
+    bool swLowCrossed = true
+    int lastT = na
+    int trend = 0
+//#endregion
+
+//#region Helpers
+atr = ta.atr(atrLen)
+atrCRT = ta.atr(atrLenCRT)
+
+var array<float> loArr = array.new<float>()
+var array<float> hiArr = array.new<float>()
+var array<int> tiArr = array.new<int>()
+loArr.unshift(low)
+hiArr.unshift(high)
+tiArr.unshift(time)
+if loArr.size() > maxArrCount
+    loArr.pop()
+    hiArr.pop()
+    tiArr.pop()
+
+findNearestTime(float valToFind, array<float> vals, array<int> times) =>
+    int rtnTime = na
+    float minDiff = na
+    int n = vals.size()
+    if n > 0
+        for i = n - 1 to 0
+            float curDiff = math.abs(valToFind - vals.get(i))
+            if na(minDiff) or curDiff <= minDiff
+                minDiff := curDiff
+                rtnTime := times.get(i)
+    rtnTime
+
+colorWithTransparency(color colorF, float transparencyX) =>
+    color.new(colorF, math.min(100, color.t(colorF) * transparencyX))
+
+diffPercent(float val1, float val2) =>
+    (math.abs(val1 - val2) / val2) * 100.0
+
+closeCRT(CRT c, string newState, float px) =>
+    c.exitPrice := px
+    c.exitTime := time
+    c.state := newState
+    if na(c.fvgEndTime)
+        c.fvgEndTime := time
+    if not na(c.ob)
+        if na(c.ob.breakTime)
+            c.ob.breakTime := time
+
+getPosition(string positionText) =>
+    if positionText == "Top Right"
+        position.top_right
+    else if positionText == "Right Center"
+        position.middle_right
+    else
+        position.top_center
+//#endregion
+
+//#region HTF zone helpers
+mkState() =>
+    HTFState.new(array.new<float>(), array.new<float>(), array.new<float>(), array.new<float>(), array.new<int>(), array.new<Zone>(), array.new<Zone>())
+
+fmtTF(string tf) =>
+    int s = timeframe.in_seconds(tf)
+    string r = ""
+    if s >= 2592000
+        r := str.tostring(math.round(s / 2592000.0)) + "M"
+    else if s >= 604800 and s % 604800 == 0
+        r := str.tostring(math.round(s / 604800.0)) + "W"
+    else if s >= 86400 and s % 86400 == 0
+        r := str.tostring(math.round(s / 86400.0)) + "D"
+    else if s >= 3600 and s % 3600 == 0
+        r := str.tostring(math.round(s / 3600.0)) + "H"
+    else
+        r := str.tostring(math.round(s / 60.0)) + "m"
+    r
+
+zoneText(string tfTxt, bool isBull, bool isOB) =>
+    tfTxt + " " + (isBull ? "Bullish " : "Bearish ") + (isOB ? (fullNames ? "Order Block" : "OB") : "FVG")
+
+deleteZoneDrawing(Zone z) =>
+    if not na(z.bx)
+        box.delete(z.bx)
+    if not na(z.lb)
+        label.delete(z.lb)
+    true
+
+closeZoneDrawing(Zone z) =>
+    if not na(z.bx)
+        box.set_extend(z.bx, extend.none)
+        box.set_right(z.bx, time)
+    true
+
+addZone(array<Zone> zs, Zone z, string tfTxt, int bw) =>
+    color col = z.isBull ? htfBullColor : htfBearColor
+    z.txt := zoneText(tfTxt, z.isBull, z.isOB)
+    if drawZones
+        z.bx := box.new(z.startTime, z.top, time, z.bottom, xloc = xloc.bar_time, extend = extend.right, border_color = color.new(col, 30), border_width = bw, bgcolor = color.new(col, zoneTransp))
+        z.lb := label.new(z.startTime, (z.top + z.bottom) / 2, z.txt, xloc = xloc.bar_time, style = label.style_label_left, color = color.new(col, 100), textcolor = col, size = size.small)
+    zs.push(z)
+    while zs.size() > maxZones
+        Zone old = zs.shift()
+        deleteZoneDrawing(old)
+    true
+
+updateZones(array<Zone> zs) =>
+    if zs.size() > 0
+        for i = zs.size() - 1 to 0
+            Zone z = zs.get(i)
+            if na(z.endTime)
+                bool mitigated = z.isBull ? close < z.bottom : close > z.top
+                if mitigated
+                    z.endTime := time
+                    if showMitigated
+                        closeZoneDrawing(z)
+                    else
+                        Zone removed = zs.remove(i)
+                        deleteZoneDrawing(removed)
+    true
+
+processTF(HTFState s, string tfTxt, bool enabled, int bw, float o1, float h1, float l1, float c1, int t1, float atr1) =>
+    if enabled and not na(t1)
+        // 1) mitigation of existing zones (checked on every chart bar)
+        updateZones(s.obs)
+        updateZones(s.fvgs)
+
+        // 2) a new HTF candle has just closed
+        if na(s.lastT) or t1 != s.lastT
+            s.lastT := t1
+            s.o.push(o1)
+            s.h.push(h1)
+            s.l.push(l1)
+            s.c.push(c1)
+            s.t.push(t1)
+            if s.o.size() > maxHTFBars
+                s.o.shift()
+                s.h.shift()
+                s.l.shift()
+                s.c.shift()
+                s.t.shift()
+
+            int n = s.c.size()
+
+            // swing high / low detection (pivot with swingLen candles each side)
+            if n >= 2 * swingLen + 1
+                int p = n - 1 - swingLen
+                float ph = s.h.get(p)
+                float pl = s.l.get(p)
+                bool isPH = true
+                bool isPL = true
+                for k = 1 to swingLen
+                    if s.h.get(p - k) > ph or s.h.get(p + k) > ph
+                        isPH := false
+                    if s.l.get(p - k) < pl or s.l.get(p + k) < pl
+                        isPL := false
+                if isPH
+                    s.swHighP := ph
+                    s.swHighT := s.t.get(p)
+                    s.swHighCrossed := false
+                if isPL
+                    s.swLowP := pl
+                    s.swLowT := s.t.get(p)
+                    s.swLowCrossed := false
+
+            // Bullish Order Block: close breaks above the last swing high
+            if n >= 3 and not s.swHighCrossed and c1 > s.swHighP
+                s.swHighCrossed := true
+                s.trend := 1
+                int idx = -1
+                float minLow = na
+                for i = n - 2 to 0
+                    if s.t.get(i) < s.swHighT
+                        break
+                    float lw = s.l.get(i)
+                    if na(minLow) or lw < minLow
+                        minLow := lw
+                        idx := i
+                if idx >= 0 and showHTFOB
+                    float zt = s.h.get(idx)
+                    float zb = s.l.get(idx)
+                    if (zt - zb) <= atr1 * maxZoneATR
+                        addZone(s.obs, Zone.new(zt, zb, true, true, s.t.get(idx)), tfTxt, bw)
+
+            // Bearish Order Block: close breaks below the last swing low
+            if n >= 3 and not s.swLowCrossed and c1 < s.swLowP
+                s.swLowCrossed := true
+                s.trend := -1
+                int idx = -1
+                float maxHigh = na
+                for i = n - 2 to 0
+                    if s.t.get(i) < s.swLowT
+                        break
+                    float hg = s.h.get(i)
+                    if na(maxHigh) or hg > maxHigh
+                        maxHigh := hg
+                        idx := i
+                if idx >= 0 and showHTFOB
+                    float zt = s.h.get(idx)
+                    float zb = s.l.get(idx)
+                    if (zt - zb) <= atr1 * maxZoneATR
+                        addZone(s.obs, Zone.new(zt, zb, false, true, s.t.get(idx)), tfTxt, bw)
+
+            // Fair Value Gaps (3 candle pattern)
+            if n >= 3 and showHTFFVG
+                float hA = s.h.get(n - 3)
+                float lA = s.l.get(n - 3)
+                float lC = s.l.get(n - 1)
+                float hC = s.h.get(n - 1)
+                int tB = s.t.get(n - 2)
+                if lC > hA
+                    if (lC - hA) >= atr1 * minFVGSize
+                        addZone(s.fvgs, Zone.new(lC, hA, true, false, tB), tfTxt, bw)
+                else if hC < lA
+                    if (lA - hC) >= atr1 * minFVGSize
+                        addZone(s.fvgs, Zone.new(lA, hC, false, false, tB), tfTxt, bw)
+    true
+
+// Does the sweep candle satisfy the selected rule for this zone? (forceTip = always use the strict sweep-point rule)
+zoneHit(Zone z, bool sweepBuy, float level, bool forceTip) =>
+    bool hit = false
+    if forceTip
+        float tip0 = sweepBuy ? low : high
+        hit := tip0 <= z.top and tip0 >= z.bottom
+    else if sweepRule == "Swept Level Inside Zone"
+        hit := level <= z.top and level >= z.bottom
+    else if sweepRule == "Wick Overlaps Zone"
+        hit := low <= z.top and high >= z.bottom
+    else
+        float tip = sweepBuy ? low : high
+        hit := tip <= z.top and tip >= z.bottom
+    hit
+
+biggerZone(Zone x, Zone y) =>
+    Zone r = x
+    if na(x)
+        r := y
+    else if not na(y)
+        if (y.top - y.bottom) > (x.top - x.bottom)
+            r := y
+    r
+
+// Biggest ACTIVE (not mitigated) zone of the wanted direction that the sweep candle touched (na = none)
+findZone(array<Zone> zs, bool zoneBull, bool sweepBuy, float level, bool forceTip) =>
+    Zone found = na
+    if zs.size() > 0
+        for i = zs.size() - 1 to 0
+            Zone z = zs.get(i)
+            if na(z.endTime) and z.isBull == zoneBull
+                if zoneHit(z, sweepBuy, level, forceTip)
+                    found := biggerZone(found, z)
+    found
+
+sweepZone(HTFState a, HTFState b, bool zoneBull, bool sweepBuy, float level, bool forceTip) =>
+    Zone r = findZone(a.obs, zoneBull, sweepBuy, level, forceTip)
+    r := biggerZone(r, findZone(b.obs, zoneBull, sweepBuy, level, forceTip))
+    r := biggerZone(r, findZone(a.fvgs, zoneBull, sweepBuy, level, forceTip))
+    r := biggerZone(r, findZone(b.fvgs, zoneBull, sweepBuy, level, forceTip))
+    r
+
+// Is there an active OPPOSITE zone (above a buy sweep / below a sell sweep) that is much bigger than the swept zone?
+oppStronger(array<Zone> zs, bool sweepBuy, float tip, float matchedSize) =>
+    bool blocked = false
+    if zs.size() > 0
+        for i = zs.size() - 1 to 0
+            Zone z = zs.get(i)
+            if na(z.endTime) and z.isBull != sweepBuy
+                bool onSide = sweepBuy ? z.bottom > tip : z.top < tip
+                if onSide
+                    float distPct = sweepBuy ? (z.bottom - tip) / tip * 100.0 : (tip - z.top) / tip * 100.0
+                    bool near = maxOppDist <= 0 or distPct <= maxOppDist
+                    if near and (z.top - z.bottom) >= matchedSize * domRatio
+                        blocked := true
+    blocked
+
+oppStrongerAny(HTFState a, HTFState b, bool sweepBuy, float tip, float matchedSize) =>
+    oppStronger(a.obs, sweepBuy, tip, matchedSize) or oppStronger(b.obs, sweepBuy, tip, matchedSize) or oppStronger(a.fvgs, sweepBuy, tip, matchedSize) or oppStronger(b.fvgs, sweepBuy, tip, matchedSize)
+// Collect (copies of) all ACTIVE zones of the wanted direction that are at / near the sweep point
+collectNear(array<Zone> zs, bool zoneBull, float tip, array<Zone> out) =>
+    if zs.size() > 0
+        for i = zs.size() - 1 to 0
+            Zone z = zs.get(i)
+            if na(z.endTime) and z.isBull == zoneBull
+                float dist = tip > z.top ? tip - z.top : tip < z.bottom ? z.bottom - tip : 0.0
+                if dist / tip * 100.0 <= clusterDist
+                    Zone c = Zone.new(z.top, z.bottom, z.isBull, z.isOB, z.startTime)
+                    c.txt := z.txt
+                    out.push(c)
+    true
+
+collectConfluence(HTFState a, HTFState b, bool zoneBull, float tip) =>
+    array<Zone> out = array.new<Zone>()
+    collectNear(a.obs, zoneBull, tip, out)
+    collectNear(b.obs, zoneBull, tip, out)
+    collectNear(a.fvgs, zoneBull, tip, out)
+    collectNear(b.fvgs, zoneBull, tip, out)
+    out
+
+skipLabel(bool isBuy, string why) =>
+    if showSkipped
+        if isBuy
+            label.new(bar_index, low, "Skipped BUY: " + why, yloc = yloc.price, style = label.style_label_up, color = color.new(color.gray, 20), textcolor = color.white, size = size.tiny)
+        else
+            label.new(bar_index, high, "Skipped SELL: " + why, yloc = yloc.price, style = label.style_label_down, color = color.new(color.gray, 20), textcolor = color.white, size = size.tiny)
+    true
+//#endregion
+
+bool inRange = (bar_index > last_bar_index - maxBarsToAnalyze) and barstate.isconfirmed
+
+//#region FVGs
+var array<FVGInfo> FVGInfoList = array.new<FVGInfo>(0)
+
+if inRange
+    firstBarSize = math.abs(open - close)
+    secondBarSize = math.abs(open[1] - close[1])
+    thirdBarSize = math.abs(open[2] - close[2])
+    barSizeSum = firstBarSize + secondBarSize + thirdBarSize
+
+    bool fvgBarsCheck = (open > close and open[1] > close[1] and open[2] > close[2]) or (open <= close and open[1] <= close[1] and open[2] <= close[2])
+    maxCODiff = math.max(math.abs(close[2] - open[1]), math.abs(close[1] - open))
+    bool cond = fvgBarsCheck and (barSizeSum * fvgSensitivity > atr / 1.5) and (maxCODiff <= atr)
+
+    bool bearFVG = high < low[2] and close[1] < low[2] and cond
+    bool bullFVG = low > high[2] and close[1] > high[2] and cond
+
+    FVGInfo newFVGInfo = na
+    float fvgSize = 0.0
+    if bearFVG
+        newFVGInfo := FVGInfo.new(low[2], high, false, time)
+        fvgSize := math.abs(low[2] - high)
+    else if bullFVG
+        newFVGInfo := FVGInfo.new(low, high[2], true, time)
+        fvgSize := math.abs(low - high[2])
+
+    if fvgSize * fvgSensitivity > atr
+        if not na(newFVGInfo)
+            newFVGInfo.startTime := time
+            newFVGInfo.startBarIndex := bar_index
+            newFVGInfo.lastTouched := bar_index
+            FVGInfoList.unshift(newFVGInfo)
+            while FVGInfoList.size() > showLastXFVGs
+                FVGInfoList.pop()
+
+    // Touch / close detection
+    if FVGInfoList.size() > 0
+        for i = 0 to FVGInfoList.size() - 1
+            curFVG = FVGInfoList.get(i)
+            if (curFVG.isBull and low <= curFVG.top) or ((not curFVG.isBull) and high >= curFVG.bottom)
+                curFVG.lastTouched := bar_index
+            if not curFVG.ended
+                if curFVG.isBull and close < curFVG.bottom
+                    curFVG.endBarIndex := bar_index
+                    curFVG.endTime := time
+                    curFVG.ended := true
+                if (not curFVG.isBull) and close > curFVG.top
+                    curFVG.endBarIndex := bar_index
+                    curFVG.endTime := time
+                    curFVG.ended := true
+
+    // Remove old / ended FVGs
+    if FVGInfoList.size() > 0
+        for idx = FVGInfoList.size() - 1 to 0
+            f = FVGInfoList.get(idx)
+            if f.ended or (bar_index - f.lastTouched) > deleteUntouchedAfterXBars
+                FVGInfoList.remove(idx)
+//#endregion
+
+//#region Order Blocks
+var array<orderBlockInfo> orderBlockInfoList = array.new<orderBlockInfo>(0)
+var int swingType = 0
+var obSwing topSw = obSwing.new(na, na)
+var obSwing btmSw = obSwing.new(na, na)
+
+upper = ta.highest(swingLength)
+lower = ta.lowest(swingLength)
+swLow = low[swingLength]
+swHigh = high[swingLength]
+swBar = bar_index[swingLength]
+
+if inRange
+    int prevSwingType = swingType
+    swingType := swHigh > upper ? 0 : swLow < lower ? 1 : swingType
+
+    if swingType == 0 and prevSwingType != 0
+        topSw := obSwing.new(swBar, swHigh)
+    if swingType == 1 and prevSwingType != 1
+        btmSw := obSwing.new(swBar, swLow)
+
+    // Invalidations
+    if orderBlockInfoList.size() > 0
+        for i = 0 to orderBlockInfoList.size() - 1
+            currentOB = orderBlockInfoList.get(i)
+            if not currentOB.breaker
+                if currentOB.obType == "Bull"
+                    if math.min(open, close) < currentOB.bottom
+                        currentOB.breaker := true
+                        currentOB.breakTime := time_close
+                else
+                    if math.max(open, close) > currentOB.top
+                        currentOB.breaker := true
+                        currentOB.breakTime := time_close
+
+    // Bullish Order Block
+    if close > topSw.y and not topSw.crossed
+        topSw.crossed := true
+        float boxBtmBull = high[1]
+        float boxTopBull = low[1]
+        int boxLocBull = time[1]
+        for i = 1 to (bar_index - topSw.x) - 1
+            if i > maxBarsBack - 2
+                break
+            boxBtmBull := math.min(low[i], boxBtmBull)
+            boxTopBull := boxBtmBull == low[i] ? high[i] : boxTopBull
+            boxLocBull := boxBtmBull == low[i] ? time[i] : boxLocBull
+        if math.abs(boxTopBull - boxBtmBull) <= atr * maxATRMult
+            orderBlockInfoList.unshift(orderBlockInfo.new(boxTopBull, boxBtmBull, "Bull", boxLocBull))
+            if orderBlockInfoList.size() > maxOrderBlocks
+                orderBlockInfoList.pop()
+
+    // Bearish Order Block
+    if close < btmSw.y and not btmSw.crossed
+        btmSw.crossed := true
+        float boxTopBear = high[1]
+        float boxBtmBear = low[1]
+        int boxLocBear = time[1]
+        for i = 1 to (bar_index - btmSw.x) - 1
+            if i > maxBarsBack - 2
+                break
+            boxTopBear := math.max(high[i], boxTopBear)
+            boxBtmBear := boxTopBear == high[i] ? low[i] : boxBtmBear
+            boxLocBear := boxTopBear == high[i] ? time[i] : boxLocBear
+        if math.abs(boxTopBear - boxBtmBear) <= atr * maxATRMult
+            orderBlockInfoList.unshift(orderBlockInfo.new(boxTopBear, boxBtmBear, "Bear", boxLocBear))
+            if orderBlockInfoList.size() > maxOrderBlocks
+                orderBlockInfoList.pop()
+//#endregion
+
+//#region Higher timeframe bulky candle
+[hHigh, hLow, hTR, hATR] = request.security(syminfo.tickerid, higherTF, [high, low, ta.tr, ta.atr(atrLen)])
+var float lastHigh = na
+var float lastLow = na
+bool newBulkyCandle = false
+if not na(hHigh[1])
+    if hHigh[1] != hHigh and (hTR > hATR * bulkyCandleATR)
+        newBulkyCandle := true
+        lastHigh := hHigh
+        lastLow := hLow
+//#endregion
+
+//#region HTF zones processing
+var HTFState st1 = mkState()
+var HTFState st2 = mkState()
+tfTxt1 = fmtTF(tf1)
+tfTxt2 = fmtTF(tf2)
+
+// Previous (fully closed) candle of the zone timeframes -> no repainting
+[zo1, zh1, zl1, zc1, zt1, za1] = request.security(syminfo.tickerid, tf1, [open[1], high[1], low[1], close[1], time[1], ta.atr(14)[1]], lookahead = barmerge.lookahead_on)
+[zo2, zh2, zl2, zc2, zt2, za2] = request.security(syminfo.tickerid, tf2, [open[1], high[1], low[1], close[1], time[1], ta.atr(14)[1]], lookahead = barmerge.lookahead_on)
+
+if barstate.isconfirmed
+    processTF(st1, tfTxt1, useTF1, 2, zo1, zh1, zl1, zc1, zt1, za1)
+    processTF(st2, tfTxt2, useTF2, 1, zo2, zh2, zl2, zc2, zt2, za2)
+//#endregion
+
+//#region CRT logic
+var array<CRT> crtList = array.new<CRT>(0)
+var CRT lastCRT = na
+
+buyAlertTick = false
+sellAlertTick = false
+tpAlertTick = false
+slAlertTick = false
+
+if inRange
+    FVGInfo latestFVG = na
+    if FVGInfoList.size() > 0
+        latestFVG := FVGInfoList.get(0)
+    orderBlockInfo latestOB = na
+    if orderBlockInfoList.size() > 0
+        latestOB := orderBlockInfoList.get(0)
+
+    bool createNewCRT = true
+    if not na(lastCRT)
+        if na(lastCRT.exitPrice) and lastCRT.state != "Aborted"
+            createNewCRT := false // Don't enter if a trade is already entered
+
+    if createNewCRT
+        CRT newCRT = CRT.new("Waiting For Bulky Candle", time)
+        crtList.unshift(newCRT)
+        lastCRT := newCRT
+
+    if not na(lastCRT)
+        // Waiting For Bulky Candle
+        if lastCRT.state == "Waiting For Bulky Candle" and newBulkyCandle
+            lastCRT.bulkyHigh := lastHigh
+            lastCRT.bulkyLow := lastLow
+            lastCRT.bulkyTimeLow := findNearestTime(lastLow, loArr, tiArr)
+            lastCRT.bulkyTimeHigh := findNearestTime(lastHigh, hiArr, tiArr)
+            lastCRT.state := "Waiting For Side Retest"
+
+        // Waiting For Side Retest
+        else if lastCRT.state == "Waiting For Side Retest"
+            if close > lastCRT.bulkyHigh
+                lastCRT.state := "Aborted"
+            else if close < lastCRT.bulkyLow
+                lastCRT.state := "Aborted"
+
+            if lastCRT.state != "Aborted"
+                bool bearOverlap = high > lastCRT.bulkyHigh and close <= lastCRT.bulkyHigh
+                bool bullOverlap = low < lastCRT.bulkyLow and close >= lastCRT.bulkyLow
+
+                // SELL only if the sweep of the HTF high happened inside MANY bearish OB / FVG zones
+                if bearOverlap and not bullOverlap
+                    Zone zoneSell = sweepZone(st1, st2, false, false, lastCRT.bulkyHigh, false)
+                    bool conflictSell = false
+                    if blockConflict and not na(zoneSell)
+                        conflictSell := not na(sweepZone(st1, st2, true, false, lastCRT.bulkyHigh, true))
+                    bool weakSell = false
+                    if useDominance and not na(zoneSell) and not conflictSell
+                        weakSell := oppStrongerAny(st1, st2, false, high, zoneSell.top - zoneSell.bottom)
+                    array<Zone> confSell = collectConfluence(st1, st2, false, high)
+                    bool trendBlockSell = useTrendFilter and st1.trend == 1
+                    bool lowConfSell = useConfluence and confSell.size() < minConfluence
+                    bool okSell = not na(zoneSell) and not conflictSell and not weakSell and not trendBlockSell and not lowConfSell
+                    if not okSell
+                        string whySell = na(zoneSell) ? "no bearish zone at sweep" : conflictSell ? "bullish zone also touched" : weakSell ? "bigger bullish zone below" : trendBlockSell ? "against " + tfTxt1 + " uptrend" : "only " + str.tostring(confSell.size()) + " zone(s), need " + str.tostring(minConfluence)
+                        skipLabel(false, whySell)
+                    if okSell
+                        lastCRT.overlapDirection := "Bear"
+                        lastCRT.breakTime := time
+                        lastCRT.sweepPx := high
+                        lastCRT.zoneTop := zoneSell.top
+                        lastCRT.zoneBottom := zoneSell.bottom
+                        lastCRT.zoneStart := zoneSell.startTime
+                        lastCRT.zoneTxt := zoneSell.txt
+                        lastCRT.confZones := confSell
+                        lastCRT.state := entryMode == "FVGs" ? "Waiting For FVG" : "Waiting For OB"
+
+                // BUY only if the sweep of the HTF low happened inside MANY bullish OB / FVG zones
+                if bullOverlap and not bearOverlap
+                    Zone zoneBuy = sweepZone(st1, st2, true, true, lastCRT.bulkyLow, false)
+                    bool conflictBuy = false
+                    if blockConflict and not na(zoneBuy)
+                        conflictBuy := not na(sweepZone(st1, st2, false, true, lastCRT.bulkyLow, true))
+                    bool weakBuy = false
+                    if useDominance and not na(zoneBuy) and not conflictBuy
+                        weakBuy := oppStrongerAny(st1, st2, true, low, zoneBuy.top - zoneBuy.bottom)
+                    array<Zone> confBuy = collectConfluence(st1, st2, true, low)
+                    bool trendBlockBuy = useTrendFilter and st1.trend == -1
+                    bool lowConfBuy = useConfluence and confBuy.size() < minConfluence
+                    bool okBuy = not na(zoneBuy) and not conflictBuy and not weakBuy and not trendBlockBuy and not lowConfBuy
+                    if not okBuy
+                        string whyBuy = na(zoneBuy) ? "no bullish zone at sweep" : conflictBuy ? "bearish zone also touched" : weakBuy ? "bigger bearish zone above" : trendBlockBuy ? "against " + tfTxt1 + " downtrend" : "only " + str.tostring(confBuy.size()) + " zone(s), need " + str.tostring(minConfluence)
+                        skipLabel(true, whyBuy)
+                    if okBuy
+                        lastCRT.overlapDirection := "Bull"
+                        lastCRT.breakTime := time
+                        lastCRT.sweepPx := low
+                        lastCRT.zoneTop := zoneBuy.top
+                        lastCRT.zoneBottom := zoneBuy.bottom
+                        lastCRT.zoneStart := zoneBuy.startTime
+                        lastCRT.zoneTxt := zoneBuy.txt
+                        lastCRT.confZones := confBuy
+                        lastCRT.state := entryMode == "FVGs" ? "Waiting For FVG" : "Waiting For OB"
+
+        // Cancel stale setups (late entries that have nothing to do with the sweep any more)
+        if lastCRT.state == "Waiting For FVG" or lastCRT.state == "Waiting For OB" or lastCRT.state == "Waiting For FVG Retracement" or lastCRT.state == "Waiting For OB Retracement"
+            bool tooOld = maxBarsAfterSweep > 0 and (time - lastCRT.breakTime) > maxBarsAfterSweep * tfMs
+            bool brokeSweep = cancelOnBreak and (lastCRT.overlapDirection == "Bull" ? close < lastCRT.sweepPx : close > lastCRT.sweepPx)
+            if tooOld or brokeSweep
+                skipLabel(lastCRT.overlapDirection == "Bull", "setup cancelled - " + (tooOld ? "no entry within " + str.tostring(maxBarsAfterSweep) + " bars" : "price closed beyond sweep point"))
+                lastCRT.state := "Aborted"
+
+        // Waiting For OB
+        if lastCRT.state == "Waiting For OB"
+            if not na(latestOB)
+                string wantType = lastCRT.overlapDirection == "Bear" ? "Bear" : "Bull"
+                if (latestOB.startTime > lastCRT.breakTime) and latestOB.obType == wantType
+                    lastCRT.ob := orderBlockInfo.copy(latestOB)
+                    lastCRT.state := requireRetracement ? "Waiting For OB Retracement" : "Enter Position"
+
+        // Waiting For FVG
+        if lastCRT.state == "Waiting For FVG"
+            if not na(latestFVG)
+                bool wantBull = lastCRT.overlapDirection != "Bear"
+                if latestFVG.startTime == time and latestFVG.isBull == wantBull
+                    lastCRT.fvg := FVGInfo.copy(latestFVG)
+                    lastCRT.state := requireRetracement ? "Waiting For FVG Retracement" : "Enter Position"
+
+        // Update FVG & FVG retests
+        if not na(lastCRT.fvg)
+            if na(lastCRT.fvgEndTime)
+                if lastCRT.state == "Waiting For FVG Retracement" and time > lastCRT.fvg.startTime
+                    if lastCRT.fvg.isBull and low <= lastCRT.fvg.top
+                        lastCRT.state := "Enter Position"
+                    if (not lastCRT.fvg.isBull) and high >= lastCRT.fvg.bottom
+                        lastCRT.state := "Enter Position"
+                // Invalidation
+                if lastCRT.fvg.isBull and low < lastCRT.fvg.bottom
+                    lastCRT.fvgEndTime := time
+                if (not lastCRT.fvg.isBull) and high > lastCRT.fvg.top
+                    lastCRT.fvgEndTime := time
+
+        // Update OB & OB retests
+        if not na(lastCRT.ob)
+            if na(lastCRT.ob.breakTime)
+                if lastCRT.state == "Waiting For OB Retracement" and time > lastCRT.ob.startTime
+                    if lastCRT.ob.obType == "Bull" and low <= lastCRT.ob.top
+                        lastCRT.state := "Enter Position"
+                    if lastCRT.ob.obType == "Bear" and high >= lastCRT.ob.bottom
+                        lastCRT.state := "Enter Position"
+                // Invalidation
+                if lastCRT.ob.obType == "Bull" and low < lastCRT.ob.bottom
+                    lastCRT.ob.breakTime := time
+                if lastCRT.ob.obType == "Bear" and high > lastCRT.ob.top
+                    lastCRT.ob.breakTime := time
+
+    // Enter Position
+    if not na(lastCRT)
+        if lastCRT.state == "Enter Position"
+            lastCRT.state := "Entry Taken"
+            lastCRT.entryTime := time
+            lastCRT.entryPrice := close
+            if lastCRT.overlapDirection == "Bull"
+                lastCRT.entryType := "Long"
+                buyAlertTick := true
+                if tpslMethod == "Fixed"
+                    lastCRT.slTarget := lastCRT.entryPrice * (1 - slPercent / 100.0)
+                    lastCRT.tpTarget := lastCRT.entryPrice * (1 + tpPercent / 100.0)
+                else
+                    lastCRT.slTarget := lastCRT.entryPrice - atrCRT * slATRMult
+                    lastCRT.tpTarget := lastCRT.entryPrice + (math.abs(lastCRT.entryPrice - lastCRT.slTarget) * rrRatio)
+            else
+                lastCRT.entryType := "Short"
+                sellAlertTick := true
+                if tpslMethod == "Fixed"
+                    lastCRT.slTarget := lastCRT.entryPrice * (1 + slPercent / 100.0)
+                    lastCRT.tpTarget := lastCRT.entryPrice * (1 - tpPercent / 100.0)
+                else
+                    lastCRT.slTarget := lastCRT.entryPrice + atrCRT * slATRMult
+                    lastCRT.tpTarget := lastCRT.entryPrice - (math.abs(lastCRT.entryPrice - lastCRT.slTarget) * rrRatio)
+
+    // Entry Taken -> check TP / SL
+    if not na(lastCRT)
+        if lastCRT.state == "Entry Taken" and time > lastCRT.entryTime
+            bool isLong = lastCRT.entryType == "Long"
+            if tpslMethod == "Fixed"
+                // Take Profit
+                if isLong and ((high / lastCRT.entryPrice) - 1) * 100 >= tpPercent
+                    tpAlertTick := true
+                    closeCRT(lastCRT, "Take Profit", lastCRT.entryPrice * (1 + tpPercent / 100.0))
+                if (not isLong) and ((low / lastCRT.entryPrice) - 1) * 100 <= -tpPercent
+                    tpAlertTick := true
+                    closeCRT(lastCRT, "Take Profit", lastCRT.entryPrice * (1 - tpPercent / 100.0))
+                // Stop Loss
+                if isLong and ((low / lastCRT.entryPrice) - 1) * 100 <= -slPercent
+                    slAlertTick := true
+                    closeCRT(lastCRT, "Stop Loss", lastCRT.entryPrice * (1 - slPercent / 100.0))
+                if (not isLong) and ((high / lastCRT.entryPrice) - 1) * 100 >= slPercent
+                    slAlertTick := true
+                    closeCRT(lastCRT, "Stop Loss", lastCRT.entryPrice * (1 + slPercent / 100.0))
+            else
+                // Take Profit
+                if isLong and high >= lastCRT.tpTarget
+                    tpAlertTick := true
+                    closeCRT(lastCRT, "Take Profit", lastCRT.tpTarget)
+                if (not isLong) and low <= lastCRT.tpTarget
+                    tpAlertTick := true
+                    closeCRT(lastCRT, "Take Profit", lastCRT.tpTarget)
+                // Stop Loss
+                if isLong and low <= lastCRT.slTarget
+                    slAlertTick := true
+                    closeCRT(lastCRT, "Stop Loss", lastCRT.slTarget)
+                if (not isLong) and high >= lastCRT.slTarget
+                    slAlertTick := true
+                    closeCRT(lastCRT, "Stop Loss", lastCRT.slTarget)
+//#endregion
+
+//#region TP / SL markers
+renderTopSL = false
+renderBottomSL = false
+renderTopTP = false
+renderBottomTP = false
+
+if not na(lastCRT)
+    if lastCRT.state == "Stop Loss" and time >= lastCRT.exitTime
+        if lastCRT.entryType == "Long"
+            renderBottomSL := true
+        else
+            renderTopSL := true
+        lastCRT.state := "Done"
+    if lastCRT.state == "Take Profit"
+        if lastCRT.entryType == "Long"
+            renderTopTP := true
+        else
+            renderBottomTP := true
+        lastCRT.state := "Done"
+
+plotshape(renderTopSL, "", shape.circle, location.abovebar, color.red, textcolor = textColor, text = "SL", size = size.tiny)
+plotshape(renderBottomSL, "", shape.circle, location.belowbar, color.red, textcolor = textColor, text = "SL", size = size.tiny)
+plotshape(renderTopTP, "", shape.xcross, location.abovebar, color.blue, textcolor = textColor, text = "TP", size = size.tiny)
+plotshape(renderBottomTP, "", shape.xcross, location.belowbar, color.blue, textcolor = textColor, text = "TP", size = size.tiny)
+//#endregion
+
+//#region Alerts
+var bool initRun = true
+if barstate.islastconfirmedhistory
+    initRun := false
+
+alertcondition(buyAlertTick and not initRun, "Buy Signal", "")
+alertcondition(sellAlertTick and not initRun, "Sell Signal", "")
+alertcondition(tpAlertTick and not initRun, "Take-Profit Signal", "")
+alertcondition(slAlertTick and not initRun, "Stop-Loss Signal", "")
+
+if not initRun
+    if buyAlertTick and buyAlertEnabled
+        alert("Buy Signal")
+    if sellAlertTick and sellAlertEnabled
+        alert("Sell Signal")
+    if tpAlertTick and tpAlertEnabled
+        alert("Take-Profit Signal")
+    if slAlertTick and slAlertEnabled
+        alert("Stop-Loss Signal")
+//#endregion
+
+//#region Backtesting Dashboard
+if barstate.islast and backtestDisplayEnabled
+    var table backtestDisplay = table.new(getPosition(backtestingLocation), 2, 10, bgcolor = screenerColor, frame_width = 2, frame_color = color.black, border_width = 1, border_color = color.black)
+
+    float totalTSProfitPercent = 0.0
+    int successfulTrades = 0
+    int unsuccessfulTrades = 0
+
+    if crtList.size() > 0
+        for i = 0 to crtList.size() - 1
+            curCRT = crtList.get(i)
+            if not na(curCRT.entryPrice)
+                bool isSuccess = false
+                if not na(curCRT.exitPrice)
+                    if (curCRT.entryType == "Long" and curCRT.exitPrice > curCRT.entryPrice) or (curCRT.entryType == "Short" and curCRT.exitPrice < curCRT.entryPrice)
+                        totalTSProfitPercent += math.abs(diffPercent(curCRT.entryPrice, curCRT.exitPrice))
+                        isSuccess := true
+                    else
+                        totalTSProfitPercent -= math.abs(diffPercent(curCRT.entryPrice, curCRT.exitPrice))
+                if isSuccess
+                    successfulTrades += 1
+                else
+                    unsuccessfulTrades += 1
+
+    int totalTrades = successfulTrades + unsuccessfulTrades
+    float winRate = totalTrades > 0 ? 100.0 * successfulTrades / totalTrades : 0.0
+    float avgProfit = totalTrades > 0 ? totalTSProfitPercent / totalTrades : 0.0
+
+    table.merge_cells(backtestDisplay, 0, 0, 1, 0)
+    table.cell(backtestDisplay, 0, 0, "CRT Backtesting", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 0, 1, "Total Entries", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 1, 1, str.tostring(totalTrades), text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 0, 2, "Wins", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 1, 2, str.tostring(successfulTrades), text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 0, 3, "Losses", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 1, 3, str.tostring(unsuccessfulTrades), text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 0, 4, "Winrate", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 1, 4, str.tostring(winRate, "#.##") + "%", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 0, 5, "Average Profit", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 1, 5, str.tostring(avgProfit, "#.##") + "%", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 0, 6, "Total Profit", text_color = color.white, bgcolor = screenerColor)
+    table.cell(backtestDisplay, 1, 6, str.tostring(totalTSProfitPercent, "#.##") + "%", text_color = color.white, bgcolor = screenerColor)
+//#endregion
+
+//#region Drawing (only on the last bar -> much faster than redrawing on every bar)
+var array<line> lineX = array.new<line>()
+var array<box> boxX = array.new<box>()
+var array<label> labelX = array.new<label>()
+
+if barstate.islast
+    if lineX.size() > 0
+        for i = 0 to lineX.size() - 1
+            line.delete(lineX.get(i))
+    if boxX.size() > 0
+        for i = 0 to boxX.size() - 1
+            box.delete(boxX.get(i))
+    if labelX.size() > 0
+        for i = 0 to labelX.size() - 1
+            label.delete(labelX.get(i))
+    lineX.clear()
+    boxX.clear()
+    labelX.clear()
+
+    int futureTime = time + 15 * tfMs
+
+    if crtList.size() > 0
+        for i = 0 to math.min(maxCRT, crtList.size() - 1)
+            curTS = crtList.get(i)
+            if not na(curTS.entryTime)
+                // HTF candle lines
+                if showHTFLines
+                    lineX.push(line.new(curTS.bulkyTimeLow, curTS.bulkyLow, curTS.breakTime, curTS.bulkyLow, color = lowColor, xloc = xloc.bar_time, width = 2, style = curTS.entryType == "Long" ? line.style_dotted : line.style_solid))
+                    lineX.push(line.new(curTS.bulkyTimeHigh, curTS.bulkyHigh, curTS.breakTime, curTS.bulkyHigh, color = highColor, xloc = xloc.bar_time, width = 2, style = curTS.entryType == "Long" ? line.style_solid : line.style_dotted))
+
+                // FVG box
+                if showFVG and not na(curTS.fvg)
+                    int fvgRight = na(curTS.fvgEndTime) ? time + 1 : math.max(curTS.fvg.startTime + tfMs * 5, curTS.fvgEndTime)
+                    boxX.push(box.new(curTS.fvg.startTime, curTS.fvg.top, fvgRight, curTS.fvg.bottom, xloc = xloc.bar_time, border_color = #00000000, bgcolor = colorWithTransparency(curTS.fvg.isBull ? fvgBullColor : fvgBearColor, 1.5)))
+
+                // OB box
+                if showOB and not na(curTS.ob)
+                    int obRight = na(curTS.ob.breakTime) ? time + 1 : curTS.ob.breakTime - tfMs
+                    boxX.push(box.new(curTS.ob.startTime, curTS.ob.top, obRight, curTS.ob.bottom, xloc = xloc.bar_time, border_color = #00000000, bgcolor = colorWithTransparency(curTS.ob.obType == "Bull" ? bullOrderBlockColor : bearOrderBlockColor, 1.5)))
+
+                // Matched HTF zone + sweep marker (so the rule can be verified on the chart)
+                if not na(curTS.zoneTop)
+                    color zc = curTS.entryType == "Long" ? htfBullColor : htfBearColor
+                    boxX.push(box.new(curTS.zoneStart, curTS.zoneTop, curTS.entryTime, curTS.zoneBottom, xloc = xloc.bar_time, border_color = color.new(zc, 20), border_width = 2, bgcolor = color.new(zc, 85), text = curTS.zoneTxt, text_color = zc, text_size = size.small, text_halign = text.align_left, text_valign = text.align_top))
+                    if curTS.entryType == "Long"
+                        labelX.push(label.new(curTS.breakTime, curTS.sweepPx, "Sweep", xloc = xloc.bar_time, yloc = yloc.price, style = label.style_label_up, textcolor = textColor, color = color.new(zc, 30), size = size.tiny))
+                    else
+                        labelX.push(label.new(curTS.breakTime, curTS.sweepPx, "Sweep", xloc = xloc.bar_time, yloc = yloc.price, style = label.style_label_down, textcolor = textColor, color = color.new(zc, 30), size = size.tiny))
+
+                // Every zone that was counted for the confluence filter (kept even if mitigated later)
+                int nZones = 0
+                if not na(curTS.confZones)
+                    nZones := curTS.confZones.size()
+                    if nZones > 0
+                        color zc2 = curTS.entryType == "Long" ? htfBullColor : htfBearColor
+                        for j = 0 to nZones - 1
+                            Zone cz = curTS.confZones.get(j)
+                            boxX.push(box.new(cz.startTime, cz.top, curTS.entryTime, cz.bottom, xloc = xloc.bar_time, border_color = color.new(zc2, 50), border_width = 1, bgcolor = color.new(zc2, 90)))
+
+                // Entry label (with Entry / TP / SL prices)
+                string sigTxt = "\nEntry " + str.tostring(curTS.entryPrice, format.mintick) + "\nTP " + str.tostring(curTS.tpTarget, format.mintick) + "\nSL " + str.tostring(curTS.slTarget, format.mintick) + (na(curTS.zoneTxt) ? "" : "\n" + curTS.zoneTxt) + "\nZones: " + str.tostring(nZones)
+                if curTS.entryType == "Long"
+                    labelX.push(label.new(curTS.entryTime, close, "Buy" + sigTxt, xloc = xloc.bar_time, yloc = yloc.belowbar, textcolor = textColor, color = highColor, style = label.style_label_up, size = lblSize))
+                else
+                    labelX.push(label.new(curTS.entryTime, close, "Sell" + sigTxt, xloc = xloc.bar_time, yloc = yloc.abovebar, textcolor = textColor, color = lowColor, style = label.style_label_down, size = lblSize))
+
+                // TP / SL
+                if showTPSL
+                    int endTime = nz(curTS.exitTime, futureTime)
+                    if dbgTPSLVersion == "Alternative"
+                        offset = atrCRT / 3.0
+                        boxX.push(box.new(curTS.entryTime, curTS.tpTarget + offset, endTime, curTS.tpTarget - offset, text = "TAKE PROFIT (" + str.tostring(curTS.tpTarget, format.mintick) + ")", text_color = textColor, xloc = xloc.bar_time, border_width = 0, bgcolor = color.new(highColor, 50), text_size = size.small))
+                        boxX.push(box.new(curTS.entryTime, curTS.slTarget + offset, endTime, curTS.slTarget - offset, text = "STOP LOSS (" + str.tostring(curTS.slTarget, format.mintick) + ")", text_color = textColor, xloc = xloc.bar_time, border_width = 0, bgcolor = color.new(lowColor, 50), text_size = size.small))
+                    else
+                        lineX.push(line.new(curTS.entryTime, curTS.entryPrice, curTS.entryTime, curTS.tpTarget, xloc = xloc.bar_time, color = highColor, style = line.style_dashed))
+                        lineX.push(line.new(curTS.entryTime, curTS.tpTarget, endTime, curTS.tpTarget, xloc = xloc.bar_time, color = highColor, style = line.style_dashed))
+                        labelX.push(label.new(endTime, curTS.tpTarget, "TP " + str.tostring(curTS.tpTarget, format.mintick), xloc = xloc.bar_time, yloc = yloc.price, textcolor = textColor, color = color.new(highColor, 50), style = label.style_label_left, size = lblSize))
+                        lineX.push(line.new(curTS.entryTime, curTS.entryPrice, curTS.entryTime, curTS.slTarget, xloc = xloc.bar_time, color = lowColor, style = line.style_dashed))
+                        lineX.push(line.new(curTS.entryTime, curTS.slTarget, endTime, curTS.slTarget, xloc = xloc.bar_time, color = lowColor, style = line.style_dashed))
+                        labelX.push(label.new(endTime, curTS.slTarget, "SL " + str.tostring(curTS.slTarget, format.mintick), xloc = xloc.bar_time, yloc = yloc.price, textcolor = textColor, color = color.new(lowColor, 50), style = label.style_label_left, size = lblSize))
+//#endregion

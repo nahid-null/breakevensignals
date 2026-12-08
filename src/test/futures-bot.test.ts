@@ -1,0 +1,146 @@
+import { describe, it, expect } from "vitest";
+import { DEFAULT_SETTINGS as C, sizeTrade, applyClose, freeMargin, lockedMargin, circuitBreakers, type AccountState, type SymbolFilters } from "@/lib/futures-bot/risk";
+import { BotEngine, reconcile, type Signal } from "@/lib/futures-bot/engine";
+import { PaperExchange } from "@/lib/futures-bot/paper-exchange";
+
+const F: SymbolFilters = { stepSize: 0.001, minQty: 0.001, maxQty: 1e9, tickSize: 0.01, minNotional: 0 };
+const acct = (b = 20, open: AccountState["open"] = []): AccountState => ({ realizedBalance: b, peakBalance: b, dayStartBalance: b, consecutiveLosses: 0, pausedUntil: null, open });
+const NOW = 1_800_000_000_000;
+const sig = (id: string, symbol = "BTCUSDT", entry = 100, stop = 96): Signal => ({ id, symbol, side: "LONG", entry, stop, time: NOW });
+const engine = (s: AccountState, ex = new PaperExchange(() => 100, async () => F), on = true, cfg = C) => ({ e: new BotEngine(s, cfg, ex, () => on), ex });
+
+describe("futures bot sizing", () => {
+  it("$20 balance, 4% stop -> $0.40 risk, $10 position, $2 margin", () => {
+    const r = sizeTrade(acct(), C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.riskAmount).toBeCloseTo(0.4, 10);
+    expect(r.notional).toBeCloseTo(10, 10);
+    expect(r.margin).toBeCloseTo(2, 10);
+    expect(r.slot).toBe(1);
+  });
+  it("winning trade +$1.74 net -> $21.74, next trade sized from new balance", () => {
+    const s0 = acct(20, [{ id: "t1", slot: 1, symbol: "X", side: "LONG", entry: 100, stop: 96, qty: 0.1, margin: 2, riskAmount: 0.4 }]);
+    const s1 = applyClose(s0, "t1", 1.74, NOW, C);
+    expect(s1.realizedBalance).toBeCloseTo(21.74, 10);
+    expect(applyClose(s1, "t1", 1.74, NOW, C).realizedBalance).toBeCloseTo(21.74, 10); // never double counted
+    const r = sizeTrade(s1, C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: { ...F, stepSize: 1e-6, minQty: 1e-6 } }, NOW);
+    expect(r.ok && r.riskAmount).toBeCloseTo(0.4348, 10);
+  });
+  it("multiple open positions do not double count margin", () => {
+    const s = acct(20, [
+      { id: "a", slot: 1, symbol: "A", side: "LONG", entry: 1, stop: 0.96, qty: 10, margin: 2, riskAmount: 0.4 },
+      { id: "b", slot: 2, symbol: "B", side: "LONG", entry: 1, stop: 0.96, qty: 5, margin: 1, riskAmount: 0.2 },
+    ]);
+    expect(lockedMargin(s)).toBe(3); expect(freeMargin(s)).toBe(17);
+    const r = sizeTrade(s, C, { symbol: "C", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
+    expect(r.ok && r.slot).toBe(3);
+  });
+  it("minimum exchange size: used when risk <= 5%, skipped otherwise", () => {
+    const big: SymbolFilters = { ...F, stepSize: 0.01, minQty: 0.01 };
+    const ok = sizeTrade(acct(), C, { symbol: "X", side: "LONG", entry: 50, stop: 1, filters: { ...big, minQty: 0.02 } }, NOW);
+    expect(ok.ok).toBe(false); // 0.02*49 = 0.98 > 5% of 20
+    const used = sizeTrade(acct(), C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: { ...big, minQty: 0.2 } }, NOW);
+    expect(used.ok && used.notes).toContain("Minimum size used; actual risk above target");
+  });
+  it("insufficient free margin limits size and records Margin Limited", () => {
+    const s = acct(20, [{ id: "a", slot: 1, symbol: "A", side: "LONG", entry: 1, stop: 0.5, qty: 1, margin: 19, riskAmount: 0 }]);
+    const r = sizeTrade(s, C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
+    expect(r.ok && r.notes).toContain("Margin Limited");
+    expect(r.ok && r.margin).toBeLessThanOrEqual(1 + 1e-9);
+  });
+});
+
+describe("slots, concurrency, duplicates", () => {
+  it("10 occupied slots -> 11th signal skipped with 'No free slot'", async () => {
+    // 10 x 2% = 20% exceeds the 12% open-risk cap, so this slot test lifts the cap.
+    const { e } = engine(acct(2000), undefined, true, { ...C, maxOpenRiskPct: 1 });
+    for (let i = 0; i < 10; i++) expect((await e.submit(sig(`s${i}`, `C${i}`), NOW)).type).toBe("OPENED");
+    const r = await e.submit(sig("s10", "C10"), NOW);
+    expect(r).toMatchObject({ type: "SKIPPED", reason: "No free slot" });
+  });
+  it("two simultaneous signals get different slots and never share margin", async () => {
+    const { e } = engine(acct());
+    const [a, b] = await Promise.all([e.submit(sig("x", "A"), NOW), e.submit(sig("y", "B"), NOW)]);
+    expect(a.type === "OPENED" && a.trade.slot).toBe(1);
+    expect(b.type === "OPENED" && b.trade.slot).toBe(2);
+    expect(lockedMargin(e.state)).toBeCloseTo(4, 9);
+  });
+  it("duplicate signal ids never execute twice", async () => {
+    const { e } = engine(acct());
+    await e.submit(sig("dup"), NOW);
+    expect((await e.submit(sig("dup"), NOW)).type).toBe("DUPLICATE");
+    expect(e.state.open).toHaveLength(1);
+  });
+  it("disabled trading opens nothing", async () => {
+    const { e } = engine(acct(), undefined, false);
+    expect((await e.submit(sig("z"), NOW)).type).toBe("SKIPPED");
+  });
+});
+
+describe("execution safety", () => {
+  it("failed stop placement triggers emergency close", async () => {
+    const ex = new PaperExchange(() => 100, async () => F, true);
+    const { e } = engine(acct(), ex);
+    const r = await e.submit(sig("f"), NOW);
+    expect(r).toMatchObject({ type: "STOP_FAILED", closed: true, residualQty: 0 });
+    expect(e.state.open).toHaveLength(0);
+  });
+  it("partial fill: stop and records use filled quantity", async () => {
+    const ex = new PaperExchange(() => 100, async () => F, false, 0.5);
+    const { e } = engine(acct(), ex);
+    const r = await e.submit(sig("p"), NOW);
+    expect(r.type === "OPENED" && r.trade.qty).toBeCloseTo(0.05, 9);
+    expect(r.type === "OPENED" && r.notes).toContain("Partial fill");
+  });
+  it("rejected entry records failure and opens nothing", async () => {
+    const ex = new PaperExchange(() => 100, async () => F);
+    ex.marketOpen = async () => ({ orderId: "1", status: "REJECTED", executedQty: 0, avgPrice: 0 });
+    const { e } = engine(acct(), ex);
+    expect((await e.submit(sig("r"), NOW)).type).toBe("FAILED");
+    expect(e.state.open).toHaveLength(0);
+  });
+  it("restart restores slots from exchange positions and flags mismatches", () => {
+    const db = [
+      { id: "a", slot: 1, symbol: "A", side: "LONG" as const, entry: 1, stop: 0.9, qty: 2, margin: 0.4, riskAmount: 0.2 },
+      { id: "b", slot: 2, symbol: "B", side: "SHORT" as const, entry: 1, stop: 1.1, qty: 2, margin: 0.4, riskAmount: 0.2 },
+    ];
+    const r = reconcile(db, [{ symbol: "A", side: "LONG", qty: 1.5, entry: 1 }, { symbol: "Z", side: "LONG", qty: 1, entry: 1 }]);
+    expect(r.open.map((t) => [t.slot, t.qty])).toEqual([[1, 1.5]]);
+    expect(r.issues).toHaveLength(3);
+  });
+  it("synchronization failure: exchange errors produce FAILED, not a phantom trade", async () => {
+    const ex = new PaperExchange(() => 100, async () => F);
+    ex.marketOpen = async () => { throw new Error("timeout"); };
+    const { e } = engine(acct(), ex);
+    expect((await e.submit(sig("t"), NOW)).type).toBe("FAILED");
+    expect(e.state.open).toHaveLength(0);
+  });
+});
+
+describe("circuit breakers", () => {
+  it("10% drawdown halves risk", () => {
+    const s = { ...acct(18), peakBalance: 20 };
+    expect(circuitBreakers(s, C, NOW).riskMultiplier).toBe(0.5);
+    const r = sizeTrade({ ...s, dayStartBalance: 18 }, C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
+    expect(r.ok && r.riskAmount).toBeCloseTo(0.18, 9);
+  });
+  it("20% drawdown halts new entries", () => {
+    expect(circuitBreakers({ ...acct(16), peakBalance: 20, dayStartBalance: 16 }, C, NOW)).toMatchObject({ allowed: false, reason: "Maximum drawdown reached" });
+  });
+  it("daily loss limit halts new entries", () => {
+    expect(circuitBreakers({ ...acct(18.8), peakBalance: 18.8, dayStartBalance: 20 }, C, NOW)).toMatchObject({ allowed: false, reason: "Daily loss limit reached" });
+  });
+  it("five consecutive losses pause trading for 6 hours", () => {
+    let s = acct(100, Array.from({ length: 5 }, (_, i) => ({ id: `l${i}`, slot: i + 1, symbol: `S${i}`, side: "LONG" as const, entry: 1, stop: 0.9, qty: 1, margin: 0.2, riskAmount: 0.1 })));
+    for (let i = 0; i < 5; i++) s = applyClose(s, `l${i}`, -0.1, NOW, C);
+    expect(s.pausedUntil).toBe(NOW + 6 * 3600_000);
+    expect(circuitBreakers(s, C, NOW + 3600_000).allowed).toBe(false);
+    expect(circuitBreakers(s, C, NOW + 6 * 3600_000 + 1).allowed).toBe(true);
+  });
+  it("12% max open risk blocks extra exposure", () => {
+    const open = Array.from({ length: 6 }, (_, i) => ({ id: `o${i}`, slot: i + 1, symbol: `S${i}`, side: "LONG" as const, entry: 1, stop: 0.96, qty: 10, margin: 1, riskAmount: 0.4 }));
+    const r = sizeTrade(acct(20, open), C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
+    expect(r).toMatchObject({ ok: false, reason: "Max total open risk exceeded" });
+  });
+});

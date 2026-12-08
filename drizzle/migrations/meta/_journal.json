@@ -358,6 +358,13 @@
       "when": 1796621479117,
       "tag": "0050_enable_native_live_signal_telegram",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1796732034955,
+      "tag": "0051_futures_bot_core",
+      "breakpoints": true
     }
   ]
 }
