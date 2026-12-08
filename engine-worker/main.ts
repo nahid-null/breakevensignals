@@ -47,5 +47,19 @@ if (parentId) setInterval(() => { void (async () => {
   } catch { /* Parent outage is checked against a deadline, not assumed healthy. */ }
   if (Date.now() - parentLastSeen > 45_000) await shutdown(1);
 })(); }, 15_000);
-try { await service.start(); bot?.start(); }
-catch (error) { console.error(error instanceof Error ? error.message : 'Worker startup failed'); await shutdown(1); }
+// Plan-16: during a hosting redeploy the previous container can still hold the 90-second lease for a moment.
+// Wait for it (it is released on shutdown or expires) instead of crashing and logging errors.
+const LEASE_WAIT_MS = 150_000;
+const startDeadline = Date.now() + LEASE_WAIT_MS;
+for (;;) {
+  try { await service.start(); bot?.start(); break; }
+  catch (error) {
+    const message = error instanceof Error ? error.message : 'Worker startup failed';
+    if (message === 'Another engine instance owns the lease' && !stopping && Date.now() < startDeadline) {
+      console.log(JSON.stringify({ event: 'waiting_for_previous_instance', note: 'Previous deployment still owns the lease; retrying in 10s' }));
+      await new Promise((resolve) => setTimeout(resolve, 10_000));
+      continue;
+    }
+    console.error(message); await shutdown(1); break;
+  }
+}

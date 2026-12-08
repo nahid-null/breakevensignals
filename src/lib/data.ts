@@ -80,7 +80,7 @@ export function useStatuses() {
     return () => clearInterval(timer);
   }, []);
   // Expire cached status even if the next read fails or is still pending.
-  const h = health.data && now !== null ? { ...health.data, ...engineHealth(health.data.engine, health.data.databaseOk && !health.isError, now) } : health.data;
+  const h = health.data && now !== null ? { ...health.data, ...engineHealth(health.data.engine, health.data.databaseOk && !health.isError, now, health.data.bot) } : health.data;
   const lastTg = logs.data?.find((l) => l.delivery_status !== "PENDING");
   const system: Status = health.isError ? "OFFLINE" : !h ? "WAITING" : h.databaseOk && h.scanner === 'RUNNING' ? "ONLINE" : "OFFLINE";
   const binance: Status = health.isError ? 'DISCONNECTED' : !h ? 'WAITING' : h.binance === 'ACCESS RESTRICTED' ? 'ACCESS RESTRICTED' : h.binance === 'IP BANNED' ? 'IP BANNED' : h.binance === 'CONNECTED' ? 'CONNECTED' : 'DISCONNECTED';

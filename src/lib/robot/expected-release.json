@@ -1,5 +1,5 @@
 {
   "strategy": "SMC_V1",
-  "source_hash": "f89ef92ea7bd3ab7acf8f4c11c8c2e6f586d7f49094055a0739b69ffbc5020b0",
+  "source_hash": "ac8b47a617f3910d91bd19500db1b838f6ecc56cadfa83942702a9dd056e311a",
   "coverage": "Production worker entry/feed/engine/risk/protocol source plus package manifest, lockfile and Dockerfile; no Git metadata or credentials."
 }

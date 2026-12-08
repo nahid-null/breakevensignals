@@ -1,7 +1,8 @@
 // Always-on futures bot loop (Plan-13/15): the latest indicator is the ONLY signal source.
 // Every closed 15m bar: scan all verified coins, record every confirmed signal with an outcome, execute in the
 // current mode (PAPER only until real trading is separately authorized), and manage open trades minute by minute.
-import { binanceFetch, BINANCE_REST } from "../binance";
+import { binanceFetch, BINANCE_REST, BINANCE_WS } from "../binance";
+import WebSocket from "../websocket";
 import { runLatestIndicator, loadSource, type Bar15, type LatestSignal } from "./latest-indicator";
 import { REQUESTED_SYMBOLS, verifySymbols, type ExchangeSymbol, type SymbolCheck } from "../../src/lib/futures-bot/symbols";
 import { BotEngine, type Exchange, type Fill } from "../../src/lib/futures-bot/engine";
@@ -9,7 +10,7 @@ import { DEFAULT_SETTINGS, freeMargin, liquidationPrice, lockedMargin, type Acco
 import type { BotClose, BotCommit, BotSignalRow, BotStateResponse } from "../../src/lib/futures-bot/protocol";
 
 export interface BotHost { app<T>(action: string, data: unknown): Promise<T>; instance: string; leaseOwned: boolean;
-  botStatus: { status: string; error: string | null } }
+  botStatus: { status: string; error: string | null }; botLink: { binanceOkAt: number; wsMessageAt: number } }
 const TF = 900_000, MIN = 60_000, TAKER = 0.0005, BARS = 1500;
 const BRACKETS_URL = "https://www.binance.com/bapi/futures/v1/friendly/future/common/brackets";
 
@@ -35,11 +36,35 @@ export class FuturesBotService {
   private symbols: SymbolCheck[] = []; private symbolsAt = 0;
   private brackets = new Map<string, Bracket[]>(); private bracketsAt = 0;
   private lastBarClose: number | null = null; private lastManaged = new Map<number, number>();
-  private source = "";
+  private source = ""; private socket: WebSocket | null = null; private socketTimer: ReturnType<typeof setTimeout> | null = null; private socketFailures = 0;
   constructor(private readonly host: BotHost, private readonly log = (m: string) => console.log(m)) {}
 
-  start() { if (this.running) return; this.source = loadSource(); this.running = true; this.host.botStatus = { status: "RECOVERING", error: null }; this.schedule(2000); }
-  stop() { this.running = false; this.abort.abort(); if (this.timer) clearTimeout(this.timer); }
+  start() {
+    if (this.running) return; this.source = loadSource(); this.running = true; this.host.botStatus = { status: "RECOVERING", error: null };
+    this.log(JSON.stringify({ event: "bot_start", note: "Futures bot started: latest indicator, 15m with 1h/4h zones" }));
+    this.connectStream(); this.schedule(2000);
+  }
+  stop() { this.running = false; this.abort.abort(); if (this.timer) clearTimeout(this.timer); if (this.socketTimer) clearTimeout(this.socketTimer); this.socket?.terminate(); }
+  /** Binance USDT-M market stream (all-symbol mini tickers). It proves live market connectivity; trading decisions still use closed REST candles. */
+  private connectStream() {
+    if (!this.running) return;
+    this.socketTimer = null;
+    const ws = new WebSocket(`${BINANCE_WS}!miniTicker@arr`); this.socket = ws;
+    ws.on("open", () => { this.socketFailures = 0; this.log(JSON.stringify({ event: "bot_stream_connected" })); });
+    ws.on("message", () => { this.host.botLink.wsMessageAt = Date.now(); });
+    ws.on("error", (e: Error) => { this.log(JSON.stringify({ event: "bot_stream_error", error: e.message })); });
+    ws.on("close", () => {
+      if (this.socket !== ws || !this.running) return;
+      this.host.botLink.wsMessageAt = 0; this.socket = null;
+      const wait = Math.min(60_000, 2_000 * 2 ** this.socketFailures++);
+      this.log(JSON.stringify({ event: "bot_stream_closed", reconnect_in_ms: wait }));
+      this.socketTimer = setTimeout(() => this.connectStream(), wait);
+    });
+  }
+  /** Any successful Binance REST reply counts as connection evidence. */
+  private async rest(path: string, base?: string): Promise<unknown> {
+    const r = await binanceFetch(path, this.abort.signal, base); this.host.botLink.binanceOkAt = Date.now(); return r;
+  }
   private schedule(ms: number) { if (this.running) this.timer = setTimeout(() => { void this.tick().finally(() => this.schedule(15_000)); }, ms); }
 
   filtersFor(s: string): SymbolFilters {
@@ -49,7 +74,7 @@ export class FuturesBotService {
   }
   bracketsFor(s: string): Bracket[] { const b = this.brackets.get(s); if (!b) throw new Error(`${s}: Binance leverage brackets unavailable`); return b; }
   async price(s: string): Promise<number> {
-    const r = await binanceFetch(`/fapi/v1/ticker/price?symbol=${s}`, this.abort.signal) as { price?: string };
+    const r = await this.rest(`/fapi/v1/ticker/price?symbol=${s}`) as { price?: string };
     const p = Number(r?.price); if (!(p > 0)) throw new Error(`${s}: no live price`); return p;
   }
 
@@ -59,7 +84,7 @@ export class FuturesBotService {
   }
   private async refreshMarketData(mode: "PAPER" | "REAL") {
     if (Date.now() - this.symbolsAt > 6 * 3_600_000 || !this.symbols.length) {
-      const info = await binanceFetch("/fapi/v1/exchangeInfo", this.abort.signal) as { symbols?: ExchangeSymbol[] };
+      const info = await this.rest("/fapi/v1/exchangeInfo") as { symbols?: ExchangeSymbol[] };
       if (!Array.isArray(info?.symbols)) throw new Error("Binance exchange info unavailable");
       this.symbols = verifySymbols(REQUESTED_SYMBOLS, info.symbols); this.symbolsAt = Date.now();
       const bad = this.symbols.filter((s) => !s.supported);
@@ -77,7 +102,7 @@ export class FuturesBotService {
 
   private async bars(symbol: string, interval: "15m" | "1m", start: number | null, end: number, limit: number): Promise<Bar15[]> {
     const q = new URLSearchParams({ symbol, interval, limit: String(limit), endTime: String(end - 1), ...(start !== null ? { startTime: String(start) } : {}) });
-    const rows = await binanceFetch(`/fapi/v1/klines?${q}`, this.abort.signal, BINANCE_REST);
+    const rows = await this.rest(`/fapi/v1/klines?${q}`, BINANCE_REST);
     if (!Array.isArray(rows)) throw new Error(`${symbol}: malformed candles`);
     const span = interval === "15m" ? TF : MIN;
     return (rows as unknown[][]).map((k) => ({ openTime: Number(k[0]), open: +String(k[1]), high: +String(k[2]), low: +String(k[3]), close: +String(k[4]), volume: +String(k[5]) }))
@@ -93,6 +118,7 @@ export class FuturesBotService {
       if (mode === "REAL" && !st.settings.real_authorized_at) throw new Error("REAL mode without recorded authorization — refusing to trade");
       if (mode === "REAL") throw new Error("Real order execution is not switched on in this worker release");
       await this.refreshMarketData(mode);
+      if (Date.now() - this.host.botLink.binanceOkAt > 45_000) await this.rest("/fapi/v1/time");   // keeps the Binance light honest between scans
       await this.manage(st);
       const latestClose = Math.floor(Date.now() / TF) * TF;
       if (this.lastBarClose === null) this.lastBarClose = st.last_bar_close ? Date.parse(st.last_bar_close) : null;
@@ -134,6 +160,7 @@ export class FuturesBotService {
       from = latestClose - 16 * TF;
     }
     const supported = this.symbols.filter((s) => s.supported); let scanned = 0, failed = 0; const errors: string[] = [];
+    this.log(JSON.stringify({ event: "bot_scan_start", bar_close: new Date(latestClose).toISOString(), coins: this.symbols.filter((s) => s.supported).length }));
     await this.commit({ mode, alerts: gapAlerts, scanner: { status: "SCANNING", last_scan_at: null, last_bar_close: new Date(from).toISOString(), scanned: 0, failed: 0, scan_ms: null, error: null } });
     for (const sym of supported) {
       if (!this.running || !this.host.leaseOwned) return;
@@ -148,6 +175,7 @@ export class FuturesBotService {
     this.lastBarClose = latestClose;
     const alerts = failed ? [{ kind: "SCAN_ERRORS", event_id: `bot-scanerr-${latestClose}`, notify: failed >= Math.max(5, supported.length / 10),
       detail: `⚠️ Scan of the ${new Date(latestClose).toISOString().slice(11, 16)} UTC bar: ${failed} coin(s) could not be checked.\n${errors.slice(0, 8).join("\n")}` }] : [];
+    this.log(JSON.stringify({ event: "bot_scan_complete", bar_close: new Date(latestClose).toISOString(), scanned, failed, seconds: Math.round((Date.now() - started) / 1000) }));
     await this.commit({ mode, alerts, scanner: { status: "WAITING", last_scan_at: new Date().toISOString(), last_bar_close: new Date(latestClose).toISOString(), scanned, failed, scan_ms: Date.now() - started, error: errors[0]?.slice(0, 400) ?? null } });
   }
 

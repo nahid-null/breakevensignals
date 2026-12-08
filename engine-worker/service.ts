@@ -52,6 +52,8 @@ export class SignalService {
     private readonly legacyMarket = true) {}
   /** Liveness reported by the futures bot when the old scanner is retired. */
   botStatus: { status: string; error: string | null } = { status: 'STARTING', error: null };
+  /** Plan-16: the futures bot's own Binance evidence (last successful REST reply, last market-stream message). */
+  botLink = { binanceOkAt: 0, wsMessageAt: 0 };
 
   /** Read-only views for the paper robot, which shares this worker's lease and restriction pause. */
   get leaseOwned() { return this.ownedLease && this.running; }
@@ -81,7 +83,8 @@ export class SignalService {
       : this.lastError ? 'ERROR' : status ?? (this.marketReady() ? 'RUNNING' : 'RECOVERING');
     const reportedError = this.legacyMarket ? this.lastError : this.botStatus.error;
     const r = await this.app<{ acquired: boolean }>('heartbeat', { instance_id: this.instance,
-      websocket_connected: this.connected && !this.marketPaused, binance_connected: !this.marketPaused && this.lastRestAt > 0 && Date.now() - this.lastRestAt < 90_000,
+      websocket_connected: this.legacyMarket ? this.connected && !this.marketPaused : Date.now() - this.botLink.wsMessageAt < 60_000,
+      binance_connected: this.legacyMarket ? !this.marketPaused && this.lastRestAt > 0 && Date.now() - this.lastRestAt < 90_000 : Date.now() - this.botLink.binanceOkAt < 90_000,
       available_symbols: this.available.size, status: currentStatus, error: reportedError, runtime_mode: this.runtimeMode,
       ...this.telemetry() });
     if (!r.acquired) {

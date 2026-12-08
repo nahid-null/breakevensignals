@@ -19,13 +19,13 @@ export const readBot = createServerFn({ method: "GET" }).handler(async () => {
     a.from("bot_trades").select("*").eq("mode", mode).eq("status", "OPEN").order("slot"),
     a.from("bot_trades").select("*").eq("mode", mode).eq("status", "CLOSED").order("closed_at", { ascending: false }).limit(500),
     a.from("bot_signals").select("*").order("created_at", { ascending: false }).limit(200),
-    a.from("bot_credentials").select("key_hint, check_result, verified_at, updated_at").eq("id", 1).maybeSingle(),
+    a.from("bot_credentials").select("check_result, verified_at, updated_at").eq("id", 1).maybeSingle(),
     a.from("engine_control").select("lease_until, instance_id").eq("id", 1).maybeSingle(),
     a.from("bot_incidents").select("*").order("created_at", { ascending: false }).limit(30),
   ]);
   const sc = must(scanner); if (!sc) throw new Error("Bot scanner status missing");
   return { settings, account: must(account), scanner: sc, symbols: must(symbols) ?? [], open: must(open) ?? [], closed: must(closed) ?? [], signals: must(signals) ?? [],
-    credentials: must(cred), workerAlive: !!control.data?.lease_until && Date.parse(control.data.lease_until) > Date.now(), incidents: must(incidents) ?? [] };
+    credentials: must(cred), keyConfigured: !!process.env["BINANCE_API_KEY"] && !!process.env["BINANCE_API_SECRET"] || !!cred.data, workerAlive: !!control.data?.lease_until && Date.parse(control.data.lease_until) > Date.now(), incidents: must(incidents) ?? [] };
 });
 
 export const setBotFlags = createServerFn({ method: "POST" })
@@ -61,9 +61,17 @@ export const saveBinanceKeys = createServerFn({ method: "POST" })
 
 export const testBinanceConnection = createServerFn({ method: "POST" }).handler(async () => {
   await guard(); const a = await db();
+  const { decrypt, encrypt, checkBinance, projectKeys } = await import("@/lib/futures-bot/credentials.server");
+  const secretKeys = projectKeys();
+  if (secretKeys) {
+    // The project-secret key is checked read-only and kept encrypted alongside its result; no part of it is returned.
+    const check = await checkBinance(secretKeys.apiKey, secretKeys.secret);
+    must(await a.from("bot_credentials").upsert({ id: 1, api_key_enc: encrypt(secretKeys.apiKey), api_secret_enc: encrypt(secretKeys.secret), key_hint: "",
+      check_result: check as unknown as Json, verified_at: check.ok ? check.checkedAt : null, updated_at: new Date().toISOString() }));
+    return check;
+  }
   const row = must(await a.from("bot_credentials").select("api_key_enc, api_secret_enc").eq("id", 1).maybeSingle());
   if (!row) return { ok: false, error: "No Binance key saved yet" } as const;
-  const { decrypt, checkBinance } = await import("@/lib/futures-bot/credentials.server");
   const check = await checkBinance(decrypt(row.api_key_enc), decrypt(row.api_secret_enc));
   must(await a.from("bot_credentials").update({ check_result: check as unknown as Json, verified_at: check.ok ? check.checkedAt : null }).eq("id", 1));
   return check;

@@ -108,20 +108,22 @@ function BotPage() {
         </Card>
         <Card title="Binance connection">
           <div className="mb-3 text-sm">
-            {d.credentials ? <>Key <span className="font-mono">{d.credentials.key_hint}</span> · {check?.ok ? <span className="text-long">verified {time(d.credentials.verified_at)}</span> : <span className="text-short">{check?.error ?? "not verified"}</span>}
+            {d.keyConfigured ? <>Binance key stored privately · {!d.credentials?.check_result ? <span className="text-muted-foreground">not checked yet</span> : check?.ok ? <span className="text-long">verified {time(d.credentials.verified_at)}</span> : <span className="text-short">{check?.error ?? "not verified"}</span>}
               {check?.walletBalance != null && <> · Futures wallet {usd(check.walletBalance)}</>}</> : <span className="text-muted-foreground">No Binance key saved.</span>}
           </div>
-          <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); saveKeys.mutate({ data: { apiKey, apiSecret } }, { onSettled: () => { setApiKey(""); setApiSecret(""); } }); }}>
+          {d.keyConfigured ? <div className="space-y-2">
+            <Button type="button" variant="outline" disabled={test.isPending} onClick={() => test.mutate(undefined)}>Test connection</Button>
+            <p className="text-xs text-muted-foreground">The key is never shown on this site. Testing it only reads your account and places no orders.</p>
+          </div> : <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); saveKeys.mutate({ data: { apiKey, apiSecret } }, { onSettled: () => { setApiKey(""); setApiSecret(""); } }); }}>
             <label className="block text-xs" htmlFor="bk">Binance API Key</label>
             <Input id="bk" autoComplete="off" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="Paste API Key" />
             <label className="block text-xs" htmlFor="bs">Binance API Secret</label>
             <Input id="bs" type="password" autoComplete="off" value={apiSecret} onChange={(e) => setApiSecret(e.target.value)} placeholder="Paste API Secret" />
             <div className="flex flex-wrap gap-2">
               <Button type="submit" disabled={saveKeys.isPending || !apiKey || !apiSecret}>Save & verify key</Button>
-              <Button type="button" variant="outline" disabled={test.isPending || !d.credentials} onClick={() => test.mutate(undefined)}>Test connection</Button>
             </div>
             <p className="text-xs text-muted-foreground">Turn on Futures and turn off Withdrawals for this key on Binance. The key is encrypted and never shown again. Checking it places no orders.</p>
-          </form>
+          </form>}
         </Card>
       </div>
 

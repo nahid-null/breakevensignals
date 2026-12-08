@@ -4,20 +4,24 @@ import { engineHealth } from './engine/health';
 
 export const getSystemHealth = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin: db } = await import('@/integrations/supabase/client.server');
-  const [engine, markets, lastSignal, positions, lastDelivery] = await Promise.all([
+  const [engine, markets, lastSignal, positions, lastDelivery, bot] = await Promise.all([
     db.from("engine_health").select("*").eq('id',1).maybeSingle(),
     db.from("market_state").select("symbol, status, last_candle_at, successful_scans"),
     db.from("signal_events").select("timestamp").order("timestamp", { ascending: false }).limit(1).maybeSingle(),
     db.from("active_positions").select("id", { count: 'exact', head: true }).in('status', ['ACTIVE', 'BREAKEVEN']),
     db.from('telegram_logs').select('updated_at').eq('delivery_status', 'SENT').order('updated_at', { ascending: false }).limit(1).maybeSingle(),
+    db.from('bot_scanner').select('instance_id, status, last_scan_at, last_bar_close, updated_at').eq('id', 1).maybeSingle(),
   ]);
-  const databaseOk = !engine.error && !markets.error && !lastSignal.error && !positions.error && !lastDelivery.error;
+  const databaseOk = !engine.error && !markets.error && !lastSignal.error && !positions.error && !lastDelivery.error && !bot.error;
+  const health = engineHealth(engine.data, databaseOk, Date.now(), bot.data);
   const candleTimes = (markets.data ?? []).flatMap((m) => m.last_candle_at ? [m.last_candle_at] : []).sort();
   return {
     databaseOk,
     engine: engine.data,
-    ...engineHealth(engine.data, databaseOk),
-    lastCandleAt: candleTimes.at(-1) ?? null,
+    bot: bot.data,
+    ...health,
+    // Plan-16: the futures bot's last fully scanned 15m bar is the current candle; retired 1m market rows are history.
+    lastCandleAt: health.botMode ? health.botLastBarClose : candleTimes.at(-1) ?? null,
     oldestSavedCandleAt: (markets.data ?? []).filter((m) => m.status !== 'UNAVAILABLE').length === engine.data?.available_symbols
       && (markets.data ?? []).filter((m) => m.status !== 'UNAVAILABLE').every((m) => m.last_candle_at)
       ? (markets.data ?? []).filter((m) => m.status !== 'UNAVAILABLE').flatMap((m) => m.last_candle_at ? [m.last_candle_at] : []).sort().at(0) ?? null : null,

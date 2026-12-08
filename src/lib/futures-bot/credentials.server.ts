@@ -17,6 +17,12 @@ export function decrypt(enc: string): string {
   return Buffer.concat([d.update(body!), d.final()]).toString("utf8");
 }
 
+/** Plan-16: the owner's Binance key lives in hidden project secrets; it is never sent to the browser or shown on the site. */
+export function projectKeys(): { apiKey: string; secret: string } | null {
+  const apiKey = process.env["BINANCE_API_KEY"]?.trim(); const secret = process.env["BINANCE_API_SECRET"]?.trim();
+  return apiKey && secret ? { apiKey, secret } : null;
+}
+
 async function signed(base: string, path: string, apiKey: string, secret: string) {
   const q = new URLSearchParams({ recvWindow: "5000", timestamp: String(Date.now()) });
   q.set("signature", createHmac("sha256", secret).update(q.toString()).digest("hex"));
@@ -34,13 +40,16 @@ export async function checkBinance(apiKey: string, secret: string): Promise<Conn
   const out: ConnectionCheck = { ok: false, checkedAt: new Date().toISOString(), futuresEnabled: null, withdrawalsDisabled: null, canTrade: null,
     walletBalance: null, availableBalance: null, openPositions: null, error: null };
   try {
+    // Permissions first, so a key without Futures access gets a clear reason instead of Binance's generic 401.
+    const r = await signed("https://api.binance.com", "/sapi/v1/account/apiRestrictions", apiKey, secret);
+    out.futuresEnabled = r["enableFutures"] === true; out.withdrawalsDisabled = r["enableWithdrawals"] === false;
+    if (!out.futuresEnabled) { out.error = "Futures permission is not enabled on this key — turn on \"Enable Futures\" in Binance API Management"; return out; }
+    if (!out.withdrawalsDisabled) { out.error = "Withdrawals are enabled on this key — turn them off"; return out; }
     const acct = await signed("https://fapi.binance.com", "/fapi/v2/account", apiKey, secret);
     out.canTrade = acct["canTrade"] === true;
     const usdt = (acct["assets"] as { asset: string; walletBalance: string; availableBalance: string }[] | undefined)?.find((a) => a.asset === "USDT");
     out.walletBalance = usdt ? Number(usdt.walletBalance) : 0; out.availableBalance = usdt ? Number(usdt.availableBalance) : 0;
     out.openPositions = ((acct["positions"] as { positionAmt: string }[] | undefined) ?? []).filter((p) => Number(p.positionAmt) !== 0).length;
-    const r = await signed("https://api.binance.com", "/sapi/v1/account/apiRestrictions", apiKey, secret);
-    out.futuresEnabled = r["enableFutures"] === true; out.withdrawalsDisabled = r["enableWithdrawals"] === false;
     out.ok = out.canTrade && out.futuresEnabled && out.withdrawalsDisabled;
     if (!out.ok) out.error = !out.futuresEnabled ? "Futures permission is not enabled on this key" : !out.withdrawalsDisabled ? "Withdrawals are enabled on this key — turn them off" : "Account cannot trade";
   } catch (e) { out.error = e instanceof Error ? e.message.slice(0, 300) : "Connection failed"; }
