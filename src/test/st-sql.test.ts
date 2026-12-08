@@ -26,6 +26,8 @@ beforeEach(async () => {
   await db.exec('BEGIN');
   await db.query('select engine_heartbeat($1::jsonb)', [JSON.stringify({ instance_id: instance, status: 'RUNNING', websocket_connected: true, binance_connected: true, available_symbols: 12, error: null })]);
   await db.exec('update app_settings set telegram_enabled=true');
+  // Plan-15 retired the SuperTrend Simulator in production; these checks exercise its retained SQL in isolation.
+  await db.exec('update st_account set stopped_at=null');
 });
 afterEach(async () => { await db.exec('ROLLBACK'); });
 

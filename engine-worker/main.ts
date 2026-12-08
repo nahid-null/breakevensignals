@@ -1,6 +1,5 @@
 import { SignalService } from './service';
-import { CstfService } from './cstf-service';
-import { StService } from './st-service';
+import { FuturesBotService } from './futures-bot/service';
 import { localHealthResponse } from './local-health';
 import { cloudHealthResponse, keepAwakeUrl, KEEP_AWAKE_INTERVAL_MS } from './cloud-health';
 
@@ -12,11 +11,10 @@ if (url && !url.startsWith('https://') && !url.startsWith('http://localhost:')) 
 const kind = process.env['ENGINE_HOST_KIND'] ?? (process.env['RENDER'] || process.env['RAILWAY_ENVIRONMENT_ID'] ? 'hosted' : undefined);
 const hostKind = kind === 'windows_pc' || kind === 'hosted' || kind === 'temporary' ? kind : 'unknown';
 const runtimeMode = observe || process.env['ENGINE_RUNTIME_MODE'] === 'temporary' ? 'temporary' : 'production';
-const service = new SignalService((url ?? '').replace(/\/$/, ''), secret ?? '', observe, runtimeMode, hostKind);
-// prompt-74: CSTF 30m paper Simulator (22 coins, one shared cross account) runs beside the scanner under the same lease.
-const cstf = observe ? null : new CstfService(service);
-// prompt-81: SuperTrend 30m continuous-reversal Simulator (5 coin slots, one shared cross account) under the same lease.
-const st = observe ? null : new StService(service);
+// Plan-15: the old OB/CSTF/SuperTrend scanners and Simulators are retired; SignalService now only owns the lease and heartbeat.
+const service = new SignalService((url ?? '').replace(/\/$/, ''), secret ?? '', observe, runtimeMode, hostKind, false);
+// The latest-indicator Binance USDT-M futures bot is the only trading system (15m + its 1h/4h zones).
+const bot = observe ? null : new FuturesBotService(service);
 const healthSecret = process.env['LOCAL_HEALTH_SECRET'] ?? '';
 // Worker scripts run on Bun, outside SSR. Cloud web services bind their assigned PORT.
 const cloudPort = hostKind === 'hosted' ? Number(process.env['PORT'] ?? 0) : 0;
@@ -33,8 +31,7 @@ async function shutdown(code: number) {
   if (stopping) return;
   stopping = true;
   local?.stop(true);
-  cstf?.stop();
-  st?.stop();
+  bot?.stop();
   await service.stop();
   process.exit(code);
 }
@@ -50,7 +47,5 @@ if (parentId) setInterval(() => { void (async () => {
   } catch { /* Parent outage is checked against a deadline, not assumed healthy. */ }
   if (Date.now() - parentLastSeen > 45_000) await shutdown(1);
 })(); }, 15_000);
-cstf?.start();
-st?.start();
-try { await service.start(); }
+try { await service.start(); bot?.start(); }
 catch (error) { console.error(error instanceof Error ? error.message : 'Worker startup failed'); await shutdown(1); }

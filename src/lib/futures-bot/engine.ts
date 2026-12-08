@@ -1,5 +1,5 @@
 // Execution engine: serializes signals, enforces idempotency, protects every fill with a stop.
-import { applyClose, sizeTrade, type AccountState, type BotSettings, type OpenTrade, type SymbolFilters } from "./risk";
+import { applyClose, sizeTrade, type AccountState, type Bracket, type BotSettings, type OpenTrade, type SymbolFilters } from "./risk";
 
 export interface Signal { id: string; symbol: string; side: "LONG" | "SHORT"; entry: number; stop: number; time: number }
 
@@ -9,6 +9,9 @@ export interface Fill { orderId: string; status: "FILLED" | "PARTIALLY_FILLED" |
 export interface Exchange {
   readonly mode: "PAPER" | "REAL";
   filters(symbol: string): Promise<SymbolFilters>;
+  brackets?(symbol: string): Promise<Bracket[]>;
+  /** Sets the exchange leverage before the entry; required for real orders. */
+  setLeverage?(symbol: string, leverage: number): Promise<void>;
   marketOpen(symbol: string, side: "LONG" | "SHORT", qty: number, clientId: string): Promise<Fill>;
   placeStop(symbol: string, side: "LONG" | "SHORT", qty: number, stop: number, clientId: string): Promise<{ orderId: string } | null>;
   marketClose(symbol: string, side: "LONG" | "SHORT", qty: number, clientId: string): Promise<Fill>;
@@ -16,7 +19,7 @@ export interface Exchange {
 }
 
 export type BotEvent =
-  | { type: "OPENED"; trade: OpenTrade; orderId: string; stopOrderId: string; notes: string[] }
+  | { type: "OPENED"; trade: OpenTrade; orderId: string; stopOrderId: string; notes: string[]; leverage: number }
   | { type: "SKIPPED"; signal: Signal; reason: string; slot: number | null }
   | { type: "FAILED"; signal: Signal; reason: string }
   | { type: "STOP_FAILED"; signal: Signal; closed: boolean; residualQty: number }
@@ -42,9 +45,12 @@ export class BotEngine {
     if (!this.enabled()) return { type: "SKIPPED", signal: sig, reason: "Trading disabled (emergency stop)", slot: null };
     if (this.state.open.some((t) => t.symbol === sig.symbol)) return { type: "SKIPPED", signal: sig, reason: "Position already open on symbol", slot: null };
     const filters = await this.ex.filters(sig.symbol);
-    const sz = sizeTrade(this.state, this.cfg, { symbol: sig.symbol, side: sig.side, entry: sig.entry, stop: sig.stop, filters }, now);
+    const brackets = await this.ex.brackets?.(sig.symbol).catch(() => undefined);
+    const sz = sizeTrade(this.state, this.cfg, { symbol: sig.symbol, side: sig.side, entry: sig.entry, stop: sig.stop, filters, brackets }, now);
     if (!sz.ok) return { type: "SKIPPED", signal: sig, reason: sz.reason, slot: sz.slot };
 
+    try { await this.ex.setLeverage?.(sig.symbol, sz.leverage); }
+    catch (e) { return { type: "FAILED", signal: sig, reason: `Leverage setup error: ${(e as Error).message}` }; }
     let fill: Fill;
     try { fill = await this.ex.marketOpen(sig.symbol, sig.side, sz.qty, `e-${sig.id}`.slice(0, 36)); }
     catch (e) { return { type: "FAILED", signal: sig, reason: `Entry error: ${(e as Error).message}` }; }
@@ -57,11 +63,11 @@ export class BotEngine {
       const residual = await this.ex.positionQty(sig.symbol, sig.side).catch(() => qty);
       return { type: "STOP_FAILED", signal: sig, closed: residual <= 0, residualQty: residual };
     }
-    const margin = (qty * fill.avgPrice) / this.cfg.leverage;
+    const margin = (qty * fill.avgPrice) / sz.leverage;
     const trade: OpenTrade = { id: sig.id, slot: sz.slot, symbol: sig.symbol, side: sig.side, entry: fill.avgPrice, stop: sig.stop, qty, margin, riskAmount: qty * Math.abs(fill.avgPrice - sig.stop) };
     this.state = { ...this.state, open: [...this.state.open, trade] };
     const notes = [...sz.notes]; if (fill.status === "PARTIALLY_FILLED") notes.push("Partial fill");
-    return { type: "OPENED", trade, orderId: fill.orderId, stopOrderId: stop.orderId, notes };
+    return { type: "OPENED", trade, orderId: fill.orderId, stopOrderId: stop.orderId, notes, leverage: sz.leverage };
   }
 
   close(tradeId: string, netPnl: number, now = Date.now()) {

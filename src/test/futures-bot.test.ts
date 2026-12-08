@@ -125,18 +125,18 @@ describe("circuit breakers", () => {
     const r = sizeTrade({ ...s, dayStartBalance: 18 }, C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
     expect(r.ok && r.riskAmount).toBeCloseTo(0.18, 9);
   });
-  it("20% drawdown halts new entries", () => {
-    expect(circuitBreakers({ ...acct(16), peakBalance: 20, dayStartBalance: 16 }, C, NOW)).toMatchObject({ allowed: false, reason: "Maximum drawdown reached" });
+  it("20% drawdown keeps trading at 1% risk and raises a critical review", () => {
+    expect(circuitBreakers({ ...acct(16), peakBalance: 20 }, C, NOW)).toMatchObject({ allowed: true, riskMultiplier: 0.5, critical: true });
   });
-  it("daily loss limit halts new entries", () => {
-    expect(circuitBreakers({ ...acct(18.8), peakBalance: 18.8, dayStartBalance: 20 }, C, NOW)).toMatchObject({ allowed: false, reason: "Daily loss limit reached" });
+  it("no daily loss shutdown (Plan-13)", () => {
+    expect(circuitBreakers({ ...acct(18.8), peakBalance: 18.8, dayStartBalance: 20 }, C, NOW)).toMatchObject({ allowed: true, riskMultiplier: 1 });
   });
-  it("five consecutive losses pause trading for 6 hours", () => {
-    let s = acct(100, Array.from({ length: 5 }, (_, i) => ({ id: `l${i}`, slot: i + 1, symbol: `S${i}`, side: "LONG" as const, entry: 1, stop: 0.9, qty: 1, margin: 0.2, riskAmount: 0.1 })));
-    for (let i = 0; i < 5; i++) s = applyClose(s, `l${i}`, -0.1, NOW, C);
-    expect(s.pausedUntil).toBe(NOW + 6 * 3600_000);
-    expect(circuitBreakers(s, C, NOW + 3600_000).allowed).toBe(false);
-    expect(circuitBreakers(s, C, NOW + 6 * 3600_000 + 1).allowed).toBe(true);
+  it("losing streaks never pause trading (Plan-13)", () => {
+    let s = acct(100, Array.from({ length: 6 }, (_, i) => ({ id: `l${i}`, slot: i + 1, symbol: `S${i}`, side: "LONG" as const, entry: 1, stop: 0.9, qty: 1, margin: 0.2, riskAmount: 0.1 })));
+    for (let i = 0; i < 6; i++) s = applyClose(s, `l${i}`, -0.1, NOW, C);
+    expect(s.pausedUntil).toBeNull();
+    expect(s.consecutiveLosses).toBe(6);
+    expect(circuitBreakers(s, C, NOW).allowed).toBe(true);
   });
   it("12% max open risk blocks extra exposure", () => {
     const open = Array.from({ length: 6 }, (_, i) => ({ id: `o${i}`, slot: i + 1, symbol: `S${i}`, side: "LONG" as const, entry: 1, stop: 0.96, qty: 10, margin: 1, riskAmount: 0.4 }));
@@ -144,3 +144,23 @@ describe("circuit breakers", () => {
     expect(r).toMatchObject({ ok: false, reason: "Max total open risk exceeded" });
   });
 });
+
+describe("smart dynamic leverage", () => {
+  const B = [{ notionalCap: 50_000, mmr: 0.005, maxLeverage: 50 }];
+  it("lowers leverage when 5x liquidation would be too close to a wide stop", () => {
+    const r = sizeTrade(acct(1000), C, { symbol: "X", side: "SHORT", entry: 8.462, stop: 9.058, filters: F, brackets: B }, NOW);
+    expect(r.ok).toBe(true);
+    if (r.ok) { expect(r.leverage).toBeLessThan(5); expect(Math.abs(r.liquidation - 8.462)).toBeGreaterThanOrEqual(3 * (9.058 - 8.462)); }
+  });
+  it("raises leverage instead of shrinking size when margin is short, without raising dollar risk", () => {
+    const open = [{ id: "o", slot: 1, symbol: "Y", side: "LONG" as const, entry: 1, stop: 0.99, qty: 1, margin: 18, riskAmount: 0.01 }];
+    const r = sizeTrade(acct(20, open), C, { symbol: "X", side: "LONG", entry: 100, stop: 99, filters: F, brackets: B }, NOW);
+    expect(r.ok).toBe(true);
+    if (r.ok) { expect(r.leverage).toBeGreaterThan(5); expect(r.riskAmount).toBeLessThanOrEqual(0.4 + 1e-9); expect(r.margin).toBeLessThanOrEqual(2 + 1e-9); }
+  });
+  it("keeps preferred 5x when it passes", () => {
+    const r = sizeTrade(acct(20), C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F, brackets: B }, NOW);
+    expect(r.ok && r.leverage).toBe(5);
+  });
+});
+

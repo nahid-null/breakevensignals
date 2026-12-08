@@ -9,10 +9,11 @@ export interface BotSettings {
   minQtyMaxRiskPct: number; // 0.05
   liqSafetyMultiple: number; // 3
   drawdownReducePct: number; // 0.10 -> risk halved
-  drawdownHaltPct: number; // 0.20 -> new entries halted
-  dailyLossLimitPct: number; // 0.06
-  maxConsecutiveLosses: number; // 5
-  lossPauseMs: number; // 6h
+  drawdownHaltPct: number; // 0.20 -> critical alert + review (risk stays reduced)
+  /** @deprecated Plan-13 removed daily-loss and losing-streak shutdowns; kept only for stored-row compatibility. */
+  dailyLossLimitPct: number;
+  maxConsecutiveLosses: number;
+  lossPauseMs: number;
   maintenanceMarginRate: number; // conservative fallback when bracket unknown
 }
 
@@ -89,16 +90,22 @@ export function liquidationPrice(side: "LONG" | "SHORT", entry: number, qty: num
   return (margin + qty * entry) / (qty * mmr + qty);
 }
 
-export type CircuitState = { allowed: boolean; reason?: string; riskMultiplier: number };
+export type CircuitState = { allowed: boolean; reason?: string; riskMultiplier: number; critical?: boolean };
 
-export function circuitBreakers(s: AccountState, cfg: BotSettings, now: number): CircuitState {
-  if (s.pausedUntil && now < s.pausedUntil) return { allowed: false, reason: "Paused after consecutive losses", riskMultiplier: 0 };
+/** Plan-13: no daily-loss stop and no losing-streak pause; scanning never stops. Drawdown from peak only adapts risk:
+ * >= 10% halves risk (2% -> 1%); >= 20% keeps 1% and raises a critical review flag. */
+export function circuitBreakers(s: AccountState, cfg: BotSettings, _now: number): CircuitState {
   const dd = s.peakBalance > 0 ? (s.peakBalance - s.realizedBalance) / s.peakBalance : 0;
-  if (dd >= cfg.drawdownHaltPct - EPS) return { allowed: false, reason: "Maximum drawdown reached", riskMultiplier: 0 };
-  const dayLoss = s.dayStartBalance > 0 ? (s.dayStartBalance - s.realizedBalance) / s.dayStartBalance : 0;
-  if (dayLoss >= cfg.dailyLossLimitPct - EPS) return { allowed: false, reason: "Daily loss limit reached", riskMultiplier: 0 };
+  if (dd >= cfg.drawdownHaltPct - EPS) return { allowed: true, riskMultiplier: 0.5, critical: true };
   if (dd >= cfg.drawdownReducePct - EPS) return { allowed: true, riskMultiplier: 0.5 };
   return { allowed: true, riskMultiplier: 1 };
+}
+
+/** Binance leverage bracket: positions up to notionalCap use mmr and allow at most maxLeverage. */
+export interface Bracket { notionalCap: number; mmr: number; maxLeverage: number }
+export function bracketFor(brackets: Bracket[] | undefined, notional: number): Bracket | null {
+  if (!brackets?.length) return null;
+  return [...brackets].sort((a, b) => a.notionalCap - b.notionalCap).find((b) => notional <= b.notionalCap) ?? null;
 }
 
 export interface SizingInput {
@@ -108,6 +115,7 @@ export interface SizingInput {
   stop: number;
   filters: SymbolFilters;
   mmr?: number;
+  brackets?: Bracket[];
 }
 
 export type SizingResult =
@@ -122,9 +130,10 @@ export type SizingResult =
       stopPct: number;
       notes: string[];
       liquidation: number;
+      leverage: number;
     };
 
-export function sizeTrade(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number): SizingResult {
+function sizeAt(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number, lev: number): SizingResult {
   const slot = lowestFreeSlot(s, cfg.maxSlots);
   if (slot === null) return { ok: false, reason: "No free slot", slot: null };
   const cb = circuitBreakers(s, cfg, now);
@@ -141,7 +150,7 @@ export function sizeTrade(s: AccountState, cfg: BotSettings, inp: SizingInput, n
   let notional = targetRisk / stopPct;
   if (notional > cfg.maxNotional) { notional = cfg.maxNotional; notes.push("Max notional cap"); }
   const free = freeMargin(s);
-  if (notional / cfg.leverage > free + EPS) { notional = free * cfg.leverage; notes.push("Margin Limited"); }
+  if (notional / lev > free + EPS) { notional = free * lev; notes.push("Margin Limited"); }
 
   const f = inp.filters;
   let qty = floorToStep(Math.min(notional / inp.entry, f.maxQty), f.stepSize);
@@ -153,19 +162,39 @@ export function sizeTrade(s: AccountState, cfg: BotSettings, inp: SizingInput, n
     const q = Number(exMin.toFixed(12));
     const r = q * Math.abs(inp.entry - inp.stop);
     if (r > bal * cfg.minQtyMaxRiskPct + EPS) return { ok: false, reason: "Below exchange minimum; minimum size risk too high", slot };
-    if ((q * inp.entry) / cfg.leverage > free + EPS) return { ok: false, reason: "Insufficient free margin", slot };
+    if ((q * inp.entry) / lev > free + EPS) return { ok: false, reason: "Insufficient free margin", slot };
     qty = q;
     notes.push("Minimum size used; actual risk above target");
   }
   if (qty <= 0) return { ok: false, reason: "Insufficient free margin", slot };
   const finalNotional = qty * inp.entry;
-  const margin = finalNotional / cfg.leverage;
+  const margin = finalNotional / lev;
   const riskAmount = qty * Math.abs(inp.entry - inp.stop);
   if (openRisk(s) + riskAmount > bal * cfg.maxOpenRiskPct + 1e-9) return { ok: false, reason: "Max total open risk exceeded", slot };
-  const liq = liquidationPrice(inp.side, inp.entry, qty, margin, inp.mmr ?? cfg.maintenanceMarginRate);
+  const br = bracketFor(inp.brackets, finalNotional);
+  if (inp.brackets?.length && (!br || lev > br.maxLeverage)) return { ok: false, reason: "Leverage not allowed by Binance bracket", slot };
+  const liq = liquidationPrice(inp.side, inp.entry, qty, margin, br?.mmr ?? inp.mmr ?? cfg.maintenanceMarginRate);
   const liqDist = Math.abs(inp.entry - liq);
   if (liqDist < cfg.liqSafetyMultiple * Math.abs(inp.entry - inp.stop) - EPS) return { ok: false, reason: "Liquidation too close to stop", slot };
-  return { ok: true, slot, qty, notional: finalNotional, margin, riskAmount, stopPct, notes, liquidation: liq };
+  return { ok: true, slot, qty, notional: finalNotional, margin, riskAmount, stopPct, notes, liquidation: liq, leverage: lev };
+}
+
+/** Smart dynamic leverage (Plan-13): risk is fixed by the stop, so leverage only changes margin and liquidation distance.
+ * Try every allowed leverage; prefer a full-size (not margin-limited) result, then the one closest to the preferred
+ * leverage (lower on ties). Higher leverage never increases dollar risk. */
+export function sizeTrade(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number): SizingResult {
+  const max = Math.max(1, ...(inp.brackets ?? []).map((b) => b.maxLeverage), inp.brackets?.length ? 1 : cfg.leverage);
+  let best: Extract<SizingResult, { ok: true }> | null = null; let firstFail: SizingResult | null = null;
+  const score = (r: Extract<SizingResult, { ok: true }>) => [r.notes.includes("Margin Limited") ? 1 : 0, -r.riskAmount, Math.abs(r.leverage - cfg.leverage), r.leverage];
+  const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1e-12) return a[i] < b[i]; return false; };
+  for (let lev = 1; lev <= max; lev++) {
+    const r = sizeAt(s, cfg, inp, now, lev);
+    if (!r.ok) { if (!firstFail || lev === Math.min(cfg.leverage, max)) firstFail = r; if (r.reason === "No free slot") return r; continue; }
+    if (!best || better(score(r), score(best))) best = r;
+  }
+  if (!best) return firstFail ?? { ok: false, reason: "No leverage passes safety checks", slot: lowestFreeSlot(s, cfg.maxSlots) };
+  if (best.leverage !== cfg.leverage) best.notes.push(`Dynamic leverage ${best.leverage}x`);
+  return best;
 }
 
 /** Apply a confirmed close. netPnl already includes fees and funding. */
@@ -173,14 +202,15 @@ export function applyClose(s: AccountState, tradeId: string, netPnl: number, now
   const open = s.open.filter((t) => t.id !== tradeId);
   if (open.length === s.open.length) return s; // already applied: never double count
   const realizedBalance = s.realizedBalance + netPnl;
+  // Plan-13: losing streaks are only counted for reporting; they never pause trading.
   const consecutiveLosses = netPnl < 0 ? s.consecutiveLosses + 1 : 0;
-  const pausedUntil = consecutiveLosses >= cfg.maxConsecutiveLosses ? now + cfg.lossPauseMs : s.pausedUntil;
+  void now; void cfg;
   return {
     ...s,
     open,
     realizedBalance,
     peakBalance: Math.max(s.peakBalance, realizedBalance),
-    consecutiveLosses: consecutiveLosses >= cfg.maxConsecutiveLosses ? 0 : consecutiveLosses,
-    pausedUntil,
+    consecutiveLosses,
+    pausedUntil: null,
   };
 }

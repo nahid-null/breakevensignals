@@ -15,10 +15,22 @@ export const Route = createFileRoute("/api/public/engine")({
     let input: unknown;
     try { const text = await request.text(); if (text.length > 150_000) return new Response('Too large', { status: 413 }); input = JSON.parse(text); }
     catch { return Response.json({ error: "Invalid JSON" }, { status: 400 }); }
-    const base = z.object({ action: z.enum(["heartbeat", "state", "commit", "market", "deliveries", 'stop', 'market-state', 'robot-state', 'robot-commit', 'cstf-state', 'cstf-commit', 'cstf-status', 'st-state', 'st-commit', 'st-status']), data: z.unknown() }).safeParse(input);
+    const base = z.object({ action: z.enum(["heartbeat", "state", "commit", "market", "deliveries", 'stop', 'market-state', 'robot-state', 'robot-commit', 'cstf-state', 'cstf-commit', 'cstf-status', 'st-state', 'st-commit', 'st-status', 'bot-state', 'bot-commit']), data: z.unknown() }).safeParse(input);
     if (!base.success) return Response.json({ error: "Invalid request" }, { status: 422 });
+    // Plan-15: the latest-indicator futures bot is the only active trading system. Earlier scanners and Simulators may
+    // still read their saved state, but can no longer save signals, prices, trades or messages (history stays intact).
+    if (['commit', 'market', 'robot-commit', 'cstf-commit', 'st-commit'].includes(base.data.action))
+      return Response.json({ error: 'Retired trading system; only the futures bot may save new data' }, { status: 410 });
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     try {
+      if (base.data.action === 'bot-state') {
+        const { readBotState } = await import('@/lib/futures-bot/store.server');
+        return Response.json(await readBotState());
+      }
+      if (base.data.action === 'bot-commit') {
+        const { botCommit } = await import('@/lib/futures-bot/store.server');
+        return Response.json(await botCommit(base.data.data));
+      }
       if (base.data.action === "heartbeat") {
         const data = heartbeatSchema.parse(base.data.data);
         const result = await supabaseAdmin.rpc("engine_heartbeat", { p: data });

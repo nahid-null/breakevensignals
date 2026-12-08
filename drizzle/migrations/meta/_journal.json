@@ -365,6 +365,20 @@
       "when": 1796732034955,
       "tag": "0051_futures_bot_core",
       "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1796740608324,
+      "tag": "0052_futures_bot_live_scanner",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1796740888902,
+      "tag": "0053_bot_slot_snapshot_contents",
+      "breakpoints": true
     }
   ]
 }

@@ -139,6 +139,65 @@ export type Database = {
         }
         Relationships: []
       }
+      bot_account: {
+        Row: {
+          consecutive_losses: number
+          mode: string
+          peak_balance: number
+          realized_balance: number
+          review_required: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consecutive_losses?: number
+          mode: string
+          peak_balance: number
+          realized_balance: number
+          review_required?: boolean
+          updated_at?: string
+        }
+        Update: {
+          consecutive_losses?: number
+          mode?: string
+          peak_balance?: number
+          realized_balance?: number
+          review_required?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      bot_credentials: {
+        Row: {
+          api_key_enc: string
+          api_secret_enc: string
+          check_result: Json | null
+          id: number
+          key_hint: string
+          updated_at: string
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          api_key_enc: string
+          api_secret_enc: string
+          check_result?: Json | null
+          id: number
+          key_hint: string
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Update: {
+          api_key_enc?: string
+          api_secret_enc?: string
+          check_result?: Json | null
+          id?: number
+          key_hint?: string
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
       bot_incidents: {
         Row: {
           created_at: string
@@ -161,8 +220,49 @@ export type Database = {
         }
         Relationships: []
       }
+      bot_scanner: {
+        Row: {
+          error: string | null
+          failed: number
+          id: number
+          instance_id: string | null
+          last_bar_close: string | null
+          last_scan_at: string | null
+          scan_ms: number | null
+          scanned: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          error?: string | null
+          failed?: number
+          id: number
+          instance_id?: string | null
+          last_bar_close?: string | null
+          last_scan_at?: string | null
+          scan_ms?: number | null
+          scanned?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          error?: string | null
+          failed?: number
+          id?: number
+          instance_id?: string | null
+          last_bar_close?: string | null
+          last_scan_at?: string | null
+          scan_ms?: number | null
+          scanned?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       bot_settings: {
         Row: {
+          critical_alert_at: string | null
           daily_loss_limit_pct: number
           drawdown_halt_pct: number
           drawdown_reduce_pct: number
@@ -185,6 +285,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          critical_alert_at?: string | null
           daily_loss_limit_pct?: number
           drawdown_halt_pct?: number
           drawdown_reduce_pct?: number
@@ -206,6 +307,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          critical_alert_at?: string | null
           daily_loss_limit_pct?: number
           drawdown_halt_pct?: number
           drawdown_reduce_pct?: number
@@ -239,6 +341,7 @@ export type Database = {
           locked_margin: number | null
           mode: string
           open_trades: number | null
+          outcome: string | null
           result: string
           signal_id: string
           signal_time: string
@@ -246,6 +349,7 @@ export type Database = {
           stop_pct: number | null
           stop_price: number | null
           symbol: string
+          target_price: number | null
         }
         ComputedFields: never
         Insert: {
@@ -258,6 +362,7 @@ export type Database = {
           locked_margin?: number | null
           mode: string
           open_trades?: number | null
+          outcome?: string | null
           result: string
           signal_id: string
           signal_time: string
@@ -265,6 +370,7 @@ export type Database = {
           stop_pct?: number | null
           stop_price?: number | null
           symbol: string
+          target_price?: number | null
         }
         Update: {
           balance_at_signal?: number | null
@@ -276,6 +382,7 @@ export type Database = {
           locked_margin?: number | null
           mode?: string
           open_trades?: number | null
+          outcome?: string | null
           result?: string
           signal_id?: string
           signal_time?: string
@@ -283,6 +390,7 @@ export type Database = {
           stop_pct?: number | null
           stop_price?: number | null
           symbol?: string
+          target_price?: number | null
         }
         Relationships: []
       }
@@ -320,6 +428,46 @@ export type Database = {
         }
         Relationships: []
       }
+      bot_symbols: {
+        Row: {
+          checked_at: string
+          max_qty: number | null
+          min_notional: number | null
+          min_qty: number | null
+          reason: string | null
+          requested: string
+          step_size: number | null
+          supported: boolean
+          symbol: string
+          tick_size: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string
+          max_qty?: number | null
+          min_notional?: number | null
+          min_qty?: number | null
+          reason?: string | null
+          requested: string
+          step_size?: number | null
+          supported: boolean
+          symbol: string
+          tick_size?: number | null
+        }
+        Update: {
+          checked_at?: string
+          max_qty?: number | null
+          min_notional?: number | null
+          min_qty?: number | null
+          reason?: string | null
+          requested?: string
+          step_size?: number | null
+          supported?: boolean
+          symbol?: string
+          tick_size?: number | null
+        }
+        Relationships: []
+      }
       bot_trades: {
         Row: {
           balance_after: number | null
@@ -333,6 +481,8 @@ export type Database = {
           funding: number
           gross_pnl: number | null
           id: number
+          leverage: number | null
+          liquidation_price: number | null
           margin: number
           mode: string
           net_pnl: number | null
@@ -347,6 +497,7 @@ export type Database = {
           stop_order_id: string | null
           stop_price: number
           symbol: string
+          target_price: number | null
         }
         ComputedFields: never
         Insert: {
@@ -361,6 +512,8 @@ export type Database = {
           funding?: number
           gross_pnl?: number | null
           id?: number
+          leverage?: number | null
+          liquidation_price?: number | null
           margin: number
           mode: string
           net_pnl?: number | null
@@ -375,6 +528,7 @@ export type Database = {
           stop_order_id?: string | null
           stop_price: number
           symbol: string
+          target_price?: number | null
         }
         Update: {
           balance_after?: number | null
@@ -388,6 +542,8 @@ export type Database = {
           funding?: number
           gross_pnl?: number | null
           id?: number
+          leverage?: number | null
+          liquidation_price?: number | null
           margin?: number
           mode?: string
           net_pnl?: number | null
@@ -402,6 +558,7 @@ export type Database = {
           stop_order_id?: string | null
           stop_price?: number
           symbol?: string
+          target_price?: number | null
         }
         Relationships: [
           {
@@ -2212,6 +2369,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      bot_commit: { Args: { p: Json }; Returns: Json }
+      bot_slots_json: { Args: { p_mode: string }; Returns: Json }
       claim_telegram_delivery: {
         Args: { claim_id: string; log_id: string }
         Returns: {

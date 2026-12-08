@@ -47,7 +47,11 @@ export class SignalService {
   private lastScanAt: number | null = null;
   constructor(private readonly appUrl: string, private readonly secret: string, private readonly observeOnly = false,
     private readonly runtimeMode: 'production' | 'temporary' = 'production',
-    private readonly hostKind: 'windows_pc' | 'hosted' | 'temporary' | 'unknown' = 'unknown') {}
+    private readonly hostKind: 'windows_pc' | 'hosted' | 'temporary' | 'unknown' = 'unknown',
+    /** Plan-15: false retires the old OB scanner; the service then only owns the lease and heartbeat for the futures bot. */
+    private readonly legacyMarket = true) {}
+  /** Liveness reported by the futures bot when the old scanner is retired. */
+  botStatus: { status: string; error: string | null } = { status: 'STARTING', error: null };
 
   /** Read-only views for the paper robot, which shares this worker's lease and restriction pause. */
   get leaseOwned() { return this.ownedLease && this.running; }
@@ -73,10 +77,12 @@ export class SignalService {
   }
   private async sendHeartbeat(status?: string) {
     if (this.observeOnly) return;
-    const currentStatus = this.lastError ? 'ERROR' : status ?? (this.marketReady() ? 'RUNNING' : 'RECOVERING');
+    const currentStatus = !this.legacyMarket ? (status ?? this.botStatus.status)
+      : this.lastError ? 'ERROR' : status ?? (this.marketReady() ? 'RUNNING' : 'RECOVERING');
+    const reportedError = this.legacyMarket ? this.lastError : this.botStatus.error;
     const r = await this.app<{ acquired: boolean }>('heartbeat', { instance_id: this.instance,
       websocket_connected: this.connected && !this.marketPaused, binance_connected: !this.marketPaused && this.lastRestAt > 0 && Date.now() - this.lastRestAt < 90_000,
-      available_symbols: this.available.size, status: currentStatus, error: this.lastError, runtime_mode: this.runtimeMode,
+      available_symbols: this.available.size, status: currentStatus, error: reportedError, runtime_mode: this.runtimeMode,
       ...this.telemetry() });
     if (!r.acquired) {
       this.running = false; this.connected = false;
@@ -194,7 +200,7 @@ export class SignalService {
         this.socket.terminate();
       }
     }, 10_000));
-    await this.bootstrap();
+    if (this.legacyMarket) await this.bootstrap();
   }
   private async bootstrap() {
     if (!this.running || this.marketPaused) return;

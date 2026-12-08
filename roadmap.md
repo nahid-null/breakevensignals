@@ -1,10 +1,6 @@
-# Roadmap — Binance USDT-M Futures bot (Plan-13; PAPER first, Live switch off)
-Done: latest indicator runner (15m + 1h/4h), sizing/slots/margin rules, idempotent engine, stop-failure emergency close, paper exchange, server-only Binance adapter, bot tables, 19 rule tests.
-Open (Plan-13, research/latest-indicator/Plan-13.txt):
-- Rules update: remove daily-loss and loss-streak pauses; drawdown 10%->1% risk, 20% alert + review; dynamic leverage from real brackets; signal outcome states.
-- Symbol check of the ~140 coins against Binance exchange info; supported/unsupported lists.
-- Worker loop: scan all supported coins every closed 15m bar, record every signal, execute, reconcile.
-- Telegram receipts/alerts via existing bot.
-- Dashboard + secure Binance key form, connection health, Live Trading ON/OFF, emergency STOP.
-- Retire previous Simulator from worker startup (needs user authorization).
-- Real mode: user enters Binance key/secret (Futures on, withdrawals off), pre-flight, user turns Live on.
+# Roadmap — Binance USDT-M Futures bot (Plan-13/15; PAPER first, Live switch off)
+Done: latest indicator runner (15m + 1h/4h), Plan-13 risk rules (no daily/streak stops, drawdown 1% risk, smart leverage from Binance brackets), coin check (135 of 138 tradable), always-on scan loop + paper execution/exits, atomic bot_commit, Telegram receipts/alerts, /bot dashboard, encrypted key form, pre-flight, emergency STOP, old systems retired (history kept).
+Open:
+- Hosted worker must be redeployed with this code (waits on the user's hosting redeploy) and the app published; then confirm the first live 15m scan on the dashboard.
+- Real order execution in the worker (decrypt key, place orders/stops via binance-futures.server, reconcile with Binance) — waits on the user's Binance key; Live switch stays fail-closed until then.
+- Funding fees in paper results (currently 0).
