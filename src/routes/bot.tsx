@@ -124,7 +124,7 @@ function BotPage() {
             <div className="rounded border border-border p-2">
               <div className="text-muted-foreground">Always-on service IP (what Binance sees)</div>
               <div className="font-mono text-base">{check?.checkedFrom ?? "not reported yet"}</div>
-              <p className="mt-1 text-muted-foreground">If your key uses "Restrict access to trusted IPs only", this IP must be on the list. Your home Wi-Fi IP alone is not enough — the bot trades from this server. On Railway's free/Hobby plan this IP can change after a redeploy; a fixed IP needs Railway's Static Outbound IPs (Pro plan).</p>
+              <p className="mt-1 text-muted-foreground">If your key uses "Restrict access to trusted IPs only", this IP must be on the list. Your home Wi-Fi IP alone is not enough — the bot trades from this server. This IP is re-read every 2 minutes, so after a Railway redeploy the new IP appears here within about 2 minutes — then update it on your Binance key.</p>
             </div>
             <p className="text-muted-foreground">Checked automatically every 2 minutes from the always-on service{check?.checkedAt ? ` · last ${time(check.checkedAt)}` : ""}. The key is never shown on this site; checks place no orders.</p>
           </div> : <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); saveKeys.mutate({ data: { apiKey, apiSecret } }, { onSettled: () => { setApiKey(""); setApiSecret(""); } }); }}>

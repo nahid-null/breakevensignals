@@ -266,7 +266,7 @@ export class FuturesBotService {
   }
   /** The service's own public IP (what Binance sees) — shown on the website for the key's trusted-IP list. */
   private async ip(): Promise<string | null> {
-    if (Date.now() - this.ipAt > 10 * MIN) {
+    if (Date.now() - this.ipAt > 2 * MIN - 5_000) {
       this.ipAt = Date.now();
       try { const r = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(8_000) }); this.outboundIp = ((await r.json()) as { ip?: string }).ip ?? null; } catch { /* keep last */ }
     }
