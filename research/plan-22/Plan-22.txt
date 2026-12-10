@@ -1,0 +1,14 @@
+Firts Off All use Englis languge to tell me everything ad don't open any question chatbox.
+
+Iam givin you ne Indicator, I want you will Remove tthe old Indicator and Implement this new Indictor.
+Also you wil use it in 15 mn chart i mean just like old indicator.
+Also one thngs why your given signal and the Tradingview signa isn't matching?/ You will Observ the spot price and take trade by spot price.
+I have checked Tradingview spot price which is accurate with the binnace future trading. Is just coming late no problem yu can take trade if signal come late.
+I have given you a screenshot . your wll also take 1 month backtest and tell me how much signal come. How much traded.
+Stoploss and Succes. Also remove the risk cap. I want there will be no risk cap for 10 slot.
+if signal come you will take trade.
+
+also give a total signal report file . alo gve me totale ttraded file.
+
+don't open and chat question. just do it. iam saying again don't open any question box.
+I will match your signal and tradingview signal is same or not. so mae sure the sinal is mating. for your help i have given a screenshot . 

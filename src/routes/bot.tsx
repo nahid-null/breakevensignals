@@ -11,7 +11,11 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/bot")({
   head: () => ({ meta: [
     { title: "Futures Bot — Crypto Signal Terminal" },
-    { name: "description", content: "Binance USDT-M Futures bot driven only by the latest CRT HTF Zones indicator on 15m: 10 shared slots, 2% risk, smart leverage, real trading with one ON/OFF switch." },
+    { name: "description", content: "Binance Futures bot using CRT HTF Zones Session Filter on spot 15m candles, London/New York sweeps, ten slots and smart leverage." },
+    { property: "og:title", content: "Spot CRT Session Filter — Binance Futures Bot" },
+    { property: "og:description", content: "Spot 15m signals with original 1h/4h zones, ten trading slots and real Binance Futures execution." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: BotPage,
 });
@@ -56,10 +60,10 @@ function BotPage() {
 
   return (
     <div className="space-y-4 p-4 md:p-6">
-      <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <div className="min-w-0"><h1 className="truncate text-xl font-semibold">Binance Futures Bot</h1>
-          <p className="text-xs text-muted-foreground">Latest CRT HTF Zones indicator only · 15m chart with its 1h/4h zones · {d.symbols.filter((x) => x.supported).length} coins</p></div>
-        <span className={cn("shrink-0 rounded px-2 py-1 font-mono text-xs", liveOn ? "bg-short/20 text-short" : "bg-waiting/20 text-waiting")}>{liveOn ? "LIVE TRADING ON" : "LIVE TRADING OFF"}</span>
+      <header className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0"><h1 className="text-xl font-semibold">Binance Futures Bot</h1>
+          <p className="text-xs text-muted-foreground">CRT HTF Zones Session Filter · Spot 15m · 1h/4h zones · London / New York · {d.symbols.filter((x) => x.supported).length} coins</p></div>
+        <span className={cn("justify-self-start rounded px-2 py-1 font-mono text-xs sm:justify-self-end", liveOn ? "bg-short/20 text-short" : "bg-waiting/20 text-waiting")}>{liveOn ? "LIVE TRADING ON" : "LIVE TRADING OFF"}</span>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -74,7 +78,7 @@ function BotPage() {
             <Stat label="Risk per trade" value={`${(Number(s.risk_pct) * (dd >= Number(s.drawdown_reduce_pct) ? 50 : 100)).toFixed(1)}%`} />
             <Stat label="Closed trades" value={`${d.closed.length} (${wins} won)`} />
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">Balance is your real Binance USDT-M Futures wallet, read by the always-on service every 2 minutes.</p>
+          <p className="mt-3 text-xs text-muted-foreground">No aggregate open-risk cap · 10 slots. Signal levels use Binance spot candles; real orders fill at Binance Futures prices.</p>
         </Card>
         <Card title="Controls">
           <div className="space-y-3">

@@ -78,6 +78,6 @@ export const requestLiveTrading = createServerFn({ method: "POST" })
     const checks = await preflight();
     if (!checks.every((c) => c.ok)) return { ok: false, checks };
     must(await a.from("bot_settings").update({ mode: "REAL", trading_enabled: true, real_authorized_at: now, updated_at: now }).eq("id", 1));
-    await notify(`bot-live-on-${Date.now()}`, "🔴 LIVE TRADING turned ON from the dashboard. New signals will now place REAL orders on Binance USDT-M Futures with your rules (2% risk, 10 slots, 12% max open risk, stop-loss on Binance).");
+    await notify(`bot-live-on-${Date.now()}`, "🔴 LIVE TRADING turned ON from the dashboard. New spot CRT session-filter signals will now place REAL orders on Binance USDT-M Futures (2% sizing risk, 10 slots, no aggregate open-risk cap, stop-loss on Binance).");
     return { ok: true, checks };
   });

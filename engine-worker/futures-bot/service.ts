@@ -7,16 +7,17 @@ import WebSocket from "../websocket";
 import { runLatestIndicator, loadSource, type Bar15, type LatestSignal } from "./latest-indicator";
 import { REQUESTED_SYMBOLS, verifySymbols, type ExchangeSymbol, type SymbolCheck } from "../../src/lib/futures-bot/symbols";
 import { BotEngine, type Exchange, type Fill } from "../../src/lib/futures-bot/engine";
-import { DEFAULT_SETTINGS, freeMargin, liquidationPrice, lockedMargin, type AccountState, type Bracket, type BotSettings, type SymbolFilters } from "../../src/lib/futures-bot/risk";
+import { DEFAULT_SETTINGS, bracketFor, freeMargin, liquidationPrice, lockedMargin, type AccountState, type Bracket, type BotSettings, type SymbolFilters } from "../../src/lib/futures-bot/risk";
 import { isLiveOn, type BotClose, type BotCommit, type BotSignalRow, type BotStateResponse } from "../../src/lib/futures-bot/protocol";
 import { BinanceFuturesExchange } from "../../src/lib/futures-bot/binance-futures.server";
 import { checkBinance } from "../../src/lib/futures-bot/credentials.server";
+import { loadSpotBars, SPOT_REST } from "./signal-data";
 
 const cid = (prefix: string, id: string) => `${prefix}-${id}`.slice(0, 36);
 
 export interface BotHost { app<T>(action: string, data: unknown): Promise<T>; instance: string; leaseOwned: boolean;
   botStatus: { status: string; error: string | null }; botLink: { binanceOkAt: number; wsMessageAt: number } }
-const TF = 900_000, MIN = 60_000, TAKER = 0.0005, BARS = 1500;
+const TF = 900_000, MIN = 60_000, TAKER = 0.0005;
 const BRACKETS_URL = "https://www.binance.com/bapi/futures/v1/friendly/future/common/brackets";
 
 /** Simulated fills at the current Binance price; never contacts order endpoints. */
@@ -61,12 +62,13 @@ export class FuturesBotService {
   private symbols: SymbolCheck[] = []; private symbolsAt = 0;
   private brackets = new Map<string, Bracket[]>(); private bracketsAt = 0;
   private lastBarClose: number | null = null; private lastManaged = new Map<number, number>();
+  private spotHistory = new Map<string, Bar15[]>();
   private source = ""; private socket: WebSocket | null = null; private socketTimer: ReturnType<typeof setTimeout> | null = null; private socketFailures = 0;
   constructor(private readonly host: BotHost, private readonly log = (m: string) => console.log(m)) {}
 
   start() {
     if (this.running) return; this.source = loadSource(); this.running = true; this.host.botStatus = { status: "RECOVERING", error: null };
-    this.log(JSON.stringify({ event: "bot_start", note: "Futures bot started: latest indicator, 15m with 1h/4h zones" }));
+    this.log(JSON.stringify({ event: "bot_start", note: "Futures bot started: CRT session filter, spot 15m with 1h/4h zones; futures execution" }));
     this.connectStream(); this.schedule(2000);
   }
   stop() { this.running = false; this.abort.abort(); if (this.timer) clearTimeout(this.timer); if (this.socketTimer) clearTimeout(this.socketTimer); this.socket?.terminate(); }
@@ -111,10 +113,14 @@ export class FuturesBotService {
     if (Date.now() - this.symbolsAt > 6 * 3_600_000 || !this.symbols.length) {
       const info = await this.rest("/fapi/v1/exchangeInfo") as { symbols?: ExchangeSymbol[] };
       if (!Array.isArray(info?.symbols)) throw new Error("Binance exchange info unavailable");
-      this.symbols = verifySymbols(REQUESTED_SYMBOLS, info.symbols); this.symbolsAt = Date.now();
+      const spotInfo = await this.rest("/api/v3/exchangeInfo", SPOT_REST) as { symbols?: { symbol: string; status: string }[] };
+      if (!Array.isArray(spotInfo.symbols)) throw new Error("Binance spot exchange info unavailable");
+      const spotSymbols = new Set(spotInfo.symbols.filter((symbol) => symbol.status === "TRADING").map((symbol) => symbol.symbol));
+      this.symbols = verifySymbols(REQUESTED_SYMBOLS, info.symbols).map((symbol) => symbol.supported && !spotSymbols.has(symbol.symbol)
+        ? { ...symbol, supported: false, reason: "No trading Binance spot pair for the indicator" } : symbol); this.symbolsAt = Date.now();
       const bad = this.symbols.filter((s) => !s.supported);
       await this.commit({ mode, symbols: this.symbols, alerts: bad.length ? [{ kind: "UNSUPPORTED_SYMBOLS", event_id: `bot-unsupported-${bad.map((b) => b.symbol).join(",")}`.slice(0, 120), notify: true,
-        detail: `ℹ️ Coin check: ${this.symbols.length - bad.length} of ${this.symbols.length} coins are tradable on Binance USDT-M Futures.\nNot scanned:\n${bad.map((b) => `• ${b.requested}: ${b.reason}`).join("\n")}` }] : [] });
+        detail: `ℹ️ Coin check: ${this.symbols.length - bad.length} of ${this.symbols.length} coins have both Binance spot signals and USDT-M Futures execution.\nNot scanned:\n${bad.map((b) => `• ${b.requested}: ${b.reason}`).join("\n")}`.slice(0, 600) }] : [] });
     }
     if (Date.now() - this.bracketsAt > 6 * 3_600_000 || !this.brackets.size) {
       const res = await fetch(BRACKETS_URL, { method: "POST", headers: { "content-type": "application/json" }, body: "{}", signal: AbortSignal.any([this.abort.signal, AbortSignal.timeout(20_000)]) });
@@ -169,13 +175,14 @@ export class FuturesBotService {
   }
   private settings(st: BotStateResponse): BotSettings {
     const s = st.settings;
-    return { ...DEFAULT_SETTINGS, riskPct: Number(s.risk_pct), leverage: s.leverage, maxSlots: s.max_slots, maxOpenRiskPct: Number(s.max_open_risk_pct), maxNotional: Number(s.max_notional),
+    return { ...DEFAULT_SETTINGS, riskPct: Number(s.risk_pct), leverage: s.leverage, maxSlots: s.max_slots, maxNotional: Number(s.max_notional),
       minQtyMaxRiskPct: Number(s.min_qty_max_risk_pct), drawdownReducePct: Number(s.drawdown_reduce_pct), drawdownHaltPct: Number(s.drawdown_halt_pct) };
   }
 
   /** One scan per closed 15m bar. Signals confirmed on bars the bot missed are recorded and alerted, never executed late. */
   private async scan(st0: BotStateResponse, latestClose: number) {
-    const started = Date.now(); const mode = st0.settings.mode; let from = this.lastBarClose!;
+    if (this.lastBarClose === null) return;
+    const started = Date.now(); const mode = st0.settings.mode; let from = this.lastBarClose;
     const gapAlerts: BotCommit["alerts"] = [];
     if (latestClose - from > 16 * TF) {
       // Long outage: record the gap once instead of replaying a day of stale signals as alerts.
@@ -190,8 +197,15 @@ export class FuturesBotService {
       if (!this.running || !this.host.leaseOwned) return;
       let found: LatestSignal[];
       try {
-        const bars = await this.bars(sym.symbol, "15m", null, latestClose, BARS);
-        found = (await runLatestIndicator(sym.symbol, sym.tick!, bars, this.source)).filter((s) => s.confirmedAt > from && s.confirmedAt <= latestClose);
+        if (!sym.tick) throw new Error("Spot indicator tick precision unavailable");
+        const cached = this.spotHistory.get(sym.symbol), last = cached?.at(-1);
+        const missing = last ? (latestClose - last.openTime - TF) / TF : null;
+        const fresh = missing !== null && missing > 0 && missing <= 10_000
+          ? await loadSpotBars(sym.symbol, latestClose, (path, base) => this.rest(path, base), missing)
+          : await loadSpotBars(sym.symbol, latestClose, (path, base) => this.rest(path, base));
+        const bars = cached && missing !== null && missing > 0 && missing <= 10_000 ? [...cached, ...fresh].slice(-10_000) : fresh;
+        this.spotHistory.set(sym.symbol, bars);
+        found = (await runLatestIndicator(sym.symbol, sym.tick, bars, this.source)).filter((s) => s.confirmedAt > from && s.confirmedAt <= latestClose);
         scanned++;
       } catch (e) { failed++; errors.push(`${sym.symbol}: ${e instanceof Error ? e.message : e}`); continue; }
       for (const sig of found) await this.handleSignal(sig, sig.confirmedAt === latestClose ? null : "Signal confirmed while the bot was not scanning; not executed late");
@@ -242,7 +256,7 @@ export class FuturesBotService {
       const tp = await exchange.api.placeTakeProfit(t.symbol, t.side, t.qty, sig.target, cid("t", sig.id)).catch(() => null);
       if (!tp) ev.notes.push("Take-profit not accepted by Binance; the bot closes at the target itself");
     }
-    const liq = liquidationPrice(t.side, t.entry, t.qty, t.margin, this.bracketsFor(t.symbol)[0]?.mmr ?? cfg.maintenanceMarginRate);
+    const liq = liquidationPrice(t.side, t.entry, t.qty, t.margin, bracketFor(this.bracketsFor(t.symbol), t.qty * t.entry)?.mmr ?? cfg.maintenanceMarginRate);
     return record({ ...base, result: "OPENED", skip_reason: null, outcome: "Executed", trade: { slot: t.slot, entry: t.entry, stop: t.stop, target: sig.target, qty: t.qty,
       notional: t.qty * t.entry, margin: t.margin, risk: t.riskAmount, leverage: ev.leverage, liquidation: liq, notes: ev.notes, entry_order_id: ev.orderId, stop_order_id: ev.stopOrderId,
       fees: t.qty * t.entry * TAKER, opened_at: new Date().toISOString() } });
@@ -251,12 +265,14 @@ export class FuturesBotService {
   /** Signed Binance client. Keys: Railway variables if set, otherwise the project secret over the authenticated engine API (refreshed so a changed key applies). */
   private async api(): Promise<BinanceFuturesExchange> {
     if (!this.client || Date.now() - this.keysAt > 10 * MIN) {
-      const env = process.env["BINANCE_API_KEY"]?.trim() && process.env["BINANCE_API_SECRET"]?.trim() ? { apiKey: process.env["BINANCE_API_KEY"]!.trim(), secret: process.env["BINANCE_API_SECRET"]!.trim() } : null;
+      const apiKey = process.env["BINANCE_API_KEY"]?.trim(), secret = process.env["BINANCE_API_SECRET"]?.trim();
+      const env = apiKey && secret ? { apiKey, secret } : null;
       const keys = env ?? (await this.host.app<{ keys: { apiKey: string; secret: string } | null }>("bot-keys", {})).keys;
       if (!keys) throw new Error("No Binance API key saved");
       if (!this.client || keys.apiKey !== this.keys?.apiKey || keys.secret !== this.keys?.secret) this.client = new BinanceFuturesExchange(keys.apiKey, keys.secret, () => this.liveOn);
       this.keys = keys; this.keysAt = Date.now();
     }
+    if (!this.client) throw new Error("Binance client unavailable");
     return this.client;
   }
   private async wallet(api: BinanceFuturesExchange) {
@@ -277,7 +293,8 @@ export class FuturesBotService {
     if (Date.now() - this.linkAt < 2 * MIN) return; this.linkAt = Date.now();
     const checkedFrom = await this.ip();
     try {
-      const api = await this.api(); const keys = this.keys!;
+      const api = await this.api(); const keys = this.keys;
+      if (!keys) throw new Error("Binance keys unavailable");
       const link = { ...(await checkBinance(keys.apiKey, keys.secret)), checkedFrom };
       await this.commit({ mode, link, ...(link.walletBalance !== null && link.availableBalance !== null ? { wallet: { balance: link.walletBalance, available: link.availableBalance } } : {}) });
       void api;
@@ -350,7 +367,8 @@ export class FuturesBotService {
         if (stopHit) { exit = { price: Number(t.stop_price), reason: "Stop loss", at: m.openTime + MIN }; break; }
         if (tpHit) { exit = { price: Number(t.target_price), reason: "Take profit", at: m.openTime + MIN }; break; }
       }
-      this.lastManaged.set(t.id, mins.length ? mins.at(-1)!.openTime + MIN : since);
+      const lastMinute = mins.at(-1);
+      this.lastManaged.set(t.id, lastMinute ? lastMinute.openTime + MIN : since);
       if (!exit) continue;
       const qty = Number(t.qty), entry = Number(t.entry_price);
       const gross = (t.direction === "LONG" ? exit.price - entry : entry - exit.price) * qty;

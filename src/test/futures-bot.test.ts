@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { DEFAULT_SETTINGS as C, sizeTrade, applyClose, freeMargin, lockedMargin, circuitBreakers, type AccountState, type SymbolFilters } from "@/lib/futures-bot/risk";
+import { DEFAULT_SETTINGS as C, sizeTrade, applyClose, bracketFor, liquidationPrice, freeMargin, lockedMargin, circuitBreakers, type AccountState, type SymbolFilters } from "@/lib/futures-bot/risk";
 import { BotEngine, reconcile, type Signal } from "@/lib/futures-bot/engine";
 import { PaperExchange } from "@/lib/futures-bot/paper-exchange";
 
@@ -53,8 +53,7 @@ describe("futures bot sizing", () => {
 
 describe("slots, concurrency, duplicates", () => {
   it("10 occupied slots -> 11th signal skipped with 'No free slot'", async () => {
-    // 10 x 2% = 20% exceeds the 12% open-risk cap, so this slot test lifts the cap.
-    const { e } = engine(acct(2000), undefined, true, { ...C, maxOpenRiskPct: 1 });
+    const { e } = engine(acct(2000));
     for (let i = 0; i < 10; i++) expect((await e.submit(sig(`s${i}`, `C${i}`), NOW)).type).toBe("OPENED");
     const r = await e.submit(sig("s10", "C10"), NOW);
     expect(r).toMatchObject({ type: "SKIPPED", reason: "No free slot" });
@@ -138,14 +137,23 @@ describe("circuit breakers", () => {
     expect(s.consecutiveLosses).toBe(6);
     expect(circuitBreakers(s, C, NOW).allowed).toBe(true);
   });
-  it("12% max open risk blocks extra exposure", () => {
+  it("Plan-22 removes the aggregate risk cap even when legacy settings still contain 12%", () => {
     const open = Array.from({ length: 6 }, (_, i) => ({ id: `o${i}`, slot: i + 1, symbol: `S${i}`, side: "LONG" as const, entry: 1, stop: 0.96, qty: 10, margin: 1, riskAmount: 0.4 }));
-    const r = sizeTrade(acct(20, open), C, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
-    expect(r).toMatchObject({ ok: false, reason: "Max total open risk exceeded" });
+    const r = sizeTrade(acct(20, open), { ...C, maxOpenRiskPct: 0.12 }, { symbol: "X", side: "LONG", entry: 100, stop: 96, filters: F }, NOW);
+    expect(r.ok).toBe(true);
+    if (r.ok) { expect(r.slot).toBe(7); expect(r.riskAmount).toBeCloseTo(0.4); }
   });
 });
 
 describe("smart dynamic leverage", () => {
+  it("post-fill liquidation uses the actual notional's maintenance tier", () => {
+    const tiers = [{ notionalCap: 1000, mmr: 0.005, maxLeverage: 50 }, { notionalCap: 5000, mmr: 0.02, maxLeverage: 20 }];
+    const tier = bracketFor(tiers, 100.1 * 10);
+    expect(tier?.mmr).toBe(0.02);
+    if (!tier) throw new Error("Actual fill tier missing");
+    expect(liquidationPrice("LONG", 100.1, 10, 200.2, tier.mmr)).toBeCloseTo(81.71428571428571, 9);
+    expect(liquidationPrice("LONG", 100.1, 10, 200.2, tier.mmr)).toBeGreaterThan(liquidationPrice("LONG", 100.1, 10, 200.2, 0.005));
+  });
   const B = [{ notionalCap: 50_000, mmr: 0.005, maxLeverage: 50 }];
   it("lowers leverage when 5x liquidation would be too close to a wide stop", () => {
     const r = sizeTrade(acct(1000), C, { symbol: "X", side: "SHORT", entry: 8.462, stop: 9.058, filters: F, brackets: B }, NOW);

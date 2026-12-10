@@ -4,7 +4,8 @@ export interface BotSettings {
   riskPct: number; // 0.02
   leverage: number; // 5
   maxSlots: number; // 10
-  maxOpenRiskPct: number; // 0.12
+  /** @deprecated Plan-22 removed aggregate risk admission; retained for old stored settings. */
+  maxOpenRiskPct: number;
   maxNotional: number; // 20000
   minQtyMaxRiskPct: number; // 0.05
   liqSafetyMultiple: number; // 3
@@ -21,7 +22,7 @@ export const DEFAULT_SETTINGS: BotSettings = {
   riskPct: 0.02,
   leverage: 5,
   maxSlots: 10,
-  maxOpenRiskPct: 0.12,
+  maxOpenRiskPct: 0,
   maxNotional: 20000,
   minQtyMaxRiskPct: 0.05,
   liqSafetyMultiple: 3,
@@ -137,7 +138,7 @@ function sizeAt(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number
   const slot = lowestFreeSlot(s, cfg.maxSlots);
   if (slot === null) return { ok: false, reason: "No free slot", slot: null };
   const cb = circuitBreakers(s, cfg, now);
-  if (!cb.allowed) return { ok: false, reason: cb.reason!, slot };
+  if (!cb.allowed) return { ok: false, reason: cb.reason ?? "Trading restricted", slot };
   if (!(inp.entry > 0) || !(inp.stop > 0) || inp.entry === inp.stop) return { ok: false, reason: "Invalid entry/stop", slot };
   if ((inp.side === "LONG" && inp.stop >= inp.entry) || (inp.side === "SHORT" && inp.stop <= inp.entry))
     return { ok: false, reason: "Stop on wrong side of entry", slot };
@@ -170,7 +171,7 @@ function sizeAt(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number
   const finalNotional = qty * inp.entry;
   const margin = finalNotional / lev;
   const riskAmount = qty * Math.abs(inp.entry - inp.stop);
-  if (openRisk(s) + riskAmount > bal * cfg.maxOpenRiskPct + 1e-9) return { ok: false, reason: "Max total open risk exceeded", slot };
+  // Plan-22: all ten slots may be used; aggregate open risk is reported, not capped.
   const br = bracketFor(inp.brackets, finalNotional);
   if (inp.brackets?.length && (!br || lev > br.maxLeverage)) return { ok: false, reason: "Leverage not allowed by Binance bracket", slot };
   const liq = liquidationPrice(inp.side, inp.entry, qty, margin, br?.mmr ?? inp.mmr ?? cfg.maintenanceMarginRate);
@@ -186,7 +187,7 @@ export function sizeTrade(s: AccountState, cfg: BotSettings, inp: SizingInput, n
   const max = Math.max(1, ...(inp.brackets ?? []).map((b) => b.maxLeverage), inp.brackets?.length ? 1 : cfg.leverage);
   let best: Extract<SizingResult, { ok: true }> | null = null; let firstFail: SizingResult | null = null;
   const score = (r: Extract<SizingResult, { ok: true }>) => [r.notes.includes("Margin Limited") ? 1 : 0, -r.riskAmount, Math.abs(r.leverage - cfg.leverage), r.leverage];
-  const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (Math.abs(a[i]! - b[i]!) > 1e-12) return a[i]! < b[i]!; return false; };
+  const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) { const av = a[i], bv = b[i]; if (av !== undefined && bv !== undefined && Math.abs(av - bv) > 1e-12) return av < bv; } return false; };
   for (let lev = 1; lev <= max; lev++) {
     const r = sizeAt(s, cfg, inp, now, lev);
     if (!r.ok) { if (!firstFail || lev === Math.min(cfg.leverage, max)) firstFail = r; if (r.reason === "No free slot") return r; continue; }
