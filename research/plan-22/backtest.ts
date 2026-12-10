@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 import { REQUESTED_SYMBOLS, verifySymbols, type ExchangeSymbol } from "../../src/lib/futures-bot/symbols";
 import type { Bar15, LatestSignal } from "../../engine-worker/futures-bot/latest-indicator";
 import type { Bracket, SymbolFilters } from "../../src/lib/futures-bot/risk";
-import { END, FROM, OUT, readMarket, readData, saveData, type Funding } from "./market-data";
+import { END, FROM, OUT, SIGNAL_END, SIGNAL_MONTHS, ANALYSIS_BARS, STUDY_FINGERPRINT, readMarket, readData, saveData, type Funding } from "./market-data";
 import type { CoinAudit } from "./scan-coin";
 import { replayAccount, type Paths } from "./replay";
 
@@ -51,6 +51,7 @@ const counts = { signals: signals.length, indicatorTargets: signalRows.filter((s
   stops: replay.records.filter((trade) => trade.result === "STOP").length, liquidations: replay.records.filter((trade) => trade.result === "LIQUIDATION").length, open: replay.records.filter((trade) => trade.result === "OPEN").length,
   profitableCloses: replay.records.filter((trade) => trade.closedAt !== null && trade.net > 0).length };
 const result = { from: new Date(FROM).toISOString(), to: new Date(END).toISOString(), startBalance: 100, endBalance: replay.account.realizedBalance, counts, requested: all.length, eligible: coins.length,
+  signalEnd: new Date(SIGNAL_END).toISOString(), signalMonths: SIGNAL_MONTHS, analysisBars: ANALYSIS_BARS ?? 10_000, studyFingerprint: STUDY_FINGERPRINT,
   checked: audits.length, failures, unsupported: all.filter((coin) => !coin.supported), coverage: audits.map(({ symbol, bars, firstBar, hashes, sourceHash }) => ({ symbol, bars, firstBar, hashes, sourceHash })), signals: signalRows, trades: replay.records, decisions: replay.decisions };
 writeFileSync(`${OUT}/result.json`, JSON.stringify(result, null, 2));
 console.log(JSON.stringify({ ...result, coverage: result.coverage.length, signals: signals.length, trades: result.trades.length, decisions: result.decisions.length }, null, 2));

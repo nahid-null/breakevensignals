@@ -11,4 +11,7 @@ Open:
 - After that: confirm the service's key check is green on /bot, then the owner turns Live Trading ON.
 - Untracked Binance positions (opened by hand) are not yet alerted.
 
-- [ ] Plan-25: six-month (Jun–Nov 2026) backtest monthly report — first run reached the one-hour limit after 113/132 saved coin audits; resumed the remaining 19 coins offline using the same source/window. Deliver report + CSVs to Files/plan25 after successful completion and verification.
+- [x] Plan-25: June–November report delivered; 35 signals, 34 simulated trades, hypothetical $100 → $199.00.
+- [ ] Plan-28: install the newly attached ZoneSL/RR2 indicator, remove the previous active source, and verify offline.
+- [ ] Plan-28: backtest June, July, August, September and November from day 1; deliver monthly totals, every signal and every simulated trade with separate TP/SL counts.
+- [x] Change the terminal heading to NAHID SIGNAL TERMINAL.

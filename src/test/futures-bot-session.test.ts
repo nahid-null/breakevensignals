@@ -12,11 +12,11 @@ describe("Plan-22 spot session indicator", () => {
   it("keeps the uploaded session-filter source byte-identical and shipped in the worker", () => {
     expect(createHash("sha256").update(readFileSync(SOURCE_PATH)).digest("hex")).toBe(SOURCE_SHA256);
     const docker = readFileSync(new URL("../../engine-worker/Dockerfile", import.meta.url), "utf8");
-    expect(docker).toContain("COPY research/plan-24/CRT_HTF_Zones_Session_Filter_Update.pine");
+    expect(docker).toContain("COPY research/plan-28/CRT_HTF_Zones_ZoneSL_RR2.pine");
     expect(docker).not.toContain("COPY research/latest-indicator/");
   });
 
-  it("reproduces the screenshot UNI 4.404 SHORT entry and 4.838 stop in NY on real spot candles", async () => {
+  it("preserves the UNI 4.404 SHORT entry while applying the new zone-based 5.075 stop", async () => {
     const bars = JSON.parse(readFileSync(new URL("./fixtures/plan22-uni-spot-15m.json", import.meta.url), "utf8")) as Bar15[];
     const result = await runIndicatorAudit("UNIUSDT", 0.001, bars);
     const signal = result.signals.find((value) => value.barOpen === Date.UTC(2026, 11, 3, 18, 15));
@@ -24,19 +24,19 @@ describe("Plan-22 spot session indicator", () => {
     if (!signal) throw new Error("Screenshot entry was not detected");
     expect(signal.side).toBe("SHORT");
     expect(signal.entry).toBe(4.404);
-    expect(signal.stop).toBeCloseTo(4.838, 3);
+    expect(signal.stop).toBeCloseTo(5.075, 10);
     expect(signal.session).toBe("NY");
     expect(signal.confirmedAt).toBe(Date.UTC(2026, 11, 3, 18, 30));
   }, 30_000);
 
-  it("uses the owner's 1:1.5 reward setting, matching the TradingView UNI 3.753 target", async () => {
+  it("uses the newly uploaded fixed 1:2 target, UNI 3.062", async () => {
     const bars = JSON.parse(readFileSync(new URL("./fixtures/plan22-uni-spot-15m.json", import.meta.url), "utf8")) as Bar15[];
     const result = await runIndicatorAudit("UNIUSDT", 0.001, bars);
     const signal = result.signals.find((value) => value.barOpen === Date.UTC(2026, 11, 3, 18, 15));
     if (!signal) throw new Error("Screenshot entry was not detected");
-    expect(REWARD_RISK).toBe(1.5);
-    expect((signal.entry - signal.target) / (signal.stop - signal.entry)).toBeCloseTo(1.5, 10);
-    expect(signal.target).toBeCloseTo(3.753, 3);
+    expect(REWARD_RISK).toBe(2);
+    expect((signal.entry - signal.target) / (signal.stop - signal.entry)).toBeCloseTo(2, 10);
+    expect(signal.target).toBeCloseTo(3.062, 10);
   }, 30_000);
 
   it("gives a live scan inside an unfinished 4h candle the previous closed 4h candle, like TradingView", async () => {

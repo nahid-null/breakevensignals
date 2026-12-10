@@ -8,5 +8,5 @@ COPY src/lib/engine ./src/lib/engine
 COPY src/lib/robot ./src/lib/robot
 COPY src/lib/futures-bot ./src/lib/futures-bot
 COPY src/lib/parity ./src/lib/parity
-COPY research/plan-24/CRT_HTF_Zones_Session_Filter_Update.pine ./research/plan-24/CRT_HTF_Zones_Session_Filter_Update.pine
+COPY research/plan-28/CRT_HTF_Zones_ZoneSL_RR2.pine ./research/plan-28/CRT_HTF_Zones_ZoneSL_RR2.pine
 CMD ["bun", "run", "engine-worker/main.ts"]

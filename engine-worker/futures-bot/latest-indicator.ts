@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 import { Indicator, PineTS, type ISymbolInfo } from "pinets";
 import { createPineMarketDataProvider } from "../../src/lib/parity/pine-market-data";
 
-export const SOURCE_PATH = fileURLToPath(new URL("../../research/plan-24/CRT_HTF_Zones_Session_Filter_Update.pine", import.meta.url));
-export const SOURCE_SHA256 = "f2b5ba0e1d7a3621667fc81290348ba0d22a71c923abf3da6bd3eb3ea501e6f0";
+export const SOURCE_PATH = fileURLToPath(new URL("../../research/plan-28/CRT_HTF_Zones_ZoneSL_RR2.pine", import.meta.url));
+export const SOURCE_SHA256 = "62911df9a320e080c4fce3e213b2a0dadb888a7bdad83cf5740ac844dbd01bfd";
 const TF = 15 * 60_000;
-/** Plan-24: the owner's updated indicator fixes reward = 1.5 x risk and every zone rule in the source itself (no inputs to override). */
-export const REWARD_RISK = 1.5;
+/** Plan-28: uploaded source fixes reward = 2 x risk, with Zone Based stops by default. */
+export const REWARD_RISK = 2;
 
 export interface Bar15 { openTime: number; open: number; high: number; low: number; close: number; volume: number }
 export interface LatestSignal { id: string; symbol: string; side: "LONG" | "SHORT"; barOpen: number; confirmedAt: number; entry: number; stop: number; target: number; zones: number; session: string }
@@ -29,7 +29,7 @@ export function loadSource(): string {
   if (!src.includes('sessPosMode = input.string("Anywhere In Session"')) throw new Error("Session-edge mode needs an exact 1m provider");
   const sessionRanges = /\[londonH, londonL, londonActive, nyH, nyL, nyActive, overlapH, overlapL, overlapActive\] = request\.security\(syminfo\.tickerid, "1", f_allSessions\(\)\)/;
   if (!sessionRanges.test(src)) throw new Error("Session range expression missing");
-  if (!/^rrRatio = 1\.5\b/m.test(src)) throw new Error("Fixed 1 : 1.5 Risk : Reward rule missing — refusing to guess the target");
+  if (!/^rrRatio = 2\.0\b/m.test(src)) throw new Error("Fixed 1 : 2 Risk : Reward rule missing — refusing to guess the target");
   const adapted = src.replace(guard, "").replace(sessionRanges, "f_botVisualRanges() =>\n    [float(na), float(na), false, float(na), float(na), false, float(na), float(na), false]\n\n[londonH, londonL, londonActive, nyH, nyL, nyActive, overlapH, overlapL, overlapActive] = f_botVisualRanges()");
   return `${adapted}
 plot(buyAlertTick ? 1 : sellAlertTick ? -1 : na, title="BOT Side")
@@ -55,8 +55,9 @@ export async function runLatestIndicator(symbol: string, tickSize: number, bars:
   return (await runIndicatorAudit(symbol, tickSize, bars, source)).signals;
 }
 
-export async function runIndicatorAudit(symbol: string, tickSize: number, bars: Bar15[], source = loadSource()): Promise<{ signals: LatestSignal[]; exits: IndicatorExit[] }> {
+export async function runIndicatorAudit(symbol: string, tickSize: number, bars: Bar15[], source = loadSource(), analysisBars?: number): Promise<{ signals: LatestSignal[]; exits: IndicatorExit[] }> {
   if (!bars.length) throw new Error(`${symbol}: no closed spot candles`);
+  if (analysisBars !== undefined && (!Number.isInteger(analysisBars) || analysisBars < 300 || analysisBars > 20_000)) throw new Error("Analysis window outside the uploaded input's 300–20000 range");
   for (let i = 1; i < bars.length; i++) {
     const current = bars[i], previous = bars[i - 1];
     if (current && previous && current.openTime - previous.openTime !== TF) throw new Error(`${symbol}: 15m bar gap at ${new Date(current.openTime).toISOString()}`);
@@ -69,7 +70,8 @@ export async function runIndicatorAudit(symbol: string, tickSize: number, bars: 
   const provider = createPineMarketDataProvider({ symbolInfo, chartTimeframe: "15", chartBars, includeFormingCandle: true });
   const rt = new PineTS(provider, symbol, "15", chartBars.length, chartBars[0]?.openTime, chartBars.at(-1)?.closeTime);
   rt.setAlertMode("all");
-  const ctx = await rt.run(new Indicator(source));
+  // Only offline long-window studies set this documented input; live calls keep every uploaded default.
+  const ctx = await rt.run(new Indicator(source, analysisBars === undefined ? {} : { maxBarsToAnalyze: analysisBars }));
   const side = series(ctx, "BOT Side"), en = series(ctx, "BOT Entry"), sl = series(ctx, "BOT Stop"), tp = series(ctx, "BOT Target");
   const zones = series(ctx, "BOT Zones"), sessions = series(ctx, "BOT Session");
   const out: LatestSignal[] = [];

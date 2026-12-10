@@ -1,0 +1,8 @@
+Use this new indicator which is attached.
+remove the old one,
+
+then backtest june , july, auust, september, november. start dfrom dae number 1 .
+
+then give me full report, Total signal, in thsi file you will lso mention total signal, ttal take proit hit from signal, total stop loss hit fro signal.
+
+Tota rade which is take from signal. Total take profit fro tardde and stop loss. guve me full report file

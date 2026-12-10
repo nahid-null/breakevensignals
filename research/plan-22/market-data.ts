@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import type { Bar15 } from "../../engine-worker/futures-bot/latest-indicator";
+import { includesSignal, studyFingerprint } from "./study-window";
+import { SOURCE_SHA256 } from "../../engine-worker/futures-bot/latest-indicator";
 
 export const END = Date.UTC(2026, 11, 10, 4, 30);
 // PLAN22_FROM (ms) lets a later study widen the frozen window (Plan-24: two months); default stays one month.
@@ -11,6 +13,11 @@ export const FROM = process.env["PLAN22_FROM"] ? Number(process.env["PLAN22_FROM
 export const SIGNAL_END = process.env["PLAN22_SIGNAL_END"] ? Number(process.env["PLAN22_SIGNAL_END"]) : END;
 // PLAN22_SPOT_BARS widens the spot history so a long window keeps warm-up before FROM (Plan-25: six months).
 export const SPOT_BARS = process.env["PLAN22_SPOT_BARS"] ? Number(process.env["PLAN22_SPOT_BARS"]) : undefined;
+export const ANALYSIS_BARS = process.env["PLAN22_ANALYSIS_BARS"] ? Number(process.env["PLAN22_ANALYSIS_BARS"]) : undefined;
+export const SIGNAL_MONTHS = process.env["PLAN22_SIGNAL_MONTHS"]?.split(",").map(Number) ?? [];
+if (SIGNAL_MONTHS.some((month) => !Number.isInteger(month) || month < 1 || month > 12)) throw new Error("Invalid study month");
+export const STUDY_FINGERPRINT = studyFingerprint(SOURCE_SHA256, FROM, END, SIGNAL_END, SPOT_BARS, ANALYSIS_BARS, SIGNAL_MONTHS);
+export const acceptsSignal = (time: number) => includesSignal(time, FROM, SIGNAL_END, SIGNAL_MONTHS);
 export const OUT = process.env["PLAN22_OUTPUT"] ?? "/tmp/plan22/study";
 mkdirSync(OUT, { recursive: true });
 export async function readMarket(path: string, base: string): Promise<unknown> {

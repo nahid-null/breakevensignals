@@ -35,10 +35,10 @@ swingLength = input.int(10, "Swing Length", minval = 3, maxval = 45, tooltip = "
 showOB = input.bool(true, "Show Order Blocks", group = "Order Blocks")
 
 showTPSL = input.bool(true, "Enabled", group = "TP / SL")
-tpslMethod = input.string("Dynamic", "TP / SL Method", options = ["Dynamic", "Fixed"], group = "TP / SL")
+tpslMethod = input.string("Zone Based", "TP / SL Method", options = ["Zone Based", "Dynamic", "Fixed"], group = "TP / SL", tooltip = "Zone Based: SELL stop loss = (top of the HIGHEST bearish zone above) + (that zone's size). If there is no other zone above, the signal zone's own size is used. BUY is the exact opposite (below the LOWEST bullish zone). Take profit = Risk : Reward 1 : 2.")
 riskAmount = input.string("High", "Dynamic Risk", options = ["Highest", "High", "Normal", "Low", "Lowest"], group = "TP / SL", tooltip = "The risk amount when Dynamic TP / SL method is selected.\n\nDifferent assets may have different volatility so changing this setting may result in change of performance of the indicator.")
 slATRMult = riskAmount == "Highest" ? 10.0 : riskAmount == "High" ? 8.0 : riskAmount == "Normal" ? 6.5 : riskAmount == "Low" ? 5.0 : riskAmount == "Lowest" ? 3.0 : 6.5
-rrRatio = 1.5   // FIXED: take profit distance = 1.5 x stop loss distance (1 : 1.5)
+rrRatio = 2.0   // FIXED: take profit distance = 2 x stop loss distance (1 : 2)
 slPercent = input.float(0.4, "Fixed Stop Loss %", step = 0.1, group = "TP / SL", tooltip = "Only used when TP / SL Method = Fixed. Take profit % is calculated automatically as Stop Loss % x Risk : Reward.")
 tpPercent = slPercent * rrRatio
 
@@ -510,6 +510,27 @@ collectConfluence(HTFState a, HTFState b, bool zoneBull, float tip) =>
     collectNear(b.fvgs, zoneBull, tip, out)
     out
 
+// Zone based stop loss.
+// SELL: look at every bearish zone counted at the sweep (c.confZones) + the signal zone. Take the HIGHEST one,
+//       SL = its top + its size. If no zone is above the signal zone, the signal zone itself is used (top + its size).
+// BUY : exact opposite -> LOWEST bullish zone, SL = its bottom - its size.
+// Falls back to the ATR stop if the result would be on the wrong side of the entry.
+zoneSLPrice(CRT c, bool isLong, float entry, float atrFallback) =>
+    float edge = isLong ? c.zoneBottom : c.zoneTop
+    float sz = c.zoneTop - c.zoneBottom
+    if not na(c.confZones)
+        int n = c.confZones.size()
+        if n > 0
+            for j = 0 to n - 1
+                Zone z = c.confZones.get(j)
+                bool further = isLong ? z.bottom < edge : z.top > edge
+                if further
+                    edge := isLong ? z.bottom : z.top
+                    sz := z.top - z.bottom
+    float sl = isLong ? edge - sz : edge + sz
+    bool valid = not na(sl) and (isLong ? sl < entry : sl > entry)
+    valid ? sl : (isLong ? entry - atrFallback : entry + atrFallback)
+
 skipLabel(bool isBuy, string why) =>
     if showSkipped
         if isBuy
@@ -936,6 +957,9 @@ if inRange
                 if tpslMethod == "Fixed"
                     lastCRT.slTarget := lastCRT.entryPrice * (1 - slPercent / 100.0)
                     lastCRT.tpTarget := lastCRT.entryPrice * (1 + tpPercent / 100.0)
+                else if tpslMethod == "Zone Based"
+                    lastCRT.slTarget := zoneSLPrice(lastCRT, true, lastCRT.entryPrice, atrCRT * slATRMult)
+                    lastCRT.tpTarget := lastCRT.entryPrice + (math.abs(lastCRT.entryPrice - lastCRT.slTarget) * rrRatio)
                 else
                     lastCRT.slTarget := lastCRT.entryPrice - atrCRT * slATRMult
                     lastCRT.tpTarget := lastCRT.entryPrice + (math.abs(lastCRT.entryPrice - lastCRT.slTarget) * rrRatio)
@@ -945,6 +969,9 @@ if inRange
                 if tpslMethod == "Fixed"
                     lastCRT.slTarget := lastCRT.entryPrice * (1 + slPercent / 100.0)
                     lastCRT.tpTarget := lastCRT.entryPrice * (1 - tpPercent / 100.0)
+                else if tpslMethod == "Zone Based"
+                    lastCRT.slTarget := zoneSLPrice(lastCRT, false, lastCRT.entryPrice, atrCRT * slATRMult)
+                    lastCRT.tpTarget := lastCRT.entryPrice - (math.abs(lastCRT.entryPrice - lastCRT.slTarget) * rrRatio)
                 else
                     lastCRT.slTarget := lastCRT.entryPrice + atrCRT * slATRMult
                     lastCRT.tpTarget := lastCRT.entryPrice - (math.abs(lastCRT.entryPrice - lastCRT.slTarget) * rrRatio)

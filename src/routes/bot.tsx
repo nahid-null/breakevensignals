@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/bot")({
   head: () => ({ meta: [
-    { title: "Futures Bot — Crypto Signal Terminal" },
-    { name: "description", content: "Binance Futures bot using CRT HTF Zones Session Filter on spot 15m candles, London/New York sweeps, ten slots and smart leverage." },
-    { property: "og:title", content: "Spot CRT Session Filter — Binance Futures Bot" },
-    { property: "og:description", content: "Spot 15m signals with original 1h/4h zones, ten trading slots and real Binance Futures execution." },
+    { title: "Futures Bot — NAHID Signal Terminal" },
+    { name: "description", content: "Binance Futures bot using CRT HTF Zones with zone-based stops and 1:2 targets on spot 15m candles, London/New York sweeps and ten slots." },
+    { property: "og:title", content: "CRT ZoneSL RR2 — NAHID Futures Bot" },
+    { property: "og:description", content: "Spot 15m signals with original 1h/4h zones, zone-based stops, 1:2 targets and real Binance Futures execution." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -62,7 +62,7 @@ function BotPage() {
     <div className="space-y-4 p-4 md:p-6">
       <header className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0"><h1 className="text-xl font-semibold">Binance Futures Bot</h1>
-          <p className="text-xs text-muted-foreground">CRT HTF Zones Session Filter · Spot 15m · 1h/4h zones · London / New York · {d.symbols.filter((x) => x.supported).length} coins</p></div>
+          <p className="text-xs text-muted-foreground">CRT HTF Zones ZoneSL RR2 · Spot 15m · 1h/4h zones · London / New York · {d.symbols.filter((x) => x.supported).length} coins</p></div>
         <span className={cn("justify-self-start rounded px-2 py-1 font-mono text-xs sm:justify-self-end", liveOn ? "bg-short/20 text-short" : "bg-waiting/20 text-waiting")}>{liveOn ? "LIVE TRADING ON" : "LIVE TRADING OFF"}</span>
       </header>
 
