@@ -443,3 +443,6 @@
 - RR 1.5 applied via PineTS input (file unchanged, hash intact); UNI target 3.753 now matches the screenshot.
 - Files: engine-worker/futures-bot/latest-indicator.ts, src/lib/parity/pine-market-data.ts, src/test/futures-bot-session.test.ts, research/plan-22/scan-coin.ts (reuse frozen candles), research/plan-22/report.py, AGENTS.md, roadmap.md, memory futures-bot.md.
 - Live Trading still OFF; Railway redeploy needed for the live fix and 1:1.5.
+
+## 2026-12-10 Plan-23 rerun done
+1:1.5 one-month backtest: 39 signals (37 TP, 2 SL), 15 trades (14 TP, 1 SL, 0 liq), $100 -> $141.92. Reports in Files/plan23. Live Trading OFF; Railway redeploy pending.
