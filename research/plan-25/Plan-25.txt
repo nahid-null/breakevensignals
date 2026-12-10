@@ -1,0 +1,12 @@
+I want you will gove me backtest result June, July, august Sepytember , October and November.
+In Backtest, Show Total signal, Total signa take trde ,
+
+Each month Trade like in June 20 signal come like this
+
+
+give me each month signal and trade report.
+
+In signal report also show how many take profi hit in signal and stop loss , 
+In trade also show haw many trade hit take profit and hot stop loss.
+
+Don't open any question chat box jst do the backtest and give me result report.

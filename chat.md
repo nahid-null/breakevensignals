@@ -455,3 +455,8 @@ Replaced indicator with CRT_HTF_Zones_Session_Filter_Update (research/plan-24, S
 - Verified result JSON against both CSVs: 46 signals (43 indicator targets, three stops); 18 simulated trades (16 targets, two stops), zero open positions/estimated liquidations. Hypothetical $100 ended at $241.46189874902527; 28 signals skipped for insufficient free margin, NOT full slots.
 - Entry-month counts: October 2 signals/2 trades; November 10/10; December 34/6. Modeled futures-minute fills/mark triggers, historical funding and current filter/tier snapshots; ISOLATED positions using one wallet, not certified CROSS simulation or independent TradingView certification.
 - Copied report and every-signal/every-trade CSVs to Files/plan24. Only chat.md and roadmap.md changed in this completion step; no application bug fix, live orders, hosted writes, Telegram messages, deployment, or Live Trading activation. Railway redeploy, publication and Binance worker-IP verification remain owner-dependent.
+
+## 2026-12-10 Plan-25 — six-month backtest (June–November 2026), offline only
+- Request: monthly report Jun–Nov with total signals, trades taken, signal TP/SL and trade TP/SL. Same Plan-24 indicator (hash-locked), 1:1.5, 5% risk, ten slots, $100 hypothetical start.
+- research/plan-22: PLAN22_SIGNAL_END (signals before 1 Dec, outcomes followed to 10 Dec 04:30 UTC), PLAN22_SPOT_BARS=21618 (warm-up from late April), resume of saved audits with the same source hash. New research/plan-25/report.py (monthly table). Output /tmp/plan25 → Files/plan25.
+- Running in background; results to follow. Live bot, database, Telegram untouched; Live Trading OFF.

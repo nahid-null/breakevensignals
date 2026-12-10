@@ -7,6 +7,10 @@ import type { Bar15 } from "../../engine-worker/futures-bot/latest-indicator";
 export const END = Date.UTC(2026, 11, 10, 4, 30);
 // PLAN22_FROM (ms) lets a later study widen the frozen window (Plan-24: two months); default stays one month.
 export const FROM = process.env["PLAN22_FROM"] ? Number(process.env["PLAN22_FROM"]) : Date.UTC(2026, 10, 10, 4, 30);
+// PLAN22_SIGNAL_END (ms) keeps signals before a month boundary while outcomes run to END (Plan-25).
+export const SIGNAL_END = process.env["PLAN22_SIGNAL_END"] ? Number(process.env["PLAN22_SIGNAL_END"]) : END;
+// PLAN22_SPOT_BARS widens the spot history so a long window keeps warm-up before FROM (Plan-25: six months).
+export const SPOT_BARS = process.env["PLAN22_SPOT_BARS"] ? Number(process.env["PLAN22_SPOT_BARS"]) : undefined;
 export const OUT = process.env["PLAN22_OUTPUT"] ?? "/tmp/plan22/study";
 mkdirSync(OUT, { recursive: true });
 export async function readMarket(path: string, base: string): Promise<unknown> {

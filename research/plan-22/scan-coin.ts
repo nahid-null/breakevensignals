@@ -1,7 +1,7 @@
 import { runIndicatorAudit, SOURCE_SHA256, type IndicatorExit, type LatestSignal } from "../../engine-worker/futures-bot/latest-indicator";
 import { loadSpotBars } from "../../engine-worker/futures-bot/signal-data";
 import { existsSync } from "node:fs";
-import { END, FROM, OUT, futuresMinutes, fundingHistory, readData, readMarket, saveData } from "./market-data";
+import { END, FROM, OUT, SIGNAL_END, SPOT_BARS, futuresMinutes, fundingHistory, readData, readMarket, saveData } from "./market-data";
 // Reuse frozen candles already saved for this window (same END) so reruns use identical data.
 async function cached<T>(name: string, load: () => Promise<T>): Promise<T> { return existsSync(`${OUT}/${name}.json.gz`) ? readData<T>(name) : load(); }
 
@@ -9,9 +9,11 @@ export interface CoinAudit { symbol: string; bars: number; firstBar: number; sig
 const symbol = process.argv[2];
 if (!symbol) throw new Error("Missing study symbol");
 try {
-  const spot = await cached(`${symbol}-spot`, () => loadSpotBars(symbol, END, readMarket));
+  // Resume: an audit already saved by the same hash-locked source is reused, so a long study can continue after a stop.
+  if (existsSync(`${OUT}/${symbol}-audit.json.gz`) && readData<CoinAudit>(`${symbol}-audit`).sourceHash === SOURCE_SHA256) { console.log(JSON.stringify({ symbol, resumed: true })); process.exit(0); }
+  const spot = await cached(`${symbol}-spot`, () => loadSpotBars(symbol, END, readMarket, SPOT_BARS));
   const audit = await runIndicatorAudit(symbol, 0.00000001, spot);
-  const signals = audit.signals.filter((signal) => signal.confirmedAt >= FROM && signal.confirmedAt < END);
+  const signals = audit.signals.filter((signal) => signal.confirmedAt >= FROM && signal.confirmedAt < SIGNAL_END);
   const hashes: Record<string, string> = { spot: saveData(`${symbol}-spot`, spot) };
   const first = signals[0];
   if (first) {

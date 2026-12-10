@@ -10,3 +10,5 @@ Open:
 - Binance key accepts only the owner's Wi-Fi IP: the Railway service IP (shown on /bot after redeploy) must be added to the key's trusted IPs; a permanent IP needs Railway Pro Static Outbound IPs (owner's choice/cost).
 - After that: confirm the service's key check is green on /bot, then the owner turns Live Trading ON.
 - Untracked Binance positions (opened by hand) are not yet alerted.
+
+- [ ] Plan-25: six-month (Jun–Nov 2026) backtest monthly report — running offline; deliver report + CSVs to Files/plan25.
