@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="flex h-8 w-8 items-center justify-center rounded border border-primary/40 bg-primary/10">
               <Activity className="h-4 w-4 text-primary" />
             </div>
-            <span className="font-mono text-sm font-semibold">Nahid SIGNAL TERMINAL</span>
+            <span className="font-mono text-sm font-semibold">NAHID SIGNAL TERMINAL</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1.5">SYSTEM <StatusBadge value={s.system} /></span>
