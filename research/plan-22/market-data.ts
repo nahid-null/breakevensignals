@@ -5,7 +5,8 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import type { Bar15 } from "../../engine-worker/futures-bot/latest-indicator";
 
 export const END = Date.UTC(2026, 11, 10, 4, 30);
-export const FROM = Date.UTC(2026, 10, 10, 4, 30);
+// PLAN22_FROM (ms) lets a later study widen the frozen window (Plan-24: two months); default stays one month.
+export const FROM = process.env["PLAN22_FROM"] ? Number(process.env["PLAN22_FROM"]) : Date.UTC(2026, 10, 10, 4, 30);
 export const OUT = process.env["PLAN22_OUTPUT"] ?? "/tmp/plan22/study";
 mkdirSync(OUT, { recursive: true });
 export async function readMarket(path: string, base: string): Promise<unknown> {

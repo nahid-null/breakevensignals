@@ -1,7 +1,7 @@
 // Pure, deterministic trading-bot rules (no I/O). Shared by paper and real execution.
 
 export interface BotSettings {
-  riskPct: number; // 0.02
+  riskPct: number; // 0.05 (Plan-24 owner setting)
   leverage: number; // 5
   maxSlots: number; // 10
   /** @deprecated Plan-22 removed aggregate risk admission; retained for old stored settings. */
@@ -19,7 +19,7 @@ export interface BotSettings {
 }
 
 export const DEFAULT_SETTINGS: BotSettings = {
-  riskPct: 0.02,
+  riskPct: 0.05,
   leverage: 5,
   maxSlots: 10,
   maxOpenRiskPct: 0,
@@ -94,7 +94,7 @@ export function liquidationPrice(side: "LONG" | "SHORT", entry: number, qty: num
 export type CircuitState = { allowed: boolean; reason?: string; riskMultiplier: number; critical?: boolean };
 
 /** Plan-13: no daily-loss stop and no losing-streak pause; scanning never stops. Drawdown from peak only adapts risk:
- * >= 10% halves risk (2% -> 1%); >= 20% keeps 1% and raises a critical review flag. */
+ * >= 10% halves risk (5% -> 2.5%); >= 20% keeps 1% and raises a critical review flag. */
 export function circuitBreakers(s: AccountState, cfg: BotSettings, _now: number): CircuitState {
   const dd = s.peakBalance > 0 ? (s.peakBalance - s.realizedBalance) / s.peakBalance : 0;
   if (dd >= cfg.drawdownHaltPct - EPS) return { allowed: true, riskMultiplier: 0.5, critical: true };

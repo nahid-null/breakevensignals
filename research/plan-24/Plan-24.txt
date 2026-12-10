@@ -1,0 +1,12 @@
+Iam giving you the indicator. remove the old indicator and implement it. and check the fluxusdt long i mean invalid signal is gone or not.
+then run 2 months backtest. in bavktest give me tital trade list and each month how much signal come and how much trade bot took.
+Also give me trade result rept.
+
+Then also chnage a setting, make the risk 2% to 5% per trade.
+
+Also tell me its woring and taking trade in Spot price . Becouse i want it will take future trade by spot price becouse its spot price
+and binance fututre price same.
+
+In total signal report there will be also tell me how many signal hit take profit and how many signal hit stop loss
+
+also appy these ll setings in real trading settings right now.

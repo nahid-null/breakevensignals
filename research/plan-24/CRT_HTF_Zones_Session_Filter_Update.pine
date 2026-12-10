@@ -38,7 +38,7 @@ showTPSL = input.bool(true, "Enabled", group = "TP / SL")
 tpslMethod = input.string("Dynamic", "TP / SL Method", options = ["Dynamic", "Fixed"], group = "TP / SL")
 riskAmount = input.string("High", "Dynamic Risk", options = ["Highest", "High", "Normal", "Low", "Lowest"], group = "TP / SL", tooltip = "The risk amount when Dynamic TP / SL method is selected.\n\nDifferent assets may have different volatility so changing this setting may result in change of performance of the indicator.")
 slATRMult = riskAmount == "Highest" ? 10.0 : riskAmount == "High" ? 8.0 : riskAmount == "Normal" ? 6.5 : riskAmount == "Low" ? 5.0 : riskAmount == "Lowest" ? 3.0 : 6.5
-rrRatio = input.float(2.0, "Risk : Reward (TP distance = X times SL distance)", minval = 0.1, step = 0.25, group = "TP / SL", tooltip = "2.0 = 1:2. Take profit distance is always 2 times the stop loss distance, for both the Dynamic and the Fixed method.")
+rrRatio = 1.5   // FIXED: take profit distance = 1.5 x stop loss distance (1 : 1.5)
 slPercent = input.float(0.4, "Fixed Stop Loss %", step = 0.1, group = "TP / SL", tooltip = "Only used when TP / SL Method = Fixed. Take profit % is calculated automatically as Stop Loss % x Risk : Reward.")
 tpPercent = slPercent * rrRatio
 
@@ -63,29 +63,35 @@ bearOrderBlockColor = #f2364680
 
 //#region HTF Zone Settings (sweep filter)
 grpZ = "HTF Zones (Sweep Filter)"
-tf1 = input.timeframe("240", "Zone Timeframe 1", group = grpZ, tooltip = "Default 4 hour. Must be equal or higher than the chart timeframe.")
-useTF1 = input.bool(true, "Use Timeframe 1", group = grpZ)
-tf2 = input.timeframe("60", "Zone Timeframe 2", group = grpZ, tooltip = "Default 1 hour.")
-useTF2 = input.bool(true, "Use Timeframe 2", group = grpZ)
-showHTFOB = input.bool(true, "Use Order Blocks", group = grpZ)
-showHTFFVG = input.bool(true, "Use FVGs", group = grpZ)
-sweepRule = input.string("Wick Overlaps Zone", "Sweep Rule", options = ["Wick Overlaps Zone", "Sweep Point Inside Zone", "Swept Level Inside Zone"], group = grpZ, tooltip = "Wick Overlaps Zone (default): any part of the sweep candle touches a matching zone.\n\nSweep Point Inside Zone (strict): for a BUY the lowest point of the sweep candle must be inside a bullish zone, for a SELL the highest point must be inside a bearish zone.\n\nSwept Level Inside Zone: the swept HTF high / low price itself is inside the zone.")
-blockConflict = input.bool(true, "Block If Sweep Also Touches Opposite Zone", group = grpZ, tooltip = "ON: a BUY is blocked when the sweep point is also inside a bearish zone, and a SELL is blocked when it is also inside a bullish zone.")
-maxZoneATR = input.float(2.0, "Max Order Block Size (x HTF ATR)", minval = 0.5, step = 0.25, group = grpZ, tooltip = "Very big order blocks would make the zone filter meaningless, so bigger ones are ignored.")
-maxBarsAfterSweep = input.int(40, "Max Bars From Sweep To Entry (0 = off)", minval = 0, group = grpZ, tooltip = "If the 15m entry confirmation does not come within this many chart bars after the sweep, the setup is cancelled (old setups gave late, unrelated entries).")
-cancelOnBreak = input.bool(true, "Cancel Setup If Price Closes Beyond Sweep Point", group = grpZ, tooltip = "BUY setup is cancelled if price closes below the sweep low. SELL setup is cancelled if price closes above the sweep high.")
-useDominance = input.bool(true, "Strong Zone Filter (Block Weak Zone vs Bigger Opposite Zone)", group = grpZ, tooltip = "ON: a BUY is skipped if a much bigger bearish zone is still active ABOVE the sweep point. A SELL is skipped if a much bigger bullish zone is still active BELOW the sweep point. Only signals from a strong zone are kept.")
-domRatio = input.float(2.0, "Opposite Zone Is 'Bigger' When Size >= X Times", minval = 1.0, step = 0.25, group = grpZ, tooltip = "Example 2.0: the opposite zone must be at least 2x taller than the zone that was swept to block the signal.")
-maxOppDist = input.float(0.0, "Max Distance To Opposite Zone % (0 = any distance)", minval = 0.0, step = 0.5, group = grpZ, tooltip = "0 = a big opposite zone blocks the signal no matter how far away it is. Example 5 = only opposite zones within 5% of the sweep point are considered.")
-useConfluence = input.bool(true, "Zone Confluence Filter (Need Many Zones)", group = grpZ, tooltip = "ON: a signal is taken only when MANY active zones of the same direction are stacked around the sweep point. A BUY needs several bullish zones (OB + FVG, both timeframes). A SELL needs several bearish zones. A lonely single zone is skipped.")
-minConfluence = input.int(6, "Min Number Of Zones (Confluence)", minval = 1, maxval = 20, group = grpZ, tooltip = "How many active same-direction zones must be at / near the sweep point. 1 = no confluence needed, 2 = two zones, 6 = six zones (default), higher = fewer but stronger signals. The label on every signal shows Zones: N so you can tune this number.")
-clusterDist = input.float(5.0, "Zone Cluster Radius % (zones around / above / below)", minval = 0.0, step = 0.5, group = grpZ, tooltip = "A same-direction zone is counted when the sweep point is inside it OR when it is within this % distance of the sweep point (above or below). Example for a SELL: 4 bearish zones stacked above / around the sweep = strong. Only 1 lonely zone = skipped.")
-useTrendFilter = input.bool(false, "Trend Filter (Trade With Zone Timeframe 1 Structure)", group = grpZ, tooltip = "ON: BUY only when the Zone Timeframe 1 (4H) market structure is bullish (last structure break was UP). SELL only when it is bearish (last break was DOWN). Counter-trend signals are skipped, even if many zones are stacked.")
-showSkipped = input.bool(true, "Show Why A Setup Was Skipped (grey labels)", group = grpZ, tooltip = "Draws a small grey label on every rejected sweep (or cancelled setup) with the exact reason. Turn OFF when you do not need it.")
+
+// ================= FIXED RULES (no settings box, so the chart, backtests and bots always use identical rules) =================
+// A setup that does not obey ALL of these rules never becomes a signal and nothing is drawn for it.
+tf1 = "240"
+useTF1 = true
+tf2 = "60"
+useTF2 = true
+showHTFOB = true
+showHTFFVG = true
+sweepRule = "Wick Overlaps Zone"
+blockConflict = true
+maxZoneATR = 2.0
+maxBarsAfterSweep = 40
+cancelOnBreak = true
+useDominance = true
+domRatio = 1.5
+maxOppDist = 0.0
+useConfluence = true
+minConfluence = 6
+clusterDist = 5.0
+useTrendFilter = false
+showSkipped = false
+swingLen = 3
+minFVGSize = 0.0
+maxZones = 6
+// ====================================================================================================================
+
 drawZones = input.bool(true, "Draw HTF Zones On Chart", group = grpZ)
-swingLen = input.int(3, "Swing Length (HTF candles)", minval = 1, maxval = 10, group = grpZ, tooltip = "Used to find swing highs / lows for Order Block detection.")
-minFVGSize = input.float(0.0, "Min FVG Size (x HTF ATR)", minval = 0.0, step = 0.05, group = grpZ, tooltip = "0 = use every FVG. Increase (for example 0.2) to ignore tiny FVGs.")
-maxZones = input.int(6, "Max Zones Per Type Per Timeframe", minval = 1, maxval = 30, group = grpZ)
+showSettingsTable = input.bool(true, "Show Active Rules Table (bottom left)", group = grpZ, tooltip = "Shows every important rule value this chart is using right now. Take a screenshot of it whenever a bot / backtest result does not match the chart, so both can use the exact same settings.")
 showMitigated = input.bool(false, "Keep Mitigated Zones Visible", group = grpZ, tooltip = "OFF = a zone disappears after price closes through it. Mitigated zones are never used as a sweep filter.")
 fullNames = input.bool(false, "Use Full Names (Order Block)", group = grpZ)
 htfBullColor = input.color(#089981, "Bullish Zone", inline = "zc", group = grpZ)
@@ -1202,4 +1208,28 @@ else if overlapActive and not na(overlapBox)
 else if not overlapActive and overlapActive[1] and not na(overlapBox)
     box.set_right(overlapBox, bar_index)
     overlapBox := na
+//#endregion
+
+//#region Active settings table
+sRow(table t, int r, string k, string v) =>
+    table.cell(t, 0, r, k, text_color = color.white, text_size = size.small, text_halign = text.align_left)
+    table.cell(t, 1, r, v, text_color = color.yellow, text_size = size.small, text_halign = text.align_left)
+    true
+
+if barstate.islast and showSettingsTable
+    var table sTbl = table.new(position.bottom_left, 2, 13, bgcolor = color.new(color.black, 15), frame_width = 1, frame_color = color.gray, border_width = 1, border_color = color.gray)
+    table.merge_cells(sTbl, 0, 0, 1, 0)
+    table.cell(sTbl, 0, 0, "ACTIVE RULES (fixed)", text_color = color.white, text_size = size.small)
+    sRow(sTbl, 1, "Risk : Reward", "1 : " + str.tostring(rrRatio))
+    sRow(sTbl, 2, "TP / SL method", tpslMethod + (tpslMethod == "Dynamic" ? " (" + riskAmount + ")" : ""))
+    sRow(sTbl, 3, "Strong zone filter", useDominance ? "ON, opposite >= " + str.tostring(domRatio) + "x" : "OFF")
+    sRow(sTbl, 4, "Zone confluence", useConfluence ? "ON, min " + str.tostring(minConfluence) + " in " + str.tostring(clusterDist) + "%" : "OFF")
+    sRow(sTbl, 5, "Zone swing length", str.tostring(swingLen))
+    sRow(sTbl, 6, "Zone timeframes", fmtTF(tf1) + (useTF1 ? "" : " (off)") + " / " + fmtTF(tf2) + (useTF2 ? "" : " (off)"))
+    sRow(sTbl, 7, "Sweep rule", sweepRule)
+    sRow(sTbl, 8, "Max OB size", str.tostring(maxZoneATR) + " x ATR")
+    sRow(sTbl, 9, "Max bars sweep to entry", maxBarsAfterSweep == 0 ? "off" : str.tostring(maxBarsAfterSweep))
+    sRow(sTbl, 10, "Trend filter", useTrendFilter ? "ON" : "OFF")
+    sRow(sTbl, 11, "Session filter", useSessionFilter ? "ON" : "OFF")
+    sRow(sTbl, 12, "Max zones / type / TF", str.tostring(maxZones))
 //#endregion

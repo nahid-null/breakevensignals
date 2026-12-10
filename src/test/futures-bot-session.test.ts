@@ -12,7 +12,7 @@ describe("Plan-22 spot session indicator", () => {
   it("keeps the uploaded session-filter source byte-identical and shipped in the worker", () => {
     expect(createHash("sha256").update(readFileSync(SOURCE_PATH)).digest("hex")).toBe(SOURCE_SHA256);
     const docker = readFileSync(new URL("../../engine-worker/Dockerfile", import.meta.url), "utf8");
-    expect(docker).toContain("COPY research/plan-22/CRT_HTF_Zones_Session_Filter.pine");
+    expect(docker).toContain("COPY research/plan-24/CRT_HTF_Zones_Session_Filter_Update.pine");
     expect(docker).not.toContain("COPY research/latest-indicator/");
   });
 

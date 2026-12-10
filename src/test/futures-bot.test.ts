@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { DEFAULT_SETTINGS as C, sizeTrade, applyClose, bracketFor, liquidationPrice, freeMargin, lockedMargin, circuitBreakers, type AccountState, type SymbolFilters } from "@/lib/futures-bot/risk";
+import { DEFAULT_SETTINGS, sizeTrade, applyClose, bracketFor, liquidationPrice, freeMargin, lockedMargin, circuitBreakers, type AccountState, type SymbolFilters } from "@/lib/futures-bot/risk";
 import { BotEngine, reconcile, type Signal } from "@/lib/futures-bot/engine";
 import { PaperExchange } from "@/lib/futures-bot/paper-exchange";
+// Sizing-math fixtures below were written for 2% risk; the owner default (Plan-24) is checked separately.
+const C = { ...DEFAULT_SETTINGS, riskPct: 0.02 };
 
 const F: SymbolFilters = { stepSize: 0.001, minQty: 0.001, maxQty: 1e9, tickSize: 0.01, minNotional: 0 };
 const acct = (b = 20, open: AccountState["open"] = []): AccountState => ({ realizedBalance: b, peakBalance: b, dayStartBalance: b, consecutiveLosses: 0, pausedUntil: null, open });
@@ -172,3 +174,8 @@ describe("smart dynamic leverage", () => {
   });
 });
 
+describe("Plan-24 owner risk setting", () => {
+  it("risks 5% of the realized balance per trade by default", () => {
+    expect(DEFAULT_SETTINGS.riskPct).toBe(0.05);
+  });
+});

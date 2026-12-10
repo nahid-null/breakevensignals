@@ -446,3 +446,6 @@
 
 ## 2026-12-10 Plan-23 rerun done
 1:1.5 one-month backtest: 39 signals (37 TP, 2 SL), 15 trades (14 TP, 1 SL, 0 liq), $100 -> $141.92. Reports in Files/plan23. Live Trading OFF; Railway redeploy pending.
+
+## 2026-12-10 Plan-24
+Replaced indicator with CRT_HTF_Zones_Session_Filter_Update (research/plan-24, SHA f2b5ba0e…; old plan-22 source removed). Rules and 1:1.5 fixed in source. FLUX 29 Nov long no longer produced (only FLUX signal since Oct: 6 Nov SHORT). UNI 3 Dec short unchanged (4.404/4.838/3.753). Risk 2%->5% in risk.ts default and live bot_settings (Live Trading still OFF). Two-month backtest (Oct 10–Dec 10) running; report script research/plan-24/report.py. Files: latest-indicator.ts, Dockerfile, risk.ts, bot.functions.ts, market-data.ts, tests, AGENTS.md, roadmap.md. Railway redeploy pending.
