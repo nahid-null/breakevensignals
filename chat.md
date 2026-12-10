@@ -449,3 +449,9 @@
 
 ## 2026-12-10 Plan-24
 Replaced indicator with CRT_HTF_Zones_Session_Filter_Update (research/plan-24, SHA f2b5ba0e…; old plan-22 source removed). Rules and 1:1.5 fixed in source. FLUX 29 Nov long no longer produced (only FLUX signal since Oct: 6 Nov SHORT). UNI 3 Dec short unchanged (4.404/4.838/3.753). Risk 2%->5% in risk.ts default and live bot_settings (Live Trading still OFF). Two-month backtest (Oct 10–Dec 10) running; report script research/plan-24/report.py. Files: latest-indicator.ts, Dockerfile, risk.ts, bot.functions.ts, market-data.ts, tests, AGENTS.md, roadmap.md. Railway redeploy pending.
+
+## 2026-12-10 — Plan-24 two-month backtest completed
+- Background rerun finished successfully after 22m32s. Frozen window 2026-10-10 04:30 UTC to 2026-12-10 04:30 UTC; updated hash-locked Pine, 1:1.5 target, 5% risk, ten slots. 132 eligible coins checked with zero failures (138 requested, six excluded without substitution).
+- Verified result JSON against both CSVs: 46 signals (43 indicator targets, three stops); 18 simulated trades (16 targets, two stops), zero open positions/estimated liquidations. Hypothetical $100 ended at $241.46189874902527; 28 signals skipped for insufficient free margin, NOT full slots.
+- Entry-month counts: October 2 signals/2 trades; November 10/10; December 34/6. Modeled futures-minute fills/mark triggers, historical funding and current filter/tier snapshots; ISOLATED positions using one wallet, not certified CROSS simulation or independent TradingView certification.
+- Copied report and every-signal/every-trade CSVs to Files/plan24. Only chat.md and roadmap.md changed in this completion step; no application bug fix, live orders, hosted writes, Telegram messages, deployment, or Live Trading activation. Railway redeploy, publication and Binance worker-IP verification remain owner-dependent.
