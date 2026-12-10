@@ -11,4 +11,4 @@ Open:
 - After that: confirm the service's key check is green on /bot, then the owner turns Live Trading ON.
 - Untracked Binance positions (opened by hand) are not yet alerted.
 
-- [ ] Plan-25: six-month (Jun–Nov 2026) backtest monthly report — running offline; deliver report + CSVs to Files/plan25.
+- [ ] Plan-25: six-month (Jun–Nov 2026) backtest monthly report — first run reached the one-hour limit after 113/132 saved coin audits; resumed the remaining 19 coins offline using the same source/window. Deliver report + CSVs to Files/plan25 after successful completion and verification.
