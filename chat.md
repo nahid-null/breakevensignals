@@ -465,3 +465,6 @@ Replaced indicator with CRT_HTF_Zones_Session_Filter_Update (research/plan-24, S
 - The six-month job reached its one-hour execution limit; 113 of 132 coin audits were successfully saved, with no completed aggregate result yet.
 - Verified the existing resume path reuses saved audits from the same hash-locked indicator. Restarted with identical June–November signal boundaries, 21,618 spot bars and outcomes through 10 December; report generation runs only after successful study completion. New task: bgexec_0yh2pjdp178e9tm4yh9e9arysr. Outputs remain under /tmp/plan25 until finished.
 - Only chat.md and roadmap.md changed; no application-code bug fix, live orders, database writes, Telegram messages, publication or Railway restart. Pending: verify final monthly totals and deliver all reports/CSVs; existing owner-dependent deployment and Binance verification remain unchanged.
+
+## 2026-12-10 — Plan-25 six-month backtest finished
+Resume run completed (132/132 coins). June–Nov signals: 35 (21 TP, 14 SL). Simulated trades: 34 (21 TP, 13 SL, 0 liq), 1 skipped (margin). $100 → $199.00. Monthly: Jun 0, Jul 0, Aug 1, Sep 20, Oct 4, Nov 10. Reports in /mnt/documents/plan25. Live Trading still OFF.
