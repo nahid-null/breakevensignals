@@ -11,6 +11,13 @@ export interface PineMarketDataOptions {
   chartTimeframe: string;
   chartBars: readonly Kline[];
   exactTimeframes?: ReadonlyMap<string, readonly Kline[]>;
+  /**
+   * Also expose the still-forming higher-timeframe candle that contains the newest chart bar.
+   * Needed when the newest chart bar sits inside an unfinished HTF candle: Pine's
+   * `request.security(expr[1], lookahead_on)` must then return the previous CLOSED candle
+   * (as TradingView does), instead of na because the forming candle is missing.
+   */
+  includeFormingCandle?: boolean;
 }
 
 function filterRange(bars: readonly Kline[], limit?: number, start?: number, end?: number): Kline[] {
@@ -27,6 +34,7 @@ function completeAggregates(
   chartBars: readonly Kline[],
   targetTimeframe: string,
   chartTimeframe: string,
+  includeFormingCandle = false,
 ): Kline[] {
   const ratio = getAggregationRatio(targetTimeframe, chartTimeframe);
   if (!(ratio > 1) && ratio !== Number.POSITIVE_INFINITY) {
@@ -42,14 +50,16 @@ function completeAggregates(
   if (!(chartStep > 0)) throw new Error('Pine chart candles must be in chronological order');
 
   const aggregated = aggregateCandles([...chartBars], targetTimeframe, chartTimeframe, { calendarGrid: true });
-  return aggregated.filter((bar) => {
-    if (bar.openTime < firstBar.openTime || bar.closeTime > lastBar.closeTime) return false;
+  return aggregated.filter((bar, index) => {
+    const forming = includeFormingCandle && index === aggregated.length - 1 && bar.closeTime > lastBar.closeTime && bar.openTime <= lastBar.openTime;
+    if (bar.openTime < firstBar.openTime || (bar.closeTime > lastBar.closeTime && !forming)) return false;
     if (!Number.isInteger(ratio)) return ratio === Number.POSITIVE_INFINITY;
 
     const offset = bar.openTime - firstBar.openTime;
     if (offset < 0 || offset % chartStep !== 0 || bar.closeTime - bar.openTime !== chartStep * ratio) return false;
     const firstIndex = offset / chartStep;
-    for (let part = 0; part < ratio; part++) {
+    const parts = forming ? (lastBar.openTime - bar.openTime) / chartStep + 1 : ratio;
+    for (let part = 0; part < parts; part++) {
       const source = chartBars[firstIndex + part];
       const expectedOpen = bar.openTime + part * chartStep;
       if (!source || source.openTime !== expectedOpen || source.closeTime !== source.openTime + chartStep) return false;
@@ -74,7 +84,7 @@ export function createPineMarketDataProvider(options: PineMarketDataOptions): IP
         } else if (ratio > 1 || ratio === Number.POSITIVE_INFINITY) {
           let aggregated = aggregateCache.get(timeframe);
           if (!aggregated) {
-            aggregated = completeAggregates(chartBars, timeframe, options.chartTimeframe);
+            aggregated = completeAggregates(chartBars, timeframe, options.chartTimeframe, options.includeFormingCandle === true);
             aggregateCache.set(timeframe, aggregated);
           }
           series = aggregated;

@@ -91,7 +91,7 @@ lines += [
     "| Stop | 4.838 | 4.8382332 (4.838 to the displayed precision) |",
     "| Target | 3.753 | 3.5355336 |",
     "",
-    "The screenshot target is approximately **1.5R**, while the uploaded source defaults to **2R**. The replay preserves 2R; it does not silently change the original indicator. The screenshot shows seven zones; local interpreter/history produced eight. Matching entry/stop alone is not proof of full TradingView parity. Exact settings, available chart history and an exported TradingView signal list are not independently verified.",
+    "Target = **1.5 x risk** (owner setting from Plan-23, applied as the indicator's own Risk : Reward input; the uploaded file is unchanged). It reproduces the UNI screenshot target 3.753. All other inputs are the uploaded file defaults; if the TradingView chart uses other inputs, its signals can differ. An exported TradingView signal list has not been independently compared.",
     "",
     "## Method and limits",
     "",

@@ -9,6 +9,10 @@ import { createPineMarketDataProvider } from "../../src/lib/parity/pine-market-d
 export const SOURCE_PATH = fileURLToPath(new URL("../../research/plan-22/CRT_HTF_Zones_Session_Filter.pine", import.meta.url));
 export const SOURCE_SHA256 = "72afe05dbd8076611323f3780290972b9240f9dca4184c1edcc13f647a613cbb";
 const TF = 15 * 60_000;
+/** Plan-23 owner setting: reward = 1.5 x risk. Applied as the indicator's own input (like the TradingView settings box); the source file stays byte-identical. */
+export const REWARD_RISK = 1.5;
+const RR_INPUT = "Risk : Reward (TP distance = X times SL distance)";
+export const INDICATOR_INPUTS: Readonly<Record<string, number>> = { [RR_INPUT]: REWARD_RISK };
 
 export interface Bar15 { openTime: number; open: number; high: number; low: number; close: number; volume: number }
 export interface LatestSignal { id: string; symbol: string; side: "LONG" | "SHORT"; barOpen: number; confirmedAt: number; entry: number; stop: number; target: number; zones: number; session: string }
@@ -27,6 +31,7 @@ export function loadSource(): string {
   if (!src.includes('sessPosMode = input.string("Anywhere In Session"')) throw new Error("Session-edge mode needs an exact 1m provider");
   const sessionRanges = /\[londonH, londonL, londonActive, nyH, nyL, nyActive, overlapH, overlapL, overlapActive\] = request\.security\(syminfo\.tickerid, "1", f_allSessions\(\)\)/;
   if (!sessionRanges.test(src)) throw new Error("Session range expression missing");
+  if (!src.includes(`rrRatio = input.float(2.0, "${RR_INPUT}"`)) throw new Error("Risk : Reward input missing — refusing to guess the target");
   const adapted = src.replace(guard, "").replace(sessionRanges, "f_botVisualRanges() =>\n    [float(na), float(na), false, float(na), float(na), false, float(na), float(na), false]\n\n[londonH, londonL, londonActive, nyH, nyL, nyActive, overlapH, overlapL, overlapActive] = f_botVisualRanges()");
   return `${adapted}
 plot(buyAlertTick ? 1 : sellAlertTick ? -1 : na, title="BOT Side")
@@ -60,10 +65,13 @@ export async function runIndicatorAudit(symbol: string, tickSize: number, bars: 
   }
   const chartBars = bars.map((b) => ({ ...b, closeTime: b.openTime + TF, quoteAssetVolume: 0, numberOfTrades: 0, takerBuyBaseAssetVolume: 0, takerBuyQuoteAssetVolume: 0, ignore: 0 }));
   const symbolInfo = { ticker: symbol, tickerid: `BINANCE:${symbol}`, mintick: tickSize, pricescale: Math.round(1 / tickSize), type: "crypto", timezone: "Etc/UTC", session: "24x7", currency: "USDT" } as unknown as ISymbolInfo;
-  const provider = createPineMarketDataProvider({ symbolInfo, chartTimeframe: "15", chartBars });
+  // The newest closed 15m bar usually sits inside an unfinished 1h/4h candle. Exposing that forming
+  // candle lets `request.security(x[1], lookahead_on)` return the previous CLOSED candle (TradingView
+  // behaviour) instead of na, so a live scan sees the same zones a later full replay sees.
+  const provider = createPineMarketDataProvider({ symbolInfo, chartTimeframe: "15", chartBars, includeFormingCandle: true });
   const rt = new PineTS(provider, symbol, "15", chartBars.length, chartBars[0]?.openTime, chartBars.at(-1)?.closeTime);
   rt.setAlertMode("all");
-  const ctx = await rt.run(new Indicator(source, {}));
+  const ctx = await rt.run(new Indicator(source, { ...INDICATOR_INPUTS }));
   const side = series(ctx, "BOT Side"), en = series(ctx, "BOT Entry"), sl = series(ctx, "BOT Stop"), tp = series(ctx, "BOT Target");
   const zones = series(ctx, "BOT Zones"), sessions = series(ctx, "BOT Session");
   const out: LatestSignal[] = [];
