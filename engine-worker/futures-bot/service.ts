@@ -4,7 +4,8 @@
 // Live Trading switch is ON (trading_enabled + recorded authorization) and Emergency STOP is off.
 import { binanceFetch, BINANCE_REST, BINANCE_WS } from "../binance";
 import WebSocket from "../websocket";
-import { runLatestIndicator, loadSource, type Bar15, type LatestSignal } from "./latest-indicator";
+import { loadSource, type Bar15, type LatestSignal } from "./latest-indicator";
+import { runIndicatorIsolated } from "./isolated-indicator";
 import { REQUESTED_SYMBOLS, verifySymbols, type ExchangeSymbol, type SymbolCheck } from "../../src/lib/futures-bot/symbols";
 import { BotEngine, type Exchange, type Fill } from "../../src/lib/futures-bot/engine";
 import { DEFAULT_SETTINGS, bracketFor, freeMargin, liquidationPrice, lockedMargin, type AccountState, type Bracket, type BotSettings, type SymbolFilters } from "../../src/lib/futures-bot/risk";
@@ -63,11 +64,11 @@ export class FuturesBotService {
   private brackets = new Map<string, Bracket[]>(); private bracketsAt = 0;
   private lastBarClose: number | null = null; private lastManaged = new Map<number, number>();
   private spotHistory = new Map<string, Bar15[]>();
-  private source = ""; private socket: WebSocket | null = null; private socketTimer: ReturnType<typeof setTimeout> | null = null; private socketFailures = 0;
+  private socket: WebSocket | null = null; private socketTimer: ReturnType<typeof setTimeout> | null = null; private socketFailures = 0;
   constructor(private readonly host: BotHost, private readonly log = (m: string) => console.log(m)) {}
 
   start() {
-    if (this.running) return; this.source = loadSource(); this.running = true; this.host.botStatus = { status: "RECOVERING", error: null };
+    if (this.running) return; loadSource(); /* refuses to start if the approved indicator file changed */ this.running = true; this.host.botStatus = { status: "RECOVERING", error: null };
     this.log(JSON.stringify({ event: "bot_start", note: "Futures bot started: CRT session filter, spot 15m with 1h/4h zones; futures execution" }));
     this.connectStream(); this.schedule(2000);
   }
@@ -205,15 +206,24 @@ export class FuturesBotService {
           : await loadSpotBars(sym.symbol, latestClose, (path, base) => this.rest(path, base));
         const bars = cached && missing !== null && missing > 0 && missing <= 10_000 ? [...cached, ...fresh].slice(-10_000) : fresh;
         this.spotHistory.set(sym.symbol, bars);
-        found = (await runLatestIndicator(sym.symbol, sym.tick, bars, this.source)).filter((s) => s.confirmedAt > from && s.confirmedAt <= latestClose);
+        // Plan-31: each coin runs in its own short-lived process so memory is returned after every coin.
+        found = (await runIndicatorIsolated(sym.symbol, sym.tick, bars)).filter((s) => s.confirmedAt > from && s.confirmedAt <= latestClose);
         scanned++;
       } catch (e) { failed++; errors.push(`${sym.symbol}: ${e instanceof Error ? e.message : e}`); continue; }
+      finally {
+        // Progress every 20 coins, so a long scan is visibly alive on the dashboard and in the host's log.
+        const done = scanned + failed;
+        if (done % 20 === 0 && done < supported.length) {
+          this.log(JSON.stringify({ event: "bot_scan_progress", done, of: supported.length, failed, seconds: Math.round((Date.now() - started) / 1000), memory_mb: Math.round(process.memoryUsage().rss / 1e6) }));
+          await this.commit({ mode, scanner: { status: "SCANNING", last_scan_at: null, last_bar_close: new Date(from).toISOString(), scanned, failed, scan_ms: null, error: null } }).catch(() => undefined);
+        }
+      }
       for (const sig of found) await this.handleSignal(sig, sig.confirmedAt === latestClose ? null : "Signal confirmed while the bot was not scanning; not executed late");
     }
     this.lastBarClose = latestClose;
     const alerts = failed ? [{ kind: "SCAN_ERRORS", event_id: `bot-scanerr-${latestClose}`, notify: failed >= Math.max(5, supported.length / 10),
       detail: `⚠️ Scan of the ${new Date(latestClose).toISOString().slice(11, 16)} UTC bar: ${failed} coin(s) could not be checked.\n${errors.slice(0, 8).join("\n")}` }] : [];
-    this.log(JSON.stringify({ event: "bot_scan_complete", bar_close: new Date(latestClose).toISOString(), scanned, failed, seconds: Math.round((Date.now() - started) / 1000) }));
+    this.log(JSON.stringify({ event: "bot_scan_complete", bar_close: new Date(latestClose).toISOString(), scanned, failed, seconds: Math.round((Date.now() - started) / 1000), memory_mb: Math.round(process.memoryUsage().rss / 1e6) }));
     await this.commit({ mode, alerts, scanner: { status: "WAITING", last_scan_at: new Date().toISOString(), last_bar_close: new Date(latestClose).toISOString(), scanned, failed, scan_ms: Date.now() - started, error: errors[0]?.slice(0, 400) ?? null } });
   }
 
