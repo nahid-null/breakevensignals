@@ -472,3 +472,6 @@ Resume run completed (132/132 coins). June–Nov signals: 35 (21 TP, 14 SL). Sim
 ## 2026-12-11 Plan-29 (same request as Plan-28)
 - Plan-29 attachment CRT_HTF_Zones_ZoneSL_RR2-3.pine is byte-identical to the installed source (SHA 62911df9…); indicator already active, old one already removed.
 - Added research/plan-28/report.py (full report: per-month + total signals, signal TP/SL, trades taken, trade TP/SL, every trade; files plan28-full-report.md, plan28-total-signals.csv, plan28-total-trades.csv). Backtest started via research/plan-28/run.ts (June, July, Aug, Sep, Nov from day 1; October excluded; 20,000 analysis bars; outcomes followed to 10 Dec). Resumable if the 1-hour limit is hit. Live Trading OFF; nothing live touched.
+
+## 2026-12-11 Plan-29 backtest finished
+Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (21 TP, 22 SL, 0 liq), $100 -> $173.74. Files in /mnt/documents/plan28. Live Trading OFF.

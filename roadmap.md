@@ -13,5 +13,5 @@ Open:
 
 - [x] Plan-25: June–November report delivered; 35 signals, 34 simulated trades, hypothetical $100 → $199.00.
 - [x] Plan-28/29: ZoneSL/RR2 indicator installed (Plan-29 upload is byte-identical), previous source removed.
-- [ ] Plan-28/29: backtest June, July, August, September and November from day 1 (running; outputs /tmp/plan28, resumable); deliver full report + signal/trade CSVs with separate TP/SL counts.
+- [x] Plan-29 five-month backtest done (49 signals, 43 trades, $173.74)
 - [x] Change the terminal heading to NAHID SIGNAL TERMINAL.
