@@ -475,3 +475,7 @@ Resume run completed (132/132 coins). June–Nov signals: 35 (21 TP, 14 SL). Sim
 
 ## 2026-12-11 Plan-29 backtest finished
 Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (21 TP, 22 SL, 0 liq), $100 -> $173.74. Files in /mnt/documents/plan28. Live Trading OFF.
+
+## 2026-12-11 — Plan-30 (Sniper RR Strategy, 5m only, offline)
+- Copied `sniper_strategy.pine` + `Plan-30.txt` to `research/plan-30/`. Offline study `research/plan-30/backtest.ts` replicates the strategy's default inputs on Binance SPOT 5m (12h open/close cross, lookahead ON as on TradingView history, SL 10%, TP 3×ATR14×1.5, skip while open). Signals 1 Oct–30 Nov 2026. Outputs `plan30-signal-report.md`, `plan30-signals.csv` (Files/plan30). Live bot NOT changed.
+- Result: 7,116 signals, 7,004 TP, 112 SL, 0 liquidated, 0 open; 132/132 coins.

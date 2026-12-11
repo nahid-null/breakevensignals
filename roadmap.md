@@ -15,3 +15,4 @@ Open:
 - [x] Plan-28/29: ZoneSL/RR2 indicator installed (Plan-29 upload is byte-identical), previous source removed.
 - [x] Plan-29 five-month backtest done (49 signals, 43 trades, $173.74)
 - [x] Change the terminal heading to NAHID SIGNAL TERMINAL.
+- [x] Plan-30: Sniper 5m report done (7,116 signals, 7,004 TP, 112 SL)

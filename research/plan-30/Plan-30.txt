@@ -1,0 +1,12 @@
+First of all don't open any quetion chatbox for this.
+
+I have attached a new indicator. You will use this indicator in 5 min chart and detect the signal,
+Iam telling you one a things its a deffeent inducator so ony use it in 5 min chart.  I will match the sigal wih the tradingview signal.
+
+You will backtest for it two month. Also you will g9ge me report file , where will be need these info. Only signal info need.
+Total Signal,
+Tital win,
+total stop loss.
+liquidated,
+Then give me al the signal file where will be i cann see the entry tiem etc all.
+Iam tellng you again only use this inicaor in 5 min chart and don't open any questio chatbox.
