@@ -12,6 +12,6 @@ Open:
 - Untracked Binance positions (opened by hand) are not yet alerted.
 
 - [x] Plan-25: June–November report delivered; 35 signals, 34 simulated trades, hypothetical $100 → $199.00.
-- [ ] Plan-28: install the newly attached ZoneSL/RR2 indicator, remove the previous active source, and verify offline.
-- [ ] Plan-28: backtest June, July, August, September and November from day 1; deliver monthly totals, every signal and every simulated trade with separate TP/SL counts.
+- [x] Plan-28/29: ZoneSL/RR2 indicator installed (Plan-29 upload is byte-identical), previous source removed.
+- [ ] Plan-28/29: backtest June, July, August, September and November from day 1 (running; outputs /tmp/plan28, resumable); deliver full report + signal/trade CSVs with separate TP/SL counts.
 - [x] Change the terminal heading to NAHID SIGNAL TERMINAL.
