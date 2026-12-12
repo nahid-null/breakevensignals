@@ -7,7 +7,7 @@ const utc = (iso: string) => iso.replace("T", " ").slice(0, 16) + " UTC";
 
 export function openReceipt(s: BotSignalRow): string {
   const t = s.trade!;
-  return [`🟢 TRADE OPENED — ${s.mode}`, `${s.symbol} ${s.direction} · Slot ${t.slot}/10`, `Signal: ${utc(s.signal_time)} (15m, latest indicator)`,
+  return [`🟢 TRADE OPENED — ${s.mode}`, `${s.symbol} ${s.direction} · Slot ${t.slot}`, `Signal: ${utc(s.signal_time)} (5m, Sniper RR Strategy)`,
     `Entry: ${px(t.entry)}  Stop: ${px(t.stop)}  Target: ${px(t.target)}`, `Qty: ${t.qty}  Notional: $${f(t.notional)}`,
     `Leverage: ${t.leverage}x isolated  Margin: $${f(t.margin)}`, `Risk: $${f(t.risk)} (${((t.risk / s.balance) * 100).toFixed(2)}% of $${f(s.balance)})`,
     `Est. liquidation: ${px(t.liquidation)}`, `Free margin after: $${f(s.free - t.margin)}`, ...(t.notes.length ? [`Notes: ${t.notes.join(", ")}`] : []),

@@ -13,7 +13,7 @@ const hostKind = kind === 'windows_pc' || kind === 'hosted' || kind === 'tempora
 const runtimeMode = observe || process.env['ENGINE_RUNTIME_MODE'] === 'temporary' ? 'temporary' : 'production';
 // Plan-15: the old OB/CSTF/SuperTrend scanners and Simulators are retired; SignalService now only owns the lease and heartbeat.
 const service = new SignalService((url ?? '').replace(/\/$/, ''), secret ?? '', observe, runtimeMode, hostKind, false);
-// The latest-indicator Binance USDT-M futures bot is the only trading system (15m + its 1h/4h zones).
+// The Binance USDT-M futures bot is the only trading system (Plan-32: Sniper RR Strategy on spot 5m).
 const bot = observe ? null : new FuturesBotService(service);
 const healthSecret = process.env['LOCAL_HEALTH_SECRET'] ?? '';
 // Worker scripts run on Bun, outside SSR. Cloud web services bind their assigned PORT.

@@ -1,24 +1,24 @@
-// Always-on futures bot loop (Plan-13/15): the latest indicator is the ONLY signal source.
-// Every closed 15m bar: scan all verified coins, record every confirmed signal with an outcome, execute in the
+// Always-on futures bot loop (Plan-13/15, Plan-32): the owner's Sniper RR Strategy is the ONLY signal source.
+// Every closed 5m bar: scan the verified coins, record every confirmed signal with an outcome, execute in the
 // current mode, and manage open trades minute by minute. Plan-17: REAL only; real orders are placed only while the owner's
 // Live Trading switch is ON (trading_enabled + recorded authorization) and Emergency STOP is off.
 import { binanceFetch, BINANCE_REST, BINANCE_WS } from "../binance";
 import WebSocket from "../websocket";
-import { loadSource, type Bar15, type LatestSignal } from "./latest-indicator";
-import { runIndicatorIsolated } from "./isolated-indicator";
-import { REQUESTED_SYMBOLS, verifySymbols, type ExchangeSymbol, type SymbolCheck } from "../../src/lib/futures-bot/symbols";
+import { loadSniperSource } from "./sniper-indicator";
+import { runSniper, type Bar5, type SniperSignal } from "../../src/lib/engine/sniper";
+import { SNIPER_SYMBOLS, verifySymbols, type ExchangeSymbol, type SymbolCheck } from "../../src/lib/futures-bot/symbols";
 import { BotEngine, type Exchange, type Fill } from "../../src/lib/futures-bot/engine";
 import { DEFAULT_SETTINGS, bracketFor, freeMargin, liquidationPrice, lockedMargin, type AccountState, type Bracket, type BotSettings, type SymbolFilters } from "../../src/lib/futures-bot/risk";
 import { isLiveOn, type BotClose, type BotCommit, type BotSignalRow, type BotStateResponse } from "../../src/lib/futures-bot/protocol";
 import { BinanceFuturesExchange } from "../../src/lib/futures-bot/binance-futures.server";
 import { checkBinance } from "../../src/lib/futures-bot/credentials.server";
-import { loadSpotBars, SPOT_REST } from "./signal-data";
+import { loadSpot5m, SNIPER_HISTORY_BARS, SPOT_REST } from "./sniper-data";
 
 const cid = (prefix: string, id: string) => `${prefix}-${id}`.slice(0, 36);
 
 export interface BotHost { app<T>(action: string, data: unknown): Promise<T>; instance: string; leaseOwned: boolean;
   botStatus: { status: string; error: string | null }; botLink: { binanceOkAt: number; wsMessageAt: number } }
-const TF = 900_000, MIN = 60_000, TAKER = 0.0005;
+const TF = 300_000, MIN = 60_000, TAKER = 0.0005;
 const BRACKETS_URL = "https://www.binance.com/bapi/futures/v1/friendly/future/common/brackets";
 
 /** Simulated fills at the current Binance price; never contacts order endpoints. */
@@ -63,13 +63,13 @@ export class FuturesBotService {
   private symbols: SymbolCheck[] = []; private symbolsAt = 0;
   private brackets = new Map<string, Bracket[]>(); private bracketsAt = 0;
   private lastBarClose: number | null = null; private lastManaged = new Map<number, number>();
-  private spotHistory = new Map<string, Bar15[]>();
+  private spotHistory = new Map<string, Bar5[]>();
   private socket: WebSocket | null = null; private socketTimer: ReturnType<typeof setTimeout> | null = null; private socketFailures = 0;
   constructor(private readonly host: BotHost, private readonly log = (m: string) => console.log(m)) {}
 
   start() {
-    if (this.running) return; loadSource(); /* refuses to start if the approved indicator file changed */ this.running = true; this.host.botStatus = { status: "RECOVERING", error: null };
-    this.log(JSON.stringify({ event: "bot_start", note: "Futures bot started: CRT session filter, spot 15m with 1h/4h zones; futures execution" }));
+    if (this.running) return; loadSniperSource(); /* refuses to start if the approved indicator file changed */ this.running = true; this.host.botStatus = { status: "RECOVERING", error: null };
+    this.log(JSON.stringify({ event: "bot_start", note: "Futures bot started: Sniper RR Strategy, spot 5m with 12h open/close; futures execution" }));
     this.connectStream(); this.schedule(2000);
   }
   stop() { this.running = false; this.abort.abort(); if (this.timer) clearTimeout(this.timer); if (this.socketTimer) clearTimeout(this.socketTimer); this.socket?.terminate(); }
@@ -117,7 +117,7 @@ export class FuturesBotService {
       const spotInfo = await this.rest("/api/v3/exchangeInfo", SPOT_REST) as { symbols?: { symbol: string; status: string }[] };
       if (!Array.isArray(spotInfo.symbols)) throw new Error("Binance spot exchange info unavailable");
       const spotSymbols = new Set(spotInfo.symbols.filter((symbol) => symbol.status === "TRADING").map((symbol) => symbol.symbol));
-      this.symbols = verifySymbols(REQUESTED_SYMBOLS, info.symbols).map((symbol) => symbol.supported && !spotSymbols.has(symbol.symbol)
+      this.symbols = verifySymbols(SNIPER_SYMBOLS, info.symbols).map((symbol) => symbol.supported && !spotSymbols.has(symbol.symbol)
         ? { ...symbol, supported: false, reason: "No trading Binance spot pair for the indicator" } : symbol); this.symbolsAt = Date.now();
       const bad = this.symbols.filter((s) => !s.supported);
       await this.commit({ mode, symbols: this.symbols, alerts: bad.length ? [{ kind: "UNSUPPORTED_SYMBOLS", event_id: `bot-unsupported-${bad.map((b) => b.symbol).join(",")}`.slice(0, 120), notify: true,
@@ -132,11 +132,11 @@ export class FuturesBotService {
     }
   }
 
-  private async bars(symbol: string, interval: "15m" | "1m", start: number | null, end: number, limit: number): Promise<Bar15[]> {
+  private async bars(symbol: string, interval: "1m", start: number | null, end: number, limit: number): Promise<Bar5[]> {
     const q = new URLSearchParams({ symbol, interval, limit: String(limit), endTime: String(end - 1), ...(start !== null ? { startTime: String(start) } : {}) });
     const rows = await this.rest(`/fapi/v1/klines?${q}`, BINANCE_REST);
     if (!Array.isArray(rows)) throw new Error(`${symbol}: malformed candles`);
-    const span = interval === "15m" ? TF : MIN;
+    const span = MIN;
     return (rows as unknown[][]).map((k) => ({ openTime: Number(k[0]), open: +String(k[1]), high: +String(k[2]), low: +String(k[3]), close: +String(k[4]), volume: +String(k[5]) }))
       .filter((b) => b.openTime + span <= end);
   }
@@ -157,7 +157,7 @@ export class FuturesBotService {
         // First start: begin from the current bar; historical signals are never executed or announced.
         this.lastBarClose = latestClose;
         await this.commit({ mode, scanner: { status: "WAITING", last_scan_at: null, last_bar_close: new Date(latestClose).toISOString(), scanned: 0, failed: 0, scan_ms: null, error: null },
-          alerts: [{ kind: "BOT_STARTED", event_id: `bot-started-${latestClose}`, notify: true, detail: `🤖 Futures bot started in ${mode} mode. Scanning ${this.symbols.filter((s) => s.supported).length} coins on every closed 15m bar (latest indicator only). Live Trading: ${this.liveOn ? "ON — real orders" : "OFF — signals are recorded, no orders"}.` }] });
+          alerts: [{ kind: "BOT_STARTED", event_id: `bot-started-${latestClose}`, notify: true, detail: `🤖 Futures bot started in ${mode} mode. Scanning ${this.symbols.filter((s) => s.supported).length} coins on every closed 5m bar (Sniper RR Strategy only). Live Trading: ${this.liveOn ? "ON — real orders" : "OFF — signals are recorded, no orders"}.` }] });
       } else if (latestClose > this.lastBarClose && Date.now() - latestClose >= 5_000) {
         await this.scan(st, latestClose);
       }
@@ -176,11 +176,11 @@ export class FuturesBotService {
   }
   private settings(st: BotStateResponse): BotSettings {
     const s = st.settings;
-    return { ...DEFAULT_SETTINGS, riskPct: Number(s.risk_pct), leverage: s.leverage, maxSlots: s.max_slots, maxNotional: Number(s.max_notional),
+    return { ...DEFAULT_SETTINGS, sizing: "MARGIN", riskPct: Number(s.risk_pct), leverage: s.leverage, maxSlots: s.max_slots, maxNotional: Number(s.max_notional),
       minQtyMaxRiskPct: Number(s.min_qty_max_risk_pct), drawdownReducePct: Number(s.drawdown_reduce_pct), drawdownHaltPct: Number(s.drawdown_halt_pct) };
   }
 
-  /** One scan per closed 15m bar. Signals confirmed on bars the bot missed are recorded and alerted, never executed late. */
+  /** One scan per closed 5m bar. Signals confirmed on bars the bot missed are recorded and alerted, never executed late. */
   private async scan(st0: BotStateResponse, latestClose: number) {
     if (this.lastBarClose === null) return;
     const started = Date.now(); const mode = st0.settings.mode; let from = this.lastBarClose;
@@ -196,18 +196,18 @@ export class FuturesBotService {
     await this.commit({ mode, alerts: gapAlerts, scanner: { status: "SCANNING", last_scan_at: null, last_bar_close: new Date(from).toISOString(), scanned: 0, failed: 0, scan_ms: null, error: null } });
     for (const sym of supported) {
       if (!this.running || !this.host.leaseOwned) return;
-      let found: LatestSignal[];
+      let found: SniperSignal[];
       try {
-        if (!sym.tick) throw new Error("Spot indicator tick precision unavailable");
         const cached = this.spotHistory.get(sym.symbol), last = cached?.at(-1);
         const missing = last ? (latestClose - last.openTime - TF) / TF : null;
-        const fresh = missing !== null && missing > 0 && missing <= 10_000
-          ? await loadSpotBars(sym.symbol, latestClose, (path, base) => this.rest(path, base), missing)
-          : await loadSpotBars(sym.symbol, latestClose, (path, base) => this.rest(path, base));
-        const bars = cached && missing !== null && missing > 0 && missing <= 10_000 ? [...cached, ...fresh].slice(-10_000) : fresh;
+        const incremental = cached && missing !== null && missing > 0 && missing <= 1_000;
+        const fresh = incremental
+          ? await loadSpot5m(sym.symbol, latestClose, (path, base) => this.rest(path, base), missing)
+          : await loadSpot5m(sym.symbol, latestClose, (path, base) => this.rest(path, base));
+        const bars = incremental ? [...cached, ...fresh].slice(-SNIPER_HISTORY_BARS) : fresh;
         this.spotHistory.set(sym.symbol, bars);
-        // Plan-31: each coin runs in its own short-lived process so memory is returned after every coin.
-        found = (await runIndicatorIsolated(sym.symbol, sym.tick, bars)).filter((s) => s.confirmedAt > from && s.confirmedAt <= latestClose);
+        // Plan-32: realtime strategy semantics on closed bars (never the repainting history view).
+        found = runSniper(sym.symbol, bars, "LIVE").map((t) => t.signal).filter((s) => s.confirmedAt > from && s.confirmedAt <= latestClose);
         scanned++;
       } catch (e) { failed++; errors.push(`${sym.symbol}: ${e instanceof Error ? e.message : e}`); continue; }
       finally {
@@ -227,7 +227,7 @@ export class FuturesBotService {
     await this.commit({ mode, alerts, scanner: { status: "WAITING", last_scan_at: new Date().toISOString(), last_bar_close: new Date(latestClose).toISOString(), scanned, failed, scan_ms: Date.now() - started, error: errors[0]?.slice(0, 400) ?? null } });
   }
 
-  private async handleSignal(sig: LatestSignal, missedReason: string | null) {
+  private async handleSignal(sig: SniperSignal, missedReason: string | null) {
     const st = await this.host.app<BotStateResponse>("bot-state", {});   // fresh balance and slots for each signal
     const mode = st.settings.mode; const acct = this.account(st); const cfg = this.settings(st);
     const base = { signal_id: sig.id, mode, symbol: sig.symbol, direction: sig.side, signal_time: new Date(sig.confirmedAt).toISOString(), entry: sig.entry, stop: sig.stop, target: sig.target,

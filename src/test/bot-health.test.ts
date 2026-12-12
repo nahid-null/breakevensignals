@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { engineHealth } from '@/lib/engine/health';
 
-// Plan-16: the status bar follows the futures bot's 15m scans, not the retired 1m feeds.
+// Plan-16/32: the status bar follows the futures bot scans (5m bars since Plan-32), not the retired 1m feeds.
 const now = Date.parse('2026-12-08T16:20:00Z');
 const engine = { instance_id: 'a', host_kind: 'hosted', runtime_mode: 'production', status: 'RUNNING', last_heartbeat_at: '2026-12-08T16:19:50Z',
   binance_connected: true, websocket_connected: true, available_symbols: 0, feed_health: { version: 1, initialized: false, feeds: [] } };

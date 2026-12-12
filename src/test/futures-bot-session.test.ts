@@ -8,12 +8,12 @@ import { createHash } from "node:crypto";
 import { loadSpotBars } from "../../engine-worker/futures-bot/signal-data";
 import type { Bar15 } from "../../engine-worker/futures-bot/latest-indicator";
 
-describe("Plan-22 spot session indicator", () => {
-  it("keeps the uploaded session-filter source byte-identical and shipped in the worker", () => {
+describe("Archived Plan-28 CRT indicator (offline research only)", () => {
+  it("keeps the archived CRT source byte-identical but no longer ships it in the live worker (Plan-32)", () => {
     expect(createHash("sha256").update(readFileSync(SOURCE_PATH)).digest("hex")).toBe(SOURCE_SHA256);
     const docker = readFileSync(new URL("../../engine-worker/Dockerfile", import.meta.url), "utf8");
-    expect(docker).toContain("COPY research/plan-28/CRT_HTF_Zones_ZoneSL_RR2.pine");
-    expect(docker).not.toContain("COPY research/latest-indicator/");
+    expect(docker).not.toContain("CRT_HTF_Zones");
+    expect(docker).toContain("COPY research/plan-32/sniper_strategy.pine");
   });
 
   it("preserves the UNI 4.404 SHORT entry while applying the new zone-based 5.075 stop", async () => {

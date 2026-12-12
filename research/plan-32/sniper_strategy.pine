@@ -1,0 +1,114 @@
+//@version=5
+strategy("Sniper RR Strategy (TP + SL%)", shorttitle="Sniper RR Strategy", overlay=true, initial_capital=1000, default_qty_type=strategy.percent_of_equity, default_qty_value=10, commission_type=strategy.commission.percent, commission_value=0.05, pyramiding=0, process_orders_on_close=true, max_labels_count=500)
+
+// ============ Inputs ============
+grpSig  = "Signal"
+tfSig   = input.timeframe("720", "Signal Timeframe", group=grpSig)
+matchOriginal = input.bool(true, "Match original script (lookahead ON - same signals as old v2 code)", group=grpSig)
+waitTrade = input.bool(true, "Skip new signals while a trade is open (hold until TP / SL)", group=grpSig)
+
+grpRR   = "Take Profit / Stop Loss"
+rr      = input.float(3.0, "Take Profit factor (1 : X)", minval=0.5, step=0.5, group=grpRR)
+useSL   = input.bool(true, "Use Stop Loss", group=grpRR)
+slPct   = input.float(10.0, "Stop Loss % (price moves against entry by this %)", minval=0.1, step=0.5, group=grpRR)
+tpFromSL = input.bool(false, "TP = TP factor x SL distance (e.g. 10% SL -> 30% TP). OFF = TP from risk distance mode below", group=grpRR)
+slMode  = input.string("ATR", "Risk distance mode (used for TP when option above is OFF)", options=["ATR", "Signal Candle", "Supertrend"], group=grpRR)
+atrLen  = input.int(14, "ATR Length", minval=1, group=grpRR)
+atrMult = input.float(1.5, "ATR Multiplier", minval=0.1, step=0.1, group=grpRR)
+
+grpVis = "Visuals"
+showLabels = input.bool(true, "Show BUY / SELL labels", group=grpVis)
+showEma = input.bool(true, "Show EMA 1 & 2", group=grpVis)
+showBarColor = input.bool(true, "Show bar colour", group=grpVis)
+
+grpST = "Supertrend (only used for risk distance mode)"
+Factor = input.float(1, "Factor", minval=1, group=grpST)
+Pd     = input.int(1, "ATR Period", minval=1, maxval=100, group=grpST)
+
+// ============ Signal (same logic as original) ============
+la  = matchOriginal ? barmerge.lookahead_on : barmerge.lookahead_off
+ch1 = request.security(syminfo.tickerid, tfSig, open, lookahead=la)
+ch2 = request.security(syminfo.tickerid, tfSig, close, lookahead=la)
+buySig  = ta.crossover(ch2, ch1)
+sellSig = ta.crossunder(ch2, ch1)
+
+// ============ Supertrend lines ============
+up = hl2 - Factor * ta.atr(Pd)
+dn = hl2 + Factor * ta.atr(Pd)
+float trendUp = na
+float trendDown = na
+trendUp := close[1] > nz(trendUp[1]) ? math.max(up, nz(trendUp[1])) : up
+trendDown := close[1] < nz(trendDown[1]) ? math.min(dn, nz(trendDown[1])) : dn
+
+// ============ Risk distance (only decides TP distance) ============
+atrSL = ta.atr(atrLen) * atrMult
+float rdLong = na
+float rdShort = na
+if slMode == "ATR"
+    rdLong := close - atrSL
+    rdShort := close + atrSL
+else if slMode == "Signal Candle"
+    rdLong := low
+    rdShort := high
+else
+    rdLong := trendUp
+    rdShort := trendDown
+rdLong := rdLong < close ? rdLong : close - atrSL
+rdShort := rdShort > close ? rdShort : close + atrSL
+
+fmt(x) => str.tostring(x, format.mintick)
+
+// ============ Entries & exits ============
+var float tpL = na
+var float slL = na
+var float tpS = na
+var float slS = na
+
+canEnter = not waitTrade or strategy.position_size == 0
+
+if buySig and canEnter
+    entry = close
+    sl = entry * (1 - slPct / 100)
+    risk = tpFromSL ? entry - sl : entry - rdLong
+    tpL := entry + rr * risk
+    slL := sl
+    strategy.entry("Long", strategy.long)
+    strategy.exit("Exit Long", "Long", limit=tpL, stop=useSL ? slL : na)
+    if showLabels and barstate.isconfirmed
+        label.new(bar_index, low, "BUY\nEntry: " + fmt(entry) + "\nTP: " + fmt(tpL) + (useSL ? "\nSL: " + fmt(slL) : ""),
+             style=label.style_label_up, color=color.lime, textcolor=color.black, size=size.small)
+
+if sellSig and canEnter
+    entry = close
+    sl = entry * (1 + slPct / 100)
+    risk = tpFromSL ? sl - entry : rdShort - entry
+    tpS := entry - rr * risk
+    slS := sl
+    strategy.entry("Short", strategy.short)
+    strategy.exit("Exit Short", "Short", limit=tpS, stop=useSL ? slS : na)
+    if showLabels and barstate.isconfirmed
+        label.new(bar_index, high, "SELL\nEntry: " + fmt(entry) + "\nTP: " + fmt(tpS) + (useSL ? "\nSL: " + fmt(slS) : ""),
+             style=label.style_label_down, color=color.red, textcolor=color.black, size=size.small)
+
+// keep exit orders alive while a trade is open
+if strategy.position_size > 0
+    strategy.exit("Exit Long", "Long", limit=tpL, stop=useSL ? slL : na)
+if strategy.position_size < 0
+    strategy.exit("Exit Short", "Short", limit=tpS, stop=useSL ? slS : na)
+
+// ============ Bar colour ============
+mysignal = ta.ema(close, 13) - ta.ema(close, 26)
+barcolor(showBarColor ? (mysignal > mysignal[1] ? color.green : color.red) : na)
+
+// ============ EMA 1 & 2 ============
+ema0 = ta.ema(close, 13)
+rise1 = ta.rising(ema0, 2)
+fall1 = ta.falling(ema0, 2)
+dir1 = rise1 ? 1 : fall1 ? -1 : 0
+plot(showEma ? ema0 : na, title="EMA", linewidth=2, color=dir1 > 0 ? color.lime : dir1 < 0 ? color.red : na)
+
+ema02 = ta.ema(close, 21)
+rise2 = ta.rising(ema02, 2)
+fall2 = ta.falling(ema02, 2)
+dir2 = rise2 ? 1 : fall2 ? -1 : 0
+plot(showEma ? ema02 : na, title="EMA Signal 2", linewidth=2, color=dir2 > 0 ? color.lime : dir2 < 0 ? color.red : na)

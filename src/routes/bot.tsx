@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/bot")({
   head: () => ({ meta: [
     { title: "Futures Bot — NAHID Signal Terminal" },
-    { name: "description", content: "Binance Futures bot using CRT HTF Zones with zone-based stops and 1:2 targets on spot 15m candles, London/New York sweeps and ten slots." },
-    { property: "og:title", content: "CRT ZoneSL RR2 — NAHID Futures Bot" },
-    { property: "og:description", content: "Spot 15m signals with original 1h/4h zones, zone-based stops, 1:2 targets and real Binance Futures execution." },
+    { name: "description", content: "Binance Futures bot using the Sniper RR Strategy on spot 5m candles: 12h open/close cross, 10% stop, ATR target and five slots." },
+    { property: "og:title", content: "Sniper RR Strategy — NAHID Futures Bot" },
+    { property: "og:description", content: "Spot 5m Sniper RR signals with a 10% stop, ATR take profit and real Binance Futures execution." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -62,7 +62,7 @@ function BotPage() {
     <div className="space-y-4 p-4 md:p-6">
       <header className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0"><h1 className="text-xl font-semibold">Binance Futures Bot</h1>
-          <p className="text-xs text-muted-foreground">CRT HTF Zones ZoneSL RR2 · Spot 15m · 1h/4h zones · London / New York · {d.symbols.filter((x) => x.supported).length} coins</p></div>
+          <p className="text-xs text-muted-foreground">Sniper RR Strategy · Spot 5m · 12h open/close · 10% stop · ATR target · {d.symbols.filter((x) => x.supported).length} coins</p></div>
         <span className={cn("justify-self-start rounded px-2 py-1 font-mono text-xs sm:justify-self-end", liveOn ? "bg-short/20 text-short" : "bg-waiting/20 text-waiting")}>{liveOn ? "LIVE TRADING ON" : "LIVE TRADING OFF"}</span>
       </header>
 
@@ -75,10 +75,10 @@ function BotPage() {
             <Stat label="Open risk" value={`${usd(openRisk)} (${bal ? ((openRisk / bal) * 100).toFixed(1) : 0}%)`} />
             <Stat label="Peak balance" value={usd(peak)} />
             <Stat label="Drawdown" value={`${(dd * 100).toFixed(1)}%`} className={dd >= 0.1 ? "text-short" : ""} />
-            <Stat label="Risk per trade" value={`${(Number(s.risk_pct) * (dd >= Number(s.drawdown_reduce_pct) ? 50 : 100)).toFixed(1)}%`} />
+            <Stat label="Margin per trade" value={`${(Number(s.risk_pct) * (dd >= Number(s.drawdown_reduce_pct) ? 50 : 100)).toFixed(1)}%`} />
             <Stat label="Closed trades" value={`${d.closed.length} (${wins} won)`} />
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">No aggregate open-risk cap · 10 slots. Signal levels use Binance spot candles; real orders fill at Binance Futures prices.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Each trade uses its share of the balance as margin · {s.max_slots} slots · dynamic leverage. Signal levels use Binance spot 5m candles; real orders fill at Binance Futures prices.</p>
         </Card>
         <Card title="Controls">
           <div className="space-y-3">
@@ -144,7 +144,7 @@ function BotPage() {
         </Card>
       </div>
 
-      <Card title="Slots (10)">
+      <Card title={`Slots (${s.max_slots})`}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {Array.from({ length: s.max_slots }, (_, i) => i + 1).map((n) => { const t = d.open.find((x) => x.slot === n);
             return <div key={n} className={cn("rounded border p-2 text-xs", t ? (t.direction === "LONG" ? "border-long/50" : "border-short/50") : "border-border text-muted-foreground")}>

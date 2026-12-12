@@ -16,7 +16,7 @@ export async function preflight(): Promise<{ name: string; ok: boolean; detail?:
       detail: !check ? "Not checked yet" : !recent ? "Last check is too old" : check.error ?? undefined },
     { name: "Binance Futures wallet has USDT", ok: Number(check?.walletBalance ?? 0) > 0 },
     { name: "Always-on service running", ok: !!control.data?.lease_until && Date.parse(control.data.lease_until) > Date.now() },
-    { name: "Scanner completed a 15m scan in the last 20 minutes", ok: fresh },
+    { name: "Scanner completed a 5m scan in the last 20 minutes", ok: fresh },
     { name: "Emergency STOP is off", ok: settings.data?.emergency_stop === false },
   ];
 }

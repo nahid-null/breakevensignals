@@ -12,8 +12,8 @@ export type EngineHealthInput = {
 };
 /** Plan-16: the futures bot's scanner row; when it belongs to the heartbeat owner it, not the retired 1m feeds, defines scanning. */
 export type BotScannerInput = { instance_id: string | null; status: string; last_scan_at: string | null; last_bar_close: string | null; updated_at: string };
-const BOT_BAR_MS = 15 * 60_000;
-/** A 15m scan stays current until the next bar's scan is due (bar + up to 10 minutes to check every coin). */
+const BOT_BAR_MS = 5 * 60_000;
+/** Plan-32: a 5m scan stays current until the next bar's scan is due (bar + up to 10 minutes to check every coin). */
 export const BOT_SCAN_MAX_AGE_MS = BOT_BAR_MS + 10 * 60_000;
 
 export function engineHealth(engine: EngineHealthInput | null | undefined, databaseOk: boolean, now = Date.now(), bot?: BotScannerInput | null) {

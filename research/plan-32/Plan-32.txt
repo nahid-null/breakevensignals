@@ -1,0 +1,11 @@
+I want you will remove the old indicator and Add this Indicator in live trading system i mean in website.
+You will use the indicator in 5 min chart and entry , take profit and entry everthing will be same like the indicator given.
+I mean ts will be final indicator for now and take trade b the indicator.
+NOw slot will be 5  and 20% risk per trade. 
+Now can take 5 trade in one time if available . per trade will be ris 20% from main balance.make sure he other setting normal like dynamic leverage etc. 
+mae sure every trade can take and smw like te indicator.
+
+Now you will tell me how much coin can sca the railway ?? i mean it will work perfectly for how much coin?? you will set tit the safe amount of coi . I want you 
+will reduce the coi  number and make sure the railwa work perfectly and smothly.
+
+after doing thee you will backtest the coins whcih is you have sleceted  you will backtest in june and july then give me full trade report.

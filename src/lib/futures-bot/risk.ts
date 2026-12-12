@@ -1,9 +1,11 @@
 // Pure, deterministic trading-bot rules (no I/O). Shared by paper and real execution.
 
 export interface BotSettings {
-  riskPct: number; // 0.05 (Plan-24 owner setting)
+  /** RISK: riskPct = loss at the stop as a share of the balance. MARGIN (Plan-32): riskPct = margin committed per trade as a share of the balance. */
+  sizing: "RISK" | "MARGIN";
+  riskPct: number; // Plan-32 owner setting 0.20 (margin share, 5 slots)
   leverage: number; // 5
-  maxSlots: number; // 10
+  maxSlots: number; // Plan-32 owner setting 5
   /** @deprecated Plan-22 removed aggregate risk admission; retained for old stored settings. */
   maxOpenRiskPct: number;
   maxNotional: number; // 20000
@@ -19,6 +21,7 @@ export interface BotSettings {
 }
 
 export const DEFAULT_SETTINGS: BotSettings = {
+  sizing: "RISK",
   riskPct: 0.05,
   leverage: 5,
   maxSlots: 10,
@@ -146,12 +149,20 @@ function sizeAt(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number
   const bal = s.realizedBalance;
   const notes: string[] = [];
   const stopPct = Math.abs(inp.entry - inp.stop) / inp.entry;
-  const targetRisk = bal * cfg.riskPct * cb.riskMultiplier;
   if (cb.riskMultiplier < 1) notes.push("Drawdown risk reduction");
-  let notional = targetRisk / stopPct;
-  if (notional > cfg.maxNotional) { notional = cfg.maxNotional; notes.push("Max notional cap"); }
   const free = freeMargin(s);
-  if (notional / lev > free + EPS) { notional = free * lev; notes.push("Margin Limited"); }
+  let notional: number;
+  if (cfg.sizing === "MARGIN") {
+    // Plan-32: each trade commits its share of the main balance as margin; leverage sets the position size.
+    let margin = bal * cfg.riskPct * cb.riskMultiplier;
+    if (margin > free + EPS) { margin = free; notes.push("Margin Limited"); }
+    notional = margin * lev;
+    if (notional > cfg.maxNotional) { notional = cfg.maxNotional; notes.push("Max notional cap"); }
+  } else {
+    notional = (bal * cfg.riskPct * cb.riskMultiplier) / stopPct;
+    if (notional > cfg.maxNotional) { notional = cfg.maxNotional; notes.push("Max notional cap"); }
+    if (notional / lev > free + EPS) { notional = free * lev; notes.push("Margin Limited"); }
+  }
 
   const f = inp.filters;
   let qty = floorToStep(Math.min(notional / inp.entry, f.maxQty), f.stepSize);
@@ -171,7 +182,7 @@ function sizeAt(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number
   const finalNotional = qty * inp.entry;
   const margin = finalNotional / lev;
   const riskAmount = qty * Math.abs(inp.entry - inp.stop);
-  // Plan-22: all ten slots may be used; aggregate open risk is reported, not capped.
+  // Plan-22: every slot may be used; aggregate open risk is reported, not capped.
   const br = bracketFor(inp.brackets, finalNotional);
   if (inp.brackets?.length && (!br || lev > br.maxLeverage)) return { ok: false, reason: "Leverage not allowed by Binance bracket", slot };
   const liq = liquidationPrice(inp.side, inp.entry, qty, margin, br?.mmr ?? inp.mmr ?? cfg.maintenanceMarginRate);
@@ -186,7 +197,11 @@ function sizeAt(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number
 export function sizeTrade(s: AccountState, cfg: BotSettings, inp: SizingInput, now: number): SizingResult {
   const max = Math.max(1, ...(inp.brackets ?? []).map((b) => b.maxLeverage), inp.brackets?.length ? 1 : cfg.leverage);
   let best: Extract<SizingResult, { ok: true }> | null = null; let firstFail: SizingResult | null = null;
-  const score = (r: Extract<SizingResult, { ok: true }>) => [r.notes.includes("Margin Limited") ? 1 : 0, -r.riskAmount, Math.abs(r.leverage - cfg.leverage), r.leverage];
+  // MARGIN sizing: higher leverage raises dollar risk, so keep the preferred leverage when it passes the safety checks,
+  // otherwise the nearest leverage that does (lower on ties).
+  const score = (r: Extract<SizingResult, { ok: true }>) => cfg.sizing === "MARGIN"
+    ? [r.notes.includes("Margin Limited") ? 1 : 0, Math.abs(r.leverage - cfg.leverage), r.leverage]
+    : [r.notes.includes("Margin Limited") ? 1 : 0, -r.riskAmount, Math.abs(r.leverage - cfg.leverage), r.leverage];
   const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) { const av = a[i], bv = b[i]; if (av !== undefined && bv !== undefined && Math.abs(av - bv) > 1e-12) return av < bv; } return false; };
   for (let lev = 1; lev <= max; lev++) {
     const r = sizeAt(s, cfg, inp, now, lev);
