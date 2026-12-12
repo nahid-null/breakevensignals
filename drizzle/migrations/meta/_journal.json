@@ -393,6 +393,13 @@
       "when": 1796749849618,
       "tag": "0055_delete_old_simulator_dashboard_records",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797060356721,
+      "tag": "0056_bot_slot_snapshot_uses_max_slots",
+      "breakpoints": true
     }
   ]
 }
