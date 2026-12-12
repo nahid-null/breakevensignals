@@ -18,3 +18,4 @@ Open:
 - [x] Change the terminal heading to NAHID SIGNAL TERMINAL.
 - [x] Plan-30: Sniper 5m report done (7,116 signals, 7,004 TP, 112 SL)
 - [x] Plan-32: June–July backtest on the 40 coins done (1,892 signals, 274 trades, $100 → $55.82)
+- [x] Plan-33: Sniper TP/SL % 5m report on 5 coins, June–July (320 trades, 254 TP, 66 SL)

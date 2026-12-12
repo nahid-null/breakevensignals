@@ -1,0 +1,248 @@
+//@version=5
+indicator("Sniper Signal + Entry/TP/SL% (Indicator)", shorttitle="Sniper RR", overlay=true, max_labels_count=500, max_lines_count=500)
+
+// ============ Inputs ============
+grpSig  = "Signal"
+tfSig   = input.timeframe("720", "Signal Timeframe", group=grpSig)
+matchOriginal = input.bool(true, "Match original script (lookahead ON - same signals as old v2 code)", group=grpSig)
+
+grpRR   = "Take Profit / Stop Loss"
+usePctTP = input.bool(true, "Use Take Profit % (OFF = old TP method below)", group=grpRR)
+tpPct   = input.float(5.0, "Take Profit % (coin price move from entry)", minval=0.1, step=0.5, group=grpRR)
+rr      = input.float(3.0, "Take Profit factor (1 : X)", minval=0.5, step=0.5, group=grpRR)
+useSL   = input.bool(true, "Use Stop Loss", group=grpRR)
+slPct   = input.float(10.0, "Stop Loss % (price moves against entry by this %)", minval=0.1, step=0.5, group=grpRR)
+tpFromSL = input.bool(false, "TP = TP factor x SL distance (e.g. 10% SL -> 30% TP). OFF = TP from risk distance mode below", group=grpRR)
+slMode  = input.string("ATR", "Risk distance mode (used for TP when option above is OFF)", options=["ATR", "Signal Candle", "Supertrend"], group=grpRR)
+atrLen  = input.int(14, "ATR Length", minval=1, group=grpRR)
+atrMult = input.float(1.5, "ATR Multiplier", minval=0.1, step=0.1, group=grpRR)
+showLines = input.bool(true, "Draw Entry / TP / SL lines (extend until trade ends)", group=grpRR)
+showHit   = input.bool(true, "Mark the candle where TP / SL is hit", group=grpRR)
+
+grpVis = "Trend visuals (no signals)"
+showEma = input.bool(true, "Show EMA 1 & 2", group=grpVis)
+showBarColor = input.bool(true, "Show bar colour", group=grpVis)
+len0  = input.int(13, "EMA 1", minval=1, group=grpVis)
+len02 = input.int(21, "EMA 2", minval=1, group=grpVis)
+
+grpDash = "Dashboard"
+showDash = input.bool(true, "Show dashboard", group=grpDash)
+dashPosIn = input.string("Top Right", "Position", options=["Top Right", "Top Left", "Bottom Right", "Bottom Left"], group=grpDash)
+
+grpST = "Supertrend (only used for risk distance mode)"
+Factor = input.float(1, "Factor", minval=1, group=grpST)
+Pd     = input.int(1, "ATR Period", minval=1, maxval=100, group=grpST)
+
+// ============ Signal (same logic as original) ============
+la  = matchOriginal ? barmerge.lookahead_on : barmerge.lookahead_off
+ch1 = request.security(syminfo.tickerid, tfSig, open, lookahead=la)
+ch2 = request.security(syminfo.tickerid, tfSig, close, lookahead=la)
+buySig  = ta.crossover(ch2, ch1)
+sellSig = ta.crossunder(ch2, ch1)
+
+// ============ Supertrend lines ============
+up = hl2 - Factor * ta.atr(Pd)
+dn = hl2 + Factor * ta.atr(Pd)
+float trendUp = na
+float trendDown = na
+trendUp := close[1] > nz(trendUp[1]) ? math.max(up, nz(trendUp[1])) : up
+trendDown := close[1] < nz(trendDown[1]) ? math.min(dn, nz(trendDown[1])) : dn
+
+// ============ Risk distance (only decides TP distance) ============
+atrSL = ta.atr(atrLen) * atrMult
+float rdLong = na
+float rdShort = na
+if slMode == "ATR"
+    rdLong := close - atrSL
+    rdShort := close + atrSL
+else if slMode == "Signal Candle"
+    rdLong := low
+    rdShort := high
+else
+    rdLong := trendUp
+    rdShort := trendDown
+rdLong := rdLong < close ? rdLong : close - atrSL
+rdShort := rdShort > close ? rdShort : close + atrSL
+
+fmt(x) => str.tostring(x, format.mintick)
+
+// ============ Trade tracking ============
+var array<int>   tDir   = array.new<int>()
+var array<float> tEntry = array.new<float>()
+var array<float> tSl    = array.new<float>()
+var array<float> tTp    = array.new<float>()
+var array<float> tWorst = array.new<float>()
+var array<int>   tBar   = array.new<int>()
+var array<line>  tLnE   = array.new<line>()
+var array<line>  tLnT   = array.new<line>()
+var array<line>  tLnS   = array.new<line>()
+var int totalSig = 0
+var int wins = 0
+var int losses = 0
+var int sumBars = 0
+var float maxDD = 0.0
+var float sumTpPct = 0.0
+var float sumPnl = 0.0
+
+if barstate.isconfirmed
+    int k = array.size(tDir) - 1
+    while k >= 0
+        int d = array.get(tDir, k)
+        float en = array.get(tEntry, k)
+        float slv = array.get(tSl, k)
+        float tpv = array.get(tTp, k)
+        float worst = array.get(tWorst, k)
+        line lE = array.get(tLnE, k)
+        line lT = array.get(tLnT, k)
+        line lS = array.get(tLnS, k)
+        worst := d == 1 ? math.min(worst, low) : math.max(worst, high)
+        array.set(tWorst, k, worst)
+        bool hitTp = d == 1 ? high >= tpv : low <= tpv
+        bool hitSl = useSL and (d == 1 ? low <= slv : high >= slv)
+        if not na(lE)
+            line.set_x2(lE, bar_index)
+        if not na(lT)
+            line.set_x2(lT, bar_index)
+        if not na(lS)
+            line.set_x2(lS, bar_index)
+        if hitSl or hitTp
+            float dd = d == 1 ? (en - worst) / en * 100 : (worst - en) / en * 100
+            maxDD := math.max(maxDD, dd)
+            if hitSl
+                losses += 1
+                sumPnl -= math.abs(en - slv) / en * 100
+                if showHit
+                    label.new(bar_index, slv, "SL hit", style=label.style_label_left, color=color.new(color.red, 30), textcolor=color.white, size=size.tiny)
+            else
+                wins += 1
+                sumPnl += math.abs(tpv - en) / en * 100
+                sumBars += bar_index - array.get(tBar, k)
+                if showHit
+                    label.new(bar_index, tpv, "TP hit", style=label.style_label_left, color=color.new(color.green, 30), textcolor=color.white, size=size.tiny)
+            array.remove(tDir, k)
+            array.remove(tEntry, k)
+            array.remove(tSl, k)
+            array.remove(tTp, k)
+            array.remove(tWorst, k)
+            array.remove(tBar, k)
+            array.remove(tLnE, k)
+            array.remove(tLnT, k)
+            array.remove(tLnS, k)
+        k -= 1
+
+// ============ Signals ============
+if buySig and barstate.isconfirmed
+    entry = close
+    sl = entry * (1 - slPct / 100)
+    risk = tpFromSL ? entry - sl : entry - rdLong
+    tp = usePctTP ? entry * (1 + tpPct / 100) : entry + rr * risk
+    totalSig += 1
+    sumTpPct += (tp - entry) / entry * 100
+    label.new(bar_index, low, "BUY\nEntry: " + fmt(entry) + "\nTP: " + fmt(tp) + (useSL ? "\nSL: " + fmt(sl) : ""),
+         style=label.style_label_up, color=color.lime, textcolor=color.black, size=size.small)
+    line lE = na
+    line lT = na
+    line lS = na
+    if showLines
+        lE := line.new(bar_index, entry, bar_index + 1, entry, color=color.gray, style=line.style_dashed)
+        lT := line.new(bar_index, tp, bar_index + 1, tp, color=color.green)
+        if useSL
+            lS := line.new(bar_index, sl, bar_index + 1, sl, color=color.red)
+    array.push(tDir, 1)
+    array.push(tEntry, entry)
+    array.push(tSl, sl)
+    array.push(tTp, tp)
+    array.push(tWorst, entry)
+    array.push(tBar, bar_index)
+    array.push(tLnE, lE)
+    array.push(tLnT, lT)
+    array.push(tLnS, lS)
+
+if sellSig and barstate.isconfirmed
+    entry = close
+    sl = entry * (1 + slPct / 100)
+    risk = tpFromSL ? sl - entry : rdShort - entry
+    tp = usePctTP ? entry * (1 - tpPct / 100) : entry - rr * risk
+    totalSig += 1
+    sumTpPct += (entry - tp) / entry * 100
+    label.new(bar_index, high, "SELL\nEntry: " + fmt(entry) + "\nTP: " + fmt(tp) + (useSL ? "\nSL: " + fmt(sl) : ""),
+         style=label.style_label_down, color=color.red, textcolor=color.black, size=size.small)
+    line lE = na
+    line lT = na
+    line lS = na
+    if showLines
+        lE := line.new(bar_index, entry, bar_index + 1, entry, color=color.gray, style=line.style_dashed)
+        lT := line.new(bar_index, tp, bar_index + 1, tp, color=color.green)
+        if useSL
+            lS := line.new(bar_index, sl, bar_index + 1, sl, color=color.red)
+    array.push(tDir, -1)
+    array.push(tEntry, entry)
+    array.push(tSl, sl)
+    array.push(tTp, tp)
+    array.push(tWorst, entry)
+    array.push(tBar, bar_index)
+    array.push(tLnE, lE)
+    array.push(tLnT, lT)
+    array.push(tLnS, lS)
+
+alertcondition(buySig, "BUY Signal", "BUY signal on {{ticker}} @ {{close}}")
+alertcondition(sellSig, "SELL Signal", "SELL signal on {{ticker}} @ {{close}}")
+
+// ============ Bar colour ============
+mysignal = ta.ema(close, 13) - ta.ema(close, 26)
+barcolor(showBarColor ? (mysignal > mysignal[1] ? color.green : color.red) : na)
+
+// ============ EMA 1 & 2 ============
+ema0 = ta.ema(close, len0)
+rise1 = ta.rising(ema0, 2)
+fall1 = ta.falling(ema0, 2)
+dir1 = rise1 ? 1 : fall1 ? -1 : 0
+plot(showEma ? ema0 : na, title="EMA", linewidth=2, color=dir1 > 0 ? color.lime : dir1 < 0 ? color.red : na)
+
+ema02 = ta.ema(close, len02)
+rise2 = ta.rising(ema02, 2)
+fall2 = ta.falling(ema02, 2)
+dir2 = rise2 ? 1 : fall2 ? -1 : 0
+plot(showEma ? ema02 : na, title="EMA Signal 2", linewidth=2, color=dir2 > 0 ? color.lime : dir2 < 0 ? color.red : na)
+
+// ============ Dashboard ============
+dashPos = dashPosIn == "Top Right" ? position.top_right : dashPosIn == "Top Left" ? position.top_left : dashPosIn == "Bottom Right" ? position.bottom_right : position.bottom_left
+var table dash = table.new(dashPos, 2, 10, bgcolor=color.new(#131722, 5), border_width=1, border_color=color.new(color.gray, 40))
+
+if barstate.islast and showDash
+    int closed = wins + losses
+    int openCnt = totalSig - closed
+    float rate = useSL ? (closed > 0 ? wins * 100.0 / closed : 0.0) : (totalSig > 0 ? wins * 100.0 / totalSig : 0.0)
+    float avgTp = totalSig > 0 ? sumTpPct / totalSig : 0.0
+    float beRate = slPct / (slPct + avgTp) * 100
+    float worstDD = maxDD
+    int j = array.size(tDir) - 1
+    while j >= 0
+        int dj = array.get(tDir, j)
+        float enj = array.get(tEntry, j)
+        float wj = array.get(tWorst, j)
+        float ddj = dj == 1 ? (enj - wj) / enj * 100 : (wj - enj) / enj * 100
+        worstDD := math.max(worstDD, ddj)
+        j -= 1
+
+    table.cell(dash, 0, 0, "SNIPER STATS", text_color=color.white, bgcolor=color.new(color.blue, 30), text_size=size.normal)
+    table.merge_cells(dash, 0, 0, 1, 0)
+
+    table.cell(dash, 0, 1, "Total Signals", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 1, str.tostring(totalSig), text_color=color.white)
+    table.cell(dash, 0, 2, "TP Hit (Wins)", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 2, str.tostring(wins), text_color=color.lime)
+    table.cell(dash, 0, 3, "SL Hit (Losses)", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 3, useSL ? str.tostring(losses) : "SL OFF", text_color=useSL ? color.red : color.gray)
+    table.cell(dash, 0, 4, "Still Open", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 4, str.tostring(openCnt), text_color=color.yellow)
+    table.cell(dash, 0, 5, useSL ? "Win Rate (closed)" : "TP Hit Rate (of all)", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 5, totalSig > 0 ? str.tostring(rate, "#.##") + "%" : "-", text_color=(not useSL or rate >= beRate) ? color.lime : color.red)
+    table.cell(dash, 0, 6, "Break-even Win Rate", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 6, useSL and totalSig > 0 ? str.tostring(beRate, "#.##") + "%" : "-", text_color=color.silver)
+    table.cell(dash, 0, 7, "Worst Drawdown", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 7, "-" + str.tostring(worstDD, "#.##") + "%", text_color=color.orange)
+    table.cell(dash, 0, 8, "Avg Bars to TP", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 8, wins > 0 ? str.tostring(sumBars * 1.0 / wins, "#.#") : "-", text_color=color.white)
+    table.cell(dash, 0, 9, "Closed Result (sum of %)", text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, 9, (sumPnl >= 0 ? "+" : "") + str.tostring(sumPnl, "#.##") + "%", text_color=sumPnl >= 0 ? color.lime : color.red)
