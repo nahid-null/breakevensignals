@@ -8,16 +8,16 @@ export const OUTCOMES = ["Executed", "Exchange Rejected", "Safety Restricted", "
 
 export const botSignalSchema = z.object({
   signal_id: z.string().min(5).max(80), mode, symbol: z.string().max(30), direction: side, signal_time: z.string().datetime(),
-  entry: num.positive(), stop: num.positive(), target: num.positive(), stop_pct: num, balance: num, open_trades: z.number().int().min(0).max(10),
+  entry: num.positive(), stop: num.positive().nullable(), target: num.positive().nullable(), stop_pct: num.nullable(), balance: num, open_trades: z.number().int().min(0).max(10),
   locked: num, free: num, result: z.enum(["OPENED", "SKIPPED", "FAILED"]), skip_reason: z.string().max(300).nullable(), outcome: z.enum(OUTCOMES),
-  trade: z.object({ slot: z.number().int().min(1).max(10), entry: num.positive(), stop: num.positive(), target: num.positive(), qty: num.positive(),
+  trade: z.object({ slot: z.number().int().min(1).max(10), entry: num.positive(), stop: num.positive().nullable(), target: num.positive().nullable(), qty: num.positive(),
     notional: num.positive(), margin: num.positive(), risk: num.nonnegative(), leverage: z.number().int().min(1).max(125), liquidation: num,
     notes: z.array(z.string().max(120)).max(10), entry_order_id: z.string().max(80), stop_order_id: z.string().max(80), fees: num.nonnegative(),
     opened_at: z.string().datetime() }).optional(),
 });
 export const botCloseSchema = z.object({
   trade_id: z.number().int().positive(), exit: num.positive(), gross: num, fees: num.nonnegative(), funding: num, net: num,
-  reason: z.enum(["Stop loss", "Take profit", "Emergency close", "Manual close", "Liquidation"]), closed_at: z.string().datetime(),
+  reason: z.enum(["Stop loss", "Take profit", "Emergency close", "Manual close", "Liquidation", "Opposite signal"]), closed_at: z.string().datetime(),
 });
 export const botAlertSchema = z.object({ kind: z.string().max(40), detail: z.string().max(600), event_id: z.string().max(120), notify: z.boolean() });
 export const botCommitSchema = z.object({
@@ -45,8 +45,8 @@ export interface BotStateResponse {
   settings: { mode: "PAPER" | "REAL"; trading_enabled: boolean; emergency_stop: boolean; real_authorized_at: string | null; risk_pct: number; leverage: number;
     max_slots: number; max_open_risk_pct: number; max_notional: number; min_qty_max_risk_pct: number; drawdown_reduce_pct: number; drawdown_halt_pct: number };
   account: { realized_balance: number; peak_balance: number; consecutive_losses: number };
-  open: { id: number; signal_id: string; slot: number; symbol: string; direction: "LONG" | "SHORT"; entry_price: number; stop_price: number;
-    target_price: number | null; qty: number; margin: number; risk_amount: number; fees: number; leverage: number | null; opened_at: string }[];
+  open: { id: number; signal_id: string; slot: number; symbol: string; direction: "LONG" | "SHORT"; entry_price: number; stop_price: number | null;
+    target_price: number | null; qty: number; margin: number; risk_amount: number; fees: number; leverage: number | null; entry_order_id: string | null; opened_at: string }[];
   last_bar_close: string | null;
 }
 

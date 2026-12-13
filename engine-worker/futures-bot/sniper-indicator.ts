@@ -1,17 +1,17 @@
-// Plan-32: the live bot's ONLY signal source is the owner's Sniper RR Strategy on Binance SPOT 5m candles.
-// The uploaded source is hash-locked; the calculation is the pure port in src/lib/engine/sniper.ts.
+// Plan-34: the live bot's ONLY signal source is the owner's "Sniper Signal (Hold Until Next Signal)" on Binance SPOT 5m candles.
+// The uploaded source is hash-locked; the calculation is the pure port in src/lib/engine/sniper-hold.ts.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const SNIPER_SOURCE_PATH = fileURLToPath(new URL("../../research/plan-32/sniper_strategy.pine", import.meta.url));
-export const SNIPER_SOURCE_SHA256 = "db8da63c2ca5317ea0a5f6f57238d1a06340159b0ea53f3765b3d16e30751f13";
+export const SNIPER_SOURCE_PATH = fileURLToPath(new URL("../../research/plan-34/sniper_hold_until_next_signal.pine", import.meta.url));
+export const SNIPER_SOURCE_SHA256 = "7aaf81e28ee4793f2efb0513b9d221a2d066603322e941aed1a9bfe6924d98fe";
 
 /** The port implements these exact defaults; any other source or default refuses to start (no fallback). */
 const REQUIRED_DEFAULTS = [
-  'tfSig   = input.timeframe("720"', 'matchOriginal = input.bool(true', 'waitTrade = input.bool(true', 'rr      = input.float(3.0',
-  'useSL   = input.bool(true', 'slPct   = input.float(10.0', 'tpFromSL = input.bool(false', 'slMode  = input.string("ATR"',
-  'atrLen  = input.int(14', 'atrMult = input.float(1.5', "buySig  = ta.crossover(ch2, ch1)", "sellSig = ta.crossunder(ch2, ch1)",
+  'indicator("Sniper Signal (Hold Until Next Signal)"', 'tfSig   = input.timeframe("720"', 'matchOriginal = input.bool(true',
+  "buySig  = ta.crossover(ch2, ch1)", "sellSig = ta.crossunder(ch2, ch1)", "if (buySig or sellSig) and barstate.isconfirmed",
+  "// close the previous trade at this candle's close", "entry := close",
 ];
 
 export function loadSniperSource(): string {

@@ -1,0 +1,23 @@
+I want you will remove the old indicator and this latest and fnal version ondicaor.
+You will use the indicator in 5 min chart and you will also take the entry same time where the signal given entr.
+Here the mian point. No Stop loss and No take profit .
+I'm now making a new system.Now trading slot will be three and per slot will always scan one cooin.
+The coins are 
+
+
+BCHUSDT
+NEARUSDT
+LINKUSDT
+
+Leverage per slot will be 2x and trading margin 30% from main balance.
+The trade will open until new signal come at the coin. For example:
+In LINKUSDT a Trade is already doing, it's won't stop yntil a new signal come in LINKUSDT in the slot. IF new signal come then stop the old one adn entry the new one imediatly.
+Iam sating again per slot will be for per coin.
+1st slot for BCHUSDT, 2nd slot for NEARUSDT, and 3rd slot for LINKUSDT
+
+and leverage always 2x and trading margin per slot 30% from main balance.
+Its will be isolate margin.
+
+No question chatbox open. Just do the work. also make sure remove the old coins , its harming the railway scanner. and also make sure railway sacnner is working.
+After That you will backtest in June and July then gve me result Total Profit MOvement of each slot.
+Iam saying Again no Question chatbox.

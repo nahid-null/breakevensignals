@@ -5,7 +5,7 @@ Plan-23: target set to 1:1.5; live scans now see the same 1h/4h zones as a full 
 Plan-23 one-month rerun at 1:1.5 done ($100 to $141.92).
 Plan-24: updated indicator installed (old one removed), FLUX 29 Nov long no longer appears, risk 5% saved in live settings. Two-month offline backtest and exports done: 46 signals (43 targets, 3 stops), 18 simulated trades (16 targets, 2 stops), no estimated liquidations; $100 to $241.461899. 28 opportunities skipped for insufficient free margin. Reports delivered in Files/plan24.
 Open:
-- Plan-32: Sniper 5m indicator live in code, 5 slots, 20% margin per trade, 40 coins (scan speed problem from Plan-31 solved: ~36 ms per scan). Owner must redeploy Railway; Live Trading stays OFF until the owner presses ON.
+- Plan-34: Sniper Hold Until Next Signal live in code: 3 fixed slots (BCHUSDT, NEARUSDT, LINKUSDT), 30% margin, 2x isolated, no SL/TP, reversal on each signal. Railway worker has been down since 10 Dec 16:22 UTC: owner must redeploy Railway; Live Trading stays OFF until the owner presses ON.
 
 - Redeploy the always-on service on Railway with this commit (waits on the owner) and publish the site.
 - Binance key accepts only the owner's Wi-Fi IP: the Railway service IP (shown on /bot after redeploy) must be added to the key's trusted IPs; a permanent IP needs Railway Pro Static Outbound IPs (owner's choice/cost).
@@ -19,3 +19,4 @@ Open:
 - [x] Plan-30: Sniper 5m report done (7,116 signals, 7,004 TP, 112 SL)
 - [x] Plan-32: June–July backtest on the 40 coins done (1,892 signals, 274 trades, $100 → $55.82)
 - [x] Plan-33: Sniper TP/SL % 5m report on 5 coins, June–July (320 trades, 254 TP, 66 SL)
+- [x] Plan-34: June–July backtest per slot delivered (Files/plan34)

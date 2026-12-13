@@ -112,7 +112,7 @@ export class BinanceFuturesExchange implements Exchange {
   }
   /** Removes leftover stop/target orders once a position is gone (allowed even with entries off). */
   cancelAllAlgo(symbol: string) { return this.call("DELETE", "/fapi/v1/algoOpenOrders", { symbol }); }
-  userTrades(symbol: string, startTime: number) { return this.call("GET", "/fapi/v1/userTrades", { symbol, startTime, limit: 1000 }) as Promise<{ side: string; price: string; qty: string; realizedPnl: string; commission: string; commissionAsset: string; time: number }[]>; }
+  userTrades(symbol: string, startTime: number) { return this.call("GET", "/fapi/v1/userTrades", { symbol, startTime, limit: 1000 }) as Promise<{ orderId: number; side: string; price: string; qty: string; realizedPnl: string; commission: string; commissionAsset: string; time: number }[]>; }
   forceOrders(symbol: string, startTime: number) { return this.call("GET", "/fapi/v1/forceOrders", { symbol, startTime }) as Promise<unknown[]>; }
   lastPrice(symbol: string) { return this.call("GET", "/fapi/v1/ticker/price", { symbol }, false).then((r: { price: string }) => Number(r.price)); }
 

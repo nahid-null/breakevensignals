@@ -230,3 +230,26 @@ export function applyClose(s: AccountState, tradeId: string, netPnl: number, now
     pausedUntil: null,
   };
 }
+
+/** Plan-34 sizing: one fixed slot per coin, margin = marginPct of the main balance (capped by free margin), fixed leverage,
+ * isolated margin, no stop-loss. Quantity is rounded down to Binance's step; an order below Binance's minimum is skipped, never enlarged. */
+export type HoldSizing = { ok: false; reason: string } | { ok: true; qty: number; notional: number; margin: number; liquidation: number; notes: string[] };
+export function sizeHoldTrade(inp: { balance: number; free: number; marginPct: number; leverage: number; maxNotional: number; side: "LONG" | "SHORT"; entry: number;
+  filters: SymbolFilters; brackets?: Bracket[] | undefined; fallbackMmr?: number }): HoldSizing {
+  const notes: string[] = [];
+  if (!(inp.balance > 0)) return { ok: false, reason: "No balance" };
+  if (!(inp.entry > 0)) return { ok: false, reason: "Invalid entry price" };
+  let margin = inp.balance * inp.marginPct;
+  if (margin > inp.free + EPS) { margin = Math.max(0, inp.free); notes.push("Margin Limited"); }
+  let notional = margin * inp.leverage;
+  if (notional > inp.maxNotional) { notional = inp.maxNotional; notes.push("Max notional cap"); }
+  const f = inp.filters;
+  const qty = floorToStep(Math.min(notional / inp.entry, f.maxQty), f.stepSize);
+  if (qty <= 0 || qty < f.minQty - EPS || qty * inp.entry < f.minNotional - EPS)
+    return { ok: false, reason: `Below Binance minimum order size (${Math.round(inp.marginPct * 100)}% margin at ${inp.leverage}x is $${(notional).toFixed(2)})` };
+  const finalNotional = qty * inp.entry;
+  const br = bracketFor(inp.brackets, finalNotional);
+  if (inp.brackets?.length && (!br || inp.leverage > br.maxLeverage)) return { ok: false, reason: "Leverage not allowed by Binance bracket" };
+  const finalMargin = finalNotional / inp.leverage;
+  return { ok: true, qty, notional: finalNotional, margin: finalMargin, liquidation: liquidationPrice(inp.side, inp.entry, qty, finalMargin, br?.mmr ?? inp.fallbackMmr ?? 0.005), notes };
+}

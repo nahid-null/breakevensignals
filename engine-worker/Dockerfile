@@ -8,5 +8,5 @@ COPY src/lib/engine ./src/lib/engine
 COPY src/lib/robot ./src/lib/robot
 COPY src/lib/futures-bot ./src/lib/futures-bot
 COPY src/lib/parity ./src/lib/parity
-COPY research/plan-32/sniper_strategy.pine ./research/plan-32/sniper_strategy.pine
+COPY research/plan-34/sniper_hold_until_next_signal.pine ./research/plan-34/sniper_hold_until_next_signal.pine
 CMD ["bun", "run", "engine-worker/main.ts"]

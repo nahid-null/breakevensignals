@@ -1,0 +1,119 @@
+//@version=5
+indicator("Sniper Signal (Hold Until Next Signal)", shorttitle="Sniper", overlay=true, max_labels_count=500, max_lines_count=500)
+
+// ============ Inputs ============
+grpSig  = "Signal"
+tfSig   = input.timeframe("720", "Signal Timeframe", group=grpSig)
+matchOriginal = input.bool(true, "Match original script (lookahead ON - same signals as old v2 code)", group=grpSig)
+
+grpTr     = "Trade"
+showLines = input.bool(true, "Draw Entry line (extends until next signal)", group=grpTr)
+
+grpVis = "Trend visuals (no signals)"
+showEma = input.bool(true, "Show EMA 1 & 2", group=grpVis)
+showBarColor = input.bool(true, "Show bar colour", group=grpVis)
+len0  = input.int(13, "EMA 1", minval=1, group=grpVis)
+len02 = input.int(21, "EMA 2", minval=1, group=grpVis)
+
+grpDash = "Dashboard"
+showDash = input.bool(true, "Show dashboard", group=grpDash)
+dashPosIn = input.string("Top Right", "Position", options=["Top Right", "Top Left", "Bottom Right", "Bottom Left"], group=grpDash)
+
+// ============ Signal (same logic as original) ============
+la  = matchOriginal ? barmerge.lookahead_on : barmerge.lookahead_off
+ch1 = request.security(syminfo.tickerid, tfSig, open, lookahead=la)
+ch2 = request.security(syminfo.tickerid, tfSig, close, lookahead=la)
+buySig  = ta.crossover(ch2, ch1)
+sellSig = ta.crossunder(ch2, ch1)
+
+fmt(x) => str.tostring(x, format.mintick)
+pct(x) => (x >= 0 ? "+" : "") + str.tostring(x, "0.00") + "%"
+
+// ============ Trade tracking (no TP / SL - hold until next signal) ============
+var int   dir      = 0      // 1 = BUY open, -1 = SELL open, 0 = none
+var float entry    = na
+var float worst    = na
+var line  lE       = na
+var int   totalSig = 0
+var int   wins     = 0
+var int   losses   = 0
+var float sumWin   = 0.0
+var float sumLoss  = 0.0
+var float maxDD    = 0.0
+
+if barstate.isconfirmed and dir != 0
+    worst := dir == 1 ? math.min(worst, low) : math.max(worst, high)
+    maxDD := math.max(maxDD, dir == 1 ? (entry - worst) / entry * 100 : (worst - entry) / entry * 100)
+    if not na(lE)
+        line.set_x2(lE, bar_index)
+
+// ============ Signals ============
+if (buySig or sellSig) and barstate.isconfirmed
+    string prevTxt = ""
+    // close the previous trade at this candle's close
+    if dir != 0
+        float res = dir * (close - entry) / entry * 100
+        if res >= 0
+            wins += 1
+            sumWin += res
+        else
+            losses += 1
+            sumLoss -= res
+        prevTxt := "\nPrevious: " + pct(res)
+    // open the new trade
+    dir := buySig ? 1 : -1
+    entry := close
+    worst := close
+    totalSig += 1
+    string txt = (buySig ? "BUY" : "SELL") + "\nEntry: " + fmt(entry) + prevTxt
+    label.new(bar_index, buySig ? low : high, txt, style=buySig ? label.style_label_up : label.style_label_down, color=buySig ? color.lime : color.red, textcolor=color.black, size=size.small)
+    if showLines
+        lE := line.new(bar_index, entry, bar_index + 1, entry, color=color.gray, style=line.style_dashed)
+
+alertcondition(buySig, "BUY Signal", "BUY signal on {{ticker}} @ {{close}}")
+alertcondition(sellSig, "SELL Signal", "SELL signal on {{ticker}} @ {{close}}")
+
+// ============ Bar colour ============
+mysignal = ta.ema(close, 13) - ta.ema(close, 26)
+barcolor(showBarColor ? (mysignal > mysignal[1] ? color.green : color.red) : na)
+
+// ============ EMA 1 & 2 ============
+ema0 = ta.ema(close, len0)
+rise1 = ta.rising(ema0, 2)
+fall1 = ta.falling(ema0, 2)
+dir1 = rise1 ? 1 : fall1 ? -1 : 0
+plot(showEma ? ema0 : na, title="EMA", linewidth=2, color=dir1 > 0 ? color.lime : dir1 < 0 ? color.red : na)
+
+ema02 = ta.ema(close, len02)
+rise2 = ta.rising(ema02, 2)
+fall2 = ta.falling(ema02, 2)
+dir2 = rise2 ? 1 : fall2 ? -1 : 0
+plot(showEma ? ema02 : na, title="EMA Signal 2", linewidth=2, color=dir2 > 0 ? color.lime : dir2 < 0 ? color.red : na)
+
+// ============ Dashboard ============
+dashPos = dashPosIn == "Top Right" ? position.top_right : dashPosIn == "Top Left" ? position.top_left : dashPosIn == "Bottom Right" ? position.bottom_right : position.bottom_left
+var table dash = table.new(dashPos, 2, 11, bgcolor=color.new(#131722, 5), border_width=1, border_color=color.new(color.gray, 40))
+
+row(r, name, val, col) =>
+    table.cell(dash, 0, r, name, text_color=color.white, text_halign=text.align_left)
+    table.cell(dash, 1, r, val, text_color=col)
+
+if barstate.islast and showDash
+    int closed = wins + losses
+    float net = sumWin - sumLoss
+    float openPct = dir != 0 ? dir * (close - entry) / entry * 100 : 0.0
+    float total = net + openPct
+
+    table.cell(dash, 0, 0, "SNIPER STATS", text_color=color.white, bgcolor=color.new(color.blue, 30), text_size=size.normal)
+    table.merge_cells(dash, 0, 0, 1, 0)
+
+    row(1, "Total Signals", str.tostring(totalSig), color.white)
+    row(2, "Profit Trades", str.tostring(wins), color.lime)
+    row(3, "Loss Trades", str.tostring(losses), color.red)
+    row(4, "Win Rate (closed)", closed > 0 ? str.tostring(wins * 100.0 / closed, "0.00") + "%" : "-", color.white)
+    row(5, "Total Profit Movement", pct(sumWin), color.lime)
+    row(6, "Total Loss Movement", pct(-sumLoss), color.red)
+    row(7, "Net Movement (closed)", pct(net), net >= 0 ? color.lime : color.red)
+    row(8, "Running Trade", dir == 0 ? "-" : (dir == 1 ? "BUY " : "SELL ") + pct(openPct), openPct >= 0 ? color.lime : color.red)
+    row(9, "Net incl. Running", pct(total), total >= 0 ? color.lime : color.red)
+    row(10, "Worst Drawdown", pct(-maxDD), color.orange)

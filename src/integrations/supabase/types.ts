@@ -495,7 +495,7 @@ export type Database = {
           slot: number
           status: string
           stop_order_id: string | null
-          stop_price: number
+          stop_price: number | null
           symbol: string
           target_price: number | null
         }
@@ -526,7 +526,7 @@ export type Database = {
           slot: number
           status?: string
           stop_order_id?: string | null
-          stop_price: number
+          stop_price?: number | null
           symbol: string
           target_price?: number | null
         }
@@ -556,7 +556,7 @@ export type Database = {
           slot?: number
           status?: string
           stop_order_id?: string | null
-          stop_price?: number
+          stop_price?: number | null
           symbol?: string
           target_price?: number | null
         }

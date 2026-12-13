@@ -7,13 +7,14 @@ import { readBot, requestLiveTrading, saveBinanceKeys, setBotFlags } from "@/lib
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { HOLD_SLOTS } from "@/lib/futures-bot/symbols";
 
 export const Route = createFileRoute("/bot")({
   head: () => ({ meta: [
     { title: "Futures Bot — NAHID Signal Terminal" },
-    { name: "description", content: "Binance Futures bot using the Sniper RR Strategy on spot 5m candles: 12h open/close cross, 10% stop, ATR target and five slots." },
-    { property: "og:title", content: "Sniper RR Strategy — NAHID Futures Bot" },
-    { property: "og:description", content: "Spot 5m Sniper RR signals with a 10% stop, ATR take profit and real Binance Futures execution." },
+    { name: "description", content: "Binance Futures bot using Sniper Hold Until Next Signal on spot 5m candles: BCH, NEAR and LINK, one slot each, 30% margin at 2x isolated." },
+    { property: "og:title", content: "Sniper Hold Until Next Signal — NAHID Futures Bot" },
+    { property: "og:description", content: "Spot 5m Sniper signals held until the next signal, with real Binance Futures execution." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -24,7 +25,8 @@ const usd = (n: unknown) => `$${Number(n ?? 0).toFixed(2)}`;
 const signed = (n: unknown) => `${Number(n) >= 0 ? "+" : "−"}$${Math.abs(Number(n ?? 0)).toFixed(2)}`;
 const tone = (n: unknown) => (Number(n) > 0 ? "text-long" : Number(n) < 0 ? "text-short" : "text-muted-foreground");
 const time = (s: string | null | undefined) => (s ? new Date(s).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "—");
-const px = (n: unknown) => Number(Number(n).toPrecision(8)).toString();
+const px = (n: unknown) => (n === null || n === undefined ? "—" : Number(Number(n).toPrecision(8)).toString());
+const slotCoin = (n: number) => Object.entries(HOLD_SLOTS).find(([, v]) => v === n)?.[0] ?? null;
 
 function Card({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return <section className={cn("rounded-md border border-border bg-card p-4", className)}><h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</h2>{children}</section>;
@@ -62,7 +64,7 @@ function BotPage() {
     <div className="space-y-4 p-4 md:p-6">
       <header className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0"><h1 className="text-xl font-semibold">Binance Futures Bot</h1>
-          <p className="text-xs text-muted-foreground">Sniper RR Strategy · Spot 5m · 12h open/close · 10% stop · ATR target · {d.symbols.filter((x) => x.supported).length} coins</p></div>
+          <p className="text-xs text-muted-foreground">Sniper Hold Until Next Signal · Spot 5m · 12h open/close · no stop-loss / take-profit · {d.symbols.filter((x) => x.supported).map((x) => x.symbol).join(", ") || "BCHUSDT, NEARUSDT, LINKUSDT"}</p></div>
         <span className={cn("justify-self-start rounded px-2 py-1 font-mono text-xs sm:justify-self-end", liveOn ? "bg-short/20 text-short" : "bg-waiting/20 text-waiting")}>{liveOn ? "LIVE TRADING ON" : "LIVE TRADING OFF"}</span>
       </header>
 
@@ -75,10 +77,10 @@ function BotPage() {
             <Stat label="Open risk" value={`${usd(openRisk)} (${bal ? ((openRisk / bal) * 100).toFixed(1) : 0}%)`} />
             <Stat label="Peak balance" value={usd(peak)} />
             <Stat label="Drawdown" value={`${(dd * 100).toFixed(1)}%`} className={dd >= 0.1 ? "text-short" : ""} />
-            <Stat label="Margin per trade" value={`${(Number(s.risk_pct) * (dd >= Number(s.drawdown_reduce_pct) ? 50 : 100)).toFixed(1)}%`} />
+            <Stat label="Margin per slot" value={`${(Number(s.risk_pct) * 100).toFixed(0)}% · ${s.leverage}x`} />
             <Stat label="Closed trades" value={`${d.closed.length} (${wins} won)`} />
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">Each trade uses its share of the balance as margin · {s.max_slots} slots · dynamic leverage. Signal levels use Binance spot 5m candles; real orders fill at Binance Futures prices.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Each slot trades one coin with {(Number(s.risk_pct) * 100).toFixed(0)}% of the main balance as margin at {s.leverage}x isolated. A trade stays open until its coin gives the next signal, which closes it and opens the new one. Signals use Binance spot 5m candles; real orders fill at Binance Futures prices.</p>
         </Card>
         <Card title="Controls">
           <div className="space-y-3">
@@ -90,7 +92,7 @@ function BotPage() {
               <Button variant={liveOn ? "outline" : "destructive"} className="w-full" disabled={live.isPending}
                 onClick={() => { if (!liveOn && !window.confirm("Turn Live Trading ON? New signals will place REAL orders with your Binance money.")) return; live.mutate({ data: { on: !liveOn } }); }}>
                 {liveOn ? "Turn Live Trading OFF" : "Turn Live Trading ON"}</Button>
-              <p className="mt-2 text-xs text-muted-foreground">{liveOn ? "OFF stops new real orders at once. Open positions keep their stop-loss and target on Binance." : "ON runs the safety checks first. Until then signals are recorded and sent to Telegram, but no orders are placed."}</p>
+              <p className="mt-2 text-xs text-muted-foreground">{liveOn ? "OFF stops new real orders at once. A position already open stays open until its coin's next signal closes it." : "ON runs the safety checks first. Until then signals are recorded and sent to Telegram, but no orders are placed."}</p>
               {live.data && !live.data.ok && live.data.checks.length > 0 && (
                 <ul className="mt-2 space-y-1 text-xs">{live.data.checks.map((c) => <li key={c.name} className={c.ok ? "text-long" : "text-short"}>{c.ok ? "✓" : "✗"} {c.name}{c.detail ? ` — ${c.detail}` : ""}</li>)}
                   <li className="text-muted-foreground">Live Trading stays OFF until every check passes.</li></ul>)}
@@ -145,17 +147,17 @@ function BotPage() {
       </div>
 
       <Card title={`Slots (${s.max_slots})`}>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {Array.from({ length: s.max_slots }, (_, i) => i + 1).map((n) => { const t = d.open.find((x) => x.slot === n);
             return <div key={n} className={cn("rounded border p-2 text-xs", t ? (t.direction === "LONG" ? "border-long/50" : "border-short/50") : "border-border text-muted-foreground")}>
-              <div className="font-semibold">Slot {n}</div>{t ? <><div className={t.direction === "LONG" ? "text-long" : "text-short"}>{t.symbol} {t.direction}</div><div>Margin {usd(t.margin)} · {t.leverage ?? "—"}x</div></> : <div>Free</div>}</div>; })}
+              <div className="font-semibold">Slot {n}{slotCoin(n) ? ` · ${slotCoin(n)}` : ""}</div>{t ? <><div className={t.direction === "LONG" ? "text-long" : "text-short"}>{t.symbol} {t.direction}</div><div>Margin {usd(t.margin)} · {t.leverage ?? "—"}x</div></> : <div>Free</div>}</div>; })}
         </div>
       </Card>
 
       <Card title="Open positions">
         {d.open.length === 0 ? <p className="text-sm text-muted-foreground">No open positions.</p> :
           <div className="overflow-x-auto"><table className="w-full text-xs"><thead className="text-left text-muted-foreground"><tr><th>Slot</th><th>Coin</th><th>Side</th><th>Entry</th><th>Stop</th><th>Target</th><th>Qty</th><th>Lev</th><th>Margin</th><th>Risk</th><th>Liq.</th><th>Opened</th></tr></thead>
-            <tbody>{d.open.map((t) => <tr key={t.id} className="border-t border-border font-mono"><td>{t.slot}</td><td>{t.symbol}</td><td className={t.direction === "LONG" ? "text-long" : "text-short"}>{t.direction}</td><td>{px(t.entry_price)}</td><td>{px(t.stop_price)}</td><td>{t.target_price ? px(t.target_price) : "—"}</td><td>{Number(t.qty)}</td><td>{t.leverage}x</td><td>{usd(t.margin)}</td><td>{usd(t.risk_amount)}</td><td>{t.liquidation_price ? px(t.liquidation_price) : "—"}</td><td>{time(t.opened_at)}</td></tr>)}</tbody></table></div>}
+            <tbody>{d.open.map((t) => <tr key={t.id} className="border-t border-border font-mono"><td>{t.slot}</td><td>{t.symbol}</td><td className={t.direction === "LONG" ? "text-long" : "text-short"}>{t.direction}</td><td>{px(t.entry_price)}</td><td>{px(t.stop_price)}</td><td>{px(t.target_price)}</td><td>{Number(t.qty)}</td><td>{t.leverage}x</td><td>{usd(t.margin)}</td><td>{usd(t.risk_amount)}</td><td>{t.liquidation_price ? px(t.liquidation_price) : "—"}</td><td>{time(t.opened_at)}</td></tr>)}</tbody></table></div>}
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -172,7 +174,7 @@ function BotPage() {
       </div>
 
       <Card title="Signal log (every signal and its outcome)">
-        {d.signals.length === 0 ? <p className="text-sm text-muted-foreground">No signals yet. The first scan runs at the next closed 15-minute bar.</p> :
+        {d.signals.length === 0 ? <p className="text-sm text-muted-foreground">No signals yet. The first scan runs at the next closed 5-minute bar.</p> :
           <div className="max-h-96 overflow-auto"><table className="w-full text-xs"><thead className="text-left text-muted-foreground"><tr><th>Signal time</th><th>Coin</th><th>Side</th><th>Entry</th><th>Stop</th><th>Outcome</th><th>Reason</th></tr></thead>
             <tbody>{d.signals.map((x) => <tr key={x.id} className="border-t border-border font-mono"><td>{time(x.signal_time)}</td><td>{x.symbol}</td><td className={x.direction === "LONG" ? "text-long" : "text-short"}>{x.direction}</td><td>{px(x.entry_price)}</td><td>{px(x.stop_price)}</td>
               <td className={x.outcome === "Executed" ? "text-long" : x.outcome ? "text-waiting" : "text-muted-foreground"}>{x.outcome ?? x.result}</td><td className="font-sans">{x.skip_reason ?? ""}</td></tr>)}</tbody></table></div>}

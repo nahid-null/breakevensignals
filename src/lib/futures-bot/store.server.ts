@@ -11,7 +11,7 @@ export async function readBotState(): Promise<BotStateResponse> {
   if (settings.error) throw settings.error; if (scanner.error) throw scanner.error;
   const mode = settings.data.mode as "PAPER" | "REAL";
   const [account, open] = await Promise.all([a.from("bot_account").select("*").eq("mode", mode).maybeSingle(),
-    a.from("bot_trades").select("id, signal_id, slot, symbol, direction, entry_price, stop_price, target_price, qty, margin, risk_amount, fees, leverage, opened_at").eq("mode", mode).eq("status", "OPEN")]);
+    a.from("bot_trades").select("id, signal_id, slot, symbol, direction, entry_price, stop_price, target_price, qty, margin, risk_amount, fees, leverage, entry_order_id, opened_at").eq("mode", mode).eq("status", "OPEN")]);
   if (account.error) throw account.error; if (open.error) throw open.error;
   if (!account.data) throw new Error(`No ${mode} account balance recorded`);
   return { settings: settings.data as unknown as BotStateResponse["settings"], account: account.data as unknown as BotStateResponse["account"],

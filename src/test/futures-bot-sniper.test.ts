@@ -3,15 +3,17 @@
 import { describe, expect, it } from "vitest";
 import { exitInBar, runSniper, SNIPER, type Bar5 } from "@/lib/engine/sniper";
 import { DEFAULT_SETTINGS, sizeTrade, type AccountState, type BotSettings } from "@/lib/futures-bot/risk";
-import { loadSniperSource } from "../../engine-worker/futures-bot/sniper-indicator";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const M5 = SNIPER.chartMs, H12 = SNIPER.signalTfMs, T0 = Date.UTC(2026, 5, 1);
 /** Flat bars (range 1 around the close) so ATR(14) = 1 exactly. */
 const bar = (i: number, close: number, open = close): Bar5 => ({ openTime: T0 + i * M5, open, high: Math.max(open, close) + 0.5, low: Math.min(open, close) - 0.5, close, volume: 1 });
 
-describe("Sniper RR Strategy port", () => {
-  it("loads only the byte-identical uploaded source with its default inputs", () => {
-    expect(loadSniperSource()).toContain('strategy("Sniper RR Strategy (TP + SL%)"');
+describe("Archived Plan-32 Sniper RR Strategy port (offline research only since Plan-34)", () => {
+  it("keeps the archived uploaded source byte-identical", () => {
+    const src = readFileSync(new URL("../../research/plan-32/sniper_strategy.pine", import.meta.url));
+    expect(createHash("sha256").update(src).digest("hex")).toBe("db8da63c2ca5317ea0a5f6f57238d1a06340159b0ea53f3765b3d16e30751f13");
   });
 
   it("goes LONG when a 5m close crosses above the 12h open: entry = close, stop -10%, target +3 x ATR x 1.5", () => {

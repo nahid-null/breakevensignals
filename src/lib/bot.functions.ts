@@ -60,7 +60,7 @@ export const saveBinanceKeys = createServerFn({ method: "POST" })
   });
 
 /** Plan-17: the single real-trading switch. ON runs every pre-flight check, then records the owner's authorization; OFF stops new real orders at once
- * (open positions keep their stop-loss and target on Binance). The key itself is checked by the always-on service from its own IP. */
+ * (open positions stay open until their coin's next signal closes them). The key itself is checked by the always-on service from its own IP. */
 export const requestLiveTrading = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ on: z.boolean() }).parse(d))
   .handler(async ({ data }) => {
@@ -71,13 +71,13 @@ export const requestLiveTrading = createServerFn({ method: "POST" })
     };
     if (!data.on) {
       must(await a.from("bot_settings").update({ mode: "REAL", trading_enabled: false, real_authorized_at: null, updated_at: now }).eq("id", 1));
-      await notify(`bot-live-off-${Date.now()}`, "⏸️ LIVE TRADING turned OFF from the dashboard. No new real orders will be placed. Open positions keep their stop-loss and target on Binance.");
+      await notify(`bot-live-off-${Date.now()}`, "⏸️ LIVE TRADING turned OFF from the dashboard. No new real orders will be opened. A position that is already open stays open (no stop-loss/take-profit) and is closed when its coin gives the next signal.");
       return { ok: true, checks: [] as { name: string; ok: boolean; detail?: string | undefined }[] };
     }
     const { preflight } = await import("@/lib/futures-bot/preflight.server");
     const checks = await preflight();
     if (!checks.every((c) => c.ok)) return { ok: false, checks };
     must(await a.from("bot_settings").update({ mode: "REAL", trading_enabled: true, real_authorized_at: now, updated_at: now }).eq("id", 1));
-    await notify(`bot-live-on-${Date.now()}`, "🔴 LIVE TRADING turned ON from the dashboard. New Sniper RR Strategy signals (spot 5m) will now place REAL orders on Binance USDT-M Futures (20% of the balance as margin per trade, 5 slots, dynamic leverage, stop-loss on Binance).");
+    await notify(`bot-live-on-${Date.now()}`, "🔴 LIVE TRADING turned ON from the dashboard. New Sniper Hold Until Next Signal signals (spot 5m) will now place REAL orders on Binance USDT-M Futures: slot 1 BCHUSDT, slot 2 NEARUSDT, slot 3 LINKUSDT, 30% of the main balance as margin per slot, 2x isolated, no stop-loss or take-profit; each trade is closed by its coin's next signal.");
     return { ok: true, checks };
   });
