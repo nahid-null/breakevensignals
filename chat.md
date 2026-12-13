@@ -508,3 +508,11 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Updated: worker, Telegram receipts, Live ON/OFF messages, Futures Bot page (slot coins, no stop/target columns), index page text, Dockerfile, tests (new futures-bot-hold.test.ts; 55 bot tests pass).
 - Railway scanner: still down since 10 Dec 16:22 UTC (no heartbeat; lease expired) — the owner has not redeployed. New scanner verified here on live Binance candles: 3 coins, ~14 s first load, ~2 ms calculation, ~55 MB memory.
 - Backtest (research/plan-34/backtest.ts + report.py, Files/plan34): TradingView chart view net movement BCH +227.60%, NEAR +307.96%, LINK +166.75% (≈1 signal/day/coin, repaint); live view BCH −17.38%, NEAR −53.35%, LINK −47.98% (~15 signals/day/coin); $100 practice account live view → $19.85.
+
+## 2026-12-13 Plan-35 — Hold Until Next Signal with Signal Timeframe 15m on the 5m chart, June–July backtest (offline only)
+- Same indicator as Plan-34 (upload byte-identical, SHA 7aaf81e2…), "Signal Timeframe" input set to 15; other inputs default. `runSniperHold` gained an optional signal-timeframe argument (default 720, so the live bot is unchanged). Study: research/plan-35/{backtest.ts,report.py}; Files/plan35.
+- Coins BCH/NEAR/LINK, $100 shared, 30% margin, 2x isolated, fees + funding.
+- Reloaded-chart (repaint) view: BCH 3,021 signals, net +1035.6%; NEAR 3,036, +1499.6%; LINK 3,036, +810.2%; account $100 → $320,036 (impossible live).
+- Live view: BCH 5,510 signals, −8.3%; NEAR 5,581, −117.0%; LINK 5,461, −7.4%; account $100 → $8.36 (91.7% drawdown).
+- Repaint: YES. History puts every signal on the 1st 5m candle of each 15m candle using the 15m final close (10 minutes of future data); ~64% of live signals disappear on reload and ~1/3 of reloaded-chart signals never appeared live.
+- Live bot, database, Telegram untouched; Live Trading OFF.

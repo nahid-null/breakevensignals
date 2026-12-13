@@ -16,8 +16,10 @@ export interface HoldTrade { signal: HoldSignal; exitAt: number | null; exitPric
 export const HOLD = { chartMs: 300_000, signalTfMs: 720 * 60_000 } as const;
 
 /** Bars must be CLOSED, contiguous 5m candles, oldest first. Returns every signal the script labels. */
-export function runSniperHold(symbol: string, bars: Bar5[], mode: HoldMode = "LIVE"): HoldSignal[] {
-  const { chartMs, signalTfMs } = HOLD;
+/** `signalTfMs` is the script's "Signal Timeframe" input (default 720 = 12h, which the live bot uses); offline studies may pass another value. */
+export function runSniperHold(symbol: string, bars: Bar5[], mode: HoldMode = "LIVE", signalTfMs: number = HOLD.signalTfMs): HoldSignal[] {
+  const { chartMs } = HOLD;
+  if (signalTfMs < chartMs || signalTfMs % chartMs !== 0) throw new Error(`Signal timeframe must be a multiple of the 5m chart`);
   for (let i = 1; i < bars.length; i++) if (bars[i]!.openTime - bars[i - 1]!.openTime !== chartMs) throw new Error(`${symbol}: 5m bar gap at ${new Date(bars[i]!.openTime).toISOString()}`);
   // 12h buckets are UTC-aligned (00:00 / 12:00). A bucket whose first 5m bar is not in the data has no known open.
   const open12 = new Map<number, number>(), close12 = new Map<number, number>();

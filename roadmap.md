@@ -20,3 +20,4 @@ Open:
 - [x] Plan-32: June–July backtest on the 40 coins done (1,892 signals, 274 trades, $100 → $55.82)
 - [x] Plan-33: Sniper TP/SL % 5m report on 5 coins, June–July (320 trades, 254 TP, 66 SL)
 - [x] Plan-34: June–July backtest per slot delivered (Files/plan34)
+- [x] Plan-35: 15m signal-timeframe June–July backtest + repaint check (Files/plan35)
