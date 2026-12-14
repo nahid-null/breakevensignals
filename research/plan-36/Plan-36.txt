@@ -1,0 +1,19 @@
+I have attached a new indicator, firts of ll dn't open any question chat box for this .
+you will backtest.
+You will use the indicatro in 5 min chart abd entry at the same price ad exut at the same price.
+You will also tell me its repainting or not. 
+also tell me the ttal signl, Total win and total loss, win rate.
+
+In backtest you will backtest with 10$ main balance.
+there will be 10 slot,
+There will be 10% risk per trade, I mean if stop loss it then 10% will gon
+for that you will use dynamic leveraeg system.
+Now You will Trade these coins:
+NEARUSDT
+LINUSDT
+PENGUUSDT
+
+You will backtest these coin in une and july and ggive me all the sinal and trade reprt. Also tell me its working on ive bot or not.
+
+its backtestig so don't add live website right ow.
+also iam tellig again don;t open any questinchat box again.

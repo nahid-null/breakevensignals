@@ -516,3 +516,10 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Live view: BCH 5,510 signals, −8.3%; NEAR 5,581, −117.0%; LINK 5,461, −7.4%; account $100 → $8.36 (91.7% drawdown).
 - Repaint: YES. History puts every signal on the 1st 5m candle of each 15m candle using the 15m final close (10 minutes of future data); ~64% of live signals disappear on reload and ~1/3 of reloaded-chart signals never appeared live.
 - Live bot, database, Telegram untouched; Live Trading OFF.
+
+## 2026-12-14 Plan-36 — LinReg Candles + Kalman Buy, June–July backtest (offline only)
+- Indicator `Working_Latest_Version.pine` saved as research/plan-36/linreg_kalman_buy.pine (SHA 7217ee69…); exact offline port research/plan-36/linreg-kalman.ts (default inputs, LinReg candle source, SL = LinReg low, 1:3, one trade per coin, SL first on a shared candle). Study research/plan-36/{backtest.ts,report.py}; Files/plan36.
+- Coins NEAR/LINK/PENGU, Binance spot 5m, signals 1 Jun–31 Jul 2026: 504 signals, 286 TP, 218 SL, win rate 56.75%.
+- Repaint: NO (no other timeframe, closed-candle signals; real-time replays and different chart start dates gave identical signals).
+- $10, 10 slots, 10% risk at stop, dynamic leverage (bot's sizeTrade, drawdown halving off): at the indicator's own prices $10 → $26,143 (no fees) / $14,443 (fees). At real futures prices (bot must buy at market; LinReg close is ~0.25% from real price vs ~0.27% stop): 495 trades, 218 TP / 277 SL; account $10 → $0.06.
+- Live bot, website, database and Telegram untouched (still Plan-34 Sniper Hold); Live Trading OFF; Railway worker still down.

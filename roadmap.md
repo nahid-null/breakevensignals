@@ -21,3 +21,4 @@ Open:
 - [x] Plan-33: Sniper TP/SL % 5m report on 5 coins, June–July (320 trades, 254 TP, 66 SL)
 - [x] Plan-34: June–July backtest per slot delivered (Files/plan34)
 - [x] Plan-35: 15m signal-timeframe June–July backtest + repaint check (Files/plan35)
+- [x] Plan-36: LinReg + Kalman Buy June–July backtest on NEAR/LINK/PENGU (Files/plan36); not added to the live bot
