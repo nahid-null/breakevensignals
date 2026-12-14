@@ -50,10 +50,16 @@ L += ["", f"Fees and slippage alone cost about {sum(float(e['fees_usd_per_1usd_r
  f"| Starting balance | ${A['start']:.2f} |", f"| Final balance | ${A['end']:.2f} |", f"| Maximum drawdown | {A['max_drawdown_pct']:.1f}% |",
  f"| Trades opened in the account | {A['trades']} (liquidated: {A['liquidated']}) |"]
 for reason, n in A["skipped_reasons"]: L.append(f"| Executed signals not opened: {reason} | {n} |")
-ft = A.get("first_trade")
-if ft:
-    L += ["", f"**Why the account ended at once:** 10% risk with a {float(ft['risk_at_stop_usd']):.2f} USD risk at a SL only {(float(ft['indicator_entry'])-float(ft['stop_loss']))/float(ft['indicator_entry'])*100:.2f}% away needs a ${ft['notional']} position on a $10 wallet, so the bot's sizing picks {ft['leverage']} leverage (it keeps liquidation 3× further than the SL — which only protects you when the SL is active). The first trade, {ft['symbol']} at {ft['execution_time_utc']} UTC, fell {(float(ft['execution_entry'])-float(ft['liquidation_price']))/float(ft['execution_entry'])*100:.2f}% while the SL was still switched off and was **liquidated at {ft['exit_time_utc']} UTC**, taking the whole wallet. After that every signal was below Binance's minimum order size.",
-     "This is a direct result of rule 3: with an inactive SL, the only protection left is the liquidation price. Section 4 shows the result does not depend on that one trade — the rules lose about " + f"{abs(RM['total']['avg_R']):.2f}R per trade on average."]
+acc = list(csv.DictReader(open(f"{R}/plan40-account-trades.csv")))
+L += [f"| Total trading fees | ${A['fees_usd']:.2f} (slippage ${A['slippage_usd']:.2f}, funding ${A['funding_usd']:.2f}) |", f"| Overall profit and loss | ${A['net_usd']:+.2f} |",
+ f"| Win rate (account trades) | {A['win_rate']:.1f}% |", f"| Balance first below $1 | {A['balance_below_1_usd_at'] or '—'} UTC |", "",
+ "| Coin / month | Trades | TP during wait | TP after SL on | SL after activation | Beyond SL at activation | Liquidated | Net P&L | Fees |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+for g in A["per_coin"] + A["months"]:
+    L.append(f"| {g.get('symbol', g.get('month'))} | {g['trades']} | {g['tp_wait']} | {g['tp_after']} | {g['sl_after']} | {g['sl_crossed']} | {g['liquidated']} | ${g['net_usd']:+.2f} | ${g['fees_usd']:.2f} |")
+L += ["", "**Why the account ran out:** 10% risk with an SL only ~" + f"{v['avg_stop_pct']:.2f}% away needs a position about 40× the wallet, so the bot's sizing picks very high leverage (it keeps liquidation 3× further than the SL, which only protects you while the SL is active). Trades that were already below the SL when it switched on lost several times the planned 10%, one trade was liquidated while the SL was off, and once the wallet was a few dollars every new signal was below Binance's minimum order size.", "",
+ "### Every $10 account trade", "", "| Slot | Coin | Signal (UTC) | Entry | Fill | SL | TP | Executed (UTC) | Leverage | SL on (UTC) | Exit (UTC) | Exit | Fees | Net P&L | Balance | Result |", "|---:|---|---|---:|---:|---:|---:|---|---:|---|---|---:|---:|---:|---:|---|"]
+for r in acc:
+    L.append(f"| {r['slot']} | {r['symbol']} | {r['signal_time_utc']} | {float(r['indicator_entry']):.6g} | {float(r['execution_entry']):.6g} | {float(r['stop_loss']):.6g} | {float(r['take_profit']):.6g} | {r['execution_time_utc'][:19]} | {r['leverage']} | {r['sl_activation_utc']} | {r['exit_time_utc'][:19]} | {float(r['exit_price']):.6g} | ${float(r['fees']):.4f} | ${float(r['net_pnl']):+.4f} | ${float(r['balance_after']):.4f} | {r['result']} |")
 import os
 C = "/tmp/plan40-cmp/reports/plan40-summary.json"
 if os.path.exists(C):
@@ -66,12 +72,23 @@ if os.path.exists(C):
      f"| Win rate | {pct(wins, T['entry_reached'])} | {pct(ct['tp_wait'] + ct['tp_after'], ct['entry_reached'])} |",
      f"| Total R | {RM['total']['total_R']:+.1f}R | {cr['total_R']:+.1f}R |",
      f"| Worst trade | {RM['total']['worst_R']:+.2f}R | {cr['worst_R']:+.2f}R |",
-     f"| $10 account | ${A['end']:.2f} ({A['trades']} trade, liquidated) | ${ca['end']:.2f} ({ca['trades']} trades) |", "",
-     "The delay more than doubles the number of TP wins (trades that dip below the SL and come back are no longer stopped), but the trades that keep falling lose several R each, so the total is about the same loss. The delay does not fix the strategy; it adds liquidation risk."]
+     f"| $10 account | ${A['end']:.2f} ({A['trades']} trades, {A['liquidated']} liquidated) | ${ca['end']:.2f} ({ca['trades']} trades) |", "",
+     "The 2-candle delay roughly doubles the TP wins (trades that dip below the SL and come back are no longer stopped), but trades that keep falling lose several R each. The total is a loss either way: the delay does not fix the strategy and adds liquidation risk."]
 L += ["", "## 6. Every executed trade", "", "| # | Coin | Signal (UTC) | Entry | SL | TP | Executed (UTC) | Fill | SL on (UTC) | Exit (UTC) | Exit | Result | Net R |", "|---:|---|---|---:|---:|---:|---|---:|---|---|---:|---|---:|"]
 for e in ex:
     L.append(f"| {e['n']} | {e['symbol']} | {e['signal_time_utc']} | {float(e['indicator_entry']):.6g} | {float(e['original_sl']):.6g} | {float(e['original_tp']):.6g} | {e['execution_time_utc'][:19]} | {float(e['execution_entry_with_slippage']):.6g} | {e['sl_activation_utc']} | {e['exit_time_utc'][:19]} | {float(e['exit_price_with_slippage']):.6g} | {e['result']} | {float(e['net_pnl_R']):+.2f} |")
-L += ["", "## 7. Files", "",
+L += ["", "## 7. Live bot compatibility — recommendation: **NO**", "",
+ "| Check | Finding |", "|---|---|",
+ f"| Signal detection | Reliable: closed-candle signals, no repainting (identical from two chart start dates). The bot could detect them. |",
+ f"| Entry price accuracy | Indicator Entry is a LinReg value, never the real price (0 of {v['signals']} equal; average gap {v['gap_vs_futures_abs_pct']:.2f}% vs an average SL distance of only {v['avg_stop_pct']:.2f}%). A limit order at Entry is possible, but {T['expired']} signals expired and {T['filled_below_sl']} filled at or below the SL. |",
+ "| 3-candle expiry | Implementable (limit order cancelled after 15 minutes). |",
+ "| Immediate TP | Implementable (take-profit order at fill). |",
+ f"| 2-candle delayed SL | Implementable (place the stop after 2 candles) but it is the main source of losses: {T['sl_crossed']} trades were already beyond the SL when it switched on (average {RM['total']['avg_R_sl_crossed']:.2f}R each). Leaving a 40× position without a stop also breaks the live bot's own rule that every filled position must be protected on Binance at once. |",
+ "| LONG / SHORT | The indicator only gives BUY signals, so only LONG could be traded. |",
+ f"| 1:3 reward/risk | Preserved on paper, but fees and slippage eat about 0.9R per trade because the SL is so close; real average result {RM['total']['avg_R']:+.2f}R per trade. |",
+ "| Cross margin / liquidation | 10% risk at a ~0.15% SL needs ~40× leverage; with the SL off, a small move liquidates the trade and, in cross margin, puts the whole wallet at risk. |", "",
+ f"**Conclusion:** the indicator works as a signal source, but with these execution rules it loses about {abs(RM['total']['avg_R']):.2f}R per trade and took the $10 account to ${A['end']:.2f}. Do not connect it to the live bot.", "",
+ "## 8. Files", "",
  "- `plan40-all-signals.csv` — all indicator signals, each marked Executed trade or Expired signal, with Entry/SL/TP, execution, SL activation, exit and result.",
  "- `plan40-executed-trades.csv` — every executed trade: Entry, SL, TP, execution and exit timestamps and prices (raw and after slippage), waits, fees, slippage and net result in R.",
  "- `plan40-expired-signals.csv` — the expired signals and how far the price stayed above Entry.",

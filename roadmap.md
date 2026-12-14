@@ -25,3 +25,4 @@ Open:
 - [x] Plan-37: LinReg + Kalman Buy (Instant) June–July backtest, price/delay/repaint checks (Files/plan37); not added to the live bot
 - [x] Plan-38: LinReg + Kalman Buy next-candle entry June–July backtest (Files/plan38); not added to the live bot
 - [x] Plan-39: LinReg + Kalman Bot Logic backtest with 5-candle entry window and delayed SL (Files/plan39); not added to the live bot
+- [x] Plan-40: LinReg + Kalman Bot Logic backtest with 3-candle entry window and SL delayed 2 candles (Files/plan40); not added to the live bot

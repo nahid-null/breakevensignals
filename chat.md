@@ -543,3 +543,10 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - NEAR/LINK/PENGU (same as Plan-38): 329 signals, 266 executed, 63 expired; 102 TP during the wait, 27 TP after SL on, 34 SL after activation, 103 closed beyond SL at activation (avg −5.2R). Total −325.6R (avg −1.22R/trade). Avg signal→entry 3.0 min, entry→SL on 29.1 min. No repaint.
 - $10 account: first trade (NEAR, 40x) liquidated while the SL was off → $0.00. Comparison with SL active at fill: 55 TP / 211 losses, −321.5R, account $0.07.
 - Live bot, website, settings, database, Telegram untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-14 Plan-40 — LinReg + Kalman Buy (Bot Logic), 3-candle entry window + SL delayed 2 candles, June–July backtest (offline only)
+- Upload LinReg_Kalman_Buy_BotLogic-2.pine is byte-identical to the Plan-39 indicator (SHA d9298d82…); saved in research/plan-40 with Plan-40.txt; port reused from research/plan-39. Study research/plan-40/{backtest.ts,report.py}; Files/plan40 + collection.
+- NEAR/LINK/PENGU: 329 signals, 253 executed, 76 expired; 56 TP during the SL wait, 47 TP after SL on, 64 SL after activation, 86 closed beyond SL at activation; win rate 40.7%. Total −262.6R (avg −1.04R/trade). Avg signal→entry 2.2 min, entry→SL on 14.1 min. No repaint.
+- $10 account: 10 trades (2 TP, 7 losses, 1 liquidated), $10 → $0.00, fees $2.08, below $1 on 4 Jun; 205 later signals below Binance minimum order size.
+- Comparison with SL active at fill: 53 TP / 200 losses, −299.3R, account $0.06.
+- Recommendation: NO for the live bot. Live bot, website, settings, database, Telegram untouched; Live Trading OFF.
