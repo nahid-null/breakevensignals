@@ -23,3 +23,4 @@ Open:
 - [x] Plan-35: 15m signal-timeframe June–July backtest + repaint check (Files/plan35)
 - [x] Plan-36: LinReg + Kalman Buy June–July backtest on NEAR/LINK/PENGU (Files/plan36); not added to the live bot
 - [x] Plan-37: LinReg + Kalman Buy (Instant) June–July backtest, price/delay/repaint checks (Files/plan37); not added to the live bot
+- [x] Plan-38: LinReg + Kalman Buy next-candle entry June–July backtest (Files/plan38); not added to the live bot

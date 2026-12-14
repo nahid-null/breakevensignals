@@ -529,3 +529,10 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Timing delay: fixed (avg signal 2.3 min after candle open; 289/632 in minute 1). Price mismatch: still present (entry = LinReg close; avg gap 0.21% vs futures, 0.27% vs spot; stop avg 0.24%). Repaint: YES — 179/632 live signals (28%) disappear on reload; start date has no effect.
 - Live signals 632 (318 TP / 314 SL); reloaded chart 504 (286 / 218, identical to Plan-36). Real futures execution of every live signal: 253 TP / 369 SL, median real reward:risk 1:1.23. $10 account realistic (fees 0.05%, slippage 0.02%, funding): 106 trades (43 TP / 63 SL), $10 → $0.06, below $1 on 10 Jun. At indicator prices (not achievable): live $10 → $7,690; reloaded $10 → $14,443.
 - Recommendation: NO for the live bot. Live bot, website, database, Telegram untouched; Live Trading OFF.
+
+## 2026-12-14 Plan-38 — LinReg + Kalman Buy with next-candle entry rule, June–July backtest (offline only)
+- Upload Working_Latest_Version-2.pine is byte-identical to the Plan-36 indicator (SHA 7217ee69…, closed-candle version); saved in research/plan-38 with Plan-38.txt; port reused from research/plan-36. Study research/plan-38/{backtest.ts,report.py}; Files/plan38 + collection.
+- Checks: price mismatch still present (entry = LinReg close; 0/504 exact; avg gap 0.26% vs futures, entry below market on 444/504; stop avg 0.27%); signals wait for candle close; no repaint (start dates and 457 real-time moments per coin identical).
+- Next-candle rule on Binance futures trade-by-trade archive: 504 signals → 273 expired, 8 not entered (touch already below stop), 223 filled: 46 TP / 177 SL (20.63%). Indicator's own chart: 286 / 218.
+- $10 account (10 slots, 10% risk, dynamic leverage, fees 0.05%, slippage 0.02%, funding): 61 trades (12 TP / 49 SL), $10 → $0.06, max drawdown 99.4%, below $1 on 12 Jun; fees $4.24.
+- Recommendation: NO for the live bot. Live bot, website, database, Telegram untouched; Live Trading OFF.
