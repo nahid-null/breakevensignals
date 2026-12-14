@@ -536,3 +536,10 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Next-candle rule on Binance futures trade-by-trade archive: 504 signals → 273 expired, 8 not entered (touch already below stop), 223 filled: 46 TP / 177 SL (20.63%). Indicator's own chart: 286 / 218.
 - $10 account (10 slots, 10% risk, dynamic leverage, fees 0.05%, slippage 0.02%, funding): 61 trades (12 TP / 49 SL), $10 → $0.06, max drawdown 99.4%, below $1 on 12 Jun; fees $4.24.
 - Recommendation: NO for the live bot. Live bot, website, database, Telegram untouched; Live Trading OFF.
+
+## 2026-12-14 Plan-39 — LinReg + Kalman Buy (Bot Logic), 5-candle entry window + SL delayed 5 candles, June–July backtest (offline only)
+- Indicator `LinReg_Kalman_Buy_BotLogic.pine` saved as research/plan-39/linreg_kalman_buy_botlogic.pine (SHA d9298d82…): signal at close of candle 2, Entry = candle 1 LinReg close, SL = candle 2 LinReg low, TP 1:3. Port research/plan-39/linreg-kalman-botlogic.ts (reuses the Plan-36 series). Study research/plan-39/{backtest.ts,report.py}; Files/plan39 + collection.
+- Rules: fill only if real futures trades reach Entry within the next 5 candles (else expired); TP active at once; SL inactive for 5 complete candles after the fill, then closed at the real price if already beyond SL. Trade-by-trade (aggTrades) resolution.
+- NEAR/LINK/PENGU (same as Plan-38): 329 signals, 266 executed, 63 expired; 102 TP during the wait, 27 TP after SL on, 34 SL after activation, 103 closed beyond SL at activation (avg −5.2R). Total −325.6R (avg −1.22R/trade). Avg signal→entry 3.0 min, entry→SL on 29.1 min. No repaint.
+- $10 account: first trade (NEAR, 40x) liquidated while the SL was off → $0.00. Comparison with SL active at fill: 55 TP / 211 losses, −321.5R, account $0.07.
+- Live bot, website, settings, database, Telegram untouched; Live Trading OFF; nothing deployed.
