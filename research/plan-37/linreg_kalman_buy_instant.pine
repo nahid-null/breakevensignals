@@ -1,0 +1,264 @@
+//@version=5
+indicator("LinReg Candles + Kalman Buy (Instant Entry, SL/TP + Stats)", shorttitle="LinReg+Kalman Buy", overlay=true, max_labels_count=500, max_lines_count=500, max_boxes_count=500)
+
+// Kalman filter logic is ported from "Kalman Trend Levels [BigBeluga]" (CC BY-NC-SA 4.0)
+
+// =====================================================
+// 1) LinReg Candles
+// =====================================================
+grpLR = "LinReg Candles"
+linLen    = input.int(11, "Linear Regression Length", minval=1, group=grpLR)
+sigSmooth = input.int(7,  "Signal Smoothing",         minval=1, group=grpLR)
+sigType   = input.string("SMA", "Signal Type", options=["SMA", "EMA", "SMMA (RMA)", "WMA", "VWMA"], group=grpLR)
+showLR    = input.bool(true, "Show LinReg Candles", group=grpLR)
+upColor   = input.color(color.new(#26a69a, 0), "Bull Candle", inline="lrc", group=grpLR)
+dnColor   = input.color(color.new(#ef5350, 0), "Bear Candle", inline="lrc", group=grpLR)
+
+lrOpen  = ta.linreg(open,  linLen, 0)
+lrHigh  = ta.linreg(high,  linLen, 0)
+lrLow   = ta.linreg(low,   linLen, 0)
+lrClose = ta.linreg(close, linLen, 0)
+
+lrSignal = switch sigType
+    "SMA"        => ta.sma(lrClose, sigSmooth)
+    "EMA"        => ta.ema(lrClose, sigSmooth)
+    "SMMA (RMA)" => ta.rma(lrClose, sigSmooth)
+    "WMA"        => ta.wma(lrClose, sigSmooth)
+    "VWMA"       => ta.vwma(lrClose, sigSmooth)
+    => ta.sma(lrClose, sigSmooth)
+
+lrColor = lrClose >= lrOpen ? upColor : dnColor
+plotcandle(showLR ? lrOpen : na, showLR ? lrHigh : na, showLR ? lrLow : na, showLR ? lrClose : na,
+     title="LinReg Candles", color=lrColor, wickcolor=lrColor, bordercolor=lrColor)
+plot(lrSignal, title="LinReg Signal", color=color.white, linewidth=1)
+
+// =====================================================
+// 2) Kalman Trend Levels
+// =====================================================
+grpK = "Kalman Trend Levels"
+short_len  = input.int(10, "Short Length", minval=1, group=grpK)
+long_len   = input.int(25, "Long Length",  minval=1, group=grpK)
+showKalman = input.bool(true, "Show Kalman lines / fill", group=grpK)
+upper_col  = input.color(#13bd6e, "Up", inline="kcol", group=grpK)
+lower_col  = input.color(#af0d4b, "Down", inline="kcol", group=grpK)
+
+kalman_filter(src, length, R = 0.01, Q = 0.1) =>
+    var float estimate    = na
+    var float error_est   = 1.0
+    var float error_meas  = R * length
+    var float kalman_gain = 0.0
+    var float prediction  = na
+
+    if na(estimate)
+        estimate := src[1]
+
+    prediction  := estimate
+    kalman_gain := error_est / (error_est + error_meas)
+    estimate    := prediction + kalman_gain * (src - prediction)
+    error_est   := (1 - kalman_gain) * error_est + Q / length
+    estimate
+
+float short_kalman = kalman_filter(close, short_len)
+float long_kalman  = kalman_filter(close, long_len)
+
+bool trend_up = short_kalman > long_kalman
+color trend_col  = trend_up ? upper_col : lower_col
+color trend_col1 = short_kalman > short_kalman[2] ? upper_col : lower_col
+
+p1 = plot(showKalman ? short_kalman : na, "Short Kalman", color=trend_col1)
+p2 = plot(showKalman ? long_kalman : na,  "Long Kalman",  linewidth=2, color=trend_col)
+fill(p1, p2, color.new(trend_col, 80))
+
+// Kalman flips (these are the green / red arrows of the original indicator)
+bool kFlipUp = bar_index > long_len and trend_up and not trend_up[1]
+bool kFlipDn = bar_index > long_len and not trend_up and trend_up[1]
+
+// =====================================================
+// 3) BUY rules
+//    a) Kalman flip UP (green arrow)
+//    b) Same candle touches the white LinReg signal line (body or wick)
+//    c) Previous N candles e kono Kalman SELL (red arrow) ashe nai
+// =====================================================
+grpRule = "Buy Rules"
+candleSrc    = input.string("LinReg candle", "Candle Source", options=["LinReg candle", "Chart candle"], group=grpRule, tooltip="Touch, Entry (close), SL (low/wick), TP/SL hit - shob ei candle theke hobe. LinReg candle = tumi chart e ja dekho. Chart candle = original exchange candle (real tradable price).")
+touchTol     = input.float(0.0, "Touch Tolerance (x ATR)", minval=0.0, step=0.05, group=grpRule, tooltip="0 = candle er range ke sotti white line ke chuhte hobe. Ektu dhila korte chaile 0.1 ba 0.2 dao.")
+sellLookback = input.int(5, "Reject if Kalman Sell in last N candles", minval=0, group=grpRule, tooltip="Signal er age ei koyta candle er moddhe Kalman Sell (lal arrow) ashle Buy bad. 0 = filter bondho.")
+
+grpRisk = "Stop Loss / Take Profit"
+slBuffer   = input.float(0.0, "SL Buffer (x ATR)", minval=0.0, step=0.05, group=grpRisk, tooltip="Default 0 = SL thik entry candle er low (wick) e. Aro ektu niche rakhte chaile ekhane ATR er gun dao.")
+rr         = input.float(3.0, "Risk : Reward (1 : X)", minval=0.1, step=0.25, group=grpRisk)
+
+float atr14 = ta.atr(14)
+float tolT  = touchTol * atr14
+float cHigh  = candleSrc == "Chart candle" ? high  : lrHigh
+float cLow   = candleSrc == "Chart candle" ? low   : lrLow
+float cClose = candleSrc == "Chart candle" ? close : lrClose
+
+bool touchLine  = not na(lrSignal) and cLow <= lrSignal + tolT and cHigh >= lrSignal - tolT
+bool sellRecent = sellLookback > 0 and ta.barssince(kFlipDn) <= sellLookback
+
+float slLow = cLow   // SL = entry candle er wick (low), ekebare mepe mep
+float slPx  = slLow - slBuffer * atr14
+float tpPx  = cClose + rr * (cClose - slPx)
+
+bool baseSignal = kFlipUp and touchLine and not sellRecent and not na(cClose) and cClose > slPx
+
+// =====================================================
+// 4) Trade tracking (one trade at a time) + drawing
+// =====================================================
+var bool  inTrade      = false
+var float tEntry       = na
+var float tSL          = na
+var float tTP          = na
+var int   tBar        = na
+var int   totalSignals = 0
+var int   wins         = 0
+var int   losses       = 0
+var float profitPct    = 0.0
+var float lossPct      = 0.0
+
+// varip = tick-er majhe-o value mone rakhe -> signal ekbar ashle oi candle e ar misshe jabe na (lock)
+varip bool  lockOn    = false
+varip int   lockBar   = -1
+varip float lockEntry = na
+varip float lockSL    = na
+varip float lockTP    = na
+
+var line lnE = na
+var line lnS = na
+var line lnT = na
+var box  bxWin  = na
+var box  bxLoss = na
+
+bool tpHit = false
+bool slHit = false
+
+// Exit check (SL first if both touched in the same candle = conservative)
+if inTrade and bar_index > tBar
+    if cLow <= tSL
+        slHit := true
+        losses  += 1
+        lossPct += (tSL - tEntry) / tEntry * 100
+        inTrade := false
+        label.new(bar_index, tSL, "SL  " + str.tostring((tSL - tEntry) / tEntry * 100, "#.##") + "%", yloc=yloc.price, style=label.style_label_up, color=color.red, textcolor=color.white, size=size.normal)
+    else if cHigh >= tTP
+        tpHit := true
+        wins      += 1
+        profitPct += (tTP - tEntry) / tEntry * 100
+        inTrade := false
+        label.new(bar_index, tTP, "TP  +" + str.tostring((tTP - tEntry) / tEntry * 100, "#.##") + "%", yloc=yloc.price, style=label.style_label_down, color=color.green, textcolor=color.white, size=size.normal)
+
+// New signal only if no open trade.
+// INSTANT: jei tick e condition mile, sei mohurtei entry (candle close er wait nai) ar lock hoye jay.
+bool lockedNow = lockOn and lockBar == bar_index
+bool freshSig  = baseSignal and not inTrade and not lockedNow
+if freshSig
+    lockOn    := true
+    lockBar   := bar_index
+    lockEntry := cClose
+    lockSL    := slPx
+    lockTP    := tpPx
+
+bool buySig = (freshSig or lockedNow) and not inTrade
+
+if buySig
+    inTrade := true
+    tEntry  := lockEntry
+    tSL     := lockSL
+    tTP     := lockTP
+    tBar    := bar_index
+    totalSignals += 1
+
+    string txt = "BUY\nEntry " + str.tostring(tEntry, format.mintick) + "\nSL " + str.tostring(tSL, format.mintick) + "\nTP " + str.tostring(tTP, format.mintick)
+    label.new(bar_index, cLow, txt, yloc=yloc.price, style=label.style_label_up, color=color.green, textcolor=color.white, size=size.small)
+
+    lnE := line.new(bar_index, tEntry, bar_index + 1, tEntry, color=color.new(color.gray, 0), style=line.style_dashed)
+    lnS := line.new(bar_index, tSL,    bar_index + 1, tSL,    color=color.red,   style=line.style_dashed)
+    lnT := line.new(bar_index, tTP,    bar_index + 1, tTP,    color=color.lime,  style=line.style_dashed)
+    bxWin  := box.new(bar_index, tTP,    bar_index + 1, tEntry, border_color=na, bgcolor=color.new(color.lime, 85))
+    bxLoss := box.new(bar_index, tEntry, bar_index + 1, tSL,    border_color=na, bgcolor=color.new(color.red, 85))
+
+// Extend lines while the trade is open (and finish them on the exit bar)
+if not na(lnE) and (inTrade or tpHit or slHit)
+    line.set_x2(lnE, bar_index)
+    line.set_x2(lnS, bar_index)
+    line.set_x2(lnT, bar_index)
+    box.set_right(bxWin,  bar_index)
+    box.set_right(bxLoss, bar_index)
+
+
+// Entry marker: signal er mohurte entry price e holud diamond
+plotshape(buySig ? lockEntry : na, title="Entry (instant)", style=shape.diamond, location=location.absolute, color=color.yellow, size=size.small)
+
+alertcondition(buySig, "Buy Signal", "Buy Signal (instant entry)")
+alertcondition(tpHit,  "TP Hit",     "Take Profit hit")
+alertcondition(slHit,  "SL Hit",     "Stop Loss hit")
+
+// =====================================================
+// 5) Dashboard
+// =====================================================
+grpDb     = "Dashboard"
+showDb    = input.bool(true, "Show Dashboard", group=grpDb)
+dbPos     = input.string("Top Right", "Position", options=["Top Right", "Top Left", "Bottom Right", "Bottom Left"], group=grpDb)
+dbTitle   = input.string("BUY STATS", "Title", group=grpDb)
+dbTextClr = input.color(color.white, "Text Color", group=grpDb)
+dbBgClr   = input.color(color.new(#1B1F2B, 0), "Background", group=grpDb)
+dbHeadClr = input.color(#2962FF, "Title Background", group=grpDb)
+
+int   closedTrades = wins + losses
+float winRate      = closedTrades > 0 ? 100.0 * wins / closedTrades : 0.0
+float netPct       = profitPct + lossPct
+float netR         = wins * rr - losses
+float openPct      = inTrade and not na(tEntry) ? (cClose - tEntry) / tEntry * 100 : 0.0
+
+getTblPos(string p) =>
+    p == "Top Right" ? position.top_right : p == "Top Left" ? position.top_left : p == "Bottom Right" ? position.bottom_right : position.bottom_left
+
+pnlClr(float v) => v > 0 ? color.lime : v < 0 ? color.red : dbTextClr
+fmtPct(float v) => (v > 0 ? "+" : "") + str.tostring(v, "#.##") + "%"
+fmtR(float v)   => (v > 0 ? "+" : "") + str.tostring(v, "#.##") + "R"
+
+var table db = table.new(getTblPos(dbPos), 2, 13, bgcolor=dbBgClr, frame_width=1, frame_color=color.black, border_width=1, border_color=color.black)
+
+if barstate.islast and showDb
+    float netAll = netPct + openPct
+    string verdict = netPct > 0 ? "WIN beshi" : netPct < 0 ? "LOSS beshi" : "Equal"
+
+    table.merge_cells(db, 0, 0, 1, 0)
+    table.cell(db, 0, 0, dbTitle + "  (1:" + str.tostring(rr, "#.##") + ")", text_color=color.white, bgcolor=dbHeadClr, text_size=size.normal)
+
+    table.cell(db, 0, 1, "Total Signals", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 1, str.tostring(totalSignals), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 2, "Closed Trades", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 2, str.tostring(closedTrades), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 3, "Win (TP hit)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 3, str.tostring(wins), text_color=color.lime, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 4, "Loss (SL hit)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 4, str.tostring(losses), text_color=color.red, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 5, "Win Rate (closed)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 5, str.tostring(winRate, "#.##") + "%", text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 6, "Total Profit Movement", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 6, fmtPct(profitPct), text_color=color.lime, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 7, "Total Loss Movement", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 7, fmtPct(lossPct), text_color=color.red, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 8, "Net Movement (closed)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 8, fmtPct(netPct), text_color=pnlClr(netPct), bgcolor=dbBgClr)
+
+    table.cell(db, 0, 9, "Net R (closed)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 9, fmtR(netR), text_color=pnlClr(netR), bgcolor=dbBgClr)
+
+    table.cell(db, 0, 10, "Running Trade", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 10, inTrade ? "BUY " + fmtPct(openPct) : "-", text_color=inTrade ? pnlClr(openPct) : dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 11, "Net incl. Running", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 11, fmtPct(netAll), text_color=pnlClr(netAll), bgcolor=dbBgClr)
+
+    table.cell(db, 0, 12, "Result", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 12, verdict, text_color=pnlClr(netPct), bgcolor=dbBgClr)

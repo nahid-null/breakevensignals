@@ -523,3 +523,9 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Repaint: NO (no other timeframe, closed-candle signals; real-time replays and different chart start dates gave identical signals).
 - $10, 10 slots, 10% risk at stop, dynamic leverage (bot's sizeTrade, drawdown halving off): at the indicator's own prices $10 → $26,143 (no fees) / $14,443 (fees). At real futures prices (bot must buy at market; LinReg close is ~0.25% from real price vs ~0.27% stop): 495 trades, 218 TP / 277 SL; account $10 → $0.06.
 - Live bot, website, database and Telegram untouched (still Plan-34 Sniper Hold); Live Trading OFF; Railway worker still down.
+
+## 2026-12-14 Plan-37 — LinReg + Kalman Buy (Instant Entry), June–July backtest (offline only)
+- Indicator `LinReg_Kalman_Buy_Instant.pine` saved as research/plan-37/linreg_kalman_buy_instant.pine (SHA 7872cb26…); only change vs Plan-36: `barstate.isconfirmed` removed + `varip` lock (instant signal). Port research/plan-37/linreg-kalman-instant.ts runs it as a reloaded chart and as a live chart (minute-by-minute replay with var rollback / varip lock). Study research/plan-37/{backtest.ts,report.py}; Files/plan37 + collection.
+- Timing delay: fixed (avg signal 2.3 min after candle open; 289/632 in minute 1). Price mismatch: still present (entry = LinReg close; avg gap 0.21% vs futures, 0.27% vs spot; stop avg 0.24%). Repaint: YES — 179/632 live signals (28%) disappear on reload; start date has no effect.
+- Live signals 632 (318 TP / 314 SL); reloaded chart 504 (286 / 218, identical to Plan-36). Real futures execution of every live signal: 253 TP / 369 SL, median real reward:risk 1:1.23. $10 account realistic (fees 0.05%, slippage 0.02%, funding): 106 trades (43 TP / 63 SL), $10 → $0.06, below $1 on 10 Jun. At indicator prices (not achievable): live $10 → $7,690; reloaded $10 → $14,443.
+- Recommendation: NO for the live bot. Live bot, website, database, Telegram untouched; Live Trading OFF.
