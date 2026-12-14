@@ -1,0 +1,182 @@
+IMPORTANT: I have attached a new indicator. Use ONLY this newly attached indicator for the backtest.
+
+Do NOT open any question box, chat box, confirmation dialog, or ask me any questions. Execute all instructions directly.
+
+I want you to modify the BACKTEST execution logic according to the following requirements. Do NOT modify the indicator's original signal-generation logic.
+
+### 1. Indicator and Timeframe
+
+- Use ONLY the newly attached indicator.
+- Use the 5-minute chart.
+- Follow the indicator's exact signal conditions.
+- Preserve the original Entry, Stop Loss and Take Profit prices.
+- Do not modify the indicator's strategy or original 1:3 Risk/Reward ratio.
+- Only modify the backtest trade execution logic as described below.
+
+### 2. Entry Execution – 3 Candle Window
+
+When the indicator generates a signal:
+
+1. Record its original Entry, SL and TP prices.
+2. Wait for the next 3 consecutive 5-minute candles.
+3. Monitor the actual Binance market price during these 3 candles.
+4. If the actual market price reaches the original indicator Entry price during any of these 3 candles, immediately open the trade.
+5. Use the actual Binance execution price, including realistic slippage.
+6. If the original Entry price is never reached within these 3 candles, permanently cancel and expire that signal.
+7. Never execute an expired signal in any later candle.
+8. Do not chase the market or enter at a different price.
+
+This rule applies to both LONG and SHORT signals.
+
+### 3. Take Profit – Immediate Activation
+
+Immediately after a trade opens:
+
+- Activate the original indicator Take Profit price.
+- Do not delay TP activation.
+- Do not modify the original TP price.
+- If the market reaches TP at any time, close the trade immediately.
+- This rule also applies during the 2-candle SL waiting period.
+
+### 4. Stop Loss – Delayed Activation After 2 Candles
+
+IMPORTANT: Do NOT activate the Stop Loss immediately when a trade opens.
+
+Follow these exact steps:
+
+1. After actual trade entry, wait for 2 complete consecutive 5-minute candles.
+2. During these 2 candles, keep the original TP active.
+3. Keep the original SL inactive during this waiting period.
+4. After the second complete 5-minute candle finishes, activate the original indicator SL price.
+5. Never modify or recalculate the original SL price.
+
+**Special condition when activating SL:**
+
+When the 2-candle waiting period finishes:
+
+- Check the actual Binance market price.
+- If the market has not crossed the original SL level, activate the SL at the original indicator SL price.
+- If the market has already crossed the original SL level, immediately close the trade at the realistic available Binance execution price.
+- Record the actual loss. Do not pretend the SL was executed at its original price if the market has already moved beyond it.
+- Do not extend or restart the waiting period.
+
+### 5. Important Execution Rules
+
+- Signal Entry monitoring window: 3 candles.
+- If Entry is not reached within 3 candles: Expire the signal.
+- TP activation: Immediately after trade entry.
+- SL activation: After 2 complete candles following actual trade entry.
+- TP remains active during the SL waiting period.
+- Original Entry, SL and TP prices must be preserved.
+- Apply identical rules to LONG and SHORT trades.
+- Do not change the original indicator's signal conditions or 1:3 Risk/Reward strategy.
+- Do not execute expired signals.
+- Do not activate SL early.
+- Do not delay TP.
+
+Use sufficiently granular Binance historical trade/tick data to determine the actual order of price movements. Do not assume that candle OHLC alone proves the execution sequence.
+
+If TP is reached during the 2-candle SL waiting period, close the trade at TP.
+
+If the market crosses the original SL level before SL activation, handle the position according to the special condition in Section 4.
+
+If both relevant price levels appear to be touched within the same candle, use granular historical data to establish which occurred first. Never invent an execution sequence.
+
+### 6. Backtest Configuration
+
+Use the previously specified configuration without changing it:
+
+- Starting main balance: $10
+- Total trading slots: 10
+- Risk per trade: 10% of current main account balance.
+- Dynamic leverage based on the required position size and risk.
+- Shared/cross margin accounting.
+- Real Binance USDT-M Futures historical prices.
+- Include realistic Binance trading fees and slippage.
+- Preserve original indicator SL and TP prices.
+- Account for actual execution prices, realized PnL, margin and liquidation risk.
+
+### 7. Coins and Historical Period
+
+Backtest these three coins:
+
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+Use Binance USDT-M Futures historical data for June and July.
+
+### 8. Required Backtest Report
+
+Provide:
+
+- Total indicator signals.
+- Total signals that reached Entry within 3 candles.
+- Total expired signals.
+- Total executed trades.
+- Total TP wins.
+- TP wins during the 2-candle SL waiting period.
+- TP wins after SL activation.
+- Total SL losses.
+- Losses caused by price crossing SL before activation.
+- Win rate.
+- Overall profit and loss.
+- Starting and ending balance.
+- Total trading fees.
+- Maximum drawdown.
+- Average time from signal to entry.
+- Average time from entry to SL activation.
+- Results for each coin separately.
+- Results for June and July separately.
+
+Provide every individual signal and trade with:
+
+- Signal timestamp.
+- Direction.
+- Original indicator Entry.
+- Actual execution Entry.
+- Original SL.
+- Original TP.
+- Execution timestamp.
+- Leverage.
+- SL activation timestamp.
+- Exit timestamp.
+- Exit price.
+- Trading fees.
+- Realized PnL.
+- Final result (TP / SL / Expired / Liquidated / Other).
+
+Clearly distinguish between generated signals, executed trades and expired signals.
+
+### 9. Live Bot and Indicator Compatibility Research
+
+Evaluate whether the indicator and this execution method could work correctly with the existing Binance Futures live bot.
+
+Check:
+
+- Signal detection reliability.
+- Actual Binance Entry price accuracy.
+- 3-candle Entry expiration logic.
+- Immediate TP execution.
+- 2-candle delayed SL activation.
+- Correct LONG and SHORT handling.
+- Original 1:3 Risk/Reward preservation.
+- Price mismatch and repainting risks.
+- Cross-margin and liquidation risks.
+
+Provide a clear YES or NO recommendation with technical explanations.
+
+### 10. Strict Restrictions
+
+This is a research and backtesting task ONLY.
+
+- Do NOT add the indicator to the live bot.
+- Do NOT modify the live Binance Futures trading system.
+- Do NOT enable live trading.
+- Do NOT change the website.
+- Do NOT deploy anything to production.
+- Keep all existing live bot settings and configurations untouched.
+- Keep this new research implementation and its report in a separate research folder.
+- Use the newly attached indicator only.
+
+Do not open any question/chat box. Do not ask questions or request confirmation. Perform the requested work directly and provide the complete backtest results.
