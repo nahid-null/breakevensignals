@@ -428,6 +428,13 @@
       "when": 1797343025565,
       "tag": "0060_plan44_market_profile_backtest",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1797344114357,
+      "tag": "0061_plan45_fixed_rr_study",
+      "breakpoints": true
     }
   ]
 }

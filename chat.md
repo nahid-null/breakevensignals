@@ -583,3 +583,12 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Files/plan44: three monthly reports, combined report, signals / skipped setups / daily sessions CSV.
 - Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed.
 
+
+## 2026-12-15 Plan-45 — Market Profile PBD / P-Setup with Take Profit fixed at exactly 1:3 (historical signals and reports only)
+- Owner's only change to Plan-44: TP = Entry ± 3 × (Entry − Stop Loss) on every signal; no profile level or other target. Entry, Stop Loss, signal conditions, regime logic, costs and outcome rules unchanged. Same engine (research/plan-44): `PLAN45_FIXED_RR`, `fixedTarget`, study switch `PLAN44_STUDY` (default plan-45; plan-44 still reproducible). Owner's text: research/plan-45/Plan-45.txt.
+- Database (migration 0061): `study` label on mp_signals / mp_sessions / mp_skips (existing rows = plan-44, kept untouched); the database rejects a plan-45 signal that is not exactly 1:3. Server check and the page follow the newest saved run only.
+- June–August re-run from scratch: 58 signals (28 long / 30 short), all filled, 11 TP, 10 SL, 37 invalidated, 0 missed / ambiguous / active; win rate TP vs SL 52.4%; profitable closed trades 11 of 58 (19.0%); +1.0R before costs, −12.7R after costs (costs 13.7R); −16.78% unleveraged; max 13 losses in a row; max drawdown 17.7R. 58 of 58 signals exactly 1:3.
+- June 27 (6 TP / 3 SL / 18 inv, −0.7R); July 9 (3 / 1 / 5, +1.0R); August 22 (2 / 6 / 14, −13.1R). NEAR 16 (−4.4R), LINK 19 (+4.0R), PENGU 23 (−12.4R). 489 skipped setups.
+- 9 fewer signals than Plan-44 (67): trades stay open longer with the farther target, and a coin takes no new signal while one is open. The 58 signals have the same Entry and Stop Loss as in Plan-44.
+- Files/plan45: three monthly reports, combined report, signals / skipped setups / daily sessions CSV. Market Profile page shows the 1:3 run.
+- Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed. The published site needs a publish to show the new page code.

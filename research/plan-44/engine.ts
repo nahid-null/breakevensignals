@@ -22,6 +22,10 @@ export const RULES = {
   gapR: 0.25,          // entry is the next candle's open; if it opens more than 0.25R beyond the signal price it is a MISSED ENTRY
   taker: 0.0005, maker: 0.0002, slip: 0.0002, // Binance USD-M default fees; slippage on every market order
 } as const;
+/** Plan-45 (owner's only change to Plan-44): Take Profit is always exactly 3 × the risk from the signal's own Entry and Stop Loss; no profile level is used as a target. */
+export const PLAN45_FIXED_RR = 3;
+/** LONG: Entry + (Entry − Stop) × rr. SHORT: Entry − (Stop − Entry) × rr. One formula covers both because the sign of Entry − Stop is the trade direction. */
+export const fixedTarget = (entry: number, stop: number, rr: number) => +(entry + (entry - stop) * rr).toPrecision(12);
 export const SYMBOLS = ["NEARUSDT", "LINKUSDT", "PENGUUSDT"] as const;
 export type Status = "ACTIVE" | "TP HIT" | "SL HIT" | "MISSED ENTRY" | "INVALIDATED" | "AMBIGUOUS";
 export type Profile = { start: number; poc: number; vah: number; val: number; high: number; low: number; open: number; close: number; volume: number; candles: number };
@@ -89,7 +93,7 @@ export class PbdEngine {
   private day: Builder | null = null; private week: Builder | null = null; private days: (Profile & { complete: boolean })[] = []; private weeks = new Map<number, Profile & { complete: boolean }>();
   private ctx: Ctx = { dir: 0, weekly: "", bias: "", vpocDir: "", reason: "", boundary: NaN, levels: {}, targets: [] }; private sess = { signals: 0, skips: 0, inside: 0 };
   private tpo = new Map<number, { n: number; last: number }>();
-  constructor(readonly sym: string, readonly tick: number, readonly bin: number, readonly from: number, readonly to: number, private emit: (e: Ev) => void) {}
+  constructor(readonly sym: string, readonly tick: number, readonly bin: number, readonly from: number, readonly to: number, private emit: (e: Ev) => void, readonly fixedRR?: number) {}
 
   private at<T>(a: T[], i: number) { return a[i - this.base]!; }
   private round(p: number, mode: "near" | "down" | "up") { const x = p / this.tick, r = mode === "near" ? Math.round(x) : mode === "down" ? Math.floor(x + 1e-9) : Math.ceil(x - 1e-9); return clean(r * this.tick); }
@@ -173,15 +177,16 @@ export class PbdEngine {
     if (risk / entry < RULES.minRiskPct) { this.skip(t, s, "Structure too small versus costs", `${what}; the stop would be only ${((risk / entry) * 100).toFixed(3)}% away`); return; }
     const pool = [...this.ctx.targets, { p: up ? this.day!.high : this.day!.low, name: up ? "today's high so far" : "today's low so far" }];
     let target = NaN, basis = "";
-    for (const c of pool) { const d = s * (c.p - entry); if (d >= RULES.minRR * risk && d <= RULES.maxRR * risk && (Number.isNaN(target) || d < s * (target - entry))) { target = this.round(c.p, "near"); basis = c.name; } }
+    if (this.fixedRR) { target = this.round(fixedTarget(entry, stop, this.fixedRR), "near"); basis = `exactly ${this.fixedRR} × the risk from the entry (fixed 1:${this.fixedRR})`; } // entry and stop are whole ticks, so this target is too
+    else for (const c of pool) { const d = s * (c.p - entry); if (d >= RULES.minRR * risk && d <= RULES.maxRR * risk && (Number.isNaN(target) || d < s * (target - entry))) { target = this.round(c.p, "near"); basis = c.name; } }
     if (Number.isNaN(target)) { target = this.round(entry + s * RULES.objectiveRR * risk, "near"); basis = "2R expansion objective (no profile level between 1R and 4R)"; }
     let singles = 0; const bEdge = Math.floor(B / this.bin + 1e-9), mEdge = Math.floor(edge / this.bin + 1e-9);
     for (const [i, x] of this.tpo) if (x.n === 1 && x.last < bracket && i >= Math.min(bEdge, mEdge) && i <= Math.max(bEdge, mEdge)) singles++;
     const sig: Sig = {
-      id: `PBD-${this.sym.replace("USDT", "")}-${up ? "L" : "S"}-${new Date(k.t).toISOString().replace(/[-:T]/g, "").slice(0, 12)}`, sym: this.sym, dir: up ? "LONG" : "SHORT", s, t, weekly: this.ctx.weekly, bias: this.ctx.bias, vpocDir: this.ctx.vpocDir, levels: this.ctx.levels,
+      id: `PBD${this.fixedRR ?? ""}-${this.sym.replace("USDT", "")}-${up ? "L" : "S"}-${new Date(k.t).toISOString().replace(/[-:T]/g, "").slice(0, 12)}`, sym: this.sym, dir: up ? "LONG" : "SHORT", s, t, weekly: this.ctx.weekly, bias: this.ctx.bias, vpocDir: this.ctx.vpocDir, levels: this.ctx.levels,
       setup: { shape: shape.letter === "D" ? "D-formation" : `${shape.letter}-formation`, shape_poc_position_pct: +(shape.pos * 100).toFixed(0), balance_high: hi, balance_low: lo, balance_start: this.at(this.ts, n - w), balance_poc: micro.poc, accepted_boundary: B,
         breakout_candle_open_time: k.t, breakout_close: k.c, breakout_range_vs_average: +(range / atr).toFixed(2), breakout_body_pct: +((body / range) * 100).toFixed(0), taker_buy_share_pct: +(share * 100).toFixed(1), volume_vs_balance: +rel.toFixed(2), single_print_bins_behind: singles },
-      entry, stop, target, rr: Math.abs(target - entry) / risk, targetBasis: basis, balancePoc: micro.poc, status: "ACTIVE",
+      entry, stop, target, rr: +(Math.abs(target - entry) / risk).toFixed(9), targetBasis: basis, balancePoc: micro.poc, status: "ACTIVE",
       why: `${this.ctx.weekly} weekly context with ${this.ctx.bias.toLowerCase()} daily bias (VPOCs ${this.ctx.vpocDir.toLowerCase()}). Price accepted ${up ? "above yesterday's VAH" : "below yesterday's VAL"} ${fmt(B)}: a 20-minute micro-balance ${fmt(lo)}–${fmt(hi)} formed entirely beyond it. `
         + `The last hour's profile is a ${shape.letter}-shape. The ${hm(k.t)} candle closed at ${fmt(k.c)}, out of the balance, with ${(share * 100).toFixed(0)}% taker buying and ${rel.toFixed(1)} × the balance's average volume. `
         + `Stop Loss beyond the micro-balance; Take Profit at ${basis}.${singles ? ` ${singles} single-print price bin(s) (approximated from 30-minute brackets) lie between the boundary and the balance.` : ""}`,

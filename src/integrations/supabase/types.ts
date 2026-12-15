@@ -1185,6 +1185,7 @@ export type Database = {
           regime: string
           signals: number
           skips: number
+          study: string
           symbol: string
           vpoc_direction: string
           weekly_regime: string
@@ -1200,6 +1201,7 @@ export type Database = {
           regime: string
           signals?: number
           skips?: number
+          study?: string
           symbol: string
           vpoc_direction: string
           weekly_regime: string
@@ -1214,6 +1216,7 @@ export type Database = {
           regime?: string
           signals?: number
           skips?: number
+          study?: string
           symbol?: string
           vpoc_direction?: string
           weekly_regime?: string
@@ -1243,6 +1246,7 @@ export type Database = {
           setup: NonNullable<Json>
           status: string
           stop: number
+          study: string
           symbol: string
           target: number
           target_basis: string
@@ -1272,6 +1276,7 @@ export type Database = {
           setup: NonNullable<Json>
           status: string
           stop: number
+          study?: string
           symbol: string
           target: number
           target_basis: string
@@ -1300,6 +1305,7 @@ export type Database = {
           setup?: NonNullable<Json>
           status?: string
           stop?: number
+          study?: string
           symbol?: string
           target?: number
           target_basis?: string
@@ -1315,6 +1321,7 @@ export type Database = {
           direction: string
           id: number
           reason: string
+          study: string
           symbol: string
         }
         ComputedFields: never
@@ -1324,6 +1331,7 @@ export type Database = {
           direction: string
           id?: never
           reason: string
+          study?: string
           symbol: string
         }
         Update: {
@@ -1332,6 +1340,7 @@ export type Database = {
           direction?: string
           id?: never
           reason?: string
+          study?: string
           symbol?: string
         }
         Relationships: []

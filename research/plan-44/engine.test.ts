@@ -1,6 +1,6 @@
 // Plan-44 — bun test research/plan-44/engine.test.ts
 import { expect, test } from "bun:test";
-import { Builder, dailyBias, resultR, valueArea, weeklyRegime, weekStart, type Profile } from "./engine";
+import { Builder, dailyBias, fixedTarget, PLAN45_FIXED_RR, resultR, valueArea, weeklyRegime, weekStart, type Profile } from "./engine";
 
 const prof = (poc: number, val: number, vah: number, close = poc): Profile => ({ start: 0, poc, vah, val, high: vah + 1, low: val - 1, open: poc, close, volume: 1, candles: 1440 });
 test("VPOC is the bin with the most volume and the value area holds 70% of it", () => {
@@ -32,4 +32,10 @@ test("result in R subtracts fees, slippage and spread; a stop costs more than 1R
   const win = resultR(100, 99, 102, 1, true, 0.01), loss = resultR(100, 99, 99, 1, false, 0.01);
   expect(win.gross).toBe(2); expect(win.net).toBeLessThan(2); expect(win.net).toBeGreaterThan(1.8);
   expect(loss.gross).toBe(-1); expect(loss.net).toBeLessThan(-1.1);
+});
+test("Plan-45: Take Profit is exactly 3 × the risk from Entry and Stop Loss, for LONG and SHORT", () => {
+  expect(PLAN45_FIXED_RR).toBe(3);
+  expect(fixedTarget(100, 99, PLAN45_FIXED_RR)).toBe(103); // LONG: entry 100, stop 99, risk 1
+  expect(fixedTarget(100, 101, PLAN45_FIXED_RR)).toBe(97); // SHORT: entry 100, stop 101, risk 1
+  expect(fixedTarget(2.431, 2.418, PLAN45_FIXED_RR)).toBe(2.47);
 });

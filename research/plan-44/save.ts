@@ -2,7 +2,7 @@
 import type { Session, Sig, Skip } from "./engine";
 const OUT = process.env["PLAN44_OUT"] ?? "/tmp/plan44/out", APP = (process.env["PLAN44_APP_URL"] ?? process.env["ENGINE_APP_URL"] ?? "").replace(/\/$/, ""), SECRET = process.env["ENGINE_SHARED_SECRET"] ?? "";
 async function post(action: string, data: unknown) {
-  const r = await fetch(`${APP}/api/public/mp-signals`, { method: "POST", headers: { authorization: `Bearer ${SECRET}`, "content-type": "application/json" }, body: JSON.stringify({ action, data }), signal: AbortSignal.timeout(30_000) });
+  const r = await fetch(`${APP}/api/public/mp-signals`, { method: "POST", headers: { authorization: `Bearer ${SECRET}`, "content-type": "application/json" }, body: JSON.stringify({ action, study: summary.study ?? "plan-44", data }), signal: AbortSignal.timeout(30_000) });
   if (!r.ok) throw new Error(`save ${action} failed: HTTP ${r.status} ${(await r.text()).slice(0, 300)}`);
 }
 const signals = (await Bun.file(`${OUT}/signals.json`).json()) as Sig[], skips = (await Bun.file(`${OUT}/skips.json`).json()) as Skip[], sessions = (await Bun.file(`${OUT}/sessions.json`).json()) as Session[], summary = await Bun.file(`${OUT}/summary.json`).json();

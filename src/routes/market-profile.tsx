@@ -35,7 +35,7 @@ type Stats = { total: number; long: number; short: number; filled: number; tp: n
   avg_rr: number | null; gross_r: number; net_r: number; net_pct: number; cost_r: number; avg_duration_min: number | null; max_consecutive_losses: number; max_drawdown_r: number };
 type Count = { reason: string; n: number };
 type Regime = { sessions: number; imbalance: number; balance: number; imbalance_pct: number; weekly: Count[]; bias: Count[]; valid_setups: number; skipped_setups: number; failed_breakouts: number; breakouts_inside_value: number; no_trade_reasons: Count[]; skip_reasons: Count[] };
-type Summary = { from: number; to: number; combined: Stats; regime: Regime; ambiguous_candles: number; ambiguous_resolved_from_trades: number; months: { month: string; name: string; stats: Stats; regime: Regime; coins: { symbol: string; stats: Stats }[] }[]; per_coin: { symbol: string; stats: Stats; regime: Regime }[];
+type Summary = { study?: string; fixed_rr?: number | null; rr_check?: { exact: number; total: number } | null; from: number; to: number; combined: Stats; regime: Regime; ambiguous_candles: number; ambiguous_resolved_from_trades: number; months: { month: string; name: string; stats: Stats; regime: Regime; coins: { symbol: string; stats: Stats }[] }[]; per_coin: { symbol: string; stats: Stats; regime: Regime }[];
   coins: Record<string, { candles_in_range: number; candles_expected: number; missing_candles: number; missing_periods: string[]; history_from: string; profile_bin: number }> };
 type Signal = { id: string; symbol: string; direction: "LONG" | "SHORT"; generated_at: string; weekly_regime: string; daily_bias: string; vpoc_direction: string; levels: Record<string, number>; setup: Record<string, number | string>; entry: number; stop: number; target: number; rr: number;
   target_basis: string; explanation: string; status: string; fill_price: number | null; filled_at: string | null; exit_at: string | null; exit_price: number | null; exit_reason: string | null; gross_r: number | null; net_r: number | null; net_pct: number | null; cost_r: number | null };
@@ -101,13 +101,15 @@ function MarketProfilePage() {
   const d = q.data as Data;
   if (!d.run) return <div className="space-y-4">{head}<p className="text-sm text-muted-foreground">No backtest has been saved yet.</p></div>;
   const s = d.run.summary, c = s.combined, r = s.regime, pages = Math.max(1, Math.ceil(d.matching / d.pageSize)), claim = c.win_rate !== null && c.win_rate >= 80;
+  const fixed = s.fixed_rr ?? null;
   const period = `${stamp(s.from).slice(0, 10)} to ${stamp(s.to - 86_400_000).slice(0, 10)}`;
   return (
     <div className="space-y-4">
       {head}
 
       <div>
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Combined June–August 2026 report <span className="font-normal normal-case">· {period} UTC</span></div>
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Combined June–August 2026 report <span className="font-normal normal-case">· {period} UTC{fixed ? ` · Take Profit fixed 1:${fixed}` : ""}</span></div>
+        {fixed && <p className="mb-3 rounded border border-border bg-card px-3 py-2 text-xs text-muted-foreground"><span className="text-foreground">Take Profit is fixed at exactly 1:{fixed} on every signal.</span> LONG: TP = Entry + (Entry − Stop Loss) × {fixed}. SHORT: TP = Entry − (Stop Loss − Entry) × {fixed}. {s.rr_check ? <span className={s.rr_check.exact === s.rr_check.total ? "text-long" : "text-short"}>Checked: {s.rr_check.exact} of {s.rr_check.total} signals are exactly 1:{fixed}.</span> : null} Entry, Stop Loss, signal conditions, costs and outcome rules are the same as before; all three months were re-run from scratch.</p>}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Tile big label="Total signals" value={c.total} /><Tile big label="Total TP hit" value={c.tp} className="text-long" /><Tile big label="Total Stop Loss hit" value={c.sl} className="text-short" />
         </div>
@@ -192,7 +194,7 @@ function MarketProfilePage() {
           <li><span className="text-foreground">Profiles are an approximation:</span> each 1-minute candle's volume is spread evenly over the ~0.1% price bins its range covers; sessions are UTC days, weeks start Monday. No true TPO chart, footprint or order book was used.</li>
           <li><span className="text-foreground">Weekly context:</span> yesterday's completed session against the weekly value that preceded it. <span className="text-foreground">Daily bias:</span> three completed days with rising (falling) VPOCs and a higher (lower) value area. Only completed sessions are used.</li>
           <li><span className="text-foreground">Setup:</span> a 20-minute micro-balance formed entirely beyond yesterday's VAH/VAL, a P- or D-shape (b- or D-shape for shorts) in the last hour, then a decisive 1-minute close out of the balance with at least 55% aggressive volume and 1.5 × the balance's average volume.</li>
-          <li><span className="text-foreground">Entry, SL, TP:</span> market order at the next 1-minute open; stop 0.02% beyond the micro-balance; target at the nearest profile level between 1R and 4R, otherwise 2R. Fixed at signal creation. A 1-minute close back inside the balance beyond its point of control closes the trade as INVALIDATED.</li>
+          <li><span className="text-foreground">Entry, SL, TP:</span> market order at the next 1-minute open; stop 0.02% beyond the micro-balance; {fixed ? `Take Profit always exactly ${fixed} × the risk from the signal's Entry and Stop Loss (fixed 1:${fixed}); no profile level or other target is used. The ratio is measured from the signal's Entry price, and the theoretical fill is the next open, so a TP result in R can differ slightly from ${fixed}.` : "target at the nearest profile level between 1R and 4R, otherwise 2R."} Fixed at signal creation. A 1-minute close back inside the balance beyond its point of control closes the trade as INVALIDATED.</li>
           <li><span className="text-foreground">Measured:</span> prices, volume and taker-buy volume. <span className="text-foreground">Inferred:</span> volume-at-price inside a candle, single prints (from 30-minute brackets) and P/D/b shapes. Absorption is not measured.</li>
           <li><span className="text-foreground">Costs are a model:</span> no historical bid/ask exists, so spread is one price tick and slippage 0.02% per market order; fees are Binance's default rates. News is not identified from a calendar; only extreme candles are skipped.</li>
           <li><span className="text-foreground">Same-candle TP and SL:</span> checked against Binance's trade-by-trade archive; {s.ambiguous_candles} case(s), {s.ambiguous_resolved_from_trades} resolved.</li>
