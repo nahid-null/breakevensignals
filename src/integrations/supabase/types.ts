@@ -849,6 +849,166 @@ export type Database = {
         }
         Relationships: []
       }
+      fib_feed: {
+        Row: {
+          id: string
+          payload: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          payload: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          payload?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fib_runs: {
+        Row: {
+          created_at: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          range_from?: string
+          range_to?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      fib_signals: {
+        Row: {
+          after_sl_flip: boolean
+          anchors: NonNullable<Json>
+          bos: NonNullable<Json>
+          created_at: string
+          direction: string
+          entry: number
+          exit_at: string | null
+          exit_price: number | null
+          exit_reason: string | null
+          fib: NonNullable<Json>
+          filled_at: string | null
+          generated_at: string
+          gross_r: number | null
+          id: string
+          latency: Json | null
+          market_price: number
+          net_r: number | null
+          reasoning: string
+          rr: number
+          source: string
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          after_sl_flip?: boolean
+          anchors: NonNullable<Json>
+          bos: NonNullable<Json>
+          created_at?: string
+          direction: string
+          entry: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          fib: NonNullable<Json>
+          filled_at?: string | null
+          generated_at: string
+          gross_r?: number | null
+          id: string
+          latency?: Json | null
+          market_price: number
+          net_r?: number | null
+          reasoning: string
+          rr: number
+          source: string
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          updated_at?: string
+        }
+        Update: {
+          after_sl_flip?: boolean
+          anchors?: NonNullable<Json>
+          bos?: NonNullable<Json>
+          created_at?: string
+          direction?: string
+          entry?: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          fib?: NonNullable<Json>
+          filled_at?: string | null
+          generated_at?: string
+          gross_r?: number | null
+          id?: string
+          latency?: Json | null
+          market_price?: number
+          net_r?: number | null
+          reasoning?: string
+          rr?: number
+          source?: string
+          status?: string
+          stop?: number
+          symbol?: string
+          target?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fib_skips: {
+        Row: {
+          at: string
+          detail: string
+          direction: string
+          id: number
+          reason: string
+          source: string
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          at: string
+          detail: string
+          direction: string
+          id?: never
+          reason: string
+          source: string
+          symbol: string
+        }
+        Update: {
+          at?: string
+          detail?: string
+          direction?: string
+          id?: never
+          reason?: string
+          source?: string
+          symbol?: string
+        }
+        Relationships: []
+      }
       filter_backtest_runs: {
         Row: {
           created_at: string
@@ -2532,6 +2692,10 @@ export type Database = {
       cstf_commit: { Args: { p: Json }; Returns: Json }
       cstf_report_status: { Args: { p: Json }; Returns: boolean }
       engine_heartbeat: { Args: { p: Json }; Returns: boolean }
+      fib_report: {
+        Args: { p_from: string; p_source: string; p_to: string }
+        Returns: Json
+      }
       process_signal_event: {
         Args: { p: Json; tg_message: string }
         Returns: Json

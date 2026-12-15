@@ -557,3 +557,18 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Strategy level (NEAR/LINK/PENGU): 215 trade ideas (83 long, 132 short), 87 profitable / 128 losing (40.5%), −52.4R after costs (NEAR −11.7R, LINK −22.2R, PENGU −18.5R). 883 recorded NO TRADE decisions.
 - $10 account at 1x: 138 trades (57 wins / 81 losses, 41.3%), $10 → $8.13 (−18.7%), profit factor 0.67, fees $1.22, slippage $0.43, max drawdown 23.1%, max 1 open position. 1x cut every trade (real planned loss avg 0.80% of balance, not 10%); all 62 LINK ideas rejected (Binance $20 minimum order > balance); 15 NEAR/PENGU ideas rejected (balance tied up in an open position).
 - Live bot, website, settings, database, Telegram untouched; nothing deployed; Live Trading OFF.
+
+## 2026-12-15 Plan-42 — Research signal tracker (signals only) + AI Signal Lab page
+- research/plan-41/signals: shared `engine.ts` (order-flow ideas with fixed 1:3, tracked to TP HIT / SL HIT / ACTIVE / INVALIDATED / AMBIGUOUS), `backtest.ts`, `live.ts` (Binance public WebSockets, latency, gap filling, stale pause), Dockerfile + railway.json for its own service. Tables research_signals / research_feed / research_feed_events (server-only), route /api/public/research-signals, page /research (More → AI Signal Lab).
+- June 2026 backtest: 202 signals, 43 TP, 100 SL, 59 invalidated (30.1% TP vs SL), about −3R before costs. Live test sessions: ~110 ms average latency, no missed events. The last live session was stopped by the owner; the tracker is not running continuously (needs its own always-on service).
+- No orders; live bot, settings, Telegram untouched.
+
+## 2026-12-15 Plan-43 — 1-Minute Fibonacci Scalping Strategy: signal backtester + live monitor (signals and reports only)
+- New separate project research/plan-43: `fib.ts` (FibEngine: swings = 3 candles each side, BOS by candle close with higher-low/lower-high, impulse ends at first candle without a new extreme, limit entry 0.618, SL 0.02% beyond 1.0, TP = impulse extreme; fill needs a one-tick trade-through; 60-minute expiry; six statuses; chop and low-volume filters; one signal per coin; net R after fees/slippage/spread), `data.ts` (Binance futures 1m klines), `backtest.ts`, `save.ts`, `report.ts`, `live.ts` (WebSocket kline_1m, latency, REST backfill, stale pause), `fib.test.ts`, Dockerfile + railway.json for its own service.
+- Database (migration 0059): fib_signals, fib_skips, fib_runs, fib_feed + fib_report() — server-only. Route /api/public/fib-signals (engine shared secret). Page /fib (More → Fib Scalper): backtest view with date range + month presets, live view, 8 primary numbers, per-coin/combined table, daily report, signal history with filters, skipped setups, rules and limitations.
+- Rule values were fixed on 20–31 May data; June then run once, nothing tuned.
+- June 2026 (NEAR/LINK/PENGU, 129,600 candles, none missing): 3,020 signals (1,461 long / 1,559 short), 1,178 entries filled, 450 TP, 726 SL, 0 active, 1,766 missed entries, 63 invalidated, 15 ambiguous; win rate 38.3%; average R:R 1:1.43; −86.5R before costs, −475.6R after costs; average trade 9.8 min; 4,482 skipped setups recorded.
+- Extra ranges: May 2,777 signals (427 TP / 642 SL, −428.6R net); July 2,456 signals (350 TP / 579 SL, −502.2R net).
+- Files/plan43: plan43-full-report.md, plan43-signals.csv, plan43-skipped-setups.csv.
+- Live monitor verified in a short session here; it is not running continuously (needs its own always-on service, like Plan-42). Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed.
+

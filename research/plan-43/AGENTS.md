@@ -1,0 +1,4 @@
+- Plan-43 Fibonacci scalping tracker is research and signals only: never import `research/plan-43/*` into the worker (`engine-worker`), bot SQL or Telegram, and never sign a Binance request here, because the owner forbade trading, account use and Telegram for it.
+- Backtest and live share `fib.ts`; a signal's Entry/SL/TP are written once and only its status fields are updated, so results cannot be rewritten afterwards.
+- Change `RULES` only as a new, documented study: the values were fixed on 20–31 May data before June was run, so tuning them on reported months would be hindsight.
+- The `/fib` page reads only the `fib_*` tables (server-only), which this folder writes through `/api/public/fib-signals` with the engine shared secret; keep both free of any bot or Telegram link, because the page is a signals report only.

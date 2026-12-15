@@ -27,3 +27,6 @@ Open:
 - [x] Plan-39: LinReg + Kalman Bot Logic backtest with 5-candle entry window and delayed SL (Files/plan39); not added to the live bot
 - [x] Plan-40: LinReg + Kalman Bot Logic backtest with 3-candle entry window and SL delayed 2 candles (Files/plan40); not added to the live bot
 - [x] Plan-41: own order-flow/footprint strategy, full June backtest on NEAR/LINK/PENGU at 1x (Files/plan41); $10 → $8.13; not added to the live bot
+- [x] Plan-42: research signal tracker + AI Signal Lab page (June: 202 signals, 43 TP / 100 SL); live tracker not running continuously
+- [x] Plan-43: 1-Minute Fibonacci Scalping signal backtester + Fib Scalper page (June: 3,020 signals, 450 TP / 726 SL, −475.6R net); live monitor built and verified
+- Plan-43 live monitor needs its own always-on service to run continuously (waits on the owner: research/plan-43/railway.json + ENGINE_APP_URL + ENGINE_SHARED_SECRET).

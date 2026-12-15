@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BacktestRouteImport } from './routes/backtest'
 import { Route as BotRouteImport } from './routes/bot'
 import { Route as CrtBacktestRouteImport } from './routes/crt-backtest'
+import { Route as FibRouteImport } from './routes/fib'
 import { Route as ForexRouteImport } from './routes/forex'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as MarketsRouteImport } from './routes/markets'
@@ -25,6 +26,7 @@ import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as TelegramRouteImport } from './routes/telegram'
 import { Route as ApiPublicEngineRouteImport } from './routes/api/public/engine'
+import { Route as ApiPublicFibSignalsRouteImport } from './routes/api/public/fib-signals'
 import { Route as ApiPublicResearchSignalsRouteImport } from './routes/api/public/research-signals'
 import { Route as ApiPublicTradingviewWebhookRouteImport } from './routes/api/public/tradingview-webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -47,6 +49,11 @@ const BotRoute = BotRouteImport.update({
 const CrtBacktestRoute = CrtBacktestRouteImport.update({
   id: '/crt-backtest',
   path: '/crt-backtest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FibRoute = FibRouteImport.update({
+  id: '/fib',
+  path: '/fib',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForexRoute = ForexRouteImport.update({
@@ -109,6 +116,11 @@ const ApiPublicEngineRoute = ApiPublicEngineRouteImport.update({
   path: '/api/public/engine',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFibSignalsRoute = ApiPublicFibSignalsRouteImport.update({
+  id: '/api/public/fib-signals',
+  path: '/api/public/fib-signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicResearchSignalsRoute =
   ApiPublicResearchSignalsRouteImport.update({
     id: '/api/public/research-signals',
@@ -133,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/backtest': typeof BacktestRoute
   '/bot': typeof BotRoute
   '/crt-backtest': typeof CrtBacktestRoute
+  '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
   '/markets': typeof MarketsRoute
@@ -145,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/simulator': typeof SimulatorRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -154,6 +168,7 @@ export interface FileRoutesByTo {
   '/backtest': typeof BacktestRoute
   '/bot': typeof BotRoute
   '/crt-backtest': typeof CrtBacktestRoute
+  '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
   '/markets': typeof MarketsRoute
@@ -166,6 +181,7 @@ export interface FileRoutesByTo {
   '/simulator': typeof SimulatorRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -176,6 +192,7 @@ export interface FileRoutesById {
   '/backtest': typeof BacktestRoute
   '/bot': typeof BotRoute
   '/crt-backtest': typeof CrtBacktestRoute
+  '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
   '/markets': typeof MarketsRoute
@@ -188,6 +205,7 @@ export interface FileRoutesById {
   '/simulator': typeof SimulatorRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -199,6 +217,7 @@ export interface FileRouteTypes {
     | '/backtest'
     | '/bot'
     | '/crt-backtest'
+    | '/fib'
     | '/forex'
     | '/health'
     | '/markets'
@@ -211,6 +230,7 @@ export interface FileRouteTypes {
     | '/simulator'
     | '/telegram'
     | '/api/public/engine'
+    | '/api/public/fib-signals'
     | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
@@ -220,6 +240,7 @@ export interface FileRouteTypes {
     | '/backtest'
     | '/bot'
     | '/crt-backtest'
+    | '/fib'
     | '/forex'
     | '/health'
     | '/markets'
@@ -232,6 +253,7 @@ export interface FileRouteTypes {
     | '/simulator'
     | '/telegram'
     | '/api/public/engine'
+    | '/api/public/fib-signals'
     | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
@@ -241,6 +263,7 @@ export interface FileRouteTypes {
     | '/backtest'
     | '/bot'
     | '/crt-backtest'
+    | '/fib'
     | '/forex'
     | '/health'
     | '/markets'
@@ -253,6 +276,7 @@ export interface FileRouteTypes {
     | '/simulator'
     | '/telegram'
     | '/api/public/engine'
+    | '/api/public/fib-signals'
     | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
@@ -263,6 +287,7 @@ export interface RootRouteChildren {
   BacktestRoute: typeof BacktestRoute
   BotRoute: typeof BotRoute
   CrtBacktestRoute: typeof CrtBacktestRoute
+  FibRoute: typeof FibRoute
   ForexRoute: typeof ForexRoute
   HealthRoute: typeof HealthRoute
   MarketsRoute: typeof MarketsRoute
@@ -275,6 +300,7 @@ export interface RootRouteChildren {
   SimulatorRoute: typeof SimulatorRoute
   TelegramRoute: typeof TelegramRoute
   ApiPublicEngineRoute: typeof ApiPublicEngineRoute
+  ApiPublicFibSignalsRoute: typeof ApiPublicFibSignalsRoute
   ApiPublicResearchSignalsRoute: typeof ApiPublicResearchSignalsRoute
   ApiPublicTradingviewWebhookRoute: typeof ApiPublicTradingviewWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -308,6 +334,13 @@ declare module '@tanstack/react-router' {
       path: '/crt-backtest'
       fullPath: '/crt-backtest'
       preLoaderRoute: typeof CrtBacktestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fib': {
+      id: '/fib'
+      path: '/fib'
+      fullPath: '/fib'
+      preLoaderRoute: typeof FibRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forex': {
@@ -394,6 +427,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicEngineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/fib-signals': {
+      id: '/api/public/fib-signals'
+      path: '/api/public/fib-signals'
+      fullPath: '/api/public/fib-signals'
+      preLoaderRoute: typeof ApiPublicFibSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/research-signals': {
       id: '/api/public/research-signals'
       path: '/api/public/research-signals'
@@ -423,6 +463,7 @@ const rootRouteChildren: RootRouteChildren = {
   BacktestRoute: BacktestRoute,
   BotRoute: BotRoute,
   CrtBacktestRoute: CrtBacktestRoute,
+  FibRoute: FibRoute,
   ForexRoute: ForexRoute,
   HealthRoute: HealthRoute,
   MarketsRoute: MarketsRoute,
@@ -435,6 +476,7 @@ const rootRouteChildren: RootRouteChildren = {
   SimulatorRoute: SimulatorRoute,
   TelegramRoute: TelegramRoute,
   ApiPublicEngineRoute: ApiPublicEngineRoute,
+  ApiPublicFibSignalsRoute: ApiPublicFibSignalsRoute,
   ApiPublicResearchSignalsRoute: ApiPublicResearchSignalsRoute,
   ApiPublicTradingviewWebhookRoute: ApiPublicTradingviewWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

@@ -414,6 +414,13 @@
       "when": 1797337578969,
       "tag": "0058_plan42_research_signals",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1797340166884,
+      "tag": "0059_plan43_fib_signals",
+      "breakpoints": true
     }
   ]
 }

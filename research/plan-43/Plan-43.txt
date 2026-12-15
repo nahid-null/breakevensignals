@@ -1,0 +1,166 @@
+# Build: 1-Minute Fibonacci Scalping Strategy — Signal Backtester
+
+Act as an institutional quantitative backtester and price-action analyst.
+
+Build and run a complete historical backtest of **"The 1-Minute Fibonacci Scalping Strategy" by The Moving Average**.
+
+## 1. IMPORTANT: Direct Implementation Only
+- Do not create or open any chat box, AI conversation box, questionnaire, or question popup.
+- Do not ask me any questions.
+- Implement everything directly.
+- Do not modify my existing live trading bot, website, production system, or Telegram settings.
+- Keep this project completely separate from existing systems.
+- This is a signal-generation and backtesting system ONLY.
+- Never execute real trades or place exchange orders.
+
+## 2. Strategy Rules
+
+Use strictly 1-minute candles.
+
+**Market Structure and BOS**
+- Bullish BOS: Confirmed candle close above the previous objectively identified swing high, with higher-low structure.
+- Bearish BOS: Confirmed candle close below the previous objectively identified swing low, with lower-high structure.
+- Ignore wick-only breaks and ambiguous structures.
+- Never use future candles to confirm past signals.
+
+**Fibonacci**
+- Bullish: Anchor from impulse swing low to BOS impulse high.
+- Bearish: Anchor from impulse swing high to BOS impulse low.
+- Entry zone: 0.50–0.618 Fibonacci retracement.
+- Prioritize the 0.618 level.
+- If price never retraces into the zone, skip the setup. Never chase price.
+
+**Stop Loss**
+- Place SL beyond the 1.0 Fibonacci impulse extreme.
+- Use a consistent, objectively defined buffer if necessary.
+
+**Take Profit**
+- LONG: Previous swing high.
+- SHORT: Previous swing low.
+- Preserve the strategy's actual target. Do not artificially increase TP.
+
+**Post-Stop-Loss Direction Flip**
+- After an SL hit, monitor the opposite direction.
+- Only generate an opposite signal after a new confirmed BOS and valid Golden Zone retracement.
+- Never reverse automatically without confirmation.
+
+## 3. Signal Generation Only
+
+For every valid setup, generate and save:
+- Signal ID
+- Coin / Trading Pair
+- LONG or SHORT
+- Signal timestamp
+- Entry price
+- Stop Loss price
+- Take Profit price
+- Fibonacci levels
+- BOS confirmation details
+- Swing high/low and impulse anchors
+- Risk-to-reward ratio
+- Signal reasoning
+
+Signals must be generated using only information available at the signal timestamp.
+
+## 4. Historical Backtest
+
+Use Binance USDT-M Futures historical 1-minute market data.
+
+Test these pairs:
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+Backtest the full June 1–30, 2026 period first. Also allow the system to select additional historical date ranges.
+
+Use real historical market data, not fabricated candles, sample data, or mock signals.
+
+Account for:
+- Spread
+- Slippage
+- Limit-order fill uncertainty
+- Missed entries
+- Chop and low-volume sessions
+- Ambiguous candles where TP and SL are both touched
+
+Do not count a signal as a filled entry unless the entry conditions were actually met.
+
+## 5. Signal Outcome Tracking
+
+Every generated signal must have exactly one current outcome status:
+
+- TP HIT
+- SL HIT
+- ACTIVE
+- MISSED ENTRY
+- INVALIDATED
+- AMBIGUOUS
+
+TP and SL must remain unchanged after signal generation.
+
+If both TP and SL are touched in the same 1-minute candle and the actual execution sequence cannot be verified, classify the result as AMBIGUOUS. Never assume TP was hit first.
+
+## 6. Dashboard — Show Only Signal Reports
+
+Create a clean dashboard with these primary statistics:
+
+1. **TOTAL SIGNALS**
+2. **TOTAL TP HIT**
+3. **TOTAL STOP LOSS HIT**
+4. **ACTIVE SIGNALS**
+5. **MISSED ENTRIES**
+6. **INVALIDATED SIGNALS**
+7. **AMBIGUOUS SIGNALS**
+8. **WIN RATE (%)**
+
+Show separate statistics for each coin and combined results.
+
+Also include:
+- LONG signal count
+- SHORT signal count
+- Daily signal report
+- Signal-by-signal history
+- Entry, SL, TP and final outcome
+- Signal timestamps
+- Actual TP/SL hit timestamps
+- Average trade duration
+- Net theoretical R after realistic execution costs
+
+Clearly distinguish signal count from executed/filled historical entries.
+
+## 7. Live Signal Monitoring
+
+After historical backtesting, enable continuous live signal monitoring using Binance public market data.
+
+- Use live Binance 1-minute candle updates.
+- Use WebSocket streams where possible.
+- Generate signals only after confirmed candle closes and valid retracements.
+- Show the latest signal and its Entry, SL, TP and timestamp.
+- Track live signal outcomes automatically.
+- Display last market-data update and connection status.
+- Measure and display data latency.
+- Stop generating signals when market data is stale or disconnected.
+
+Historical backtest results and live signal results must remain separate.
+
+## 8. Strict Accuracy Requirements
+
+- No repainting.
+- No look-ahead bias.
+- No future candle information.
+- No fabricated market data.
+- No fabricated signals.
+- No hindsight-based Fibonacci anchors.
+- No fake TP/SL results.
+- No duplicate signals for the same setup.
+- Do not silently discard valid signals.
+- Record every valid, skipped, missed, and invalidated setup with its reason.
+- Show all limitations transparently.
+
+## 9. Final Requirement
+
+Build the complete working system, run the historical backtest, and display the actual results on the dashboard.
+
+**I only want signals and reports. I do NOT want actual trading, order execution, account balance management, leverage, or Telegram notifications.**
+
+Do not open any chat box or ask questions. Do not stop after creating a visual mockup. Implement the actual data processing, strategy logic, backtesting engine, signal tracking, and dashboard.
