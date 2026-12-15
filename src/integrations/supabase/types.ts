@@ -2571,6 +2571,162 @@ export type Database = {
         }
         Relationships: []
       }
+      smc_runs: {
+        Row: {
+          created_at: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          range_from?: string
+          range_to?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      smc_signals: {
+        Row: {
+          confirmation: string
+          cost_r: number | null
+          created_at: string
+          details: NonNullable<Json>
+          direction: string
+          divergence: string
+          entry: number
+          exit_at: string | null
+          exit_price: number | null
+          exit_reason: string | null
+          explanation: string
+          fill_price: number | null
+          filled_at: string | null
+          generated_at: string
+          gross_r: number | null
+          htf_trend: string
+          id: string
+          liquidity: string
+          net_pct: number | null
+          net_r: number | null
+          poi: string
+          reached: boolean
+          rr: number
+          run_id: string
+          spike_ratio: number
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          target_basis: string
+        }
+        ComputedFields: never
+        Insert: {
+          confirmation: string
+          cost_r?: number | null
+          created_at?: string
+          details: NonNullable<Json>
+          direction: string
+          divergence: string
+          entry: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at: string
+          gross_r?: number | null
+          htf_trend: string
+          id: string
+          liquidity: string
+          net_pct?: number | null
+          net_r?: number | null
+          poi: string
+          reached?: boolean
+          rr: number
+          run_id: string
+          spike_ratio: number
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          target_basis: string
+        }
+        Update: {
+          confirmation?: string
+          cost_r?: number | null
+          created_at?: string
+          details?: NonNullable<Json>
+          direction?: string
+          divergence?: string
+          entry?: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation?: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at?: string
+          gross_r?: number | null
+          htf_trend?: string
+          id?: string
+          liquidity?: string
+          net_pct?: number | null
+          net_r?: number | null
+          poi?: string
+          reached?: boolean
+          rr?: number
+          run_id?: string
+          spike_ratio?: number
+          status?: string
+          stop?: number
+          symbol?: string
+          target?: number
+          target_basis?: string
+        }
+        Relationships: []
+      }
+      smc_skips: {
+        Row: {
+          at: string
+          detail: string
+          direction: string
+          id: string
+          reason: string
+          run_id: string
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          at: string
+          detail: string
+          direction: string
+          id: string
+          reason: string
+          run_id: string
+          symbol: string
+        }
+        Update: {
+          at?: string
+          detail?: string
+          direction?: string
+          id?: string
+          reason?: string
+          run_id?: string
+          symbol?: string
+        }
+        Relationships: []
+      }
       st_account: {
         Row: {
           checked_at: string | null

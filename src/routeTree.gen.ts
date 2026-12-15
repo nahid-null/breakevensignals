@@ -25,11 +25,13 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SetupRouteImport } from './routes/setup'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SimulatorRouteImport } from './routes/simulator'
+import { Route as SmcRouteImport } from './routes/smc'
 import { Route as TelegramRouteImport } from './routes/telegram'
 import { Route as ApiPublicEngineRouteImport } from './routes/api/public/engine'
 import { Route as ApiPublicFibSignalsRouteImport } from './routes/api/public/fib-signals'
 import { Route as ApiPublicMpSignalsRouteImport } from './routes/api/public/mp-signals'
 import { Route as ApiPublicResearchSignalsRouteImport } from './routes/api/public/research-signals'
+import { Route as ApiPublicSmcSignalsRouteImport } from './routes/api/public/smc-signals'
 import { Route as ApiPublicTradingviewWebhookRouteImport } from './routes/api/public/tradingview-webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -113,6 +115,11 @@ const SimulatorRoute = SimulatorRouteImport.update({
   path: '/simulator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SmcRoute = SmcRouteImport.update({
+  id: '/smc',
+  path: '/smc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TelegramRoute = TelegramRouteImport.update({
   id: '/telegram',
   path: '/telegram',
@@ -139,6 +146,11 @@ const ApiPublicResearchSignalsRoute =
     path: '/api/public/research-signals',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSmcSignalsRoute = ApiPublicSmcSignalsRouteImport.update({
+  id: '/api/public/smc-signals',
+  path: '/api/public/smc-signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTradingviewWebhookRoute =
   ApiPublicTradingviewWebhookRouteImport.update({
     id: '/api/public/tradingview-webhook',
@@ -169,11 +181,13 @@ export interface FileRoutesByFullPath {
   '/setup': typeof SetupRoute
   '/signals': typeof SignalsRoute
   '/simulator': typeof SimulatorRoute
+  '/smc': typeof SmcRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
+  '/api/public/smc-signals': typeof ApiPublicSmcSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -194,11 +208,13 @@ export interface FileRoutesByTo {
   '/setup': typeof SetupRoute
   '/signals': typeof SignalsRoute
   '/simulator': typeof SimulatorRoute
+  '/smc': typeof SmcRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
+  '/api/public/smc-signals': typeof ApiPublicSmcSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -220,11 +236,13 @@ export interface FileRoutesById {
   '/setup': typeof SetupRoute
   '/signals': typeof SignalsRoute
   '/simulator': typeof SimulatorRoute
+  '/smc': typeof SmcRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
+  '/api/public/smc-signals': typeof ApiPublicSmcSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -247,11 +265,13 @@ export interface FileRouteTypes {
     | '/setup'
     | '/signals'
     | '/simulator'
+    | '/smc'
     | '/telegram'
     | '/api/public/engine'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
     | '/api/public/research-signals'
+    | '/api/public/smc-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -272,11 +292,13 @@ export interface FileRouteTypes {
     | '/setup'
     | '/signals'
     | '/simulator'
+    | '/smc'
     | '/telegram'
     | '/api/public/engine'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
     | '/api/public/research-signals'
+    | '/api/public/smc-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
   id:
@@ -297,11 +319,13 @@ export interface FileRouteTypes {
     | '/setup'
     | '/signals'
     | '/simulator'
+    | '/smc'
     | '/telegram'
     | '/api/public/engine'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
     | '/api/public/research-signals'
+    | '/api/public/smc-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -323,11 +347,13 @@ export interface RootRouteChildren {
   SetupRoute: typeof SetupRoute
   SignalsRoute: typeof SignalsRoute
   SimulatorRoute: typeof SimulatorRoute
+  SmcRoute: typeof SmcRoute
   TelegramRoute: typeof TelegramRoute
   ApiPublicEngineRoute: typeof ApiPublicEngineRoute
   ApiPublicFibSignalsRoute: typeof ApiPublicFibSignalsRoute
   ApiPublicMpSignalsRoute: typeof ApiPublicMpSignalsRoute
   ApiPublicResearchSignalsRoute: typeof ApiPublicResearchSignalsRoute
+  ApiPublicSmcSignalsRoute: typeof ApiPublicSmcSignalsRoute
   ApiPublicTradingviewWebhookRoute: typeof ApiPublicTradingviewWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -446,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimulatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/smc': {
+      id: '/smc'
+      path: '/smc'
+      fullPath: '/smc'
+      preLoaderRoute: typeof SmcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/telegram': {
       id: '/telegram'
       path: '/telegram'
@@ -479,6 +512,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/research-signals'
       fullPath: '/api/public/research-signals'
       preLoaderRoute: typeof ApiPublicResearchSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/smc-signals': {
+      id: '/api/public/smc-signals'
+      path: '/api/public/smc-signals'
+      fullPath: '/api/public/smc-signals'
+      preLoaderRoute: typeof ApiPublicSmcSignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/tradingview-webhook': {
@@ -515,11 +555,13 @@ const rootRouteChildren: RootRouteChildren = {
   SetupRoute: SetupRoute,
   SignalsRoute: SignalsRoute,
   SimulatorRoute: SimulatorRoute,
+  SmcRoute: SmcRoute,
   TelegramRoute: TelegramRoute,
   ApiPublicEngineRoute: ApiPublicEngineRoute,
   ApiPublicFibSignalsRoute: ApiPublicFibSignalsRoute,
   ApiPublicMpSignalsRoute: ApiPublicMpSignalsRoute,
   ApiPublicResearchSignalsRoute: ApiPublicResearchSignalsRoute,
+  ApiPublicSmcSignalsRoute: ApiPublicSmcSignalsRoute,
   ApiPublicTradingviewWebhookRoute: ApiPublicTradingviewWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

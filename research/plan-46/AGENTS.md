@@ -1,0 +1,6 @@
+- Plan-46 SMC + Volume backtester is research and reports only: never import `research/plan-46/*` into the worker (`engine-worker`), bot SQL or Telegram, and never sign a Binance request here, because the owner forbade trading, account use and notifications for it.
+- The `/smc` page reads only the `smc_*` tables (server-only), written once through `/api/public/smc-signals` with the engine shared secret; rows are inserted and never updated, so a backtest signal cannot be rewritten afterwards.
+- Change `RULES` only as a new, documented study with its own run id: the values were written once, sanity-checked on May 2026 and run once on June–July, so tuning them on reported months would be hindsight.
+- Every decision uses closed candles only (1h and 15m built from 1m); swings, Order Blocks and FVGs exist only from the close that completes them, because hindsight zones would leak future data.
+- Every POI touch ends as a signal or a recorded skip with its reason; never drop one silently.
+- It reuses `research/plan-44/data.ts` for candles; keep that loader's output shape stable.

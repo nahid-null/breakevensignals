@@ -1,0 +1,318 @@
+# Build: Smart Money Concepts + Volume Confirmation Strategy — Historical Backtester
+
+Act as an institutional quantitative trading strategist, Smart Money Concepts (SMC) analyst, volume analyst, and backtesting system architect.
+
+Study and implement the methodology from Smart Risk's video:
+
+**"Master Smart Money Concepts with Volume Trading Strategies"**
+
+Build a complete historical backtesting system based on the exact strategy concepts provided below.
+
+## 1. IMPORTANT — DIRECT IMPLEMENTATION ONLY
+
+- Do NOT create or open any chatbot, AI chat window, question box, questionnaire, or conversational interface.
+- Do NOT ask me any questions.
+- Implement everything directly using reasonable technical defaults.
+- Do NOT create a mock dashboard or display fabricated results.
+- Replace the previous Tom Vorwald Market Profile / PBD strategy in this separate backtesting project with this new Smart Risk SMC + Volume strategy.
+- Do NOT modify my existing live trading bot, production website, or any other project.
+- This is a signal-generation and historical backtesting system ONLY.
+- Never execute real trades or place exchange orders.
+- No private Binance API keys, trading permissions, or Telegram notifications are required.
+
+## 2. BACKTEST PERIOD
+
+Run two complete historical backtests:
+
+1. June 1–30, 2026
+2. July 1–31, 2026
+
+Also generate one combined report covering June 1–July 31, 2026.
+
+Use these Binance USDT-M Futures pairs:
+
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+Use:
+- 1H timeframe for primary market structure and trend.
+- 15M timeframe for confirmation and refined structure.
+- Lower timeframe data where necessary for accurate entry and outcome validation.
+
+Use sufficient historical candles before June 1 to calculate initial market structure, Order Blocks, FVGs, and liquidity levels.
+
+Use actual historical Binance market data. Never fabricate missing candles, volume, signals, or results.
+
+## 3. CORE STRATEGY — SMC + VOLUME CONFLUENCE
+
+The strategy must combine Smart Money Concepts with Volume Divergence and Volume Spike confirmation.
+
+Volume must act as a confluence filter alongside market structure, not as a standalone trading signal.
+
+### A. Trend and Market Structure
+
+Identify:
+- Higher Highs (HH).
+- Higher Lows (HL).
+- Lower Highs (LH).
+- Lower Lows (LL).
+- Bullish BOS.
+- Bearish BOS.
+- Change of Character (CHoCH).
+
+Use confirmed candle closes and objective swing detection.
+
+Do not count wick-only breaks as confirmed BOS unless the strategy explicitly identifies a liquidity sweep.
+
+### B. Order Blocks, Supply/Demand and FVG
+
+Identify:
+- Bullish Order Blocks.
+- Bearish Order Blocks.
+- Supply and Demand zones.
+- Fair Value Gaps (FVGs).
+- Unmitigated and mitigated zones.
+- Refined Points of Interest (POIs).
+
+Prioritize clean, unmitigated zones aligned with the higher-timeframe trend.
+
+Do not generate signals from already invalidated or fully mitigated zones.
+
+### C. Inducement and Liquidity Sweeps
+
+Detect:
+- Previous swing high and low liquidity.
+- Equal highs and equal lows.
+- Buy-side liquidity sweeps.
+- Sell-side liquidity sweeps.
+- Inducement before a directional move.
+- Failed breakouts and trapped traders.
+
+Use these events to evaluate whether a POI reaction is valid.
+
+### D. Volume Divergence
+
+When price retraces against the dominant trend and enters a valid POI:
+
+- Compare price progression with volume behavior.
+- Detect whether price continues moving while volume contracts.
+- Identify weakening participation during the counter-trend move.
+- Use a configurable objective lookback period.
+- Confirm divergence using only information available at that historical timestamp.
+
+Volume divergence alone must never generate a trade signal.
+
+### E. CHoCH, Flip Zone and Volume Spike
+
+After price reaches the POI:
+
+- Wait for a confirmed CHoCH or Flip Zone formation.
+- Detect a volume spike confirming aggressive participation in the new directional move.
+- Compare current volume with a configurable moving average of previous completed candles.
+- Record the volume spike ratio.
+- Confirm the directional structure shift before generating a signal.
+
+Do not use future candle information to confirm historical signals.
+
+## 4. ENTRY RULES
+
+### LONG Signal
+
+Generate a LONG signal only when:
+
+1. Higher-timeframe structure supports bullish direction.
+2. Price retraces into a valid, unmitigated bullish POI.
+3. Inducement or sell-side liquidity sweep is evaluated.
+4. Counter-trend volume divergence is detected where applicable.
+5. A bullish CHoCH or Flip Zone is confirmed.
+6. A bullish volume spike confirms the directional shift.
+7. Entry is placed at the refined bullish CHoCH Order Block or Flip Zone edge with a realistic spread/tick buffer.
+
+### SHORT Signal
+
+Generate a SHORT signal only when:
+
+1. Higher-timeframe structure supports bearish direction.
+2. Price retraces into a valid, unmitigated bearish POI.
+3. Inducement or buy-side liquidity sweep is evaluated.
+4. Counter-trend volume divergence is detected where applicable.
+5. A bearish CHoCH or Flip Zone is confirmed.
+6. A bearish volume spike confirms the directional shift.
+7. Entry is placed at the refined bearish CHoCH Order Block or Flip Zone edge with a realistic spread/tick buffer.
+
+Do not generate premature signals before all required confirmations are complete.
+
+## 5. STOP LOSS AND TAKE PROFIT
+
+**Stop Loss:**
+- LONG: Beyond the bullish Order Block / Flip Zone low.
+- SHORT: Beyond the bearish Order Block / Flip Zone high.
+- Include a realistic spread or tick buffer.
+- Preserve the original SL after signal generation.
+
+**Take Profit:**
+- Target opposing liquidity pools and meaningful swing highs/lows aligned with the dominant trend.
+- Use the strategy's actual opposing-liquidity target logic.
+- Calculate and record the Risk-to-Reward ratio for every signal.
+- Do not force a target that price structure does not support.
+- Never modify historical TP or SL after signal creation.
+
+Do not execute actual orders.
+
+## 6. NO-TRADE CONDITIONS
+
+Do not generate signals when:
+
+- Higher-timeframe structure is unclear.
+- Price is not interacting with a valid POI.
+- The Order Block or FVG is already invalidated or mitigated.
+- Required CHoCH / Flip Zone confirmation is missing.
+- Volume divergence or volume spike confirmation is insufficient.
+- Price action is choppy or directionless.
+- The setup has poor risk-to-reward potential.
+- Historical data is incomplete or unreliable.
+
+Record skipped setups and the exact reason for skipping them.
+
+## 7. REALISTIC BACKTESTING
+
+Use actual historical Binance Futures market data.
+
+Account for:
+- Trading fees as modeled performance costs.
+- Spread.
+- Slippage.
+- Limit-entry fill uncertainty.
+- Missed entries.
+- Failed breakouts.
+- Invalidated Order Blocks.
+- False CHoCH signals.
+- Volume spikes that fail to produce continuation.
+
+Do not assume every generated signal was filled.
+
+Clearly distinguish:
+- Total generated signals.
+- Entries actually reached.
+- Filled theoretical entries.
+- Missed entries.
+- TP hits.
+- SL hits.
+
+If historical bid/ask or order-book data is unavailable, disclose the limitation and use a clearly labeled conservative cost model.
+
+## 8. SIGNAL OUTCOME TRACKING
+
+Every generated signal must have one outcome status:
+
+- TP HIT
+- SL HIT
+- ACTIVE
+- MISSED ENTRY
+- INVALIDATED
+- AMBIGUOUS
+
+Determine which level was reached first using chronological market data.
+
+If TP and SL are both touched in the same candle and the exact sequence cannot be established, mark the result AMBIGUOUS unless finer-grained data resolves it.
+
+Never assume a winning result.
+
+## 9. REQUIRED DASHBOARD AND SIGNAL REPORT
+
+The most important statistics must be prominently displayed:
+
+**TOTAL SIGNALS**
+
+**TOTAL TAKE PROFIT HIT**
+
+**TOTAL STOP LOSS HIT**
+
+Also display:
+
+- Active Signals.
+- LONG Signals.
+- SHORT Signals.
+- Missed Entries.
+- Invalidated Signals.
+- Ambiguous Signals.
+- Win Rate (%).
+- Average Risk-to-Reward.
+- Net theoretical PnL after modeled costs.
+
+### Separate Monthly Reports
+
+- June 2026.
+- July 2026.
+
+### Combined Report
+
+- June–July 2026.
+
+### Per-Coin Reports
+
+- NEARUSDT.
+- LINKUSDT.
+- PENGUUSDT.
+
+Show each coin's total signals, TP hits, SL hits, win rate, and performance separately.
+
+## 10. COMPLETE SIGNAL HISTORY
+
+Create a searchable table showing every generated signal:
+
+- Signal ID.
+- Coin.
+- LONG / SHORT.
+- Signal timestamp (UTC).
+- Higher-timeframe trend.
+- BOS / CHoCH confirmation.
+- Order Block / FVG / POI details.
+- Liquidity sweep details.
+- Volume divergence information.
+- Volume spike ratio.
+- Entry price.
+- Stop Loss.
+- Take Profit.
+- Risk-to-Reward ratio.
+- Final outcome.
+- TP/SL hit timestamp.
+- Trade duration.
+- Reason for generating the signal.
+
+Do not hide losing signals or delete failed setups.
+
+## 11. ACCURACY AND ANTI-REPAINTING REQUIREMENTS
+
+- No look-ahead bias.
+- No repainting.
+- No future candle information.
+- No hindsight-based Order Blocks or FVGs.
+- No fabricated volume data.
+- No fabricated signals or results.
+- No duplicate signals from the same setup.
+- Do not silently discard valid signals.
+- Every signal and skipped setup must be recorded.
+- Clearly distinguish directly measured data from inferred market structure.
+
+## 12. FINAL DELIVERABLE
+
+Actually build and execute the historical backtesting engine.
+
+Deliver:
+
+1. Complete June 2026 backtest report.
+2. Complete July 2026 backtest report.
+3. Combined June–July 2026 report.
+4. Separate NEARUSDT performance report.
+5. Separate LINKUSDT performance report.
+6. Separate PENGUUSDT performance report.
+7. Complete signal-by-signal history.
+8. Final honest evaluation of the strategy's actual performance.
+
+**The three most important numbers must always be visible: TOTAL SIGNALS, TOTAL TP HIT, TOTAL STOP LOSS HIT.**
+
+Do not claim any win rate unless supported by actual historical results.
+
+FINAL INSTRUCTION: No chatbot, no question box, no questions, and no conversational interface. Directly implement the strategy, run both monthly backtests, and display the real signal reports. Do not stop after creating a dashboard mockup.

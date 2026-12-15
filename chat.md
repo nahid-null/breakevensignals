@@ -592,3 +592,16 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - 9 fewer signals than Plan-44 (67): trades stay open longer with the farther target, and a coin takes no new signal while one is open. The 58 signals have the same Entry and Stop Loss as in Plan-44.
 - Files/plan45: three monthly reports, combined report, signals / skipped setups / daily sessions CSV. Market Profile page shows the 1:3 run.
 - Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed. The published site needs a publish to show the new page code.
+
+
+## 2026-12-15 Plan-46 — Smart Money Concepts + Volume confirmation backtester (historical signals and reports only); replaces the Market Profile page
+- Owner's brief: research/plan-46/Plan-46.txt (Smart Risk "Master Smart Money Concepts with Volume Trading Strategies"). June and July 2026 + combined, NEAR/LINK/PENGU, 1h structure, 15m confirmation, 1m entry/outcome. No trading, keys, Telegram or question boxes.
+- New separate project research/plan-46: `engine.ts` (RULES; `Tf` = confirmed swings HH/HL/LH/LL, BOS/CHoCH by close, wick = sweep; `SmcEngine` = 1h Order Blocks + FVGs as POIs used once, touch of an unmitigated POI with the 1h trend, retracement volume divergence (second half <= 0.9x first half, n/a under 6 candles), 15m CHoCH within 32 candles with a 1.5x volume spike, limit entry one tick in front of the 15m CHoCH Order Block / Flip Zone, stop 0.05% beyond the zone, target = nearest untaken opposing liquidity with >= 1:1.5, order expires after 24 candles, one signal per coin, six statuses, same-minute conflicts resolved from aggTrades), `backtest.ts`, `report.ts`, `save.ts`, `engine.test.ts`. Candles come from research/plan-44/data.ts.
+- Database (migration 0062): smc_runs, smc_signals, smc_skips — server-only, insert-once. Route /api/public/smc-signals (engine shared secret). Page /smc (More -> SMC + Volume) replaces the Market Profile menu entry; /market-profile redirects to /smc. mp_* rows (125 signals) and research/plan-44 are kept untouched.
+- Rules written once, sanity-checked on May 2026 (24 signals, 6 TP / 7 SL), then June–July run once; nothing tuned.
+- Data: 87,840 1m candles per coin in the period, none missing; history from 1 Apr 2026.
+- Combined June–July: 38 signals (19 long / 19 short), entry reached and filled 24, 9 TP, 15 SL, 14 missed entries, 0 invalidated / ambiguous / active; win rate 37.5%; average R:R 1:3.30; +10.4R before costs, +6.75R after costs (costs 3.6R); +4.21% unleveraged; max 8 losses in a row; max drawdown 10.6R.
+- June 19 signals (3 TP / 13 SL, -6.39R); July 19 (6 TP / 2 SL, +13.14R). NEAR 14 (7 / 3, +12.34R), LINK 11 (1 / 6, -2.00R), PENGU 13 (1 / 6, -3.59R). LONG 19 (6 / 6, +8.94R), SHORT 19 (3 / 9, -2.19R). 551 POIs, 465 skipped setups recorded with reasons.
+- Files/plan46: June, July, combined and three per-coin reports, signals CSV, skipped setups CSV.
+- Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed. The published site needs a publish to show the new page.
+
