@@ -1,0 +1,328 @@
+# AI-DRIVEN INSTITUTIONAL ORDER FLOW TRADING – FULL JUNE BACKTEST
+
+IMPORTANT: Do NOT open any question box, chat box, confirmation dialog, or ask me any questions. Execute the entire task directly.
+
+This time I am NOT providing any indicator, Pine Script, or predefined trading script.
+
+You must independently develop and execute an AI-driven discretionary trading strategy based on institutional order flow, footprint charts, auction market theory, liquidity analysis, and trader psychology.
+
+You are responsible for deciding when to OPEN, HOLD, PARTIALLY CLOSE, and FULLY CLOSE trades.
+
+Do not use any previous indicator or signal-generation logic.
+
+## 1. Trading Strategy – AI Must Make Its Own Decisions
+
+Act as an institutional order-flow and footprint market analyst.
+
+Study and apply the core philosophy of Wysetrade's Footprint Charts Mastery methodology.
+
+Do not blindly follow fixed mechanical entry signals. Analyze the actual market conditions and make reasoned trading decisions.
+
+Use these analytical concepts:
+
+**A. Higher-Timeframe Market Context**
+- Analyze 1H and 4H market structure.
+- Identify major support and resistance.
+- Identify Value Area High (VAH), Value Area Low (VAL), and Point of Control (POC).
+- Identify important historical volume zones.
+- Identify stacked buy and sell imbalance areas.
+- Determine whether the market is trending, ranging, accumulating, or distributing.
+
+**B. Footprint and Order Flow Analysis**
+- Analyze buying and selling aggression.
+- Calculate Volume Delta.
+- Identify consecutive positive and negative delta.
+- Detect delta reversals and potential exhaustion.
+- Identify diagonal imbalances, using approximately 300% disparity as a reference.
+- Identify stacked imbalances.
+- Detect absorption and trapped buyers or sellers.
+- Identify aggressive buyers or sellers losing control.
+
+**C. Liquidity Analysis**
+- Identify liquidity pools.
+- Detect liquidity sweeps and stop hunts.
+- Analyze failed breakouts.
+- Identify potential liquidity grabs.
+- Determine whether price is accepting or rejecting important levels.
+
+**D. Price Action Confirmation**
+- Analyze rejection wicks.
+- Identify engulfing candles.
+- Identify BOS and CHoCH.
+- Analyze displacement and momentum shifts.
+- Confirm whether price structure supports the order-flow thesis.
+
+These concepts are analytical references, not mandatory mechanical triggers. Use contextual judgment rather than requiring every condition to be present.
+
+## 2. Independent Entry Decisions
+
+You must independently decide when to enter LONG or SHORT.
+
+Before opening a position, evaluate:
+
+- Higher-timeframe direction.
+- Current market location.
+- Support and resistance.
+- Volume Delta.
+- Footprint imbalances.
+- Absorption and exhaustion.
+- Liquidity sweeps.
+- Market structure.
+- Available upside and downside.
+- Risk versus potential reward.
+
+Only enter when the combined evidence supports a coherent trading thesis.
+
+For every trade, record:
+
+- Why the AI decided to enter.
+- LONG or SHORT direction.
+- Actual Binance entry price.
+- Entry timestamp.
+- Structural invalidation level.
+- Initial Stop Loss.
+- Initial Take Profit.
+- Expected Risk/Reward ratio.
+- Position size.
+- Maximum account risk.
+
+Do not invent signals or force trades when there is no suitable opportunity.
+
+NO TRADE is a valid decision.
+
+## 3. Independent Exit and Trade Management
+
+Do not blindly hold every position until a fixed Take Profit or Stop Loss.
+
+Continuously reassess the market using newly available historical market information.
+
+You must independently decide whether to:
+
+- HOLD.
+- PARTIALLY CLOSE.
+- FULLY CLOSE – TAKE PROFIT.
+- CLOSE EARLY – THESIS INVALIDATED.
+- CLOSE EARLY – OPPOSING ORDER FLOW.
+
+Exit considerations:
+
+- Strong opposing aggression.
+- Decisive Delta reversal.
+- Failure to hold an important support or resistance level.
+- Price breaking the original structural invalidation.
+- Opposing stacked imbalance.
+- Absorption against the trade.
+- Momentum exhaustion.
+- Major opposing POC or value-area zones.
+- Liquidity conditions changing.
+
+When appropriate, take partial profits and let the remaining position continue.
+
+Record the exact reasoning and execution price for every partial or full exit.
+
+Never use future market information to make an earlier trading decision.
+
+## 4. Backtest Configuration
+
+Use these exact settings:
+
+- Starting main balance: $10.
+- Trading slots: 10.
+- Risk per trade: 10% of the current main account balance.
+- Leverage: ZERO LEVERAGE.
+- Use unleveraged 1x exposure only. Since Binance does not support literal 0x trading, do not borrow or use leveraged exposure.
+- Maximum planned loss per trade: 10% of the current main account balance.
+- Use shared main account balance accounting.
+- Use realistic Binance USDT-M Futures execution prices.
+- Include trading fees and realistic slippage.
+- Calculate position sizes using the actual entry and structural Stop Loss.
+- Never exceed available account equity.
+- Account for simultaneous open positions and available margin.
+- Do not artificially increase position size to achieve higher returns.
+
+Risk per trade must remain 10% of the current account balance, including when the balance changes after winning or losing trades.
+
+If a trade cannot be executed safely within the 1x exposure and available balance restrictions, report it rather than silently increasing leverage.
+
+## 5. Coins
+
+Analyze and backtest these three Binance USDT-M Futures markets:
+
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+Do not use old indicator signals.
+
+The AI must independently discover trading opportunities across all three markets.
+
+## 6. Historical Backtest Period
+
+Perform a complete backtest for:
+
+**June 1, 2026 – June 30, 2026 (full calendar month).**
+
+Use actual historical Binance USDT-M Futures market data.
+
+Required data and analysis:
+
+- 5-minute market data for execution.
+- 15-minute market structure.
+- 1-hour market context.
+- 4-hour market context.
+- Historical trade data for Volume Delta.
+- Price-level volume distribution for footprint analysis.
+- Historical order-flow information where available.
+
+Calculate footprint and order-flow metrics from actual historical trade data wherever possible.
+
+Do not fabricate historical order-book information or institutional order-flow readings that are unavailable.
+
+If historical data is insufficient to verify a particular footprint condition, explicitly report that limitation.
+
+## 7. Strict Historical Simulation Rules
+
+The AI must simulate trading chronologically.
+
+- Only use information available at the historical decision timestamp.
+- Never use future candles or future price movements.
+- Higher-timeframe candles must only be used after their relevant information becomes available.
+- Do not introduce look-ahead bias.
+- Do not use repainting or future-confirmed market structure.
+- Execute entries and exits at realistic available market prices.
+- Include Binance fees and slippage.
+- Correctly account for partial exits.
+- Correctly account for simultaneous open positions.
+- Prevent double execution of the same trade idea.
+- Maintain accurate historical timestamps.
+
+The AI must analyze each new market update and make its own trading decisions using the available information.
+
+## 8. Complete Backtest Report
+
+Provide a detailed final report containing:
+
+**Overall Performance**
+- Starting balance.
+- Ending balance.
+- Total net profit/loss.
+- Total return percentage.
+- Total trades.
+- Total winning trades.
+- Total losing trades.
+- Win rate.
+- Profit factor.
+- Average profit per trade.
+- Average loss per trade.
+- Total trading fees.
+- Total slippage cost.
+- Maximum drawdown.
+- Largest winning trade.
+- Largest losing trade.
+- Average Risk/Reward.
+- Maximum simultaneous open positions.
+
+**Coin-by-Coin Results**
+
+Provide separate performance reports for:
+
+- NEARUSDT.
+- LINKUSDT.
+- PENGUUSDT.
+
+**Daily Performance**
+
+Provide a daily breakdown for all 30 days of June.
+
+Show daily:
+- Number of trades.
+- Winning trades.
+- Losing trades.
+- Realized PnL.
+- Account balance.
+
+**Individual Trade History**
+
+Provide every individual trade with:
+
+- Trade ID.
+- Coin.
+- Direction.
+- Entry timestamp.
+- Entry price.
+- Entry reasoning.
+- Initial Stop Loss.
+- Initial Take Profit.
+- Position size.
+- Leverage (must be 1x).
+- Account risk.
+- Partial exit timestamps and prices, if applicable.
+- Final exit timestamp.
+- Final exit price.
+- Exit reasoning.
+- Trading fees.
+- Net PnL.
+- Final result.
+
+## 9. AI Decision Transparency
+
+For every trade, explain the market conditions that caused the AI to open or close the position.
+
+Show relevant evidence:
+
+- Higher-timeframe structure.
+- Delta behavior.
+- Imbalance conditions.
+- Liquidity events.
+- Absorption.
+- Price-action confirmation.
+- Entry justification.
+- Exit justification.
+
+Also report important NO TRADE decisions when the AI identifies unsuitable market conditions.
+
+Do not simply generate profitable-looking trades. The results must reflect genuine chronological historical simulation.
+
+## 10. Research Folder and Implementation
+
+Create a completely separate research project containing:
+
+- AI trading strategy implementation.
+- Historical Binance data used.
+- Order-flow and footprint calculations.
+- Entry and exit decision records.
+- Backtest engine.
+- Individual trade history.
+- Complete June performance report.
+
+Do not use any old indicator or Pine Script.
+
+## 11. Strict Restrictions
+
+- This is a research and backtesting task ONLY.
+- Do NOT modify the existing live Binance Futures bot.
+- Do NOT connect this strategy to live trading.
+- Do NOT enable real-money execution.
+- Do NOT change the website.
+- Do NOT deploy anything to production.
+- Do NOT change existing live bot configurations.
+- Do NOT modify previous simulator or live trading settings.
+- Keep this AI strategy research project completely separate.
+
+## 12. Final Instructions
+
+Perform the complete June backtest independently.
+
+Do not ask me to provide an indicator, Pine Script, entry price, Stop Loss, Take Profit, or trading signals.
+
+The AI itself must analyze the market, identify opportunities, determine entries, manage positions, and determine exits.
+
+Do not open any question box or chat box.
+
+Do not ask for confirmation.
+
+Do not stop after creating the strategy or backtest interface. Actually run the complete historical backtest and provide the real results.
+
+If any required historical data or functionality is unavailable, clearly report the limitation instead of inventing results.
+
+Start the implementation and execute the full research backtest directly.

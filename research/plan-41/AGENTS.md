@@ -1,0 +1,1 @@
+- Plan-41 order-flow/footprint strategy is offline research only: never import `orderflow.ts`/`run-coin.ts`/`account.ts` into the worker, SQL, Telegram or website, because the owner forbade any link to the live bot.

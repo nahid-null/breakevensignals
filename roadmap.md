@@ -26,3 +26,4 @@ Open:
 - [x] Plan-38: LinReg + Kalman Buy next-candle entry June–July backtest (Files/plan38); not added to the live bot
 - [x] Plan-39: LinReg + Kalman Bot Logic backtest with 5-candle entry window and delayed SL (Files/plan39); not added to the live bot
 - [x] Plan-40: LinReg + Kalman Bot Logic backtest with 3-candle entry window and SL delayed 2 candles (Files/plan40); not added to the live bot
+- [x] Plan-41: own order-flow/footprint strategy, full June backtest on NEAR/LINK/PENGU at 1x (Files/plan41); $10 → $8.13; not added to the live bot
