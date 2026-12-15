@@ -989,6 +989,135 @@ export type Database = {
         }
         Relationships: []
       }
+      research_feed: {
+        Row: {
+          id: string
+          payload: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          payload: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          payload?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      research_feed_events: {
+        Row: {
+          at: string
+          detail: string
+          id: number
+          kind: string
+          symbol: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          at: string
+          detail: string
+          id?: never
+          kind: string
+          symbol?: string | null
+        }
+        Update: {
+          at?: string
+          detail?: string
+          id?: never
+          kind?: string
+          symbol?: string | null
+        }
+        Relationships: []
+      }
+      research_signals: {
+        Row: {
+          direction: string
+          entry: number
+          evidence: NonNullable<Json>
+          exit_at: string | null
+          exit_price: number | null
+          exit_reason: string | null
+          generated_at: string
+          htf_context: string
+          id: string
+          latency: Json | null
+          later_outcome: string | null
+          level: string
+          market_price: number
+          quality: string
+          result_r: number | null
+          rr: number
+          score: number
+          score_needed: number
+          setup: string
+          source: string
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          direction: string
+          entry: number
+          evidence?: NonNullable<Json>
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          generated_at: string
+          htf_context: string
+          id: string
+          latency?: Json | null
+          later_outcome?: string | null
+          level: string
+          market_price: number
+          quality: string
+          result_r?: number | null
+          rr: number
+          score: number
+          score_needed: number
+          setup: string
+          source: string
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          updated_at?: string
+        }
+        Update: {
+          direction?: string
+          entry?: number
+          evidence?: NonNullable<Json>
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          generated_at?: string
+          htf_context?: string
+          id?: string
+          latency?: Json | null
+          later_outcome?: string | null
+          level?: string
+          market_price?: number
+          quality?: string
+          result_r?: number | null
+          rr?: number
+          score?: number
+          score_needed?: number
+          setup?: string
+          source?: string
+          status?: string
+          stop?: number
+          symbol?: string
+          target?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       robot_account: {
         Row: {
           balance: number

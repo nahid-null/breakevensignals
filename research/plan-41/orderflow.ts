@@ -56,7 +56,8 @@ export class Ctx {
   prev?: Profile; hist: Map<number, number>[] = []; compPoc = NaN;
   zones: Zone[] = []; cvd = 0; used = new Set<string>();
   private lvlVol: number[] = []; private lvlCnt: number[] = []; private sV = 0; private sC = 0;
-  constructor(public sym: string, public bin: number) {}
+  /** fixedRR (Plan-42 signal tracker): when set, the take profit is exactly fixedRR × the stop distance instead of a structural level. */
+  constructor(public sym: string, public bin: number, public fixedRR?: number) {}
 
   /** Minimum volume for a price level to count as an imbalance: the average per-level volume of the last 24 hours. */
   minVol() { return this.sC ? this.sV / this.sC : Infinity; }
@@ -228,6 +229,11 @@ export class Ctx {
     ].filter((l) => Number.isFinite(l.p) && s * (l.p - ref) > 0).sort((a, c) => s * (a.p - c.p));
     const blk = opp.find((l) => l.htf && Math.abs(l.p - ref) < R);
     if (blk) return nt(`No room: ${blk.name} ${f(blk.p)} is only ${(Math.abs(blk.p - ref) / R).toFixed(2)}R away from entry`);
+    if (this.fixedRR) {
+      const tp = ref + s * this.fixedRR * R, near = opp[0], inside = opp.filter((l) => Math.abs(l.p - ref) < this.fixedRR! * R);
+      ev.push(near ? `Barriers: nearest opposing level is the ${near.name} ${f(near.p)} at ${(Math.abs(near.p - ref) / R).toFixed(2)}R; ${inside.length} opposing level${inside.length === 1 ? "" : "s"} (${inside.filter((l) => l.htf).length} higher-timeframe) sit before the ${this.fixedRR}R take profit` : `Barriers: no known opposing level before the ${this.fixedRR}R take profit`);
+      return { s, setup, level: L, ext, score, need, evidence: ev, regime, ref, stop, tp1: ref + s * R, tp, tpName: `fixed 1:${this.fixedRR}`, rr: this.fixedRR, riskPct };
+    }
     const fin = opp.find((l) => Math.abs(l.p - ref) >= 2 * R);
     const useM = !fin || Math.abs(fin.p - ref) > 5 * R;
     const tp = useM ? ref + s * 3 * R : fin!.p, tpName = useM ? "measured 3R objective (no structural level between 2R and 5R)" : fin!.name;

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bot, Activity, BookOpen, History, Send, Settings, HeartPulse, List, LineChart, ChevronDown, GitCompare, FlaskConical } from "lucide-react";
+import { Bot, Activity, BookOpen, History, Send, Settings, HeartPulse, List, LineChart, ChevronDown, GitCompare, FlaskConical, Radar } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useRealtimeSync, useStatuses, fmtTime } from "@/lib/data";
 import { StatusBadge } from "./StatusBadge";
@@ -9,6 +9,7 @@ const NAV = [
   { to: "/bot", label: "Futures Bot", icon: Bot },
 ] as const;
 const MORE = [
+  { to: "/research", label: "AI Signal Lab", icon: Radar },
   { to: "/backtest", label: "Filter Backtest", icon: FlaskConical },
   { to: "/parity", label: "Parity Report", icon: GitCompare },
   { to: "/markets", label: "Coin Monitor", icon: LineChart },

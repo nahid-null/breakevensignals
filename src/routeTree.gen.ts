@@ -18,12 +18,14 @@ import { Route as HealthRouteImport } from './routes/health'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as ParityRouteImport } from './routes/parity'
 import { Route as PositionsRouteImport } from './routes/positions'
+import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SetupRouteImport } from './routes/setup'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as TelegramRouteImport } from './routes/telegram'
 import { Route as ApiPublicEngineRouteImport } from './routes/api/public/engine'
+import { Route as ApiPublicResearchSignalsRouteImport } from './routes/api/public/research-signals'
 import { Route as ApiPublicTradingviewWebhookRouteImport } from './routes/api/public/tradingview-webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -72,6 +74,11 @@ const PositionsRoute = PositionsRouteImport.update({
   path: '/positions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -102,6 +109,12 @@ const ApiPublicEngineRoute = ApiPublicEngineRouteImport.update({
   path: '/api/public/engine',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicResearchSignalsRoute =
+  ApiPublicResearchSignalsRouteImport.update({
+    id: '/api/public/research-signals',
+    path: '/api/public/research-signals',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicTradingviewWebhookRoute =
   ApiPublicTradingviewWebhookRouteImport.update({
     id: '/api/public/tradingview-webhook',
@@ -125,12 +138,14 @@ export interface FileRoutesByFullPath {
   '/markets': typeof MarketsRoute
   '/parity': typeof ParityRoute
   '/positions': typeof PositionsRoute
+  '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/signals': typeof SignalsRoute
   '/simulator': typeof SimulatorRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -144,12 +159,14 @@ export interface FileRoutesByTo {
   '/markets': typeof MarketsRoute
   '/parity': typeof ParityRoute
   '/positions': typeof PositionsRoute
+  '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/signals': typeof SignalsRoute
   '/simulator': typeof SimulatorRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -164,12 +181,14 @@ export interface FileRoutesById {
   '/markets': typeof MarketsRoute
   '/parity': typeof ParityRoute
   '/positions': typeof PositionsRoute
+  '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/signals': typeof SignalsRoute
   '/simulator': typeof SimulatorRoute
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -185,12 +204,14 @@ export interface FileRouteTypes {
     | '/markets'
     | '/parity'
     | '/positions'
+    | '/research'
     | '/settings'
     | '/setup'
     | '/signals'
     | '/simulator'
     | '/telegram'
     | '/api/public/engine'
+    | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -204,12 +225,14 @@ export interface FileRouteTypes {
     | '/markets'
     | '/parity'
     | '/positions'
+    | '/research'
     | '/settings'
     | '/setup'
     | '/signals'
     | '/simulator'
     | '/telegram'
     | '/api/public/engine'
+    | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
   id:
@@ -223,12 +246,14 @@ export interface FileRouteTypes {
     | '/markets'
     | '/parity'
     | '/positions'
+    | '/research'
     | '/settings'
     | '/setup'
     | '/signals'
     | '/simulator'
     | '/telegram'
     | '/api/public/engine'
+    | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -243,12 +268,14 @@ export interface RootRouteChildren {
   MarketsRoute: typeof MarketsRoute
   ParityRoute: typeof ParityRoute
   PositionsRoute: typeof PositionsRoute
+  ResearchRoute: typeof ResearchRoute
   SettingsRoute: typeof SettingsRoute
   SetupRoute: typeof SetupRoute
   SignalsRoute: typeof SignalsRoute
   SimulatorRoute: typeof SimulatorRoute
   TelegramRoute: typeof TelegramRoute
   ApiPublicEngineRoute: typeof ApiPublicEngineRoute
+  ApiPublicResearchSignalsRoute: typeof ApiPublicResearchSignalsRoute
   ApiPublicTradingviewWebhookRoute: typeof ApiPublicTradingviewWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -318,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PositionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -360,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicEngineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/research-signals': {
+      id: '/api/public/research-signals'
+      path: '/api/public/research-signals'
+      fullPath: '/api/public/research-signals'
+      preLoaderRoute: typeof ApiPublicResearchSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/tradingview-webhook': {
       id: '/api/public/tradingview-webhook'
       path: '/api/public/tradingview-webhook'
@@ -387,12 +428,14 @@ const rootRouteChildren: RootRouteChildren = {
   MarketsRoute: MarketsRoute,
   ParityRoute: ParityRoute,
   PositionsRoute: PositionsRoute,
+  ResearchRoute: ResearchRoute,
   SettingsRoute: SettingsRoute,
   SetupRoute: SetupRoute,
   SignalsRoute: SignalsRoute,
   SimulatorRoute: SimulatorRoute,
   TelegramRoute: TelegramRoute,
   ApiPublicEngineRoute: ApiPublicEngineRoute,
+  ApiPublicResearchSignalsRoute: ApiPublicResearchSignalsRoute,
   ApiPublicTradingviewWebhookRoute: ApiPublicTradingviewWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

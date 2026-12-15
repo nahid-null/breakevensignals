@@ -1,0 +1,405 @@
+# PLAN-41: AI INSTITUTIONAL ORDER FLOW SIGNAL GENERATOR & LIVE PERFORMANCE TRACKER
+
+IMPORTANT: Do NOT open any question box, chat box, confirmation dialog, or ask me any questions. Execute all instructions directly without requesting confirmation.
+
+This is a completely new research implementation.
+
+I do NOT want the AI to execute any trades. I only want it to independently analyze the market, generate trading signals, and track whether each signal reaches its Take Profit or Stop Loss.
+
+The AI must operate using real-time Binance market data, not simulated or delayed market information.
+
+## 1. Core Trading Strategy
+
+Continue using the complete institutional order-flow and footprint trading philosophy described in the previous Plan-41 strategy.
+
+The AI must independently analyze:
+
+- Institutional order flow.
+- Footprint charts.
+- Volume Delta.
+- Diagonal imbalances.
+- Stacked buy and sell imbalances.
+- Absorption.
+- Exhaustion.
+- Liquidity sweeps.
+- Trapped buyers and sellers.
+- Support and resistance.
+- Higher-timeframe market structure.
+- BOS and CHoCH.
+- Value Area High (VAH).
+- Value Area Low (VAL).
+- Point of Control (POC).
+- Auction market behavior.
+- Price action and momentum shifts.
+
+Use:
+- 4H for major market context.
+- 1H for market structure and important zones.
+- 15M for intermediate confirmation.
+- 5M for precise signal generation and tracking.
+
+Use contextual reasoning rather than blindly following fixed mechanical triggers.
+
+The AI itself must decide:
+
+- OPEN LONG SIGNAL.
+- OPEN SHORT SIGNAL.
+- NO TRADE.
+- CLOSE SIGNAL.
+- TAKE PROFIT.
+- STOP LOSS.
+
+Do not use any previous Pine Script or indicator.
+
+## 2. Independent AI Signal Generation
+
+The AI must independently identify opportunities in the market.
+
+Before generating a signal, analyze:
+
+1. Higher-timeframe direction.
+2. Current price location.
+3. Important liquidity zones.
+4. Volume Delta behavior.
+5. Footprint imbalances.
+6. Absorption and exhaustion.
+7. Market structure.
+8. Price action confirmation.
+9. Potential opposing barriers.
+10. Risk-to-reward opportunity.
+
+Only generate a signal when the combined market evidence supports a reasonable trading opportunity.
+
+Do not force signals.
+
+NO TRADE is a valid decision.
+
+For every generated signal, record:
+
+- Unique Signal ID.
+- Coin.
+- LONG or SHORT.
+- Signal generation timestamp.
+- Actual Binance market price at signal generation.
+- Proposed Entry price.
+- Stop Loss price.
+- Take Profit price.
+- Risk/Reward ratio.
+- Higher-timeframe context.
+- Order-flow evidence.
+- Delta and imbalance evidence.
+- Liquidity analysis.
+- Entry reasoning.
+- Signal confidence or evidence-based quality classification.
+
+## 3. Take Profit and Stop Loss – Fixed 1:3 Risk/Reward
+
+Every signal must use an original Risk/Reward ratio of exactly 1:3.
+
+Calculate targets as follows:
+
+For LONG:
+
+- Entry = E
+- Stop Loss = E − D
+- Take Profit = E + (3 × D)
+
+For SHORT:
+
+- Entry = E
+- Stop Loss = E + D
+- Take Profit = E − (3 × D)
+
+Here, D represents the distance between Entry and Stop Loss.
+
+The AI must independently determine a logical structural Stop Loss based on market structure, liquidity and invalidation.
+
+The Take Profit must be calculated using the exact 1:3 Risk/Reward ratio.
+
+Do not randomly choose SL or TP prices.
+
+Do not change the original Entry, SL or TP after a signal is generated.
+
+Record the exact prices and timestamps for every signal.
+
+## 4. Signal Monitoring and Result Tracking
+
+IMPORTANT: No actual trades must be executed.
+
+When the AI generates a signal:
+
+1. Save the signal.
+2. Monitor the actual Binance market price continuously.
+3. Track whether the market reaches the original Take Profit or Stop Loss.
+4. If TP is reached first, mark the signal as TP HIT.
+5. If SL is reached first, mark the signal as SL HIT.
+6. If neither level has been reached, mark it as OPEN / ACTIVE.
+7. If the signal becomes invalidated before either level is reached, record it separately as INVALIDATED, with the exact reason and timestamp.
+
+Do not modify Entry, SL or TP after signal generation.
+
+Apply identical rules to LONG and SHORT signals.
+
+Use real historical trade/tick data where available to determine which level was reached first.
+
+Do not assume candle OHLC alone proves the execution sequence when both TP and SL appear inside the same candle.
+
+If intrabar ordering cannot be established, mark the result as AMBIGUOUS instead of inventing a win or loss.
+
+## 5. Real-Time Binance Market Data – Critical Requirement
+
+The most important requirement is that the AI must use actual live Binance market data.
+
+Connect the research system to Binance public market-data endpoints and WebSocket streams.
+
+Use:
+
+- Binance USDT-M Futures live prices.
+- Real-time trade streams.
+- Real-time 5-minute candle updates.
+- Real-time 15-minute candle updates.
+- Real-time 1-hour candle updates.
+- Real-time 4-hour candle updates.
+- Trade-by-trade volume information.
+- Real-time bid/ask data where available.
+- Actual historical Binance Futures trade data for backtesting.
+
+Do not use:
+
+- TradingView delayed prices.
+- Artificially generated candles.
+- Randomly simulated market prices.
+- Old cached market prices as live data.
+- Fake footprint information.
+
+Calculate Volume Delta from actual trade-side information where available.
+
+Clearly distinguish between:
+- Actual live data.
+- Historical data.
+- Derived order-flow calculations.
+- Estimated or unavailable information.
+
+## 6. Live Data Latency and Reliability Monitoring
+
+I specifically want to know whether the AI is receiving market data like a real-time trading system.
+
+Build a live data monitoring system that records:
+
+- Binance exchange event timestamp.
+- Local data receipt timestamp.
+- WebSocket connection status.
+- Last received trade timestamp.
+- Last received candle timestamp.
+- Data processing timestamp.
+- Signal generation timestamp.
+- Market price at signal generation.
+- Total data latency in milliseconds.
+- Signal processing latency.
+- Missing or delayed data events.
+- WebSocket disconnections.
+- Reconnection events.
+- Stale market-data warnings.
+
+Calculate:
+
+- Average latency.
+- Maximum latency.
+- Minimum latency.
+- 95th percentile latency.
+- Number of missed or delayed data events.
+- Number of WebSocket reconnections.
+
+IMPORTANT:
+
+Do not claim zero latency.
+
+Measure actual latency using exchange timestamps and local receipt timestamps.
+
+Clearly distinguish network latency, data processing latency and signal-generation latency.
+
+If the data feed becomes stale or disconnected, do not generate new signals using stale prices.
+
+## 7. Coins
+
+Monitor these three Binance USDT-M Futures markets:
+
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+The AI must analyze all three markets independently.
+
+Do not let one coin's signal block another coin's signal.
+
+Multiple signals may remain active simultaneously.
+
+## 8. Historical Backtest – Full June 2026
+
+Run a complete historical signal-generation backtest for:
+
+June 1, 2026 through June 30, 2026.
+
+Use actual Binance USDT-M Futures historical data.
+
+The AI must independently analyze historical market conditions and generate its own signals chronologically.
+
+Use:
+- 4H market context.
+- 1H structure.
+- 15M confirmation.
+- 5M signal generation.
+- Historical trade-level data for Delta and footprint calculations where available.
+
+Never use future candles or future price information when generating historical signals.
+
+The backtest must not use the previous fixed indicator or old simulator logic.
+
+## 9. Signal Performance Report
+
+Provide a complete report containing:
+
+**Overall Results**
+- Total signals generated.
+- Total LONG signals.
+- Total SHORT signals.
+- Total TP HIT.
+- Total SL HIT.
+- Total active signals.
+- Total invalidated signals.
+- Total ambiguous outcomes.
+- Win rate.
+- TP/SL distribution.
+- Average time to TP.
+- Average time to SL.
+- Average planned Risk/Reward.
+
+**Coin-by-Coin Results**
+
+Provide separate reports for:
+- NEARUSDT.
+- LINKUSDT.
+- PENGUUSDT.
+
+**Daily Results**
+
+Show the complete daily breakdown for all 30 days of June.
+
+**Every Individual Signal**
+
+Provide:
+- Signal ID.
+- Coin.
+- Direction.
+- Signal timestamp.
+- Entry price.
+- Stop Loss.
+- Take Profit.
+- Exact 1:3 Risk/Reward.
+- Market conditions at signal time.
+- Entry reasoning.
+- Exit timestamp.
+- Exit price.
+- Final result.
+- Reason for TP or SL outcome.
+
+## 10. Live Signal Dashboard
+
+Create a separate research dashboard showing:
+
+**Live Market Status**
+- Binance connection status.
+- WebSocket status.
+- Live data latency.
+- Last market update.
+- Last signal generation time.
+- Market data freshness.
+
+**Signal Statistics**
+- Total signals.
+- LONG signals.
+- SHORT signals.
+- TP wins.
+- SL losses.
+- Active signals.
+- Invalidated signals.
+- Win rate.
+
+**Active Signal Monitoring**
+
+For each active signal show:
+
+- Coin.
+- Direction.
+- Entry.
+- Current market price.
+- Stop Loss.
+- Take Profit.
+- Distance to TP.
+- Distance to SL.
+- Current unrealized theoretical PnL.
+- Signal age.
+- Current status.
+
+This is signal tracking only, not an actual account position.
+
+## 11. Strict No-Trading Rule
+
+THIS IS EXTREMELY IMPORTANT.
+
+I do NOT want actual trading.
+
+- Do NOT place Binance orders.
+- Do NOT execute market orders.
+- Do NOT execute limit orders.
+- Do NOT create real positions.
+- Do NOT use leverage.
+- Do NOT use account balance for real trading.
+- Do NOT connect private trading API keys.
+- Do NOT modify the existing live Binance Futures bot.
+- Do NOT change existing live trading settings.
+- Do NOT enable live trading.
+
+Only use public Binance market-data access.
+
+This system is exclusively for independent AI signal generation, historical backtesting and signal performance tracking.
+
+## 12. Separate Research Project
+
+Keep everything inside the separate Plan-41 research project.
+
+Save:
+- AI strategy implementation.
+- Market data connection.
+- Historical data.
+- Order-flow calculations.
+- Signal generation engine.
+- Signal tracking engine.
+- Latency monitoring.
+- Historical backtest results.
+- Individual signal history.
+- Research dashboard.
+
+Do not overwrite or modify the existing live trading project.
+
+## 13. Final Requirements
+
+I want an actual working AI signal-generation and tracking system, not just a strategy description or dashboard mockup.
+
+The AI must independently analyze market data and generate signals.
+
+It must count every signal, monitor every signal and accurately report how many reached TP and how many reached SL.
+
+It must also prove whether the data is genuinely real-time and report actual market-data latency.
+
+Use the exact 1:3 Risk/Reward for every generated signal.
+
+Do not ask me for indicators, scripts, entry prices, SL, TP or trading decisions.
+
+Do not open any question box or chat box.
+
+Do not request confirmation.
+
+Implement the complete system and run the full June historical backtest. Report actual results and clearly disclose any unavailable data or technical limitations.
+
+Do not claim completion until the historical backtest and live market-data monitoring have actually been tested.
