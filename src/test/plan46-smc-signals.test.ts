@@ -20,4 +20,16 @@ describe("Plan-46 saved SMC + Volume signals", () => {
     expect(send({ status: "TP HIT", fill_price: 100, net_r: 1.96, gross_r: 2, cost_r: 0.04, net_pct: 1.9, exit_price: 102, filled_at: 1780272060000, exit_at: 1780272120000 })).toBe(true);
     expect(send({ target: 101 })).toBe(false);
   });
+  it("Plan-47: stores a fixed-study signal only when its Take Profit is exactly 1:3", () => {
+    const fixed = { study: "plan-47", id: "SMC3-NEAR-202606010000-L" };
+    expect(validSmcSignal({ direction: "LONG", entry: 100, stop: 99, target: 103 }, "plan-47")).toBe(true);   // owner's LONG example
+    expect(validSmcSignal({ direction: "SHORT", entry: 100, stop: 101, target: 97 }, "plan-47")).toBe(true);  // owner's SHORT example
+    expect(validSmcSignal({ direction: "LONG", entry: 100, stop: 99, target: 102 }, "plan-47")).toBe(false);
+    expect(validSmcSignal({ direction: "LONG", entry: 100, stop: 99, target: 103.01 }, "plan-47")).toBe(false);
+    expect(validSmcSignal({ direction: "SHORT", entry: 100, stop: 101, target: 96.5 }, "plan-47")).toBe(false);
+    expect(send({ ...fixed, target: 103 })).toBe(true);
+    expect(send({ ...fixed, target: 102 })).toBe(false);            // a liquidity-style target is refused
+    expect(send({ ...fixed, id: base.id, target: 103 })).toBe(false); // cannot pose as the earlier study
+    expect(send({ id: "SMC3-NEAR-202606010000-L" })).toBe(false);
+  });
 });

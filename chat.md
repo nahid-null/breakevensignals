@@ -605,3 +605,14 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Files/plan46: June, July, combined and three per-coin reports, signals CSV, skipped setups CSV.
 - Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed. The published site needs a publish to show the new page.
 
+
+
+## 2026-12-15 Plan-47 — Smart Risk SMC + Volume with Take Profit fixed at exactly 1:3 (historical signals and reports only)
+- Owner's brief: research/plan-47/Plan-47.txt (uploaded twice; Plan-48.txt is byte-identical). Only change to Plan-46: TP = Entry + 3 × (Entry − SL) for LONG, Entry − 3 × (SL − Entry) for SHORT, on every signal; no market level as target. Entry, Stop Loss, all signal and no-trade conditions (including the existing liquidity-room check), costs and outcome rules unchanged.
+- Same engine (research/plan-46): `PLAN47_FIXED_RR`, `fixedTarget`, engine option `fixedRR`, study switch `PLAN46_STUDY` (default plan-47; plan-46 still reproducible), signal ids `SMC3-…`. The run stops if any signal is not exactly 1:3.
+- Database (migration 0063): `study` label on smc_signals (existing rows = plan-46, untouched); the database and the save check refuse a plan-47 signal that is not exactly 1:3. Page /smc shows the newest run, titled SMART RISK SMC + VOLUME — FIXED 1:3 RRR, with the previous report kept in a comparison table.
+- June–July re-run from the candles: 38 signals (19 long / 19 short) — the same 38 as Plan-46 with identical Entry and Stop Loss; entry filled 22, 5 TP, 17 SL, 16 missed entries, 0 invalidated / ambiguous / active; win rate 22.7%; fixed R:R 1:3 (38 of 38 exact, no tick deviation); average −0.26R per filled trade; −2.0R before costs, −5.80R after costs (costs 3.8R); −6.76% unleveraged; max 7 losses in a row; max drawdown 12.4R; average trade 228 min.
+- June 19 signals (1 TP / 12 SL, −11.19R); July 19 (4 / 5, +5.39R). NEAR 14 (4 / 6, +4.40R), LINK 11 (0 / 5, −6.15R), PENGU 13 (1 / 6, −4.05R). LONG 19 (4 / 7, +3.26R), SHORT 19 (1 / 10, −9.06R).
+- Versus Plan-46 (9 TP / 15 SL / 14 missed, +6.75R): fewer targets reached, two more entries missed (price hit the nearer 1:3 target before the entry), result turned negative. Break-even needs about 29% winners at 1:3 after costs; it had 22.7%.
+- Files/plan47: June, July, combined and three per-coin reports, signals CSV, skipped setups CSV. Plan-46 files and its 38 stored signals are kept.
+- Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed. The published site needs a publish to show the new page.

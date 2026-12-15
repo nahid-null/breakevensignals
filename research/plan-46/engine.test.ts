@@ -1,6 +1,6 @@
 // Plan-46 — bun test research/plan-46/engine.test.ts
 import { expect, test } from "bun:test";
-import { M1, M15, resultR, RULES, SmcEngine, Tf, type Bar, type Sig } from "./engine";
+import { fixedTarget, M1, M15, PLAN47_FIXED_RR, resultR, RULES, SmcEngine, Tf, type Bar, type Sig } from "./engine";
 
 const bar = (t: number, o: number, h: number, l: number, c: number, q = 100): Bar => ({ t, o, h, l, c, q, tb: q / 2 });
 test("structure: swings confirm only after the candles to their right close, and breaks need a close", () => {
@@ -41,4 +41,11 @@ test("outcomes: target and stop inside one minute are AMBIGUOUS unless the trade
   expect(run([k(0, 101, 99.9), k(1, 102.5, 98.5)], [100.5, 98.9, 102.2]).status).toBe("SL HIT");
   expect(run([k(0, 101, 99.9), k(1, 102.5, 98.5)], [100.5, 102, 98.9]).status).toBe("TP HIT");
   expect(run([k(0, 102.5, 99.5)], [101, 102, 99.9]).status).toBe("MISSED ENTRY"); // target traded before the entry
+});
+test("Plan-47: Take Profit is exactly 1:3 of the signal's own Entry and Stop Loss, LONG and SHORT", () => {
+  expect(PLAN47_FIXED_RR).toBe(3);
+  expect(fixedTarget(100, 99, 3, 0.01)).toBe(103);  // owner's LONG example: entry 100, stop 99 -> TP 103
+  expect(fixedTarget(100, 101, 3, 0.01)).toBe(97);  // owner's SHORT example: entry 100, stop 101 -> TP 97
+  expect(fixedTarget(2.345, 2.31, 3, 0.001)).toBe(2.45); // stays on the price tick, no rounding drift
+  expect(fixedTarget(0.012345, 0.012789, 3, 0.000001)).toBe(0.011013);
 });

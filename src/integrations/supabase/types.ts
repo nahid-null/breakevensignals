@@ -2625,6 +2625,7 @@ export type Database = {
           spike_ratio: number
           status: string
           stop: number
+          study: string
           symbol: string
           target: number
           target_basis: string
@@ -2658,6 +2659,7 @@ export type Database = {
           spike_ratio: number
           status: string
           stop: number
+          study?: string
           symbol: string
           target: number
           target_basis: string
@@ -2690,6 +2692,7 @@ export type Database = {
           spike_ratio?: number
           status?: string
           stop?: number
+          study?: string
           symbol?: string
           target?: number
           target_basis?: string

@@ -22,8 +22,8 @@ export const Route = createFileRoute("/smc")({
   validateSearch: validate,
   head: () => ({ meta: [
     { title: "SMC + Volume Backtest — NAHID Signal Terminal" },
-    { name: "description", content: "Historical backtest of a Smart Money Concepts + volume confirmation strategy on NEAR, LINK and PENGU for June and July 2026: signals, TP and SL hits, missed entries and costs. No trades are placed." },
-    { property: "og:title", content: "Smart Money Concepts + Volume backtest" },
+    { name: "description", content: "Historical backtest of a Smart Money Concepts + volume confirmation strategy with a fixed 1:3 Take Profit on NEAR, LINK and PENGU for June and July 2026: signals, TP and SL hits, missed entries and costs. No trades are placed." },
+    { property: "og:title", content: "Smart Risk SMC + Volume — fixed 1:3 backtest" },
     { property: "og:description", content: "1h structure and Order Blocks, 15m CHoCH with volume spike, and every signal's real outcome. Reports only." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
@@ -32,17 +32,18 @@ export const Route = createFileRoute("/smc")({
 });
 
 type Stats = { total: number; long: number; short: number; reached: number; filled: number; tp: number; sl: number; active: number; missed: number; invalidated: number; ambiguous: number; win_rate: number | null; avg_rr: number | null;
-  gross_r: number; net_r: number; net_pct: number; cost_r: number; avg_duration_min: number | null; max_consecutive_losses: number; max_drawdown_r: number };
+  gross_r: number; net_r: number; net_pct: number; cost_r: number; avg_r?: number | null; avg_win_r?: number | null; avg_loss_r?: number | null; avg_duration_min: number | null; max_consecutive_losses: number; max_drawdown_r: number };
 type Count = { reason: string; n: number };
 type Funnel = { pois: number; order_blocks: number; fvgs: number; setups_evaluated: number; signals: number; skipped_setups: number; skip_reasons: Count[]; with_sweep: number; with_inducement: number; divergence_detected: number; divergence_not_applicable: number; avg_spike: number | null; false_choch: number };
 type Named = { name: string; stats: Stats };
 type Rules = { pivot1h: number; pivot15: number; chopBars: number; chopFlips: number; poiMaxAgeH: number; fvgMinAtr: number; watchBars: number; divMinCandles: number; divMaxRatio: number; spikeLen: number; spikeMin: number; bufferPct: number; minRiskPct: number; maxRiskPct: number; minRR: number; pendingBars: number };
-type Summary = { from: number; to: number; combined: Stats; funnel: Funnel; sides: Named[]; poi_kinds: Named[]; rules: Rules; two_level_minutes: number; two_level_minutes_resolved: number;
+type Summary = { fixed_rr?: number; fixed_rr_exact?: number; from: number; to: number; combined: Stats; funnel: Funnel; sides: Named[]; poi_kinds: Named[]; rules: Rules; two_level_minutes: number; two_level_minutes_resolved: number;
   months: { month: string; name: string; stats: Stats; funnel: Funnel; sides: Named[]; coins: { symbol: string; stats: Stats }[] }[]; per_coin: { symbol: string; stats: Stats; funnel: Funnel; sides: Named[] }[];
   coins: Record<string, { candles_in_range: number; candles_expected: number; missing_candles: number; history_from: string }> };
 type Signal = { id: string; symbol: string; direction: "LONG" | "SHORT"; generated_at: string; htf_trend: string; confirmation: string; poi: string; liquidity: string; divergence: string; spike_ratio: number; details: Record<string, number | string>; entry: number; stop: number; target: number; rr: number;
   target_basis: string; explanation: string; status: string; reached: boolean; fill_price: number | null; filled_at: string | null; exit_at: string | null; exit_price: number | null; exit_reason: string | null; gross_r: number | null; net_r: number | null; net_pct: number | null; cost_r: number | null };
-type Data = { run: { id: string; summary: Summary } | null; page: number; pageSize: number; matching: number; signals: Signal[]; skips: { symbol: string; at: string; direction: string; reason: string; detail: string }[] };
+type Prev = { id: string; summary: { combined: Stats; months: { name: string; stats: Stats }[]; per_coin: { symbol: string; stats: Stats }[] } | null };
+type Data = { run: { id: string; summary: Summary } | null; previous?: Prev | null; page: number; pageSize: number; matching: number; signals: Signal[]; skips: { symbol: string; at: string; direction: string; reason: string; detail: string }[] };
 
 const px = (n: unknown) => (n === null || n === undefined || Number.isNaN(Number(n)) ? "—" : Number(Number(n).toPrecision(7)).toString());
 const stamp = (t: number | string | null | undefined) => (t ? new Date(t).toISOString().slice(0, 16).replace("T", " ") : "—");
@@ -50,6 +51,7 @@ const pct = (n: number | null) => (n === null ? "—" : `${n.toFixed(1)}%`);
 const rr = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(1)}R`;
 const sign = (n: number) => (n > 0 ? "text-long" : n < 0 ? "text-short" : "");
 const tone = (s: string) => (s === "TP HIT" ? "text-long" : s === "SL HIT" ? "text-short" : s === "ACTIVE" ? "text-active" : "text-waiting");
+const avgR = (s: Stats) => s.avg_r ?? (s.filled ? s.net_r / s.filled : null); // reports saved before the fixed 1:3 run carry no average
 const dur = (a: string | null, b: string | null) => (a && b ? `${Math.round((Date.parse(b) - Date.parse(a)) / 60_000)} min` : "—");
 
 function Card({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
@@ -64,11 +66,11 @@ function Tile({ label, value, className, big }: { label: string; value: React.Re
 const th = "px-2 py-1.5 text-left font-medium", td = "px-2 py-1.5 font-mono", btn = "rounded border border-border px-2 py-1 text-xs disabled:opacity-40", on = "border-active text-active";
 
 function StatsTable({ rows }: { rows: { name: string; stats: Stats; bold?: boolean }[] }) {
-  return <div className="overflow-x-auto"><table className="w-full min-w-[1240px] text-xs">
-    <thead className="border-b border-border text-muted-foreground"><tr><th className={th}>Report</th><th className={th}>Signals</th><th className={th}>Long</th><th className={th}>Short</th><th className={th}>Entry reached</th><th className={th}>Entry filled</th><th className={th}>TP hit</th><th className={th}>SL hit</th><th className={th}>Missed</th><th className={th}>Invalidated</th><th className={th}>Ambiguous</th><th className={th}>Active</th><th className={th}>Win rate</th><th className={th}>Avg R:R</th><th className={th}>Net R</th><th className={th}>Net %</th><th className={th}>Avg duration</th><th className={th}>Max losses in a row</th><th className={th}>Max drawdown</th></tr></thead>
+  return <div className="overflow-x-auto"><table className="w-full min-w-[1320px] text-xs">
+    <thead className="border-b border-border text-muted-foreground"><tr><th className={th}>Report</th><th className={th}>Signals</th><th className={th}>Long</th><th className={th}>Short</th><th className={th}>Entry reached</th><th className={th}>Entry filled</th><th className={th}>TP hit</th><th className={th}>SL hit</th><th className={th}>Missed</th><th className={th}>Invalidated</th><th className={th}>Ambiguous</th><th className={th}>Active</th><th className={th}>Win rate</th><th className={th}>R:R</th><th className={th}>Avg R / trade</th><th className={th}>Net R</th><th className={th}>Net %</th><th className={th}>Avg duration</th><th className={th}>Max losses in a row</th><th className={th}>Max drawdown</th></tr></thead>
     <tbody>{rows.map(({ name, stats: s, bold }) => (
       <tr key={name} className={cn("border-b border-border/50", bold && "font-semibold")}><td className={td}>{name}</td><td className={td}>{s.total}</td><td className={cn(td, "text-long")}>{s.long}</td><td className={cn(td, "text-short")}>{s.short}</td><td className={td}>{s.reached}</td><td className={td}>{s.filled}</td><td className={cn(td, "text-long")}>{s.tp}</td><td className={cn(td, "text-short")}>{s.sl}</td>
-        <td className={td}>{s.missed}</td><td className={td}>{s.invalidated}</td><td className={td}>{s.ambiguous}</td><td className={td}>{s.active}</td><td className={td}>{pct(s.win_rate)}</td><td className={td}>{s.avg_rr === null ? "—" : `1:${s.avg_rr.toFixed(2)}`}</td>
+        <td className={td}>{s.missed}</td><td className={td}>{s.invalidated}</td><td className={td}>{s.ambiguous}</td><td className={td}>{s.active}</td><td className={td}>{pct(s.win_rate)}</td><td className={td}>{s.avg_rr === null ? "—" : `1:${s.avg_rr.toFixed(2)}`}</td><td className={cn(td, sign(avgR(s) ?? 0))}>{avgR(s) === null ? "—" : `${avgR(s)! > 0 ? "+" : ""}${avgR(s)!.toFixed(2)}R`}</td>
         <td className={cn(td, sign(s.net_r))}>{rr(s.net_r)}</td><td className={cn(td, sign(s.net_pct))}>{s.net_pct > 0 ? "+" : ""}{s.net_pct.toFixed(2)}%</td><td className={td}>{s.avg_duration_min === null ? "—" : `${Math.round(s.avg_duration_min)} min`}</td><td className={td}>{s.max_consecutive_losses}</td><td className={td}>{s.max_drawdown_r.toFixed(1)}R</td></tr>))}</tbody>
   </table></div>;
 }
@@ -94,17 +96,18 @@ function SmcPage() {
   const search = Route.useSearch(), navigate = Route.useNavigate(), read = useServerFn(readSmc), [text, setText] = useState(search.q ?? "");
   const q = useQuery({ queryKey: ["smc", search], queryFn: () => read({ data: search }), placeholderData: keepPreviousData });
   const set = (patch: Record<string, string | number | undefined>) => { void navigate({ to: ".", search: (prev) => validate({ ...prev, ...patch }) }); };
+  const fixed = (q.data as Data | undefined)?.run?.summary.fixed_rr;
   const head = (
     <div>
-      <h1 className="text-lg font-semibold">Smart Money Concepts + Volume — backtest</h1>
-      <p className="text-sm text-muted-foreground">1-hour trend, Order Blocks and Fair Value Gaps; 15-minute CHoCH confirmed by a volume spike; volume divergence on the retracement. NEAR, LINK and PENGU (Binance USDT-M futures). <span className="text-foreground">Historical signals and reports only: no orders, no account, no notifications.</span></p>
+      <h1 className="text-lg font-semibold">{fixed ? `SMART RISK SMC + VOLUME — FIXED 1:${fixed} RRR` : "Smart Money Concepts + Volume — backtest"}</h1>
+      <p className="text-sm text-muted-foreground">{fixed && <span className="text-foreground">Every Take Profit is exactly {fixed} × the risk between Entry and Stop Loss. </span>}1-hour trend, Order Blocks and Fair Value Gaps; 15-minute CHoCH confirmed by a volume spike; volume divergence on the retracement. NEAR, LINK and PENGU (Binance USDT-M futures). <span className="text-foreground">Historical signals and reports only: no orders, no account, no notifications.</span></p>
     </div>
   );
   if (q.isLoading) return <div className="space-y-4">{head}<p className="text-sm text-muted-foreground">Loading the backtest report…</p></div>;
   if (q.error || !q.data) return <div className="space-y-4">{head}<p className="text-sm text-short">Could not load the backtest report: {q.error?.message}</p></div>;
   const d = q.data as Data;
   if (!d.run) return <div className="space-y-4">{head}<p className="text-sm text-muted-foreground">No backtest has been saved yet.</p></div>;
-  const s = d.run.summary, c = s.combined, f = s.funnel, R = s.rules, pages = Math.max(1, Math.ceil(d.matching / d.pageSize));
+  const s = d.run.summary, fx = s.fixed_rr, prev = d.previous?.summary ?? null, c = s.combined, f = s.funnel, R = s.rules, pages = Math.max(1, Math.ceil(d.matching / d.pageSize));
   const period = `${stamp(s.from).slice(0, 10)} to ${stamp(s.to - 86_400_000).slice(0, 10)}`, label = s.months.map((m) => m.name.split(" ")[0]).join("–");
   return (
     <div className="space-y-4">
@@ -119,8 +122,12 @@ function SmcPage() {
           <Tile label="Active signals" value={c.active} className="text-active" /><Tile label="LONG signals" value={c.long} className="text-long" /><Tile label="SHORT signals" value={c.short} className="text-short" /><Tile label="Missed entries" value={c.missed} className="text-waiting" /><Tile label="Invalidated signals" value={c.invalidated} className="text-waiting" /><Tile label="Ambiguous signals" value={c.ambiguous} />
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <Tile label="Win rate (TP vs SL)" value={pct(c.win_rate)} /><Tile label="Average risk-to-reward" value={c.avg_rr === null ? "—" : `1:${c.avg_rr.toFixed(2)}`} /><Tile label="Net theoretical PnL after costs" value={`${rr(c.net_r)} · ${c.net_pct > 0 ? "+" : ""}${c.net_pct.toFixed(2)}%`} className={sign(c.net_r)} />
+          <Tile label="Win rate (TP vs SL)" value={pct(c.win_rate)} /><Tile label={fx ? "Fixed risk-to-reward" : "Average risk-to-reward"} value={fx ? `1:${fx}` : c.avg_rr === null ? "—" : `1:${c.avg_rr.toFixed(2)}`} /><Tile label="Net theoretical PnL after costs" value={`${rr(c.net_r)} · ${c.net_pct > 0 ? "+" : ""}${c.net_pct.toFixed(2)}%`} className={sign(c.net_r)} />
         </div>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <Tile label="Average R-multiple" value={avgR(c) === null ? "—" : `${avgR(c)! > 0 ? "+" : ""}${avgR(c)!.toFixed(2)}R`} className={sign(avgR(c) ?? 0)} /><Tile label="Net R" value={`${c.net_r > 0 ? "+" : ""}${c.net_r.toFixed(2)}R`} className={sign(c.net_r)} /><Tile label="Maximum drawdown" value={`${c.max_drawdown_r.toFixed(1)}R`} /><Tile label="Max consecutive losses" value={c.max_consecutive_losses} /><Tile label="Average trade duration" value={c.avg_duration_min === null ? "—" : `${Math.round(c.avg_duration_min)} min`} />
+        </div>
+        {fx && <p className="mt-2 text-xs text-foreground">Checked: {s.fixed_rr_exact} of {c.total} signals are exactly 1:{fx} (Take Profit = Entry ± {fx} × the distance to the Stop Loss). No market level is used as a target.</p>}
         <p className="mt-2 text-[11px] text-muted-foreground">Generated signals {c.total} · entry reached {c.reached} · theoretical entries filled {c.filled} (price traded at least one tick through the limit entry) · missed entries {c.missed}. Win rate counts Take Profit against Stop Loss only. PnL is in R (each trade's own risk) and in % of price without leverage.</p>
       </div>
 
@@ -128,10 +135,19 @@ function SmcPage() {
         <ul className="list-disc space-y-1 pl-4 text-sm">
           <li>{c.total} signals in the period; {c.filled} filled: <span className="text-long">{c.tp} Take Profit</span> and <span className="text-short">{c.sl} Stop Loss</span> ({pct(c.win_rate)} win rate). <span className="text-muted-foreground">{c.missed} never filled, {c.invalidated} invalidated before entry, {c.ambiguous} ambiguous, {c.active} still active.</span></li>
           <li>Net result after modelled costs: <span className={cn("font-mono", sign(c.net_r))}>{rr(c.net_r)}</span> <span className="text-muted-foreground">({rr(c.gross_r)} before costs; costs {c.cost_r.toFixed(1)}R). Worst run {c.max_consecutive_losses} losses in a row; maximum drawdown {c.max_drawdown_r.toFixed(1)}R.</span></li>
-          <li className="text-muted-foreground">{c.net_r > 0 ? `The total is positive only because the winners are large (average planned R:R 1:${c.avg_rr?.toFixed(2)}); ${c.sl > c.tp ? "more filled trades lost than won" : "a few trades decide the total"}.` : "The strategy did not make money in this period under these rules."} The months disagree: {s.months.map((m) => `${m.name.split(" ")[0]} ${rr(m.stats.net_r)} (${m.stats.tp} TP / ${m.stats.sl} SL)`).join(", ")}.</li>
+          {fx && c.avg_win_r != null && c.avg_loss_r != null && <li>Why 1:{fx} was not enough: a winner paid {rr(c.avg_win_r)} and a loser cost {rr(c.avg_loss_r)} after costs, so more than {((-c.avg_loss_r / (c.avg_win_r - c.avg_loss_r)) * 100).toFixed(1)}% of filled trades must win to break even. <span className="text-muted-foreground">It had {pct(c.win_rate)}.</span></li>}
+          {fx && prev && <li>Same {c.total} signals, same Entry and Stop Loss as the previous report; only the target moved. <span className="text-muted-foreground">Previous: {prev.combined.tp} TP / {prev.combined.sl} SL / {prev.combined.missed} missed, {rr(prev.combined.net_r)}. Fixed 1:{fx}: {c.tp} TP / {c.sl} SL / {c.missed} missed, {rr(c.net_r)}.</span></li>}
+          <li className="text-muted-foreground">{c.net_r > 0 ? `The total is positive only because the winners are large (planned R:R 1:${c.avg_rr?.toFixed(2)}); ${c.sl > c.tp ? "more filled trades lost than won" : "a few trades decide the total"}.` : "The strategy did not make money in this period under these rules."} By month: {s.months.map((m) => `${m.name.split(" ")[0]} ${rr(m.stats.net_r)} (${m.stats.tp} TP / ${m.stats.sl} SL)`).join(", ")}.</li>
           <li className="text-muted-foreground">Only {c.filled} filled trades: too few to prove an edge in either direction. No win rate is claimed beyond these counts.</li>
         </ul>
       </Card>
+
+      {fx && prev && <Card title="Previous report kept for comparison" note="Previous = Take Profit at the nearest opposing liquidity">
+        <StatsTable rows={[{ name: "Previous · Combined", stats: prev.combined }, { name: `Fixed 1:${fx} · Combined`, stats: c, bold: true },
+          ...s.months.flatMap((m) => { const o = prev.months.find((x) => x.name === m.name); return [...(o ? [{ name: `Previous · ${m.name.split(" ")[0]}`, stats: o.stats }] : []), { name: `Fixed 1:${fx} · ${m.name.split(" ")[0]}`, stats: m.stats, bold: true }]; }),
+          ...s.per_coin.flatMap((p) => { const o = prev.per_coin.find((x) => x.symbol === p.symbol); return [...(o ? [{ name: `Previous · ${p.symbol.replace("USDT", "")}`, stats: o.stats }] : []), { name: `Fixed 1:${fx} · ${p.symbol.replace("USDT", "")}`, stats: p.stats, bold: true }]; })]} />
+        <p className="mt-3 text-[11px] text-muted-foreground">The previous signals and report files are still stored. Signal history below shows the fixed 1:{fx} run only.</p>
+      </Card>}
 
       <Card title="Monthly reports" note="Each month and the combined period"><StatsTable rows={[...s.months.map((m) => ({ name: m.name, stats: m.stats })), { name: "Combined", stats: c, bold: true }]} /></Card>
       <Card title="Per-coin reports" note={`${label} 2026`}><StatsTable rows={s.per_coin.map((p) => ({ name: p.symbol, stats: p.stats }))} /></Card>
@@ -181,7 +197,7 @@ function SmcPage() {
               <td className={td}><details><summary className="cursor-pointer">{x.id}</summary><Details s={x} /></details></td>
               <td className={td}>{x.symbol.replace("USDT", "")}</td><td className={td}>{stamp(x.generated_at)}</td><td className={cn(td, x.direction === "LONG" ? "text-long" : "text-short")}>{x.direction}</td><td className={td}>{x.htf_trend.split(" ")[0]}</td>
               <td className={td}>{String(x.details["poi_kind"])}</td><td className={td}>{Number(x.details["sweeps"]) > 0 ? "yes" : "no"}</td><td className={td}>{x.details["divergence_ratio"] === "n/a" ? "n/a" : `${Number(x.details["divergence_ratio"]).toFixed(2)}×`}</td><td className={td}>{Number(x.spike_ratio).toFixed(2)}×</td>
-              <td className={td}>{px(x.entry)}</td><td className={td}>{px(x.stop)}</td><td className={td}>{px(x.target)}</td><td className={td}>1:{Number(x.rr).toFixed(2)}</td><td className={cn(td, tone(x.status))}>{x.status}</td>
+              <td className={td}>{px(x.entry)}</td><td className={td}>{px(x.stop)}</td><td className={td}>{px(x.target)}</td><td className={td}>1:{fx ? Number(Number(x.rr).toFixed(6)) : Number(x.rr).toFixed(2)}</td><td className={cn(td, tone(x.status))}>{x.status}</td>
               <td className={td}>{x.status === "TP HIT" || x.status === "SL HIT" ? stamp(x.exit_at).slice(5) : "—"}</td><td className={td}>{dur(x.filled_at, x.exit_at)}</td>
               <td className={cn(td, x.net_r === null ? "" : sign(Number(x.net_r)))}>{x.net_r === null ? "—" : `${Number(x.net_r).toFixed(2)}R`}</td>
             </tr>))}</tbody>
@@ -203,7 +219,7 @@ function SmcPage() {
           <li><span className="text-foreground">Points of Interest (1h):</span> Order Block = last opposite candle before the leg that broke structure; Fair Value Gap = three-candle gap of at least {R.fvgMinAtr} × ATR. Each exists only from the close that completes it, is used once (first touch), and is invalidated by a 15-minute close through it.</li>
           <li><span className="text-foreground">Volume divergence:</span> on the retracement into the POI, average 15-minute volume of the second half must be at most {R.divMaxRatio} × the first half; not applicable under {R.divMinCandles} candles.</li>
           <li><span className="text-foreground">CHoCH + volume spike (15m):</span> within {R.watchBars} candles of the touch, a close beyond the last confirmed 15-minute swing of the retracement, with a candle of that move at {R.spikeMin} × the average volume of the {R.spikeLen} completed candles before it.</li>
-          <li><span className="text-foreground">Entry, SL, TP:</span> limit entry one tick in front of the 15-minute CHoCH Order Block (or the broken swing level as a Flip Zone); stop {(R.bufferPct * 100).toFixed(2)}% beyond the far side of that zone; target = nearest untaken opposing liquidity giving at least 1:{R.minRR}, otherwise no signal. Fixed at signal creation. The order expires after {R.pendingBars} 15-minute candles.</li>
+          <li><span className="text-foreground">Entry, SL, TP:</span> limit entry one tick in front of the 15-minute CHoCH Order Block (or the broken swing level as a Flip Zone); stop {(R.bufferPct * 100).toFixed(2)}% beyond the far side of that zone; {fx ? `Take Profit = Entry + ${fx} × (Entry − Stop Loss) for a LONG and Entry − ${fx} × (Stop Loss − Entry) for a SHORT, on every signal — the only rule that changed. Opposing liquidity is still measured for analysis and the earlier no-trade condition is unchanged (no untaken liquidity at least 1:${R.minRR} away = no signal), but it never moves the target.` : `target = nearest untaken opposing liquidity giving at least 1:${R.minRR}, otherwise no signal.`} Fixed at signal creation. The order expires after {R.pendingBars} 15-minute candles.</li>
           <li><span className="text-foreground">Liquidity sweeps and inducement</span> are evaluated and reported on every signal; a sweep is not required for a signal.</li>
           <li><span className="text-foreground">Measured:</span> prices, volume and aggressive buy/sell volume. <span className="text-foreground">Inferred:</span> swings, BOS/CHoCH, Order Blocks, FVGs, sweeps and inducement (rule-based readings of candles).</li>
           <li><span className="text-foreground">Costs are a model:</span> no historical bid/ask or order book exists, so spread is one price tick, slippage 0.02% on market exits, and a limit entry counts as filled only on a one-tick trade-through. A Take Profit counts on touch. No funding fees, no leverage, no account.</li>

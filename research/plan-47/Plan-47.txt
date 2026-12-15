@@ -1,0 +1,261 @@
+# UPDATE AND RUN: Smart Risk SMC + Volume Strategy — Fixed 1:3 RRR Backtest
+
+Act as an institutional quantitative trading strategist and backtesting system architect.
+
+Update the existing Smart Risk strategy based on:
+
+**"Master Smart Money Concepts with Volume Trading Strategies"**
+
+Your task is to change the Take Profit calculation to a strictly fixed 1:3 Risk-to-Reward ratio and rerun the complete historical backtest for June and July 2026.
+
+## 1. STRICT IMPLEMENTATION INSTRUCTIONS
+
+- Do NOT create or open any chatbot, AI chat window, question box, questionnaire, or conversational interface.
+- Do NOT ask me any questions.
+- Implement everything directly.
+- Do NOT create a mock dashboard or fabricated backtest.
+- Keep the existing Smart Risk SMC + Volume strategy.
+- Do NOT replace the strategy with another strategy.
+- Do NOT modify any unrelated project, live trading bot, or production system.
+- This is a signal-generation and historical backtesting system ONLY.
+- Never execute real trades or place exchange orders.
+- No private API keys or Telegram notifications.
+
+## 2. ONLY CHANGE THE TAKE PROFIT LOGIC
+
+Set the Take Profit to an EXACT FIXED 1:3 Risk-to-Reward Ratio for EVERY LONG and SHORT signal.
+
+This is mandatory. There must be no alternative Take Profit calculation.
+
+### LONG TP Formula
+
+- Entry = E
+- Stop Loss = SL
+- Risk = E - SL
+- Reward = Risk × 3
+
+**TP = E + 3 × (E - SL)**
+
+Example:
+- Entry: 100
+- Stop Loss: 99
+- Risk: 1
+- Take Profit: 103
+- Risk-to-Reward: 1:3
+
+### SHORT TP Formula
+
+- Entry = E
+- Stop Loss = SL
+- Risk = SL - E
+- Reward = Risk × 3
+
+**TP = E - 3 × (SL - E)**
+
+Example:
+- Entry: 100
+- Stop Loss: 101
+- Risk: 1
+- Take Profit: 97
+- Risk-to-Reward: 1:3
+
+### ABSOLUTE TP REQUIREMENTS
+
+- Every signal MUST have exactly 1:3 RRR.
+- Calculate TP using the actual signal Entry and Stop Loss.
+- Never use opposing liquidity, swing highs/lows, Order Blocks, FVGs, or other market levels as alternative TP targets.
+- These market structure levels may still be used for analysis, but they must never override the fixed 1:3 TP.
+- Do NOT change Entry to force the ratio.
+- Do NOT change Stop Loss to force the ratio.
+- Do NOT modify TP after signal generation.
+- Apply the same calculation to every coin, every month, LONG and SHORT.
+- Respect Binance tick-size precision. Preserve the closest valid 1:3 target and report any unavoidable precision deviation.
+
+## 3. KEEP THE ENTIRE EXISTING STRATEGY UNCHANGED
+
+All existing strategy logic must remain exactly the same:
+
+**SMC Market Structure**
+- Higher-timeframe trend detection.
+- Higher Highs and Higher Lows.
+- Lower Highs and Lower Lows.
+- Bullish and Bearish BOS.
+- CHoCH detection.
+
+**Order Flow and POI**
+- Bullish and Bearish Order Blocks.
+- Supply and Demand zones.
+- Fair Value Gaps.
+- Mitigated and unmitigated zone detection.
+- Inducement and liquidity sweeps.
+- Flip Zones.
+
+**Volume Confirmation**
+- Counter-trend Volume Divergence.
+- Declining volume detection.
+- Volume Spike confirmation.
+- Volume moving-average comparison.
+- Volume-based directional confirmation.
+
+**Entry Logic**
+- Existing 1H market structure.
+- Existing 15M confirmation.
+- Existing refined CHoCH Order Block / Flip Zone entry.
+- Existing LONG and SHORT confirmation requirements.
+
+**Other Existing Rules**
+- Stop Loss placement.
+- No-Trade conditions.
+- Session and chop filters.
+- Spread and slippage modeling.
+- Signal validation.
+- Historical data sources.
+- Dashboard design.
+- Signal history and reporting.
+
+Do not optimize, loosen, tighten, remove, or rewrite any of these rules.
+
+ONLY change the Take Profit calculation and recalculate the dependent backtest results.
+
+## 4. RERUN THE COMPLETE HISTORICAL BACKTEST
+
+Use actual Binance USDT-M Futures historical market data.
+
+Pairs:
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+Periods:
+
+1. June 1–30, 2026.
+2. July 1–31, 2026.
+3. Combined June 1–July 31, 2026.
+
+Use the original historical Entry and Stop Loss logic.
+
+Recalculate every valid signal's TP using the fixed 1:3 formula.
+
+Reprocess historical price data chronologically to determine whether the new TP or original SL was reached first.
+
+Do NOT reuse the old TP HIT or SL HIT results because the TP levels have changed.
+
+Do NOT generate fabricated results or assume that old winners remain winners.
+
+## 5. SIGNAL OUTCOME TRACKING
+
+Every signal must have one of these statuses:
+
+- TP HIT
+- SL HIT
+- ACTIVE
+- MISSED ENTRY
+- INVALIDATED
+- AMBIGUOUS
+
+Rules:
+- TP HIT only when the newly calculated fixed 1:3 TP is actually reached.
+- SL HIT when the original SL is reached first.
+- If both levels are touched in the same candle and the sequence cannot be verified, mark AMBIGUOUS.
+- Use finer-grained historical data when available.
+- Never assume TP was hit first.
+- Keep the original Entry and SL unchanged.
+- Never silently discard losing signals.
+
+## 6. REQUIRED DASHBOARD REPORT
+
+The following three numbers must be prominently displayed:
+
+**TOTAL SIGNALS**
+
+**TOTAL TAKE PROFIT HIT**
+
+**TOTAL STOP LOSS HIT**
+
+Also display:
+- LONG Signals.
+- SHORT Signals.
+- Active Signals.
+- Missed Entries.
+- Invalidated Signals.
+- Ambiguous Signals.
+- Win Rate (%).
+- Fixed Risk-to-Reward: 1:3.
+- Average R-Multiple.
+- Net R.
+- Net theoretical PnL after modeled costs.
+- Maximum Drawdown.
+- Maximum Consecutive Losses.
+- Average Trade Duration.
+
+### Separate Reports
+
+- June 2026.
+- July 2026.
+- Combined June–July 2026.
+
+### Per-Coin Reports
+
+- NEARUSDT.
+- LINKUSDT.
+- PENGUUSDT.
+
+Show total signals, TP hits, SL hits, win rate, and performance for every coin separately.
+
+## 7. COMPLETE SIGNAL HISTORY
+
+For every signal, show:
+
+- Signal ID.
+- Coin.
+- LONG / SHORT.
+- Signal timestamp (UTC).
+- BOS / CHoCH confirmation.
+- Order Block / FVG / POI details.
+- Liquidity sweep details.
+- Volume Divergence information.
+- Volume Spike ratio.
+- Entry price.
+- Original Stop Loss.
+- Newly calculated Fixed 1:3 Take Profit.
+- Exact Risk-to-Reward ratio.
+- Final outcome.
+- TP/SL hit timestamp.
+- Trade duration.
+
+## 8. ACCURACY REQUIREMENTS
+
+- No look-ahead bias.
+- No repainting.
+- No future candle information.
+- No fabricated historical data.
+- No fabricated signals.
+- No hindsight-based entries.
+- No artificial TP or SL modifications.
+- No duplicate signals.
+- Preserve all original strategy rules.
+- Clearly disclose missing historical data and execution-cost limitations.
+
+## 9. FINAL EXECUTION REQUIREMENT
+
+Actually implement the fixed 1:3 TP calculation and run the complete June and July 2026 historical backtests.
+
+Deliver:
+1. Updated June report.
+2. Updated July report.
+3. Updated combined June–July report.
+4. Updated NEARUSDT report.
+5. Updated LINKUSDT report.
+6. Updated PENGUUSDT report.
+7. Complete signal history.
+8. Honest performance verdict using the new fixed 1:3 TP.
+
+Keep the previous backtest report for comparison. Clearly label the new report:
+
+**SMART RISK SMC + VOLUME — FIXED 1:3 RRR**
+
+FINAL ABSOLUTE REQUIREMENT:
+
+Every signal MUST use a fixed 1:3 Risk-to-Reward ratio. No exceptions. No alternative TP logic.
+
+Do not create any chatbot, question box, or conversational interface. Do not ask questions. Directly implement the update, rerun both monthly backtests, and display the actual results. Do not stop at a visual mockup.

@@ -16,6 +16,10 @@ export const RULES = {
   pendingBars: 24,                   // 15m candles (6h) a limit entry stays valid
   equalPct: 0.001, maker: 0.0002, taker: 0.0005, slip: 0.0002,
 } as const;
+/** Plan-47 (owner's only change): Take Profit fixed at exactly 1:3 of the signal's own risk. Plan-46 (liquidity target) stays reproducible without it. */
+export const PLAN47_FIXED_RR = 3;
+/** TP = Entry + rr × (Entry − Stop Loss); the same formula gives Entry − rr × (Stop Loss − Entry) for a SHORT. Rounded to the nearest valid price tick. */
+export function fixedTarget(entry: number, stop: number, rr: number, tick: number) { return +(Math.round((entry + (entry - stop) * rr) / tick) * tick).toPrecision(12); }
 export type Bar = Candle;
 export type Piv = { i: number; t: number; price: number; label: string; swept?: number };
 export type Ev = { dir: 1 | -1; kind: "BOS" | "CHoCH"; t: number; level: number; i: number; legIdx: number };
@@ -74,7 +78,7 @@ function merge(a: Bar | undefined, k: Candle, ms: number): Bar { return a ? { t:
 export class SmcEngine {
   h1 = new Tf(H1, RULES.pivot1h); m15 = new Tf(M15, RULES.pivot15); pois: Poi[] = []; watch = new Map<1 | -1, Watch>(); sig: Sig | undefined; flips: number[] = [];
   private a15: Bar | undefined; private a1h: Bar | undefined; private last: Candle | undefined; private seq = 0;
-  constructor(readonly sym: string, readonly tick: number, readonly from: number, readonly to: number, readonly emit: (e: Out) => void, readonly resolver: Resolver = () => null) {}
+  constructor(readonly sym: string, readonly tick: number, readonly from: number, readonly to: number, readonly emit: (e: Out) => void, readonly resolver: Resolver = () => null, readonly fixedRR?: number) {}
   private px(x: number, up: boolean) { return +((up ? Math.ceil(x / this.tick - 1e-9) : Math.floor(x / this.tick + 1e-9)) * this.tick).toPrecision(12); }
   private armed(t: number) { return t >= this.from && t < this.to; }
   private skip(t: number, dir: 1 | -1, reason: string, detail: string) { if (this.armed(t)) this.emit({ type: "skip", skip: { sym: this.sym, t, dir: nm(dir), reason, detail } }); }
@@ -181,7 +185,7 @@ export class SmcEngine {
     const pick = pools.find((x) => (dir * (x.price - entry)) / risk >= RULES.minRR);
     if (!pick) return this.skip(now, dir, "Poor risk-to-reward", `${choch}; entry ${entry}, stop ${stop}: ${pools.length ? `the farthest untaken liquidity (${pools[pools.length - 1]!.price}) is only 1:${((dir * (pools[pools.length - 1]!.price - entry)) / risk).toFixed(2)}` : "no untaken opposing liquidity exists"} (needs 1:${RULES.minRR})`);
     if (this.sig) return this.skip(now, dir, "Signal already open on this coin", `${choch} at ${poi}; ${this.sig.id} is still ${this.sig.fill === undefined ? "waiting for its entry" : "open"}`);
-    const eq = pools.filter((x) => Math.abs(x.price - pick.price) <= pick.price * RULES.equalPct).length, target = pick.price, rr = (dir * (target - entry)) / risk;
+    const eq = pools.filter((x) => Math.abs(x.price - pick.price) <= pick.price * RULES.equalPct).length, fx = this.fixedRR, target = fx ? fixedTarget(entry, stop, fx, this.tick) : pick.price, rr = (dir * (target - entry)) / risk, liqRR = (dir * (pick.price - entry)) / risk;
     // Liquidity taken on the way into the POI (pools on the stop side that were swept and then reclaimed by the CHoCH close)
     const swept: { price: number; text: string; ind: boolean }[] = [];
     for (const [tf, name] of [[this.m15, "15m"], [this.h1, "1h"]] as const) for (const p of dir === 1 ? tf.lows : tf.highs) if (p.swept !== undefined && p.swept >= o.t && p.swept < now && dir * (b.c - p.price) > 0)
@@ -189,10 +193,10 @@ export class SmcEngine {
     const equal = swept.some((x, a) => swept.some((y, c) => a < c && Math.abs(x.price - y.price) <= x.price * RULES.equalPct)), ind = swept.some((x) => x.ind);
     const liquidity = swept.length ? `${dir === 1 ? "Sell-side" : "Buy-side"} liquidity sweep: ${swept.slice(-3).map((x) => x.text).join("; ")}${equal ? "; equal " + (dir === 1 ? "lows" : "highs") + " taken" : ""}. Inducement before the POI: ${ind ? "yes" : "no"}` : `No ${dir === 1 ? "sell-side" : "buy-side"} sweep: price reached the POI without taking a confirmed swing ${dir === 1 ? "low" : "high"}`;
     const sc = B[sj]!, share = dir === 1 ? sc.tb / sc.q : 1 - sc.tb / sc.q, t = new Date(now).toISOString();
-    const sig: Sig = { id: `SMC-${this.sym.replace("USDT", "")}-${t.slice(0, 10).replace(/-/g, "")}${t.slice(11, 16).replace(":", "")}-${dir === 1 ? "L" : "S"}`, sym: this.sym, dir: nm(dir), s: dir, t: now, htf: this.htfText(), confirm: choch, poi, liquidity, divergence, spike: +spike.toFixed(2),
-      details: { poi_kind: w.poi.kind, poi_top: w.poi.top, poi_bottom: w.poi.bottom, poi_formed: w.poi.created, poi_touched: w.tapT, choch_level: lv.price, choch_swing_time: lv.t, choch_close: b.c, retracement_candles: n, divergence_ratio: Number.isNaN(ratio) ? "n/a" : +ratio.toFixed(2), spike_candle: sc.t, spike_side_share_pct: +(share * 100).toFixed(1), entry_zone: zone, sweeps: swept.length, inducement: ind ? "yes" : "no", equal_levels: equal ? "yes" : "no", target_equal_pools: eq },
-      entry, stop, target, rr: +rr.toFixed(2), targetBasis: `${pick.basis}${eq > 1 ? ` (${eq} pools within 0.1%)` : ""}`, status: "ACTIVE", reached: false, silent: !this.armed(now),
-      why: `1h trend ${dir === 1 ? "bullish" : "bearish"}; price retraced into the unmitigated ${poi}; ${liquidity.split(". Inducement")[0]}; volume divergence ${Number.isNaN(ratio) ? "not applicable" : `${ratio.toFixed(2)}×`}; ${choch}; volume spike ${spike.toFixed(2)}× (${(share * 100).toFixed(0)}% ${dir === 1 ? "buying" : "selling"}); limit entry at the ${zone}; stop beyond the zone; target = ${pick.basis} (1:${rr.toFixed(2)}).` };
+    const sig: Sig = { id: `${fx ? "SMC3" : "SMC"}-${this.sym.replace("USDT", "")}-${t.slice(0, 10).replace(/-/g, "")}${t.slice(11, 16).replace(":", "")}-${dir === 1 ? "L" : "S"}`, sym: this.sym, dir: nm(dir), s: dir, t: now, htf: this.htfText(), confirm: choch, poi, liquidity, divergence, spike: +spike.toFixed(2),
+      details: { poi_kind: w.poi.kind, poi_top: w.poi.top, poi_bottom: w.poi.bottom, poi_formed: w.poi.created, poi_touched: w.tapT, choch_level: lv.price, choch_swing_time: lv.t, choch_close: b.c, retracement_candles: n, divergence_ratio: Number.isNaN(ratio) ? "n/a" : +ratio.toFixed(2), spike_candle: sc.t, spike_side_share_pct: +(share * 100).toFixed(1), entry_zone: zone, sweeps: swept.length, inducement: ind ? "yes" : "no", equal_levels: equal ? "yes" : "no", target_equal_pools: eq, ...(fx ? { fixed_rr: fx, nearest_liquidity: pick.price, nearest_liquidity_rr: +liqRR.toFixed(2), nearest_liquidity_basis: pick.basis } : {}) },
+      entry, stop, target, rr: fx ? +rr.toFixed(9) : +rr.toFixed(2), targetBasis: fx ? `Fixed 1:${fx} = Entry ${dir === 1 ? "+" : "−"} ${fx} × risk. Nearest opposing liquidity (analysis only): ${pick.price}, ${pick.basis} (1:${liqRR.toFixed(2)})` : `${pick.basis}${eq > 1 ? ` (${eq} pools within 0.1%)` : ""}`, status: "ACTIVE", reached: false, silent: !this.armed(now),
+      why: `1h trend ${dir === 1 ? "bullish" : "bearish"}; price retraced into the unmitigated ${poi}; ${liquidity.split(". Inducement")[0]}; volume divergence ${Number.isNaN(ratio) ? "not applicable" : `${ratio.toFixed(2)}×`}; ${choch}; volume spike ${spike.toFixed(2)}× (${(share * 100).toFixed(0)}% ${dir === 1 ? "buying" : "selling"}); limit entry at the ${zone}; stop beyond the zone; target = ${fx ? `fixed 1:${fx} (Entry ${dir === 1 ? "+" : "−"} ${fx} × risk)` : `${pick.basis} (1:${rr.toFixed(2)})`}.` };
     this.sig = sig; if (!sig.silent) this.emit({ type: "signal", sig });
   }
 

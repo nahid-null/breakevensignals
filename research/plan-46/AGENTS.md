@@ -4,3 +4,6 @@
 - Every decision uses closed candles only (1h and 15m built from 1m); swings, Order Blocks and FVGs exist only from the close that completes them, because hindsight zones would leak future data.
 - Every POI touch ends as a signal or a recorded skip with its reason; never drop one silently.
 - It reuses `research/plan-44/data.ts` for candles; keep that loader's output shape stable.
+- Plan-47 changed only the Take Profit (`PLAN47_FIXED_RR`, `fixedTarget`, engine option `fixedRR`): keep Entry, Stop Loss, every no-trade condition (including the liquidity-room check that still skips "Poor risk-to-reward") and the outcome rules shared by both studies, because the owner forbade any other change; `PLAN46_STUDY=plan-46` must keep reproducing the earlier run.
+- `/smc` shows the newest saved run; the newest run of the other study is passed along for the comparison table only and its signals are never listed, so the previous report stays intact and separate.
+- `smc_signals.study` keeps the fixed-RR run (`SMC3-` ids; exact ratio enforced in `src/lib/smc-signals.server.ts` and by a database check) apart from the liquidity-target run, so neither can rewrite or pose as the other.

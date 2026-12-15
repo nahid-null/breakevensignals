@@ -442,6 +442,13 @@
       "when": 1797345366166,
       "tag": "0062_plan46_smc_volume_backtest",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797346454776,
+      "tag": "0063_plan47_smc_fixed_rr_study",
+      "breakpoints": true
     }
   ]
 }
