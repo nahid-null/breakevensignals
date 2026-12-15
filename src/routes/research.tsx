@@ -34,6 +34,7 @@ const px = (n: unknown) => (n === null || n === undefined || Number.isNaN(Number
 const ms = (n: number | undefined | null) => (n === undefined || n === null ? "—" : `${n < 10 ? n.toFixed(1) : Math.round(n)} ms`);
 const clock = (t: number | string | null | undefined) => (t ? new Date(t).toISOString().slice(11, 19) : "—");
 const stamp = (t: number | string | null | undefined) => (t ? `${new Date(t).toISOString().slice(0, 16).replace("T", " ")} UTC` : "—");
+const short = (t: number | string | null | undefined) => (t ? `${new Date(t).toISOString().slice(5, 16).replace("T", " ")} UTC` : "—");
 const ago = (from: number, to: number) => { const s = Math.max(0, Math.round((to - from) / 1000)); return s < 90 ? `${s}s` : s < 5400 ? `${Math.round(s / 60)} min` : s < 172_800 ? `${(s / 3600).toFixed(1)} h` : `${Math.round(s / 86_400)} d`; };
 const statusTone = (s: string) => (s === "TP HIT" || s === "LIVE" || s === "OPEN" ? "text-long" : s === "SL HIT" || s === "OFFLINE" || s === "STOPPED" || s === "DISCONNECTED" ? "text-short" : s === "ACTIVE" ? "text-active" : "text-waiting");
 const winRate = (s: Stats) => (s.tp + s.sl > 0 ? `${((s.tp / (s.tp + s.sl)) * 100).toFixed(1)}%` : "—");
@@ -113,12 +114,12 @@ function ResearchPage() {
           <Stat label="Latency (average)" value={ms(f?.trade_latency_all.avg_ms)} />
           <Stat label="Latency (min / max)" value={f?.trade_latency_all.samples ? `${ms(f.trade_latency_all.min_ms)} / ${ms(f.trade_latency_all.max_ms)}` : "—"} />
           <Stat label="Last market update" value={f?.last_message_received_ms ? `${clock(f.last_message_received_ms)} UTC` : "—"} />
-          <Stat label="Last signal generated" value={f?.last_signal_at_ms ? stamp(f.last_signal_at_ms) : "none yet"} />
+          <Stat label="Last signal generated" value={f?.last_signal_at_ms ? short(f.last_signal_at_ms) : "none yet"} />
           <Stat label="Signal delay after candle close" value={ms(f?.signal_delay_after_close.avg_ms)} />
           <Stat label="Decision time" value={ms(f?.decision_processing.avg_ms)} />
           <Stat label="Reconnections" value={f?.reconnections ?? "—"} />
           <Stat label="Clock difference to Binance" value={f ? `${ms(f.clock_offset_ms)} (±${ms((f.clock_round_trip_ms ?? 0) / 2)})` : "—"} />
-          <Stat label="Running since" value={f ? stamp(f.started_at_ms) : "—"} />
+          <Stat label="Running since" value={f ? short(f.started_at_ms) : "—"} />
         </div>
         {f && <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[980px] text-xs">
           <thead className="border-b border-border text-muted-foreground"><tr><th className={th}>Coin</th><th className={th}>Status</th><th className={th}>Last price</th><th className={th}>Bid / Ask</th><th className={th}>Last trade</th><th className={th}>Latency now</th><th className={th}>Average</th><th className={th}>95th pct</th><th className={th}>Min / Max</th><th className={th}>Processing</th><th className={th}>5m / 15m / 1h / 4h candle update</th><th className={th}>Missed</th><th className={th}>Delayed</th><th className={th}>Stale</th><th className={th}>Candle check</th></tr></thead>

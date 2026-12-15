@@ -1,1 +1,3 @@
-- Plan-41 order-flow/footprint strategy is offline research only: never import `orderflow.ts`/`run-coin.ts`/`account.ts` into the worker, SQL, Telegram or website, because the owner forbade any link to the live bot.
+- Plan-41 order-flow/footprint strategy is research only: never import `orderflow.ts`/`run-coin.ts`/`account.ts` or `signals/*` into the worker (`engine-worker`), bot SQL or Telegram, because the owner forbade any link to the live bot.
+- Plan-42 signal tracker (`signals/`) runs as its own process on public Binance data only and saves through `/api/public/research-signals` into the `research_*` tables shown on `/research`; it must never sign a Binance request or place an order, because the owner wants signals only.
+- Backtest and live share `signals/engine.ts`; Entry/SL/TP are written once (exact 1:3) and never updated, so results cannot be rewritten after the fact.

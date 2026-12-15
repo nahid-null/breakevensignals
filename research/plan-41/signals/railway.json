@@ -1,0 +1,5 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": { "builder": "DOCKERFILE", "dockerfilePath": "research/plan-41/signals/Dockerfile" },
+  "deploy": { "numReplicas": 1, "restartPolicyType": "ALWAYS", "healthcheckPath": "/healthz", "healthcheckTimeout": 300 }
+}
