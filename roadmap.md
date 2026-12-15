@@ -30,3 +30,4 @@ Open:
 - [x] Plan-42: research signal tracker + AI Signal Lab page (June: 202 signals, 43 TP / 100 SL); live tracker not running continuously
 - [x] Plan-43: 1-Minute Fibonacci Scalping signal backtester + Fib Scalper page (June: 3,020 signals, 450 TP / 726 SL, −475.6R net); live monitor built and verified
 - Plan-43 live monitor needs its own always-on service to run continuously (waits on the owner: research/plan-43/railway.json + ENGINE_APP_URL + ENGINE_SHARED_SECRET).
+- [x] Plan-44: Market Profile PBD / P-Setup backtest June–August 2026 + Market Profile page (67 signals, 19 TP / 9 SL / 39 invalidated, −12.6R net); reports in Files/plan44

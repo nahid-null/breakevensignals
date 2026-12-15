@@ -1,0 +1,4 @@
+- Plan-44 Market Profile PBD backtester is research and reports only: never import `research/plan-44/*` into the worker (`engine-worker`), bot SQL or Telegram, and never sign a Binance request here, because the owner forbade trading, account use and notifications for it.
+- The `/market-profile` page reads only the `mp_*` tables (server-only), written once through `/api/public/mp-signals` with the engine shared secret; rows are inserted and never updated, so a backtest signal cannot be rewritten afterwards.
+- Change `RULES` only as a new, documented study with its own run: the values were written once, checked on May 2026 and run once on June–August, so tuning them on reported months would be hindsight.
+- Profiles use completed UTC days and Monday-start weeks only; never read the forming day or week for context, because that would leak future data into past decisions.

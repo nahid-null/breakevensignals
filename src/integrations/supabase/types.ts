@@ -1149,6 +1149,193 @@ export type Database = {
         }
         Relationships: []
       }
+      mp_runs: {
+        Row: {
+          created_at: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          range_from?: string
+          range_to?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      mp_sessions: {
+        Row: {
+          breakouts_inside_value: number
+          daily_bias: string
+          day: string
+          direction: string | null
+          levels: NonNullable<Json>
+          reason: string
+          regime: string
+          signals: number
+          skips: number
+          symbol: string
+          vpoc_direction: string
+          weekly_regime: string
+        }
+        ComputedFields: never
+        Insert: {
+          breakouts_inside_value?: number
+          daily_bias: string
+          day: string
+          direction?: string | null
+          levels: NonNullable<Json>
+          reason: string
+          regime: string
+          signals?: number
+          skips?: number
+          symbol: string
+          vpoc_direction: string
+          weekly_regime: string
+        }
+        Update: {
+          breakouts_inside_value?: number
+          daily_bias?: string
+          day?: string
+          direction?: string | null
+          levels?: NonNullable<Json>
+          reason?: string
+          regime?: string
+          signals?: number
+          skips?: number
+          symbol?: string
+          vpoc_direction?: string
+          weekly_regime?: string
+        }
+        Relationships: []
+      }
+      mp_signals: {
+        Row: {
+          cost_r: number | null
+          created_at: string
+          daily_bias: string
+          direction: string
+          entry: number
+          exit_at: string | null
+          exit_price: number | null
+          exit_reason: string | null
+          explanation: string
+          fill_price: number | null
+          filled_at: string | null
+          generated_at: string
+          gross_r: number | null
+          id: string
+          levels: NonNullable<Json>
+          net_pct: number | null
+          net_r: number | null
+          rr: number
+          setup: NonNullable<Json>
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          target_basis: string
+          vpoc_direction: string
+          weekly_regime: string
+        }
+        ComputedFields: never
+        Insert: {
+          cost_r?: number | null
+          created_at?: string
+          daily_bias: string
+          direction: string
+          entry: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at: string
+          gross_r?: number | null
+          id: string
+          levels: NonNullable<Json>
+          net_pct?: number | null
+          net_r?: number | null
+          rr: number
+          setup: NonNullable<Json>
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          target_basis: string
+          vpoc_direction: string
+          weekly_regime: string
+        }
+        Update: {
+          cost_r?: number | null
+          created_at?: string
+          daily_bias?: string
+          direction?: string
+          entry?: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation?: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at?: string
+          gross_r?: number | null
+          id?: string
+          levels?: NonNullable<Json>
+          net_pct?: number | null
+          net_r?: number | null
+          rr?: number
+          setup?: NonNullable<Json>
+          status?: string
+          stop?: number
+          symbol?: string
+          target?: number
+          target_basis?: string
+          vpoc_direction?: string
+          weekly_regime?: string
+        }
+        Relationships: []
+      }
+      mp_skips: {
+        Row: {
+          at: string
+          detail: string
+          direction: string
+          id: number
+          reason: string
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          at: string
+          detail: string
+          direction: string
+          id?: never
+          reason: string
+          symbol: string
+        }
+        Update: {
+          at?: string
+          detail?: string
+          direction?: string
+          id?: never
+          reason?: string
+          symbol?: string
+        }
+        Relationships: []
+      }
       research_feed: {
         Row: {
           id: string

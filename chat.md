@@ -572,3 +572,14 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Files/plan43: plan43-full-report.md, plan43-signals.csv, plan43-skipped-setups.csv.
 - Live monitor verified in a short session here; it is not running continuously (needs its own always-on service, like Plan-42). Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed.
 
+## 2026-12-15 Plan-44 — Tom Vorwald Market Profile PBD / P-Setup backtester (historical signals and reports only)
+- New separate project research/plan-44: `data.ts` (Binance public archive 1m futures candles), `engine.ts` (volume profiles from 1m candles in ~0.1% bins, UTC days, Monday weeks; weekly context = yesterday vs the weekly value before it; daily bias = 3 rising/falling VPOCs + shifted value area; setup = 20-minute micro-balance beyond yesterday's VAH/VAL, P/D/b shape, decisive 1m close with >=55% aggressive volume and 1.5x volume; entry next 1m open; SL 0.02% beyond the balance; TP nearest profile level 1R–4R else 2R; close back inside the balance = INVALIDATED; same-candle TP+SL checked against trade-by-trade archive), `backtest.ts`, `report.ts`, `save.ts`, `engine.test.ts`.
+- Database (migration 0060): mp_signals, mp_sessions, mp_skips, mp_runs — server-only, insert-once. Route /api/public/mp-signals (engine shared secret). Page /market-profile (More → Market Profile): big TOTAL SIGNALS / TP / SL, verdict, monthly, per-coin and month-by-coin tables, balance vs imbalance, searchable signal history, skipped setups, rules and limitations.
+- Rules written once, checked on May 2026, then June–August run once; nothing tuned.
+- Data: 132,480 1m candles per coin, none missing; history from 1 Apr 2026.
+- Combined June–August: 67 signals (34 long / 33 short), all 67 filled, 19 TP, 9 SL, 39 invalidated, 0 missed, 0 ambiguous, 0 active; win rate TP vs SL 67.9%; profitable closed trades 19 of 67 (28.4%); +2.6R before costs, −12.6R after costs (costs 15.2R); −9.61% unleveraged; max 7 losses in a row; max drawdown 13.6R.
+- June 30 signals (8 TP / 3 SL / 19 inv, −5.1R); July 11 (5 / 1 / 5, +0.0R); August 26 (6 / 5 / 15, −7.5R). NEAR 17 (−6.0R), LINK 23 (−2.6R), PENGU 27 (−4.0R).
+- Regime: 276 coin-days, 65 imbalance (23.6%), 211 balance (76.4%); 480 skipped setups.
+- Files/plan44: three monthly reports, combined report, signals / skipped setups / daily sessions CSV.
+- Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed.
+

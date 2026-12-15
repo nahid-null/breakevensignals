@@ -1,0 +1,310 @@
+# Build: Tom Vorwald Market Profile — PBD / P-Setup Strategy Backtester
+
+Act as an autonomous institutional quantitative trading strategist, market profile analyst, and backtesting system architect.
+
+Study and implement the methodology presented in Tom Vorwald's video:
+
+**"My Simplest Trading Strategy (80–90% Win Rate)"**
+
+The strategy must use Market Profile, Volume Profile, Balance vs. Imbalance, Single Prints, VPOC progression, and the PBD / P-Setup breakout model across Weekly, Daily, and 1-Minute timeframes.
+
+Your task is to build and execute a complete historical signal backtesting system.
+
+## 1. STRICT IMPLEMENTATION INSTRUCTIONS
+
+- Do NOT create or open any chatbot, AI chat window, question box, questionnaire, or conversational interface.
+- Do NOT ask me questions or wait for my approval.
+- Implement everything directly using reasonable technical defaults.
+- Do NOT create a fake dashboard or mock backtest.
+- Do NOT modify any existing live trading bot, production website, or other project.
+- Keep this strategy backtester completely separate from all existing trading systems.
+- This project is for historical signal generation and performance reporting ONLY.
+- Never place real trades or execute exchange orders.
+- No Binance API trading permissions or private API keys are required.
+- Do not send Telegram or email notifications.
+
+## 2. BACKTEST PERIOD — VERY IMPORTANT
+
+Run three complete monthly historical backtests:
+
+1. June 1–30, 2026
+2. July 1–31, 2026
+3. August 1–31, 2026
+
+Also generate one combined report covering June 1 through August 31, 2026.
+
+Use these trading pairs:
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+Use Binance USDT-M Futures historical market data.
+
+Required timeframes:
+- Weekly: Market context and previous weekly profile.
+- Daily: Daily profile, VPOC progression, value area and directional bias.
+- 1-minute: PBD / P-Setup execution and signal confirmation.
+
+Use sufficient historical data before June 1 to calculate the initial weekly and daily profiles correctly.
+
+All candles and profile calculations must be chronological. Never use future data to make historical decisions.
+
+If any historical data is unavailable, report the missing period and affected coin. Never fabricate candles, volume, profiles, or signals.
+
+## 3. CORE MARKET REGIME LOGIC
+
+The strategy must distinguish between:
+
+**BALANCE / EQUILIBRIUM**
+- Price remains inside the established weekly or daily value area.
+- Daily VPOCs overlap or remain relatively flat.
+- Price rotates around value without meaningful directional acceptance.
+- Breakout attempts repeatedly fail.
+
+During pure balance:
+- Do NOT generate breakout entries.
+- Do NOT force trades.
+- Record valid NO TRADE decisions and their reasons.
+
+**IMBALANCE / DIRECTIONAL EXPANSION**
+- Price breaks and accepts beyond a defined balance boundary or value area.
+- Daily VPOC progression supports directional movement.
+- Aggressive directional participation is visible.
+- Single Print areas or other one-sided auction evidence may support the breakout.
+
+Only activate directional PBD / P-Setup logic when the imbalance conditions are confirmed.
+
+Do not assume the market is always 70% balanced and 30% imbalanced. Calculate actual regime statistics from historical data.
+
+## 4. MULTI-TIMEFRAME STRATEGY
+
+### A. Weekly Context
+
+Calculate:
+- Previous weekly Volume Profile.
+- Weekly VPOC.
+- Weekly VAH and VAL.
+- Previous weekly balance high and low.
+- Current price location relative to previous weekly value.
+- Acceptance or rejection beyond weekly balance boundaries.
+
+Classify weekly context as:
+- Balanced
+- Bullish Imbalance
+- Bearish Imbalance
+- Transition / Unconfirmed
+
+### B. Daily Profile and Directional Bias
+
+Calculate each completed daily session's:
+- VPOC.
+- VAH.
+- VAL.
+- Volume distribution.
+- Value area shift.
+- Relationship to previous daily profiles.
+
+Directional interpretation:
+- Rising VPOCs support bullish alignment.
+- Falling VPOCs support bearish alignment.
+- Overlapping or flat VPOCs indicate balance or uncertainty.
+
+Use only completed historical sessions for confirmed daily profile information.
+
+### C. 1-Minute PBD / P-Setup Execution
+
+Only monitor for entries after price reaches a valid weekly/daily imbalance zone or a confirmed breakout boundary.
+
+Identify:
+- Micro-balance formation.
+- P-formation or D-formation.
+- Aggressive buyer/seller participation.
+- Absorption or rejection where measurable.
+- Directional balance shift.
+- Decisive 1-minute breakout candle close.
+
+LONG:
+- Bullish higher-timeframe context.
+- Price accepts above the relevant balance/value boundary.
+- A valid bullish PBD / P-Setup forms.
+- A confirmed 1-minute candle closes above the micro-balance breakout level.
+- Entry is generated only after confirmation.
+
+SHORT:
+- Bearish higher-timeframe context.
+- Price accepts below the relevant balance/value boundary.
+- A valid bearish PBD / P-Setup forms.
+- A confirmed 1-minute candle closes below the micro-balance breakout level.
+- Entry is generated only after confirmation.
+
+Do not enter prematurely while the PBD / P-Setup is still forming.
+
+## 5. STOP LOSS AND TAKE PROFIT
+
+Construct objective, reproducible risk and exit rules.
+
+Stop Loss:
+- Place beyond the PBD / P-Setup structure invalidation point.
+- A failed breakout returning into the previous balance area must be treated as a potential invalidation.
+- Never move historical SL levels using future information.
+
+Take Profit:
+- Use the next meaningful profile level, liquidity area, or directional expansion objective.
+- Consider previous session extremes, value area boundaries, and momentum exhaustion.
+- Record the original TP and SL at signal creation.
+- Do not modify historical signal levels afterward.
+
+Track:
+- TP HIT
+- SL HIT
+- ACTIVE
+- INVALIDATED
+- AMBIGUOUS
+- MISSED ENTRY
+
+If TP and SL are both touched within the same 1-minute candle and the exact sequence cannot be verified, classify the outcome as AMBIGUOUS unless finer-grained trade data resolves it.
+
+## 6. STRICT NO-TRADE CONDITIONS
+
+The system must remain flat when:
+- Weekly and daily profiles indicate pure balance.
+- Daily VPOC progression does not support a directional bias.
+- Price remains inside value without confirmed acceptance outside it.
+- No valid PBD / P-Setup appears.
+- The breakout candle lacks confirmation.
+- Price is moving in sideways chop.
+- Data is missing, incomplete, or unreliable.
+
+Record every skipped opportunity and its reason.
+
+Do not force the strategy to produce a fixed number of signals.
+
+## 7. REALISTIC BACKTEST EXECUTION
+
+Use actual historical Binance market data.
+
+Account for:
+- Trading fees as a modeled signal-performance cost.
+- Spread.
+- Slippage.
+- Entry price availability.
+- Missed or unfilled breakout entries.
+- Low-volume periods.
+- False breakouts.
+- News-driven volatility where identifiable.
+
+Do not assume every signal fills at the ideal breakout price.
+
+Clearly distinguish:
+- Generated signals.
+- Signals whose entry conditions were reached.
+- Filled theoretical entries.
+- TP hits.
+- SL hits.
+
+Where true historical bid/ask or order-book data is unavailable, disclose the limitation and use a clearly labeled conservative execution-cost model.
+
+## 8. REQUIRED DASHBOARD
+
+Create a professional dashboard with the following primary metrics:
+
+**Combined June–August Report**
+1. TOTAL SIGNALS
+2. TOTAL TP HIT
+3. TOTAL STOP LOSS HIT
+4. ACTIVE SIGNALS
+5. INVALIDATED SIGNALS
+6. MISSED ENTRIES
+7. AMBIGUOUS SIGNALS
+8. WIN RATE (%)
+
+**Monthly Reports**
+- June 2026
+- July 2026
+- August 2026
+
+**Per-Coin Reports**
+- NEARUSDT
+- LINKUSDT
+- PENGUUSDT
+
+Show the following breakdown for each month and coin:
+- Total LONG signals.
+- Total SHORT signals.
+- Total signals.
+- Total TP hits.
+- Total SL hits.
+- Win rate.
+- Average reward-to-risk.
+- Net theoretical PnL after modeled costs.
+- Average trade duration.
+- Maximum consecutive losses.
+- Maximum drawdown.
+
+Also show:
+- Balance vs. Imbalance session count and percentage.
+- Number of valid PBD / P-Setups.
+- Number of skipped setups.
+- Number of failed breakouts.
+- Reasons for NO TRADE decisions.
+
+## 9. COMPLETE SIGNAL HISTORY
+
+Create a searchable signal history table.
+
+Every signal must include:
+- Signal ID.
+- Coin.
+- Date and timestamp (UTC).
+- LONG / SHORT.
+- Weekly market regime.
+- Daily directional bias.
+- VPOC direction.
+- Relevant VAH / VAL / VPOC levels.
+- PBD / P-Setup confirmation details.
+- Entry price.
+- Stop Loss price.
+- Take Profit price.
+- Risk-to-reward ratio.
+- Outcome status.
+- TP/SL hit timestamp.
+- Trade duration.
+- Modeled execution costs.
+- Explanation of why the signal was generated.
+
+Never hide losing signals or delete failed setups.
+
+## 10. STRATEGY VALIDATION AND AUDIT
+
+The system must prevent:
+- Look-ahead bias.
+- Repainting.
+- Future profile information leaking into historical decisions.
+- Using incomplete daily or weekly profiles as confirmed data.
+- Duplicate signals from the same setup.
+- Artificially improving historical entries.
+- Fabricated order-flow or Single Print information.
+
+Clearly distinguish measured market data from inferred market structure.
+
+If true historical Market Profile/TPO or order-book data is unavailable, state which features are approximations and do not pretend they were directly observed.
+
+## 11. FINAL DELIVERABLE
+
+Build the actual backtesting engine, execute all three monthly backtests, and produce:
+
+1. June 2026 complete report.
+2. July 2026 complete report.
+3. August 2026 complete report.
+4. Combined June–August 2026 report.
+5. Per-coin performance reports.
+6. Complete trade/signal-by-signal history.
+7. Strategy limitations and brutal performance verdict.
+
+The most important numbers must be clearly visible:
+
+**TOTAL SIGNALS | TOTAL TP HIT | TOTAL STOP LOSS HIT**
+
+Do not claim the strategy has an 80–90% win rate unless the actual historical results support it.
+
+**FINAL INSTRUCTION: No chatbot, no question box, no conversational interface, and no questions. Directly build, run, validate, and display the real June, July, and August 2026 backtest results.**

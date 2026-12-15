@@ -16,6 +16,7 @@ import { Route as CrtBacktestRouteImport } from './routes/crt-backtest'
 import { Route as FibRouteImport } from './routes/fib'
 import { Route as ForexRouteImport } from './routes/forex'
 import { Route as HealthRouteImport } from './routes/health'
+import { Route as MarketProfileRouteImport } from './routes/market-profile'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as ParityRouteImport } from './routes/parity'
 import { Route as PositionsRouteImport } from './routes/positions'
@@ -27,6 +28,7 @@ import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as TelegramRouteImport } from './routes/telegram'
 import { Route as ApiPublicEngineRouteImport } from './routes/api/public/engine'
 import { Route as ApiPublicFibSignalsRouteImport } from './routes/api/public/fib-signals'
+import { Route as ApiPublicMpSignalsRouteImport } from './routes/api/public/mp-signals'
 import { Route as ApiPublicResearchSignalsRouteImport } from './routes/api/public/research-signals'
 import { Route as ApiPublicTradingviewWebhookRouteImport } from './routes/api/public/tradingview-webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -64,6 +66,11 @@ const ForexRoute = ForexRouteImport.update({
 const HealthRoute = HealthRouteImport.update({
   id: '/health',
   path: '/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketProfileRoute = MarketProfileRouteImport.update({
+  id: '/market-profile',
+  path: '/market-profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketsRoute = MarketsRouteImport.update({
@@ -121,6 +128,11 @@ const ApiPublicFibSignalsRoute = ApiPublicFibSignalsRouteImport.update({
   path: '/api/public/fib-signals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMpSignalsRoute = ApiPublicMpSignalsRouteImport.update({
+  id: '/api/public/mp-signals',
+  path: '/api/public/mp-signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicResearchSignalsRoute =
   ApiPublicResearchSignalsRouteImport.update({
     id: '/api/public/research-signals',
@@ -148,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
+  '/market-profile': typeof MarketProfileRoute
   '/markets': typeof MarketsRoute
   '/parity': typeof ParityRoute
   '/positions': typeof PositionsRoute
@@ -159,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
+  '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -171,6 +185,7 @@ export interface FileRoutesByTo {
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
+  '/market-profile': typeof MarketProfileRoute
   '/markets': typeof MarketsRoute
   '/parity': typeof ParityRoute
   '/positions': typeof PositionsRoute
@@ -182,6 +197,7 @@ export interface FileRoutesByTo {
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
+  '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -195,6 +211,7 @@ export interface FileRoutesById {
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
+  '/market-profile': typeof MarketProfileRoute
   '/markets': typeof MarketsRoute
   '/parity': typeof ParityRoute
   '/positions': typeof PositionsRoute
@@ -206,6 +223,7 @@ export interface FileRoutesById {
   '/telegram': typeof TelegramRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
+  '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
   '/api/public/tradingview-webhook': typeof ApiPublicTradingviewWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -220,6 +238,7 @@ export interface FileRouteTypes {
     | '/fib'
     | '/forex'
     | '/health'
+    | '/market-profile'
     | '/markets'
     | '/parity'
     | '/positions'
@@ -231,6 +250,7 @@ export interface FileRouteTypes {
     | '/telegram'
     | '/api/public/engine'
     | '/api/public/fib-signals'
+    | '/api/public/mp-signals'
     | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
@@ -243,6 +263,7 @@ export interface FileRouteTypes {
     | '/fib'
     | '/forex'
     | '/health'
+    | '/market-profile'
     | '/markets'
     | '/parity'
     | '/positions'
@@ -254,6 +275,7 @@ export interface FileRouteTypes {
     | '/telegram'
     | '/api/public/engine'
     | '/api/public/fib-signals'
+    | '/api/public/mp-signals'
     | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
@@ -266,6 +288,7 @@ export interface FileRouteTypes {
     | '/fib'
     | '/forex'
     | '/health'
+    | '/market-profile'
     | '/markets'
     | '/parity'
     | '/positions'
@@ -277,6 +300,7 @@ export interface FileRouteTypes {
     | '/telegram'
     | '/api/public/engine'
     | '/api/public/fib-signals'
+    | '/api/public/mp-signals'
     | '/api/public/research-signals'
     | '/api/public/tradingview-webhook'
     | '/lovable/email/transactional/preview'
@@ -290,6 +314,7 @@ export interface RootRouteChildren {
   FibRoute: typeof FibRoute
   ForexRoute: typeof ForexRoute
   HealthRoute: typeof HealthRoute
+  MarketProfileRoute: typeof MarketProfileRoute
   MarketsRoute: typeof MarketsRoute
   ParityRoute: typeof ParityRoute
   PositionsRoute: typeof PositionsRoute
@@ -301,6 +326,7 @@ export interface RootRouteChildren {
   TelegramRoute: typeof TelegramRoute
   ApiPublicEngineRoute: typeof ApiPublicEngineRoute
   ApiPublicFibSignalsRoute: typeof ApiPublicFibSignalsRoute
+  ApiPublicMpSignalsRoute: typeof ApiPublicMpSignalsRoute
   ApiPublicResearchSignalsRoute: typeof ApiPublicResearchSignalsRoute
   ApiPublicTradingviewWebhookRoute: typeof ApiPublicTradingviewWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -355,6 +381,13 @@ declare module '@tanstack/react-router' {
       path: '/health'
       fullPath: '/health'
       preLoaderRoute: typeof HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market-profile': {
+      id: '/market-profile'
+      path: '/market-profile'
+      fullPath: '/market-profile'
+      preLoaderRoute: typeof MarketProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/markets': {
@@ -434,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFibSignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mp-signals': {
+      id: '/api/public/mp-signals'
+      path: '/api/public/mp-signals'
+      fullPath: '/api/public/mp-signals'
+      preLoaderRoute: typeof ApiPublicMpSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/research-signals': {
       id: '/api/public/research-signals'
       path: '/api/public/research-signals'
@@ -466,6 +506,7 @@ const rootRouteChildren: RootRouteChildren = {
   FibRoute: FibRoute,
   ForexRoute: ForexRoute,
   HealthRoute: HealthRoute,
+  MarketProfileRoute: MarketProfileRoute,
   MarketsRoute: MarketsRoute,
   ParityRoute: ParityRoute,
   PositionsRoute: PositionsRoute,
@@ -477,6 +518,7 @@ const rootRouteChildren: RootRouteChildren = {
   TelegramRoute: TelegramRoute,
   ApiPublicEngineRoute: ApiPublicEngineRoute,
   ApiPublicFibSignalsRoute: ApiPublicFibSignalsRoute,
+  ApiPublicMpSignalsRoute: ApiPublicMpSignalsRoute,
   ApiPublicResearchSignalsRoute: ApiPublicResearchSignalsRoute,
   ApiPublicTradingviewWebhookRoute: ApiPublicTradingviewWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
