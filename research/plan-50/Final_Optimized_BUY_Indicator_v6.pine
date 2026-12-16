@@ -1,0 +1,489 @@
+//@version=6
+indicator("LinReg Candles + Kalman Buy (SL/TP + Stats)", shorttitle="LinReg+Kalman Buy", overlay=true, max_labels_count=500, max_lines_count=500, max_boxes_count=500)
+
+// Kalman filter logic is ported from "Kalman Trend Levels [BigBeluga]" (CC BY-NC-SA 4.0)
+
+// =====================================================
+// 1) LinReg Candles
+// =====================================================
+grpLR = "LinReg Candles"
+linLen    = input.int(11, "Linear Regression Length", minval=1, group=grpLR)
+sigSmooth = input.int(7,  "Signal Smoothing",         minval=1, group=grpLR)
+sigType   = input.string("SMA", "Signal Type", options=["SMA", "EMA", "SMMA (RMA)", "WMA", "VWMA"], group=grpLR)
+showLR    = input.bool(true, "Show LinReg Candles", group=grpLR)
+upColor   = input.color(color.new(#26a69a, 0), "Bull Candle", inline="lrc", group=grpLR)
+dnColor   = input.color(color.new(#ef5350, 0), "Bear Candle", inline="lrc", group=grpLR)
+
+lrOpen  = ta.linreg(open,  linLen, 0)
+lrHigh  = ta.linreg(high,  linLen, 0)
+lrLow   = ta.linreg(low,   linLen, 0)
+lrClose = ta.linreg(close, linLen, 0)
+
+lrSignal = switch sigType
+    "SMA"        => ta.sma(lrClose, sigSmooth)
+    "EMA"        => ta.ema(lrClose, sigSmooth)
+    "SMMA (RMA)" => ta.rma(lrClose, sigSmooth)
+    "WMA"        => ta.wma(lrClose, sigSmooth)
+    "VWMA"       => ta.vwma(lrClose, sigSmooth)
+    => ta.sma(lrClose, sigSmooth)
+
+lrColor = lrClose >= lrOpen ? upColor : dnColor
+plotcandle(showLR ? lrOpen : na, showLR ? lrHigh : na, showLR ? lrLow : na, showLR ? lrClose : na,
+     title="LinReg Candles", color=lrColor, wickcolor=lrColor, bordercolor=lrColor)
+plot(lrSignal, title="LinReg Signal", color=color.white, linewidth=1)
+
+// =====================================================
+// 2) Kalman Trend Levels
+// =====================================================
+grpK = "Kalman Trend Levels"
+short_len  = input.int(10, "Short Length", minval=1, group=grpK)
+long_len   = input.int(25, "Long Length",  minval=1, group=grpK)
+showKalman = input.bool(true, "Show Kalman lines / fill", group=grpK)
+upper_col  = input.color(#13bd6e, "Up", inline="kcol", group=grpK)
+lower_col  = input.color(#af0d4b, "Down", inline="kcol", group=grpK)
+
+kalman_filter(src, length, R = 0.01, Q = 0.1) =>
+    var float estimate    = na
+    var float error_est   = 1.0
+    var float error_meas  = R * length
+    var float kalman_gain = 0.0
+    var float prediction  = na
+
+    if na(estimate)
+        estimate := src[1]
+
+    prediction  := estimate
+    kalman_gain := error_est / (error_est + error_meas)
+    estimate    := prediction + kalman_gain * (src - prediction)
+    error_est   := (1 - kalman_gain) * error_est + Q / length
+    estimate
+
+float short_kalman = kalman_filter(close, short_len)
+float long_kalman  = kalman_filter(close, long_len)
+
+bool trend_up = short_kalman > long_kalman
+color trend_col  = trend_up ? upper_col : lower_col
+color trend_col1 = short_kalman > short_kalman[2] ? upper_col : lower_col
+
+p1 = plot(showKalman ? short_kalman : na, "Short Kalman", color=trend_col1)
+p2 = plot(showKalman ? long_kalman : na,  "Long Kalman",  linewidth=2, color=trend_col)
+fill(p1, p2, color.new(trend_col, 80))
+
+// Kalman flips (these are the green / red arrows of the original indicator)
+bool kFlipUp = bar_index > long_len and trend_up and not trend_up[1]
+bool kFlipDn = bar_index > long_len and not trend_up and trend_up[1]
+
+// =====================================================
+// 2b) EMA Trend Filter
+// =====================================================
+grpEMA = "EMA Filter"
+useEmaFilter = input.bool(true, "Use EMA Filter (candle EMA er nise thakle Buy cancel)", group=grpEMA)
+emaLen       = input.int(200, "EMA Length", minval=1, group=grpEMA)
+emaSrc       = input.source(close, "EMA Source", group=grpEMA)
+emaMode      = input.string("Touch or Above", "Filter Mode", options=["Touch or Above", "Close Above"], group=grpEMA, tooltip="Touch or Above = candle er high EMA te lagle ba EMA er upore gele Buy ashbe (candle puro EMA er nise thakle cancel). Close Above = candle er CLOSE EMA er upore thakte hobe (aro strict).")
+showEma      = input.bool(true, "Show EMA line", group=grpEMA)
+emaColor     = input.color(color.new(color.orange, 0), "EMA Color", group=grpEMA)
+
+float emaVal = ta.ema(emaSrc, emaLen)
+plot(showEma ? emaVal : na, title="EMA Filter", color=emaColor, linewidth=2)
+
+// Main chart candle er sathe EMA check
+bool emaTouchOrAbove = high >= emaVal      // candle EMA ke chuyeche ba upore ache
+bool emaCloseAbove   = close > emaVal      // close EMA er upore
+bool emaOk = not useEmaFilter or (not na(emaVal) and (emaMode == "Close Above" ? emaCloseAbove : emaTouchOrAbove))
+
+// =====================================================
+// 2c) STRICT EMA BUY FILTER  (new)
+//     BUY allowed ONLY if: EMA9 > EMA21  AND  EMA21 > EMA200  AND  close > EMA200
+//     All EMAs run on the chart timeframe, source = close, no request.security -> no future data.
+// =====================================================
+grpSE = "Strict EMA BUY Filter"
+useStrictEma = input.bool(true, "Enable Strict EMA BUY Filter", group=grpSE, tooltip="ON = BUY only when EMA9 > EMA21 > EMA200 and close > EMA200. OFF = original behaviour (useful for A/B comparison).")
+seFastLen    = input.int(9,   "EMA 9 (Fast) Length",    minval=1, group=grpSE)
+seMidLen     = input.int(21,  "EMA 21 (Medium) Length", minval=1, group=grpSE)
+seTrendLen   = input.int(200, "EMA 200 (Trend) Length", minval=1, group=grpSE)
+showEma9     = input.bool(true, "Show EMA 9",   inline="p9",   group=grpSE)
+colEma9      = input.color(color.new(#00E5FF, 0), "", inline="p9",   group=grpSE)
+showEma21    = input.bool(true, "Show EMA 21",  inline="p21",  group=grpSE)
+colEma21     = input.color(color.new(#FFD600, 0), "", inline="p21",  group=grpSE)
+showEma200   = input.bool(true, "Show EMA 200", inline="p200", group=grpSE, tooltip="The older 'EMA Filter' line above is also an EMA 200 by default, so the two lines can overlap.")
+colEma200    = input.color(color.new(#E040FB, 0), "", inline="p200", group=grpSE)
+
+float seEma9   = ta.ema(close, seFastLen)
+float seEma21  = ta.ema(close, seMidLen)
+float seEma200 = ta.ema(close, seTrendLen)
+
+plot(showEma9   ? seEma9   : na, title="EMA 9",   color=colEma9,   linewidth=1)
+plot(showEma21  ? seEma21  : na, title="EMA 21",  color=colEma21,  linewidth=1)
+plot(showEma200 ? seEma200 : na, title="EMA 200", color=colEma200, linewidth=2)
+
+bool seCond1 = not na(seEma9)  and not na(seEma21)  and seEma9  > seEma21    // EMA 9  > EMA 21
+bool seCond2 = not na(seEma21) and not na(seEma200) and seEma21 > seEma200   // EMA 21 > EMA 200
+bool seCond3 = not na(seEma200) and close > seEma200                         // close  > EMA 200
+bool emaBuyOk = not useStrictEma or (seCond1 and seCond2 and seCond3)
+
+string seFailTxt = ""
+if useStrictEma
+    if not seCond1
+        seFailTxt += "EMA9<=EMA21  "
+    if not seCond2
+        seFailTxt += "EMA21<=EMA200  "
+    if not seCond3
+        seFailTxt += "Close<=EMA200"
+
+// =====================================================
+// 2d) ADDITIONAL BUY FILTERS (new) - each one independently switchable, ALL OFF by default
+//     A) ADX + DI   B) 15m trend (last CONFIRMED 15m candle)   C) Volume
+//     These apply to BUY only. Nothing here touches SELL / Kalman / LinReg / entry / SL / TP.
+// =====================================================
+grpAdx = "Extra BUY Filter A: ADX + DI"
+useAdx       = input.bool(false, "Enable ADX + DI filter", group=grpAdx, tooltip="BUY allowed only when ADX > threshold AND +DI > -DI.")
+adxDiLen     = input.int(14, "DI Length",           minval=1, group=grpAdx)
+adxSmoothLen = input.int(14, "ADX Smoothing",       minval=1, group=grpAdx)
+adxThreshold = input.float(20.0, "ADX Threshold",   minval=0.0, step=0.5, group=grpAdx)
+
+grpMtf = "Extra BUY Filter B: 15m Trend"
+useMtf       = input.bool(false, "Enable 15m Trend filter", group=grpMtf, tooltip="BUY allowed only when 15m EMA fast > 15m EMA slow, using the LAST CONFIRMED 15m candle (value[1] + lookahead_on = no repaint, no future data). Chart timeframe must be <= 15m; on a higher chart timeframe the filter cannot be computed and BLOCKS (fail-closed).")
+mtfTf        = input.timeframe("15", "Higher Timeframe", group=grpMtf)
+mtfFastLen   = input.int(9,  "15m EMA Fast", minval=1, group=grpMtf)
+mtfSlowLen   = input.int(21, "15m EMA Slow", minval=1, group=grpMtf)
+
+grpVol = "Extra BUY Filter C: Volume"
+useVol       = input.bool(false, "Enable Volume filter", group=grpVol, tooltip="BUY allowed only when current volume > SMA(volume) x multiplier.")
+volSmaLen    = input.int(20, "Volume SMA Length", minval=1, group=grpVol)
+volMult      = input.float(1.0, "Volume Multiplier", minval=0.0, step=0.1, group=grpVol)
+
+// --- A) ADX + DI (chart timeframe, no request.security) ---
+[diPlus, diMinus, adxVal] = ta.dmi(adxDiLen, adxSmoothLen)
+bool adxCond = not na(adxVal) and not na(diPlus) and not na(diMinus) and adxVal > adxThreshold and diPlus > diMinus
+bool adxOk   = not useAdx or adxCond
+
+// --- B) 15m trend: previous CONFIRMED 15m candle only ---
+// [1] inside request.security + lookahead_on is the standard non-repainting pattern:
+// every chart bar sees the EMA values of the last fully closed 15m candle, on history and in realtime.
+[mtfFast, mtfSlow] = request.security(syminfo.tickerid, mtfTf, [ta.ema(close, mtfFastLen)[1], ta.ema(close, mtfSlowLen)[1]], lookahead=barmerge.lookahead_on)
+bool mtfValid = timeframe.in_seconds(timeframe.period) <= timeframe.in_seconds(mtfTf)
+bool mtfCond  = mtfValid and not na(mtfFast) and not na(mtfSlow) and mtfFast > mtfSlow
+bool mtfOk    = not useMtf or mtfCond
+
+// --- C) Volume (chart timeframe) ---
+float volSma = ta.sma(volume, volSmaLen)
+bool  volCond = not na(volume) and not na(volSma) and volume > volSma * volMult
+bool  volOk   = not useVol or volCond
+
+bool extraOk   = adxOk and mtfOk and volOk              // all ENABLED extra filters pass
+bool filtersOk = emaBuyOk and extraOk                    // EMA filter AND extra filters
+
+// =====================================================
+// 3) BUY rules
+//    a) Kalman flip UP (green arrow)
+//    b) LinReg candle touches the white LinReg signal line (body or wick)
+//    b2) Main chart candle BODY matches LinReg candle BODY (wick ignored) and is BULLISH
+//    c) Previous N candles e kono Kalman SELL (red arrow) ashe nai
+//    d) EMA filter: candle EMA (default 200) er upore ba EMA te lagle thakte hobe, puro nise thakle signal cancel
+//    ENTRY = main chart candle CLOSE | SL = LinReg candle level | TP = 1:RR
+// =====================================================
+grpRule = "Buy Rules"
+touchTol     = input.float(0.0, "Touch Tolerance (x ATR)", minval=0.0, step=0.05, group=grpRule, tooltip="0 = LinReg candle er range ke sotti white line ke chuhte hobe. Ektu dhila korte chaile 0.1 ba 0.2 dao.")
+sellLookback = input.int(5, "Reject if Kalman Sell in last N candles", minval=0, group=grpRule, tooltip="Signal er age ei koyta candle er moddhe Kalman Sell (lal arrow) ashle Buy bad. 0 = filter bondho.")
+needChartBull = input.bool(true, "Main chart candle must be BULLISH & BODY match LinReg candle body", group=grpRule, tooltip="ON = main chart candle er BODY (open-close) LinReg candle er BODY er shathe mile jete hobe (wick touch dhora hobe na) ebong candle bullish (green) hote hobe. Entry = oi main chart candle er CLOSE.")
+bodyMode      = input.string("Overlap", "Body match mode", options=["Overlap", "Fully inside"], group=grpRule, tooltip="Overlap = main candle body ar LinReg body er kono ongsho common hole hobe. Fully inside = main candle er puro body LinReg body er vitore thakte hobe.")
+
+grpRisk = "Stop Loss / Take Profit"
+slMode     = input.string("LinReg Close", "SL Level (from LinReg candle)", options=["LinReg Close", "LinReg Low"], group=grpRisk, tooltip="LinReg Close = LinReg candle e ager entry price (default). LinReg Low = LinReg candle er wick (low).")
+slBuffer   = input.float(0.0, "SL Buffer (x ATR)", minval=0.0, step=0.05, group=grpRisk, tooltip="Default 0 = SL thik LinReg level e. Aro ektu niche rakhte chaile ekhane ATR er gun dao.")
+rr         = input.float(3.0, "Risk : Reward (1 : X)", minval=0.1, step=0.25, group=grpRisk)
+exitSrc    = input.string("Chart candle", "TP / SL hit check candle", options=["Chart candle", "LinReg candle"], group=grpRisk, tooltip="Entry ekhon main chart er real price e, tai TP/SL hit o default e main chart candle er high/low diye check hoy.")
+
+float atr14 = ta.atr(14)
+float tolT  = touchTol * atr14
+
+// ---- Signal detection: LinReg candle touches white line (same as before) ----
+bool touchLine  = not na(lrSignal) and lrLow <= lrSignal + tolT and lrHigh >= lrSignal - tolT
+int  barsSinceKDn = ta.barssince(kFlipDn)   // v6: computed on every bar (not inside a lazy 'and')
+bool sellRecent = sellLookback > 0 and barsSinceKDn <= sellLookback
+
+// ---- Main chart candle on the same bar: BODY must match LinReg candle BODY (wick ignored) and be bullish ----
+bool  chartBull = close > open
+float lrBodyHi  = math.max(lrOpen, lrClose)
+float lrBodyLo  = math.min(lrOpen, lrClose)
+bool  bodyOverlap = close >= lrBodyLo and open <= lrBodyHi
+bool  bodyInside  = open >= lrBodyLo and close <= lrBodyHi
+bool  bodyMatch   = bodyMode == "Fully inside" ? bodyInside : bodyOverlap
+bool  chartOk     = not needChartBull or (chartBull and bodyMatch)
+
+// ---- Entry / SL / TP ----
+float cHigh  = high
+float cLow   = low
+float cClose = close                                  // ENTRY = main chart candle close
+float slBase = slMode == "LinReg Low" ? lrLow : lrClose   // SL = LinReg candle level
+float slPx   = slBase - slBuffer * atr14
+float tpPx   = cClose + rr * (cClose - slPx)
+
+float xHigh = exitSrc == "Chart candle" ? high : lrHigh
+float xLow  = exitSrc == "Chart candle" ? low  : lrLow
+
+// ORIGINAL BUY signal (expression unchanged from the uploaded script)
+bool origBaseSignal = kFlipUp and touchLine and not sellRecent and chartOk and emaOk and not na(slPx) and cClose > slPx and barstate.isconfirmed
+
+// FINAL BUY signal = Original Buy Signal AND Strict EMA Buy Filter AND every ENABLED extra filter (ADX+DI / 15m trend / Volume)
+bool baseSignal = origBaseSignal and emaBuyOk and extraOk
+
+// =====================================================
+// 4) Trade tracking (one trade at a time) + drawing
+// =====================================================
+var bool  inTrade      = false
+var float tEntry       = na
+var float tSL          = na
+var float tTP          = na
+var int   tBar        = na
+var int   totalSignals = 0
+var int   wins         = 0
+var int   losses       = 0
+var float profitPct    = 0.0
+var float lossPct      = 0.0
+
+var line lnE = na
+var line lnS = na
+var line lnT = na
+var box  bxWin  = na
+var box  bxLoss = na
+
+bool tpHit = false
+bool slHit = false
+
+// Exit check (SL first if both touched in the same candle = conservative)
+if inTrade and bar_index > tBar
+    if xLow <= tSL
+        slHit := true
+        losses  += 1
+        lossPct += (tSL - tEntry) / tEntry * 100
+        inTrade := false
+        label.new(bar_index, tSL, "SL  " + str.tostring((tSL - tEntry) / tEntry * 100, "#.##") + "%", yloc=yloc.price, style=label.style_label_up, color=color.red, textcolor=color.white, size=size.normal)
+    else if xHigh >= tTP
+        tpHit := true
+        wins      += 1
+        profitPct += (tTP - tEntry) / tEntry * 100
+        inTrade := false
+        label.new(bar_index, tTP, "TP  +" + str.tostring((tTP - tEntry) / tEntry * 100, "#.##") + "%", yloc=yloc.price, style=label.style_label_down, color=color.green, textcolor=color.white, size=size.normal)
+
+// New signal only if no open trade
+bool buySig = baseSignal and not inTrade
+
+if buySig
+    inTrade := true
+    tEntry  := cClose
+    tSL     := slPx
+    tTP     := tpPx
+    tBar    := bar_index
+    totalSignals += 1
+
+    string txt = "BUY\nEntry " + str.tostring(tEntry, format.mintick) + "\nSL " + str.tostring(tSL, format.mintick) + "\nTP " + str.tostring(tTP, format.mintick)
+    label.new(bar_index, cLow, txt, yloc=yloc.price, style=label.style_label_up, color=color.green, textcolor=color.white, size=size.small)
+
+    lnE := line.new(bar_index, tEntry, bar_index + 1, tEntry, color=color.new(color.gray, 0), style=line.style_dashed)
+    lnS := line.new(bar_index, tSL,    bar_index + 1, tSL,    color=color.red,   style=line.style_dashed)
+    lnT := line.new(bar_index, tTP,    bar_index + 1, tTP,    color=color.lime,  style=line.style_dashed)
+    bxWin  := box.new(bar_index, tTP,    bar_index + 1, tEntry, border_color=na, bgcolor=color.new(color.lime, 85))
+    bxLoss := box.new(bar_index, tEntry, bar_index + 1, tSL,    border_color=na, bgcolor=color.new(color.red, 85))
+
+// Extend lines while the trade is open (and finish them on the exit bar)
+if not na(lnE) and (inTrade or tpHit or slHit)
+    line.set_x2(lnE, bar_index)
+    line.set_x2(lnS, bar_index)
+    line.set_x2(lnT, bar_index)
+    box.set_right(bxWin,  bar_index)
+    box.set_right(bxLoss, bar_index)
+
+
+// Entry marker: thik signal candle er CLOSE price e hold-ud diamond
+plotshape(buySig ? cClose : na, title="Entry (main chart candle close)", style=shape.diamond, location=location.absolute, color=color.yellow, size=size.small)
+
+alertcondition(buySig, "Buy Signal", "Buy Signal (entry = close)")
+alertcondition(tpHit,  "TP Hit",     "Take Profit hit")
+alertcondition(slHit,  "SL Hit",     "Stop Loss hit")
+
+// =====================================================
+// 4b) EMA-ONLY BASELINE shadow simulation (same entry/SL/TP/exit rules, one trade at a time)
+//     Lets the dashboard compare "EMA-only" vs "Final" on the SAME chart/data. Draws nothing.
+//     R accounting matches the Net R: win = +RR, loss = -1R, closed trades only (no fees/slippage).
+// =====================================================
+var int   blockedSetups  = 0     // original setups blocked by ANY filter
+var int   blockedByExtra = 0     // original setups that passed EMA but were blocked by an extra filter
+var bool  sIn      = false
+var float sSL      = na
+var float sTP      = na
+var int   sBar     = na
+var int   sSignals = 0
+var int   sWins    = 0
+var int   sLosses  = 0
+var float sEq    = 0.0
+var float sPeak  = 0.0
+var float sMaxDD = 0.0
+var float fEq    = 0.0
+var float fPeak  = 0.0
+var float fMaxDD = 0.0
+
+bool baselineSignal = origBaseSignal and emaBuyOk       // EMA-only version = the previous script's final BUY
+
+if origBaseSignal and not filtersOk
+    blockedSetups += 1
+if origBaseSignal and emaBuyOk and not extraOk
+    blockedByExtra += 1
+
+bool sTpHit = false
+bool sSlHit = false
+if sIn and bar_index > sBar
+    if xLow <= sSL
+        sSlHit := true
+        sLosses += 1
+        sIn := false
+    else if xHigh >= sTP
+        sTpHit := true
+        sWins += 1
+        sIn := false
+
+if baselineSignal and not sIn
+    sIn := true
+    sSL := slPx
+    sTP := tpPx
+    sBar := bar_index
+    sSignals += 1
+
+if sTpHit or sSlHit
+    sEq += sTpHit ? rr : -1.0
+    sPeak := math.max(sPeak, sEq)
+    sMaxDD := math.max(sMaxDD, sPeak - sEq)
+
+if tpHit or slHit
+    fEq += tpHit ? rr : -1.0
+    fPeak := math.max(fPeak, fEq)
+    fMaxDD := math.max(fMaxDD, fPeak - fEq)
+
+// Optional: mark original setups that a filter blocked (off by default so the chart looks as before)
+showBlocked = input.bool(false, "Mark blocked setups on chart (x)", group="Dashboard")
+plotshape(showBlocked and origBaseSignal and not filtersOk ? low : na, title="Blocked setup", style=shape.xcross, location=location.belowbar, color=color.new(color.red, 0), size=size.tiny)
+
+// =====================================================
+// 5) Dashboard
+// =====================================================
+grpDb     = "Dashboard"
+showDb    = input.bool(true, "Show Dashboard", group=grpDb)
+dbPos     = input.string("Top Right", "Position", options=["Top Right", "Top Left", "Bottom Right", "Bottom Left"], group=grpDb)
+dbTitle   = input.string("BUY STATS", "Title", group=grpDb)
+dbTextClr = input.color(color.white, "Text Color", group=grpDb)
+dbBgClr   = input.color(color.new(#1B1F2B, 0), "Background", group=grpDb)
+dbHeadClr = input.color(#2962FF, "Title Background", group=grpDb)
+dbSubClr  = input.color(color.new(#37405A, 0), "Section Background", group=grpDb)
+
+int   closedTrades = wins + losses
+float winRate      = closedTrades > 0 ? 100.0 * wins / closedTrades : 0.0
+float netPct       = profitPct + lossPct
+float netR         = wins * rr - losses
+float avgR         = closedTrades > 0 ? netR / closedTrades : 0.0
+float pf           = losses > 0 ? wins * rr / losses : na
+float openPct      = inTrade and not na(tEntry) ? (cClose - tEntry) / tEntry * 100 : 0.0
+
+getTblPos(string p) =>
+    p == "Top Right" ? position.top_right : p == "Top Left" ? position.top_left : p == "Bottom Right" ? position.bottom_right : position.bottom_left
+
+pnlClr(float v) => v > 0 ? color.lime : v < 0 ? color.red : dbTextClr
+fmtPct(float v) => (v > 0 ? "+" : "") + str.tostring(v, "#.##") + "%"
+fmtR(float v)   => (v > 0 ? "+" : "") + str.tostring(v, "#.##") + "R"
+fmtPF(float v, int w) => na(v) ? (w > 0 ? "inf" : "-") : str.tostring(v, "#.##")
+stTxt(bool en, bool ok) => not en ? "OFF" : ok ? "PASS" : "BLOCKED"
+stClr(bool en, bool ok) => not en ? color.gray : ok ? color.lime : color.red
+
+var table db = table.new(getTblPos(dbPos), 2, 26, bgcolor=dbBgClr, frame_width=1, frame_color=color.black, border_width=1, border_color=color.black)
+
+if barstate.islast and showDb
+    // ---- title ----
+    table.merge_cells(db, 0, 0, 1, 0)
+    table.cell(db, 0, 0, dbTitle + "  (1:" + str.tostring(rr, "#.##") + ")", text_color=color.white, bgcolor=dbHeadClr, text_size=size.normal)
+
+    // ---- filter status (current bar) ----
+    table.merge_cells(db, 0, 1, 1, 1)
+    table.cell(db, 0, 1, "BUY FILTERS (current bar)", text_color=color.white, bgcolor=dbSubClr, text_size=size.small)
+
+    table.cell(db, 0, 2, "EMA Filter", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 2, stTxt(useStrictEma, emaBuyOk) + (useStrictEma and not emaBuyOk ? "  " + seFailTxt : ""), text_color=stClr(useStrictEma, emaBuyOk), bgcolor=dbBgClr, text_size=size.small)
+
+    table.cell(db, 0, 3, "ADX + DI", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 3, stTxt(useAdx, adxCond) + "  ADX " + (na(adxVal) ? "-" : str.tostring(adxVal, "#.#")), text_color=stClr(useAdx, adxCond), bgcolor=dbBgClr, text_size=size.small)
+
+    table.cell(db, 0, 4, "15m Trend", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 4, stTxt(useMtf, mtfCond) + (useMtf and not mtfValid ? "  (chart TF > HTF)" : ""), text_color=stClr(useMtf, mtfCond), bgcolor=dbBgClr, text_size=size.small)
+
+    table.cell(db, 0, 5, "Volume", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 5, stTxt(useVol, volCond), text_color=stClr(useVol, volCond), bgcolor=dbBgClr, text_size=size.small)
+
+    bool   noFilters = not (useStrictEma or useAdx or useMtf or useVol)
+    string finTxt    = noFilters ? "FINAL BUY FILTER: NONE ENABLED" : filtersOk ? "FINAL BUY FILTER: PASS" : "FINAL BUY FILTER: BLOCKED"
+    color  finClr    = noFilters ? color.gray : filtersOk ? color.lime : color.red
+    table.merge_cells(db, 0, 6, 1, 6)
+    table.cell(db, 0, 6, finTxt, text_color=finClr, bgcolor=dbBgClr, text_size=size.normal)
+
+    // ---- final results ----
+    table.merge_cells(db, 0, 7, 1, 7)
+    table.cell(db, 0, 7, "RESULTS (final BUY)", text_color=color.white, bgcolor=dbSubClr, text_size=size.small)
+
+    table.cell(db, 0, 8, "Total BUY signals", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 8, str.tostring(totalSignals) + "  (closed " + str.tostring(closedTrades) + ")", text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 9, "Blocked BUY setups", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 9, str.tostring(blockedSetups), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 10, "  of which by extra filters", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 10, str.tostring(blockedByExtra), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 11, "Wins / Losses", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 11, str.tostring(wins) + " / " + str.tostring(losses), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 12, "Win Rate (closed)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 12, str.tostring(winRate, "#.##") + "%", text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 13, "Net R (closed)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 13, fmtR(netR), text_color=pnlClr(netR), bgcolor=dbBgClr)
+
+    table.cell(db, 0, 14, "Profit Factor", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 14, fmtPF(pf, wins), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 15, "Avg R / trade", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 15, fmtR(avgR), text_color=pnlClr(avgR), bgcolor=dbBgClr)
+
+    table.cell(db, 0, 16, "Max Drawdown (R)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 16, str.tostring(fMaxDD, "#.##") + "R", text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 17, "Net Movement % (closed)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 17, fmtPct(netPct), text_color=pnlClr(netPct), bgcolor=dbBgClr)
+
+    table.cell(db, 0, 18, "Running Trade", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 18, inTrade ? "BUY " + fmtPct(openPct) : "-", text_color=inTrade ? pnlClr(openPct) : dbTextClr, bgcolor=dbBgClr)
+
+    // ---- EMA-only baseline vs Final (same chart, same data, same entry/SL/TP) ----
+    float sClosed  = sWins + sLosses
+    float sWinRate = sClosed > 0 ? 100.0 * sWins / sClosed : 0.0
+    float sNetR    = sWins * rr - sLosses
+    float sAvgR    = sClosed > 0 ? sNetR / sClosed : 0.0
+    float sPf      = sLosses > 0 ? sWins * rr / sLosses : na
+
+    table.merge_cells(db, 0, 19, 1, 19)
+    table.cell(db, 0, 19, "EMA-ONLY  vs  FINAL", text_color=color.white, bgcolor=dbSubClr, text_size=size.small)
+
+    table.cell(db, 0, 20, "Signals", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 20, str.tostring(sSignals) + " / " + str.tostring(totalSignals), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 21, "Win Rate", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 21, str.tostring(sWinRate, "#.##") + "% / " + str.tostring(winRate, "#.##") + "%", text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 22, "Net R", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 22, fmtR(sNetR) + " / " + fmtR(netR), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 23, "Profit Factor", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 23, fmtPF(sPf, sWins) + " / " + fmtPF(pf, wins), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 24, "Avg R / trade", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 24, fmtR(sAvgR) + " / " + fmtR(avgR), text_color=dbTextClr, bgcolor=dbBgClr)
+
+    table.cell(db, 0, 25, "Max DD (R)", text_color=dbTextClr, bgcolor=dbBgClr, text_halign=text.align_left)
+    table.cell(db, 1, 25, str.tostring(sMaxDD, "#.##") + "R / " + str.tostring(fMaxDD, "#.##") + "R", text_color=dbTextClr, bgcolor=dbBgClr)

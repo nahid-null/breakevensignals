@@ -625,3 +625,14 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Checks: entry = real futures close in 34 of 34 (old ~0.25% entry mismatch gone; first tradable price 0.008% away on average); SL still a LinReg value (never on a Binance price step); no repaint (chart starts 1 Apr / 1 May / 25 May identical, 60 live-style replays identical); 7 temporary intrabar setups that the script never shows.
 - Verdict given: technically compatible with a bot (YES), not proven profitable (too few signals), not connected.
 - Files/plan49: report, trades CSV, signals CSV, skipped-signals CSV. Live bot, website, database, settings, Telegram untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-16 Plan-50 — Final Optimized BUY Indicator v6 (LinReg + Kalman Buy) 5m backtest, June–August 2026 (offline research only)
+- Owner's brief: research/plan-50/Plan-50.txt (byte-identical to Plan-49.txt); indicator kept intact as research/plan-50/Final_Optimized_BUY_Indicator_v6.pine (SHA-256 88fb6d93…7ab2b53). BUY only.
+- Only difference from the Plan-49 indicator: the always-on volume filter is gone; three optional extra BUY filters (A: ADX + DI 14/14/20, B: 15m EMA 9 > 21 on the last closed 15m candle, C: volume > SMA 20) exist but are ALL OFF by default. Entry (real close), SL (LinReg close), TP 1:3, exits and `barstate.isconfirmed` unchanged. Uploaded defaults used, so signal = original setup AND strict EMA filter.
+- research/plan-50: `indicator.ts` (port + the three extra filters), `indicator.test.ts` (5 tests), `backtest.ts`, `report.ts`, `results/`. Same data as Plan-49 (26,496 5m candles per coin in the period, none missing).
+- Signals: 59 (21 TP / 38 SL, 35.6%), +25R before costs, −42.4R after fees + slippage (11 signals have a stop closer than the costs). June 15 (6/9), July 20 (9/11), August 24 (6/18). NEAR 17 (7/10), LINK 23 (8/15), PENGU 19 (6/13). Matches Plan-49's "EMA only" comparison row exactly.
+- $10 account, 10 slots, 10% risk, 1x: 36 trades (13 wins / 23 losses), 23 skipped (all LINK: $20 minimum order > balance at 1x), $10 → $10.5533, max drawdown 4.19%. All 36 trades cut down by 1x (planned loss 0.37% of balance on average).
+- Extra filters if switched on (signal level): ADX 16 signals (4/12, 0R); 15m trend 52 (17/35, +16R); volume 34 (11/23, +10R = Plan-49); all three 6 (0/6, −6R). None improved the result.
+- Checks: entry = real futures close 59 of 59; first tradable price 0.004–0.015% away on average; SL still a LinReg value; no repaint (three chart start dates, 60 live-style replays); 20 temporary intrabar setups the script never shows.
+- Verdict given: technically compatible YES; connect to real money NO. Not connected.
+- Files/plan50: report, trades CSV, signals CSV, skipped-signals CSV. Live bot, website, database, settings, Telegram untouched; Live Trading OFF; nothing deployed.
