@@ -1,0 +1,13 @@
+signal_candle_close_utc,coin,direction,entry,stop_loss,take_profit,indicator_result,reason
+2026-06-08 11:15,LINKUSDT,BUY,7.913,7.885681818181818,7.994954545454546,WIN,"Balance $10.00 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-06-13 21:45,LINKUSDT,BUY,8.027,7.985227272727274,8.152318181818176,LOSS,"Balance $10.03 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-06-17 17:55,LINKUSDT,BUY,8.307,8.274136363636359,8.405590909090925,LOSS,"Balance $10.68 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-07-03 05:35,LINKUSDT,BUY,7.776,7.754772727272727,7.839681818181817,WIN,"Balance $10.42 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-07-03 13:45,LINKUSDT,BUY,7.863,7.851636363636365,7.897090909090908,LOSS,"Balance $10.42 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-07-14 22:35,LINKUSDT,BUY,8.323,8.285545454545456,8.435363636363633,LOSS,"Balance $10.32 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-07-26 21:25,LINKUSDT,BUY,8.601,8.58781818181818,8.640545454545462,WIN,"Balance $10.31 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-08-14 11:20,LINKUSDT,BUY,8.858,8.812318181818181,8.995045454545458,LOSS,"Balance $10.31 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-08-14 23:10,LINKUSDT,BUY,8.966,8.94763636363637,9.021090909090887,WIN,"Balance $10.31 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-08-23 18:10,LINKUSDT,BUY,11.537,11.498272727272731,11.65318181818181,LOSS,"Balance $10.44 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-08-27 05:25,LINKUSDT,BUY,11.559,11.536090909090909,11.62772727272727,LOSS,"Balance $10.44 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"
+2026-08-29 16:35,LINKUSDT,BUY,11.425,11.402499999999993,11.492500000000025,LOSS,"Balance $10.44 is below Binance's minimum order of $20 for LINKUSDT (impossible at 1x)"

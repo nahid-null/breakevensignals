@@ -34,3 +34,4 @@ Open:
 - [x] Plan-45: Market Profile PBD backtest re-run with Take Profit fixed at exactly 1:3 (58 signals, 11 TP / 10 SL / 37 invalidated, −12.7R net); reports in Files/plan45
 - [x] Plan-47: SMC + Volume re-run with Take Profit fixed at exactly 1:3 (38 signals, 5 TP / 17 SL / 16 missed, −5.80R net); previous report kept for comparison; reports in Files/plan47
 - [x] Plan-46: SMC + Volume backtest June–July 2026 + SMC + Volume page replacing Market Profile (38 signals, 9 TP / 15 SL / 14 missed, +6.75R net); reports in Files/plan46
+- [x] Plan-49: Strict EMA Volume Buy Filter v6 5m backtest June–August on NEAR/LINK/PENGU (34 signals, 11 TP / 23 SL; 22 trades, $10 → $10.34 at 1x); reports in Files/plan49; not added to the live bot

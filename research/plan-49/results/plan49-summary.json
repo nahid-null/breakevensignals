@@ -1,0 +1,505 @@
+{
+  "window": {
+    "signals_from": "2026-06-01 00:00",
+    "signals_to": "2026-08-31 23:55",
+    "open_trades_followed_to": "2026-09-30 23:59",
+    "chart_history_from": "2026-04-01 00:00"
+  },
+  "settings": {
+    "start": 10,
+    "risk": 0.1,
+    "slots": 10,
+    "leverage": "1x",
+    "taker_fee": 0.0005,
+    "slippage": 0.0002
+  },
+  "data": [
+    {
+      "symbol": "NEARUSDT",
+      "candles_5m": 52704,
+      "expected_5m": 52704,
+      "missing_5m": 0,
+      "candles_5m_in_period": 26496,
+      "candles_1m": 175680,
+      "expected_1m": 175680,
+      "missing_1m": 0,
+      "rebuilt_5m_differences": 0
+    },
+    {
+      "symbol": "LINKUSDT",
+      "candles_5m": 52704,
+      "expected_5m": 52704,
+      "missing_5m": 0,
+      "candles_5m_in_period": 26496,
+      "candles_1m": 175680,
+      "expected_1m": 175680,
+      "missing_1m": 0,
+      "rebuilt_5m_differences": 0
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "candles_5m": 52704,
+      "expected_5m": 52704,
+      "missing_5m": 0,
+      "candles_5m_in_period": 26496,
+      "candles_1m": 175680,
+      "expected_1m": 175680,
+      "missing_1m": 0,
+      "rebuilt_5m_differences": 0
+    }
+  ],
+  "signals": {
+    "total": {
+      "signals": 34,
+      "wins": 11,
+      "losses": 23,
+      "open": 0,
+      "win_rate": 0.3235294117647059,
+      "net_r": 10,
+      "net_r_after_costs": -9.380107201148334
+    },
+    "months": [
+      {
+        "month": "June 2026",
+        "signals": 10,
+        "wins": 4,
+        "losses": 6,
+        "open": 0,
+        "win_rate": 0.4,
+        "net_r": 6,
+        "net_r_after_costs": 0.5365720376017518
+      },
+      {
+        "month": "July 2026",
+        "signals": 10,
+        "wins": 4,
+        "losses": 6,
+        "open": 0,
+        "win_rate": 0.4,
+        "net_r": 6,
+        "net_r_after_costs": 0.23928618579225525
+      },
+      {
+        "month": "August 2026",
+        "signals": 14,
+        "wins": 3,
+        "losses": 11,
+        "open": 0,
+        "win_rate": 0.21428571428571427,
+        "net_r": -2,
+        "net_r_after_costs": -10.155965424542341
+      }
+    ],
+    "coins": [
+      {
+        "symbol": "NEARUSDT",
+        "signals": 10,
+        "wins": 2,
+        "losses": 8,
+        "open": 0,
+        "win_rate": 0.2,
+        "net_r": -2,
+        "net_r_after_costs": -7.036806601752379
+      },
+      {
+        "symbol": "LINKUSDT",
+        "signals": 12,
+        "wins": 4,
+        "losses": 8,
+        "open": 0,
+        "win_rate": 0.3333333333333333,
+        "net_r": 4,
+        "net_r_after_costs": -2.523939998652468
+      },
+      {
+        "symbol": "PENGUUSDT",
+        "signals": 12,
+        "wins": 5,
+        "losses": 7,
+        "open": 0,
+        "win_rate": 0.4166666666666667,
+        "net_r": 8,
+        "net_r_after_costs": 0.18063939925651518
+      }
+    ]
+  },
+  "execution_check": {
+    "same_candle_both_levels": 1,
+    "differs_from_indicator_rule": 0,
+    "gapped_exits": 0
+  },
+  "account": {
+    "start": 10,
+    "end": 10.341708862894109,
+    "net": 0.3417088628941078,
+    "return_pct": 0.034170886289410875,
+    "max_drawdown": 0.04161417544096467,
+    "lowest_balance": 9.9950080743145,
+    "max_open_at_once": 1,
+    "skipped": 12,
+    "capped_by_1x": 22,
+    "avg_planned_risk_pct": 0.00445074396392561,
+    "trades": 22,
+    "wins": 7,
+    "losses": 15,
+    "open": 0,
+    "win_rate": 0.3181818181818182,
+    "gross_profit": 1.2134346818181985,
+    "gross_loss": -0.5603772272727237,
+    "fees": 0.21691653051742726,
+    "slippage": 0.09272563809089948,
+    "funding": 0.0017064230430400003,
+    "wins_that_lost_money": 0,
+    "months": [
+      {
+        "month": "June 2026",
+        "signals": 10,
+        "skipped": 3,
+        "trades": 7,
+        "wins": 3,
+        "losses": 4,
+        "open": 0,
+        "win_rate": 0.42857142857142855,
+        "gross_profit": 0.72088459090911,
+        "gross_loss": -0.1980663181818161,
+        "fees": 0.06948806167013638,
+        "slippage": 0.03595124525454152,
+        "funding": 0.0006812612150400001,
+        "net": 0.41669770458757577,
+        "wins_that_lost_money": 0
+      },
+      {
+        "month": "July 2026",
+        "signals": 10,
+        "skipped": 4,
+        "trades": 6,
+        "wins": 2,
+        "losses": 4,
+        "open": 0,
+        "win_rate": 0.3333333333333333,
+        "gross_profit": 0.15701454545453802,
+        "gross_loss": -0.17830963636362995,
+        "fees": 0.05961092240655455,
+        "slippage": 0.0270693679818179,
+        "funding": 0,
+        "net": -0.10797538129746437,
+        "wins_that_lost_money": 0
+      },
+      {
+        "month": "August 2026",
+        "signals": 14,
+        "skipped": 5,
+        "trades": 9,
+        "wins": 2,
+        "losses": 7,
+        "open": 0,
+        "win_rate": 0.2222222222222222,
+        "gross_profit": 0.3355355454545505,
+        "gross_loss": -0.18400127272727768,
+        "fees": 0.08781754644073637,
+        "slippage": 0.029705024854540053,
+        "funding": 0.001025161828,
+        "net": 0.03298653960399646,
+        "wins_that_lost_money": 0
+      }
+    ],
+    "coins": [
+      {
+        "symbol": "NEARUSDT",
+        "signals": 10,
+        "skipped": 0,
+        "trades": 10,
+        "wins": 2,
+        "losses": 8,
+        "open": 0,
+        "win_rate": 0.2,
+        "gross_profit": 0.17236363636363095,
+        "gross_loss": -0.357363636363647,
+        "fees": 0.09262501839999998,
+        "slippage": 0.036049999999993476,
+        "funding": 0,
+        "net": -0.3136750184000095,
+        "wins_that_lost_money": 0
+      },
+      {
+        "symbol": "LINKUSDT",
+        "signals": 12,
+        "skipped": 12,
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "open": 0,
+        "win_rate": 0,
+        "gross_profit": 0,
+        "gross_loss": 0,
+        "fees": 0,
+        "slippage": 0,
+        "funding": 0,
+        "net": 0,
+        "wins_that_lost_money": 0
+      },
+      {
+        "symbol": "PENGUUSDT",
+        "signals": 12,
+        "skipped": 0,
+        "trades": 12,
+        "wins": 5,
+        "losses": 7,
+        "open": 0,
+        "win_rate": 0.4166666666666667,
+        "gross_profit": 1.0410710454545675,
+        "gross_loss": -0.20301359090907672,
+        "fees": 0.12429151211742728,
+        "slippage": 0.05667563809090599,
+        "funding": 0.0017064230430400003,
+        "net": 0.6553838812941174,
+        "wins_that_lost_money": 0
+      }
+    ]
+  },
+  "filter_comparison": [
+    {
+      "symbol": "NEARUSDT",
+      "orig": {
+        "signals": 52,
+        "tp": 16,
+        "sl": 36,
+        "win_rate": 0.3076923076923077,
+        "net_r": 12
+      },
+      "emaOnly": {
+        "signals": 17,
+        "tp": 7,
+        "sl": 10,
+        "win_rate": 0.4117647058823529,
+        "net_r": 11
+      },
+      "final": {
+        "signals": 10,
+        "tp": 2,
+        "sl": 8,
+        "win_rate": 0.2,
+        "net_r": -2
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "orig": {
+        "signals": 57,
+        "tp": 16,
+        "sl": 41,
+        "win_rate": 0.2807017543859649,
+        "net_r": 7
+      },
+      "emaOnly": {
+        "signals": 23,
+        "tp": 8,
+        "sl": 15,
+        "win_rate": 0.34782608695652173,
+        "net_r": 9
+      },
+      "final": {
+        "signals": 12,
+        "tp": 4,
+        "sl": 8,
+        "win_rate": 0.3333333333333333,
+        "net_r": 4
+      }
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "orig": {
+        "signals": 51,
+        "tp": 12,
+        "sl": 39,
+        "win_rate": 0.23529411764705882,
+        "net_r": -3
+      },
+      "emaOnly": {
+        "signals": 19,
+        "tp": 6,
+        "sl": 13,
+        "win_rate": 0.3157894736842105,
+        "net_r": 5
+      },
+      "final": {
+        "signals": 12,
+        "tp": 5,
+        "sl": 7,
+        "win_rate": 0.4166666666666667,
+        "net_r": 8
+      }
+    }
+  ],
+  "verify": [
+    {
+      "symbol": "NEARUSDT",
+      "linreg_close_vs_real_close_avg_abs_pct": 0.21986681296128122,
+      "linreg_close_vs_real_close_at_signals_avg_pct": 0.4412574801633649,
+      "entries_equal_to_real_futures_close": 10,
+      "signals": 10,
+      "entry_vs_first_tradable_price_avg_abs_pct": 0.009740567048394027,
+      "entry_vs_first_tradable_price_max_abs_pct": 0.05288207297726663,
+      "stop_distance_pct": {
+        "avg": 0.4412574801633649,
+        "min": 0.09712509712507995,
+        "max": 0.9167813486602056,
+        "median": 0.5179541970549394,
+        "below_round_trip_cost": 1
+      },
+      "stops_off_tick": 10
+    },
+    {
+      "symbol": "LINKUSDT",
+      "linreg_close_vs_real_close_avg_abs_pct": 0.13111867440116676,
+      "linreg_close_vs_real_close_at_signals_avg_pct": 0.31111329249561226,
+      "entries_equal_to_real_futures_close": 12,
+      "signals": 12,
+      "entry_vs_first_tradable_price_avg_abs_pct": 0.004614664049625642,
+      "entry_vs_first_tradable_price_max_abs_pct": 0.012860082304531043,
+      "stop_distance_pct": {
+        "avg": 0.31111329249561226,
+        "min": 0.14452036580994274,
+        "max": 0.5204027316896166,
+        "median": 0.3356788829615137,
+        "below_round_trip_cost": 0
+      },
+      "stops_off_tick": 12
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "linreg_close_vs_real_close_avg_abs_pct": 0.1981053633412755,
+      "linreg_close_vs_real_close_at_signals_avg_pct": 0.4454895590550567,
+      "entries_equal_to_real_futures_close": 12,
+      "signals": 12,
+      "entry_vs_first_tradable_price_avg_abs_pct": 0.011033901029439961,
+      "entry_vs_first_tradable_price_max_abs_pct": 0.029442072721910763,
+      "stop_distance_pct": {
+        "avg": 0.4454895590550567,
+        "min": 0.056134723335993,
+        "max": 1.7771798321481311,
+        "median": 0.2745281775721869,
+        "below_round_trip_cost": 1
+      },
+      "stops_off_tick": 12
+    }
+  ],
+  "repaint": [
+    {
+      "symbol": "NEARUSDT",
+      "signals_chart_from_1_apr": 10,
+      "starts": [
+        {
+          "chart_from": "1 May",
+          "signals": 10,
+          "same_time": 10,
+          "only_this_start": 0,
+          "missing_here": 0,
+          "max_level_difference_pct": 0,
+          "results_identical": 10
+        },
+        {
+          "chart_from": "25 May",
+          "signals": 10,
+          "same_time": 10,
+          "only_this_start": 0,
+          "missing_here": 0,
+          "max_level_difference_pct": 0,
+          "results_identical": 10
+        }
+      ],
+      "realtime_replays": 20,
+      "realtime_mismatches": 0
+    },
+    {
+      "symbol": "LINKUSDT",
+      "signals_chart_from_1_apr": 12,
+      "starts": [
+        {
+          "chart_from": "1 May",
+          "signals": 12,
+          "same_time": 12,
+          "only_this_start": 0,
+          "missing_here": 0,
+          "max_level_difference_pct": 0,
+          "results_identical": 12
+        },
+        {
+          "chart_from": "25 May",
+          "signals": 12,
+          "same_time": 12,
+          "only_this_start": 0,
+          "missing_here": 0,
+          "max_level_difference_pct": 0,
+          "results_identical": 12
+        }
+      ],
+      "realtime_replays": 20,
+      "realtime_mismatches": 0
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "signals_chart_from_1_apr": 12,
+      "starts": [
+        {
+          "chart_from": "1 May",
+          "signals": 12,
+          "same_time": 12,
+          "only_this_start": 0,
+          "missing_here": 0,
+          "max_level_difference_pct": 0,
+          "results_identical": 12
+        },
+        {
+          "chart_from": "25 May",
+          "signals": 12,
+          "same_time": 12,
+          "only_this_start": 0,
+          "missing_here": 0,
+          "max_level_difference_pct": 0,
+          "results_identical": 12
+        }
+      ],
+      "realtime_replays": 20,
+      "realtime_mismatches": 0
+    }
+  ],
+  "intrabar": [
+    {
+      "symbol": "NEARUSDT",
+      "closed_candle_setups": 10,
+      "already_true_before_close": 5,
+      "avg_minutes_before_close": 1.6,
+      "true_only_at_close": 5,
+      "temporary_intrabar_only": 0,
+      "examples": []
+    },
+    {
+      "symbol": "LINKUSDT",
+      "closed_candle_setups": 12,
+      "already_true_before_close": 6,
+      "avg_minutes_before_close": 2.1666666666666665,
+      "true_only_at_close": 6,
+      "temporary_intrabar_only": 3,
+      "examples": [
+        "2026-06-21 03:20 (minute 3)",
+        "2026-07-15 20:30 (minute 3)",
+        "2026-08-27 13:15 (minute 2)"
+      ]
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "closed_candle_setups": 12,
+      "already_true_before_close": 6,
+      "avg_minutes_before_close": 1.1666666666666667,
+      "true_only_at_close": 6,
+      "temporary_intrabar_only": 4,
+      "examples": [
+        "2026-06-08 15:10 (minute 3)",
+        "2026-06-11 11:50 (minute 2)",
+        "2026-07-10 12:10 (minute 4)",
+        "2026-08-21 04:50 (minute 2)"
+      ]
+    }
+  ]
+}
