@@ -1,0 +1,392 @@
+# PROJECT: ICT Candle Range Theory (CRT) + CISD — Historical Signal Backtester
+
+Firts Off all don't open any question chabox. Just do it without any question chatbox.
+
+Act as a strict institutional quantitative backtester and ICT market-structure auditor.
+
+Build and execute a complete historical backtesting system based on the exact methodology described in Decoding NQ's video:
+
+**"My Personal ICT Strategy | Last Stage of Trading | CRT New Strategy in Hindi"**
+
+The strategy rules provided below are the specification. Follow them faithfully.
+
+Do not replace, simplify, optimize, or invent additional strategy rules.
+
+## 1. ABSOLUTE IMPLEMENTATION INSTRUCTIONS
+
+- Do NOT create or open any chatbot, AI chat window, question box, questionnaire, or conversational interface.
+- Do NOT ask me any questions.
+- Do NOT wait for approval.
+- Directly implement and run the complete backtest.
+- Do NOT create a mock dashboard or sample results.
+- Completely stop using all previous backtesting strategies in this project.
+- Use ONLY this CRT + CISD strategy.
+- Do NOT modify my existing live trading bot, production website, or unrelated projects.
+- This is a historical signal-generation and reporting system ONLY.
+- NEVER execute real trades or place exchange orders.
+- No private Binance API keys, leverage, account management, or Telegram notifications.
+
+## 2. ASSET SCOPE
+
+Trade and backtest ONLY these two Binance USDT-M Futures pairs:
+
+1. NEARUSDT
+2. LINKUSDT
+
+Do not include BTC, ETH, PENGU, or any other coin.
+
+Generate separate results for each coin and a combined report.
+
+## 3. HISTORICAL BACKTEST PERIOD
+
+Run these two complete historical backtests:
+
+- June 1–30, 2026
+- July 1–31, 2026
+
+Also generate a combined report for June 1–July 31, 2026.
+
+Use sufficient historical data before June 1 to establish previous CRT levels and market structure.
+
+Use actual Binance historical price and volume data.
+
+Never fabricate missing candles, timestamps, signals, or backtest results.
+
+## 4. TIMEZONE AND CANDLE CONSTRUCTION
+
+Use UTC consistently for all historical calculations and signal timestamps.
+
+The strategy requires a custom 4-hour CRT anchor candle:
+
+**21:00 UTC to 01:00 UTC.**
+
+Important:
+
+- Construct this exact 4-hour candle from underlying historical candles.
+- Do NOT silently substitute Binance's standard 4H candle boundaries if they do not match 21:00–01:00 UTC.
+- Wait until the complete 21:00–01:00 candle has closed.
+- Only then record its final High and Low.
+- The subsequent priority trading window is 01:00–05:00 UTC.
+
+Use:
+
+- Custom 4H: CRT range anchor and context.
+- 3M: Primary execution timeframe.
+- 5M and 1M: Inspection and confirmation where necessary.
+
+If historical 1-minute candles are available, aggregate them chronologically into correctly aligned 3-minute and 5-minute candles.
+
+Never use an incomplete candle as a confirmed candle.
+
+## 5. EXACT CRT RANGE ANCHOR
+
+For each trading day:
+
+1. Identify the 21:00–01:00 UTC custom 4H candle.
+2. Wait for its full close.
+3. Record its High and Low.
+4. These two levels become the CRT range.
+5. Monitor subsequent price action during the 01:00–05:00 UTC priority window.
+
+Do not use the final High or Low before the anchor candle has closed.
+
+Prioritize valid setups within the 01:00–05:00 UTC window.
+
+Setups outside this window must be classified according to the video's priority rule and clearly reported separately. Do not silently treat lower-priority setups as standard-priority setups.
+
+## 6. LIQUIDITY SWEEP — 3M PRIMARY TIMEFRAME
+
+After establishing the CRT High and Low:
+
+- Monitor the 3-minute chart.
+- Wait for price to sweep the CRT High or CRT Low.
+- A sweep must be identified from actual price interaction with the relevant range boundary.
+- Record sweep direction, timestamp, and price.
+
+If a deeper or higher liquidity sweep occurs before CISD completes:
+
+- Update the relevant pre-sweep reference candle.
+- Use the valid opposite-color candle before the latest qualifying sweep.
+- Do not use a candle that formed after the relevant sweep.
+- Preserve the correct chronological sequence.
+
+Use 5M and 1M data to inspect ambiguous sweep sequences where necessary.
+
+## 7. CISD — CHANGE IN STATE OF DELIVERY
+
+This rule must be implemented exactly.
+
+### Bearish CISD — After CRT High Sweep
+
+1. Identify the last red/down-close candle BEFORE the qualifying liquidity sweep.
+2. Mark that candle's BODY CLOSE.
+3. Wait for a confirmed candle body close BELOW that reference level.
+4. Wick-only breaches do NOT count as CISD.
+5. CISD must show strong displacement or impulsive delivery.
+6. Slow, choppy movement without convincing displacement is NOT a valid confirmation.
+
+### Bullish CISD — After CRT Low Sweep
+
+1. Identify the last green/up-close candle BEFORE the qualifying liquidity sweep.
+2. Mark that candle's BODY CLOSE.
+3. Wait for a confirmed candle body close ABOVE that reference level.
+4. Wick-only breaches do NOT count as CISD.
+5. CISD must show strong displacement or impulsive delivery.
+6. Slow, choppy movement without convincing displacement is NOT a valid confirmation.
+
+Do not generate a signal before the qualifying CISD candle has closed.
+
+If another qualifying liquidity sweep occurs before CISD confirmation, update the reference according to the rules above.
+
+## 8. ENTRY PD ARRAY AND BPR FILTER
+
+After a valid CISD confirmation, inspect the resulting directional leg for the entry PD Array.
+
+Use only the setup types specified in the strategy:
+
+- Fair Value Gap (FVG).
+- Breaker Block.
+- Hidden Order Block.
+- Unicorn setup.
+- OTE at 0.71 retracement.
+- CE (Consequent Encroachment).
+
+### BPR Elimination Rule
+
+- Identify FVGs that have already been balanced or mitigated by a Balanced Price Range or overlapping balancing move.
+- Disqualify invalidated or already-balanced FVGs.
+- Prioritize clean, unmitigated PD Arrays.
+- Record 3M and 5M alignment or overlap where relevant.
+- Do not invent a valid entry zone when no qualifying PD Array exists.
+
+The system must record which PD Array was used for each signal and why it was valid.
+
+## 9. ENTRY RULES
+
+Generate a signal only after the complete sequence is confirmed:
+
+CRT range established → Liquidity sweep → Correct pre-sweep reference candle → CISD body-close confirmation with displacement → Valid BPR-filtered PD Array → Entry.
+
+### SHORT
+
+- Price sweeps the CRT High.
+- Bearish CISD is confirmed below the correct pre-sweep red candle body close.
+- Valid bearish entry PD Array is identified.
+- BPR filtering passes.
+- Generate the SHORT signal at the valid refined entry level.
+
+### LONG
+
+- Price sweeps the CRT Low.
+- Bullish CISD is confirmed above the correct pre-sweep green candle body close.
+- Valid bullish entry PD Array is identified.
+- BPR filtering passes.
+- Generate the LONG signal at the valid refined entry level.
+
+Do not enter before all required conditions are satisfied.
+
+## 10. SAFE STOP LOSS AND FIXED 1:3 TARGET
+
+Preserve the strategy's Safe Stop Loss methodology.
+
+**LONG:**
+
+- Place SL beyond the protected invalidation/safe level below the valid setup structure.
+- Do not inflate the SL unnecessarily.
+
+**SHORT:**
+
+- Place SL beyond the protected invalidation/safe level above the valid setup structure.
+- Do not inflate the SL unnecessarily.
+
+### Take Profit
+
+Use the strategy's standard fixed 1:3 Risk-to-Reward target.
+
+LONG:
+TP = Entry + 3 × (Entry − SL)
+
+SHORT:
+TP = Entry − 3 × (SL − Entry)
+
+Every valid signal must have exactly 1:3 RRR.
+
+Do not replace this target with a swing high, swing low, liquidity target, or alternative discretionary TP.
+
+Keep Entry and SL unchanged after signal generation.
+
+Track partials and breakeven only where the video's exact rules can be established. Do not invent partial-close percentages or additional exit rules. The primary backtest result must evaluate the fixed 1:3 TP against the Safe SL.
+
+## 11. NEWS, SESSION AND CRYPTO EXECUTION DISCIPLINE
+
+Preserve the strategy's news and session discipline.
+
+- Identify high-impact news periods when reliable historical event information is available.
+- Record whether a setup occurred during a high-impact news period.
+- Do not invent news events.
+- Prioritize the specified 01:00–05:00 UTC trading window.
+- Record setups outside the priority window separately.
+
+Account for NEARUSDT and LINKUSDT crypto-market execution conditions:
+
+- Volatility spikes.
+- Liquidity sweeps and wick hunting.
+- Spread.
+- Trading fees.
+- Slippage.
+- Entry fill uncertainty.
+
+Where historical spread/order-book data is unavailable, clearly disclose the limitation and use a conservative, explicitly labeled execution-cost model.
+
+## 12. STRICT SIGNAL OUTCOME TRACKING
+
+Every generated signal must receive one of these statuses:
+
+- TP HIT
+- SL HIT
+- ACTIVE
+- MISSED ENTRY
+- INVALIDATED
+- AMBIGUOUS
+
+Rules:
+
+- Determine whether TP or SL was reached first.
+- Use chronological historical data.
+- Do not assume TP was hit first.
+- If both TP and SL are touched in the same candle and the sequence cannot be established, classify the result as AMBIGUOUS unless finer-grained data resolves it.
+- A signal is not a filled entry simply because its setup was generated.
+- Distinguish generated signals from entries that were actually reached.
+- Never delete or hide losing signals.
+
+## 13. REQUIRED DASHBOARD — SIGNAL REPORT ONLY
+
+The dashboard must prominently display these three main statistics:
+
+**TOTAL SIGNALS**
+
+**TOTAL TP HIT**
+
+**TOTAL STOP LOSS HIT**
+
+Also display:
+
+- Active Signals.
+- Missed Entries.
+- Invalidated Signals.
+- Ambiguous Signals.
+- LONG Signals.
+- SHORT Signals.
+- Win Rate (%).
+- Net R.
+- Average R-Multiple.
+- Maximum Drawdown.
+- Maximum Consecutive Losses.
+- Average Trade Duration.
+- Modeled trading costs.
+
+### Separate Monthly Reports
+
+- June 2026.
+- July 2026.
+
+### Separate Coin Reports
+
+- NEARUSDT.
+- LINKUSDT.
+
+### Combined Report
+
+- NEARUSDT + LINKUSDT.
+- June–July 2026.
+
+Do not mix the two coins' individual statistics. Display the combined statistics separately.
+
+## 14. COMPLETE SIGNAL HISTORY
+
+Create a searchable signal history table containing:
+
+- Signal ID.
+- Coin.
+- Date and timestamp in UTC.
+- CRT High.
+- CRT Low.
+- Liquidity sweep direction.
+- Liquidity sweep price and timestamp.
+- Pre-sweep reference candle.
+- CISD reference body-close level.
+- CISD confirmation price and timestamp.
+- Displacement confirmation.
+- PD Array type.
+- FVG / BPR validation.
+- 3M / 5M alignment.
+- Entry price.
+- Safe Stop Loss.
+- Fixed 1:3 Take Profit.
+- Risk-to-Reward.
+- Outcome status.
+- TP/SL hit timestamp.
+- Trade duration.
+- Execution costs.
+- Reason for signal generation or rejection.
+
+Record rejected setups and the exact rule they failed.
+
+## 15. STRICT AUDIT — NO RULE BREAKING
+
+For every potential setup, validate this sequence:
+
+1. Correct 21:00–01:00 UTC 4H candle fully closed.
+2. CRT High and Low correctly recorded.
+3. Qualifying 3M liquidity sweep occurred.
+4. Correct last opposite-color candle BEFORE the sweep identified.
+5. CISD confirmed by body close, not wick.
+6. Strong displacement confirmed.
+7. Valid PD Array identified.
+8. BPR elimination completed.
+9. Safe SL correctly placed.
+10. Fixed 1:3 TP correctly calculated.
+11. Entry and outcome validated chronologically.
+
+Reject any setup that violates a required rule.
+
+No repainting.
+No look-ahead bias.
+No future candle information.
+No hindsight-based anchors.
+No fabricated market data.
+No fabricated signals.
+No duplicate signals from the same setup.
+
+## 16. FINAL DELIVERABLE
+
+Actually build and execute the historical backtesting engine.
+
+Produce:
+
+1. Complete June 2026 report.
+2. Complete July 2026 report.
+3. Combined June–July 2026 report.
+4. NEARUSDT individual report.
+5. LINKUSDT individual report.
+6. Complete signal-by-signal history.
+7. Rejected setup and rule-violation report.
+8. Honest performance verdict.
+
+The most important numbers must always be visible:
+
+**TOTAL SIGNALS | TOTAL TP HIT | TOTAL STOP LOSS HIT**
+
+Do not claim any win rate without actual historical evidence.
+
+### FINAL ABSOLUTE INSTRUCTION
+
+Use ONLY the CRT + CISD strategy specified in this prompt.
+
+Keep every rule intact. Do not add other indicators or strategies.
+
+Only generate signals and display their historical results. No real trading.
+
+Do NOT create or open any chatbot, question box, questionnaire, or conversational interface. Do NOT ask me anything.
+
+Directly implement, run the June and July 2026 backtests, and show the actual signal reports. Do not stop after creating a dashboard mockup.
