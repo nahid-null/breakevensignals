@@ -113,7 +113,7 @@ export class CrtEngine {
   }
   private findRef(dir: 1 | -1, before: number): Ref | null {
     const B = this.b3; // SHORT (high sweep): last down-close candle; LONG (low sweep): last up-close candle; strictly before the sweep candle
-    for (let j = before - 1; j >= Math.max(0, before - RULES.refLookback); j--) { const c = B[j]!; if (dir * (c.c - c.o) < 0) return { i: j, t: c.t, o: c.o, c: c.c }; }
+    for (let j = before - 1; j >= Math.max(0, before - RULES.refLookback); j--) { const c = B[j]!; if (dir * (c.c - c.o) > 0) return { i: j, t: c.t, o: c.o, c: c.c }; }
     return null;
   }
   private consume(st: Side) { this.done.set(st.dir, st.ext); this.sides.delete(st.dir); }

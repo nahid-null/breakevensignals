@@ -570,6 +570,189 @@ export type Database = {
           },
         ]
       }
+      crt_runs: {
+        Row: {
+          created_at: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          range_from?: string
+          range_to?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      crt_signals: {
+        Row: {
+          alignment: string
+          cisd_at: string
+          cisd_level: number
+          cisd_price: number
+          cost_r: number | null
+          created_at: string
+          crt_high: number
+          crt_low: number
+          details: NonNullable<Json>
+          direction: string
+          displacement: string
+          entry: number
+          exit_at: string | null
+          exit_price: number | null
+          exit_reason: string | null
+          explanation: string
+          fill_price: number | null
+          filled_at: string | null
+          generated_at: string
+          gross_r: number | null
+          id: string
+          net_pct: number | null
+          net_r: number | null
+          news: string
+          pd_array: string
+          priority_window: string
+          reached: boolean
+          reference: string
+          rr: number
+          run_id: string
+          status: string
+          stop: number
+          sweep_at: string
+          sweep_price: number
+          sweep_side: string
+          symbol: string
+          target: number
+          validation: string
+        }
+        ComputedFields: never
+        Insert: {
+          alignment: string
+          cisd_at: string
+          cisd_level: number
+          cisd_price: number
+          cost_r?: number | null
+          created_at?: string
+          crt_high: number
+          crt_low: number
+          details: NonNullable<Json>
+          direction: string
+          displacement: string
+          entry: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at: string
+          gross_r?: number | null
+          id: string
+          net_pct?: number | null
+          net_r?: number | null
+          news: string
+          pd_array: string
+          priority_window: string
+          reached?: boolean
+          reference: string
+          rr: number
+          run_id: string
+          status: string
+          stop: number
+          sweep_at: string
+          sweep_price: number
+          sweep_side: string
+          symbol: string
+          target: number
+          validation: string
+        }
+        Update: {
+          alignment?: string
+          cisd_at?: string
+          cisd_level?: number
+          cisd_price?: number
+          cost_r?: number | null
+          created_at?: string
+          crt_high?: number
+          crt_low?: number
+          details?: NonNullable<Json>
+          direction?: string
+          displacement?: string
+          entry?: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation?: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at?: string
+          gross_r?: number | null
+          id?: string
+          net_pct?: number | null
+          net_r?: number | null
+          news?: string
+          pd_array?: string
+          priority_window?: string
+          reached?: boolean
+          reference?: string
+          rr?: number
+          run_id?: string
+          status?: string
+          stop?: number
+          sweep_at?: string
+          sweep_price?: number
+          sweep_side?: string
+          symbol?: string
+          target?: number
+          validation?: string
+        }
+        Relationships: []
+      }
+      crt_skips: {
+        Row: {
+          at: string
+          detail: string
+          direction: string
+          id: string
+          priority_window: string
+          reason: string
+          run_id: string
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          at: string
+          detail: string
+          direction: string
+          id: string
+          priority_window: string
+          reason: string
+          run_id: string
+          symbol: string
+        }
+        Update: {
+          at?: string
+          detail?: string
+          direction?: string
+          id?: string
+          priority_window?: string
+          reason?: string
+          run_id?: string
+          symbol?: string
+        }
+        Relationships: []
+      }
       cstf_account: {
         Row: {
           checked_at: string | null

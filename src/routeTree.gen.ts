@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BacktestRouteImport } from './routes/backtest'
 import { Route as BotRouteImport } from './routes/bot'
+import { Route as CrtRouteImport } from './routes/crt'
 import { Route as CrtBacktestRouteImport } from './routes/crt-backtest'
 import { Route as FibRouteImport } from './routes/fib'
 import { Route as ForexRouteImport } from './routes/forex'
@@ -27,6 +28,7 @@ import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as SmcRouteImport } from './routes/smc'
 import { Route as TelegramRouteImport } from './routes/telegram'
+import { Route as ApiPublicCrtSignalsRouteImport } from './routes/api/public/crt-signals'
 import { Route as ApiPublicEngineRouteImport } from './routes/api/public/engine'
 import { Route as ApiPublicFibSignalsRouteImport } from './routes/api/public/fib-signals'
 import { Route as ApiPublicMpSignalsRouteImport } from './routes/api/public/mp-signals'
@@ -48,6 +50,11 @@ const BacktestRoute = BacktestRouteImport.update({
 const BotRoute = BotRouteImport.update({
   id: '/bot',
   path: '/bot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrtRoute = CrtRouteImport.update({
+  id: '/crt',
+  path: '/crt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CrtBacktestRoute = CrtBacktestRouteImport.update({
@@ -125,6 +132,11 @@ const TelegramRoute = TelegramRouteImport.update({
   path: '/telegram',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCrtSignalsRoute = ApiPublicCrtSignalsRouteImport.update({
+  id: '/api/public/crt-signals',
+  path: '/api/public/crt-signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicEngineRoute = ApiPublicEngineRouteImport.update({
   id: '/api/public/engine',
   path: '/api/public/engine',
@@ -168,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/backtest': typeof BacktestRoute
   '/bot': typeof BotRoute
+  '/crt': typeof CrtRoute
   '/crt-backtest': typeof CrtBacktestRoute
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
@@ -183,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/simulator': typeof SimulatorRoute
   '/smc': typeof SmcRoute
   '/telegram': typeof TelegramRoute
+  '/api/public/crt-signals': typeof ApiPublicCrtSignalsRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
@@ -195,6 +209,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/backtest': typeof BacktestRoute
   '/bot': typeof BotRoute
+  '/crt': typeof CrtRoute
   '/crt-backtest': typeof CrtBacktestRoute
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
@@ -210,6 +225,7 @@ export interface FileRoutesByTo {
   '/simulator': typeof SimulatorRoute
   '/smc': typeof SmcRoute
   '/telegram': typeof TelegramRoute
+  '/api/public/crt-signals': typeof ApiPublicCrtSignalsRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
@@ -223,6 +239,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/backtest': typeof BacktestRoute
   '/bot': typeof BotRoute
+  '/crt': typeof CrtRoute
   '/crt-backtest': typeof CrtBacktestRoute
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
@@ -238,6 +255,7 @@ export interface FileRoutesById {
   '/simulator': typeof SimulatorRoute
   '/smc': typeof SmcRoute
   '/telegram': typeof TelegramRoute
+  '/api/public/crt-signals': typeof ApiPublicCrtSignalsRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
@@ -252,6 +270,7 @@ export interface FileRouteTypes {
     | '/'
     | '/backtest'
     | '/bot'
+    | '/crt'
     | '/crt-backtest'
     | '/fib'
     | '/forex'
@@ -267,6 +286,7 @@ export interface FileRouteTypes {
     | '/simulator'
     | '/smc'
     | '/telegram'
+    | '/api/public/crt-signals'
     | '/api/public/engine'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
@@ -279,6 +299,7 @@ export interface FileRouteTypes {
     | '/'
     | '/backtest'
     | '/bot'
+    | '/crt'
     | '/crt-backtest'
     | '/fib'
     | '/forex'
@@ -294,6 +315,7 @@ export interface FileRouteTypes {
     | '/simulator'
     | '/smc'
     | '/telegram'
+    | '/api/public/crt-signals'
     | '/api/public/engine'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
@@ -306,6 +328,7 @@ export interface FileRouteTypes {
     | '/'
     | '/backtest'
     | '/bot'
+    | '/crt'
     | '/crt-backtest'
     | '/fib'
     | '/forex'
@@ -321,6 +344,7 @@ export interface FileRouteTypes {
     | '/simulator'
     | '/smc'
     | '/telegram'
+    | '/api/public/crt-signals'
     | '/api/public/engine'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
@@ -334,6 +358,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BacktestRoute: typeof BacktestRoute
   BotRoute: typeof BotRoute
+  CrtRoute: typeof CrtRoute
   CrtBacktestRoute: typeof CrtBacktestRoute
   FibRoute: typeof FibRoute
   ForexRoute: typeof ForexRoute
@@ -349,6 +374,7 @@ export interface RootRouteChildren {
   SimulatorRoute: typeof SimulatorRoute
   SmcRoute: typeof SmcRoute
   TelegramRoute: typeof TelegramRoute
+  ApiPublicCrtSignalsRoute: typeof ApiPublicCrtSignalsRoute
   ApiPublicEngineRoute: typeof ApiPublicEngineRoute
   ApiPublicFibSignalsRoute: typeof ApiPublicFibSignalsRoute
   ApiPublicMpSignalsRoute: typeof ApiPublicMpSignalsRoute
@@ -379,6 +405,13 @@ declare module '@tanstack/react-router' {
       path: '/bot'
       fullPath: '/bot'
       preLoaderRoute: typeof BotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crt': {
+      id: '/crt'
+      path: '/crt'
+      fullPath: '/crt'
+      preLoaderRoute: typeof CrtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/crt-backtest': {
@@ -486,6 +519,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TelegramRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/crt-signals': {
+      id: '/api/public/crt-signals'
+      path: '/api/public/crt-signals'
+      fullPath: '/api/public/crt-signals'
+      preLoaderRoute: typeof ApiPublicCrtSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/engine': {
       id: '/api/public/engine'
       path: '/api/public/engine'
@@ -542,6 +582,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BacktestRoute: BacktestRoute,
   BotRoute: BotRoute,
+  CrtRoute: CrtRoute,
   CrtBacktestRoute: CrtBacktestRoute,
   FibRoute: FibRoute,
   ForexRoute: ForexRoute,
@@ -557,6 +598,7 @@ const rootRouteChildren: RootRouteChildren = {
   SimulatorRoute: SimulatorRoute,
   SmcRoute: SmcRoute,
   TelegramRoute: TelegramRoute,
+  ApiPublicCrtSignalsRoute: ApiPublicCrtSignalsRoute,
   ApiPublicEngineRoute: ApiPublicEngineRoute,
   ApiPublicFibSignalsRoute: ApiPublicFibSignalsRoute,
   ApiPublicMpSignalsRoute: ApiPublicMpSignalsRoute,

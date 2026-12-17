@@ -1,0 +1,8 @@
+- Plan-51 CRT + CISD backtester is research and reports only: never import `research/plan-51/*` into the worker (`engine-worker`), bot SQL or Telegram, and never sign a Binance request here, because the owner forbade trading, account use and notifications for it.
+- The `/crt` page reads only the `crt_*` tables (server-only), written once through `/api/public/crt-signals` with the engine shared secret; rows are inserted and never updated, so a backtest signal cannot be rewritten afterwards.
+- Change `RULES` or `NEWS` only as a new, documented study with its own run id: the values were written before the June–July run, so tuning them on reported months would be hindsight.
+- The CRT range comes only from the fully closed 21:00–01:00 UTC candle built from 240 one-minute candles; never substitute Binance's 4h candles, because their boundaries differ.
+- The reference candle is the last red candle before a High sweep and the last green candle before a Low sweep; CISD needs a body close beyond its body close, never a wick.
+- Take Profit is exactly 1:3 of Entry and Safe Stop Loss; the run, `src/lib/crt-signals.server.ts` and a database check all refuse another ratio.
+- Every sweep ends as a signal or a recorded rejection with the rule it failed; never drop one silently. Only NEARUSDT and LINKUSDT.
+- `NEWS` lists only release times taken from published calendars; never add an event from memory or guesswork.

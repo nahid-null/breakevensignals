@@ -11,7 +11,7 @@ const NAV = [
 const MORE = [
   { to: "/research", label: "AI Signal Lab", icon: Radar },
   { to: "/fib", label: "Fib Scalper", icon: Ruler },
-  { to: "/smc", label: "SMC + Volume", icon: BarChart3 },
+  { to: "/crt", label: "CRT + CISD", icon: BarChart3 },
   { to: "/backtest", label: "Filter Backtest", icon: FlaskConical },
   { to: "/parity", label: "Parity Report", icon: GitCompare },
   { to: "/markets", label: "Coin Monitor", icon: LineChart },

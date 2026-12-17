@@ -449,6 +449,13 @@
       "when": 1797346454776,
       "tag": "0063_plan47_smc_fixed_rr_study",
       "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1797482196314,
+      "tag": "0064_plan51_crt_cisd_backtest",
+      "breakpoints": true
     }
   ]
 }
