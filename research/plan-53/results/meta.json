@@ -1,0 +1,86 @@
+{
+ "study": "plan-53",
+ "audit_passed": 63,
+ "from": 1780272000000,
+ "to": 1788220800000,
+ "generated_at": 1797493875085,
+ "rules": {
+  "accBars": 12,
+  "accMult": 3,
+  "trLen": 288,
+  "swing": 2,
+  "swingLookback": 48,
+  "bosBars": 36,
+  "dispLen": 20,
+  "dispMult": 1.5,
+  "dispShare": 0.5,
+  "obLookback": 6,
+  "bufferPct": 0.0003,
+  "minRiskPct": 0.001,
+  "liqDays": 20,
+  "minRR": 3,
+  "maker": 0.0002,
+  "taker": 0.0005,
+  "slip": 0.0002
+ },
+ "coins": {
+  "LINKUSDT": {
+   "tick_size": 0.001,
+   "candles_in_range": 132480,
+   "candles_expected": 132480,
+   "missing_candles": 0,
+   "missing_periods": [],
+   "missing_archive_days": [],
+   "history_from": "2026-05-01T00:00:00.000Z",
+   "last_candle": "2026-09-30T23:59:00.000Z",
+   "sha256": "461fc3f6f35c95bd93841e36288bf5ac440f3654423b0113a313f0a702382cbe"
+  },
+  "NEARUSDT": {
+   "tick_size": 0.001,
+   "candles_in_range": 132480,
+   "candles_expected": 132480,
+   "missing_candles": 0,
+   "missing_periods": [],
+   "missing_archive_days": [],
+   "history_from": "2026-05-01T00:00:00.000Z",
+   "last_candle": "2026-09-30T23:59:00.000Z",
+   "sha256": "e3789ef23d69a0a188172066fbef9642f5c9c7c7206f17112d0299124a39ded0"
+  },
+  "PENGUUSDT": {
+   "tick_size": 0.000001,
+   "candles_in_range": 132480,
+   "candles_expected": 132480,
+   "missing_candles": 0,
+   "missing_periods": [],
+   "missing_archive_days": [],
+   "history_from": "2026-05-01T00:00:00.000Z",
+   "last_candle": "2026-09-30T23:59:00.000Z",
+   "sha256": "fde9242454870f6609089541ce0795da4cdfa2b76ea0d22ba4bc742482438e85"
+  },
+  "ENAUSDT": {
+   "tick_size": 0.00001,
+   "candles_in_range": 132480,
+   "candles_expected": 132480,
+   "missing_candles": 0,
+   "missing_periods": [],
+   "missing_archive_days": [],
+   "history_from": "2026-05-01T00:00:00.000Z",
+   "last_candle": "2026-09-30T23:59:00.000Z",
+   "sha256": "555ea1e1fa11eb4a0cc37319154f4ce3f9937778489f2a2fa9e7a8d4232c773f"
+  },
+  "INJUSDT": {
+   "tick_size": 0.001,
+   "candles_in_range": 132480,
+   "candles_expected": 132480,
+   "missing_candles": 0,
+   "missing_periods": [],
+   "missing_archive_days": [],
+   "history_from": "2026-05-01T00:00:00.000Z",
+   "last_candle": "2026-09-30T23:59:00.000Z",
+   "sha256": "60876225681f1f7f2aceba619f305c9e9a15bb16edd6b1641c53cbea55bb3f1d"
+  }
+ },
+ "passes": 1,
+ "two_level_minutes": 0,
+ "two_level_minutes_resolved": 0
+}

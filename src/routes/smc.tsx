@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Plan-51: the owner replaced the SMC + Volume backtest page with the CRT + CISD backtest. Old links land there; the SMC + Volume records stay stored.
+// Plan-53: the owner replaced the earlier backtest pages with the ETM FX backtest. Old links land there; the earlier backtests' records stay stored.
 export const Route = createFileRoute("/smc")({
-  beforeLoad: () => { throw redirect({ to: "/crt", statusCode: 301 }); },
+  beforeLoad: () => { throw redirect({ to: "/etm", statusCode: 301 }); },
 });

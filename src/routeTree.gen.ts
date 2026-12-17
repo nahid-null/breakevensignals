@@ -14,6 +14,7 @@ import { Route as BacktestRouteImport } from './routes/backtest'
 import { Route as BotRouteImport } from './routes/bot'
 import { Route as CrtRouteImport } from './routes/crt'
 import { Route as CrtBacktestRouteImport } from './routes/crt-backtest'
+import { Route as EtmRouteImport } from './routes/etm'
 import { Route as FibRouteImport } from './routes/fib'
 import { Route as ForexRouteImport } from './routes/forex'
 import { Route as HealthRouteImport } from './routes/health'
@@ -30,6 +31,7 @@ import { Route as SmcRouteImport } from './routes/smc'
 import { Route as TelegramRouteImport } from './routes/telegram'
 import { Route as ApiPublicCrtSignalsRouteImport } from './routes/api/public/crt-signals'
 import { Route as ApiPublicEngineRouteImport } from './routes/api/public/engine'
+import { Route as ApiPublicEtmSignalsRouteImport } from './routes/api/public/etm-signals'
 import { Route as ApiPublicFibSignalsRouteImport } from './routes/api/public/fib-signals'
 import { Route as ApiPublicMpSignalsRouteImport } from './routes/api/public/mp-signals'
 import { Route as ApiPublicResearchSignalsRouteImport } from './routes/api/public/research-signals'
@@ -60,6 +62,11 @@ const CrtRoute = CrtRouteImport.update({
 const CrtBacktestRoute = CrtBacktestRouteImport.update({
   id: '/crt-backtest',
   path: '/crt-backtest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EtmRoute = EtmRouteImport.update({
+  id: '/etm',
+  path: '/etm',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FibRoute = FibRouteImport.update({
@@ -142,6 +149,11 @@ const ApiPublicEngineRoute = ApiPublicEngineRouteImport.update({
   path: '/api/public/engine',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicEtmSignalsRoute = ApiPublicEtmSignalsRouteImport.update({
+  id: '/api/public/etm-signals',
+  path: '/api/public/etm-signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFibSignalsRoute = ApiPublicFibSignalsRouteImport.update({
   id: '/api/public/fib-signals',
   path: '/api/public/fib-signals',
@@ -182,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/bot': typeof BotRoute
   '/crt': typeof CrtRoute
   '/crt-backtest': typeof CrtBacktestRoute
+  '/etm': typeof EtmRoute
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
@@ -198,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/telegram': typeof TelegramRoute
   '/api/public/crt-signals': typeof ApiPublicCrtSignalsRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/etm-signals': typeof ApiPublicEtmSignalsRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
@@ -211,6 +225,7 @@ export interface FileRoutesByTo {
   '/bot': typeof BotRoute
   '/crt': typeof CrtRoute
   '/crt-backtest': typeof CrtBacktestRoute
+  '/etm': typeof EtmRoute
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
@@ -227,6 +242,7 @@ export interface FileRoutesByTo {
   '/telegram': typeof TelegramRoute
   '/api/public/crt-signals': typeof ApiPublicCrtSignalsRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/etm-signals': typeof ApiPublicEtmSignalsRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
@@ -241,6 +257,7 @@ export interface FileRoutesById {
   '/bot': typeof BotRoute
   '/crt': typeof CrtRoute
   '/crt-backtest': typeof CrtBacktestRoute
+  '/etm': typeof EtmRoute
   '/fib': typeof FibRoute
   '/forex': typeof ForexRoute
   '/health': typeof HealthRoute
@@ -257,6 +274,7 @@ export interface FileRoutesById {
   '/telegram': typeof TelegramRoute
   '/api/public/crt-signals': typeof ApiPublicCrtSignalsRoute
   '/api/public/engine': typeof ApiPublicEngineRoute
+  '/api/public/etm-signals': typeof ApiPublicEtmSignalsRoute
   '/api/public/fib-signals': typeof ApiPublicFibSignalsRoute
   '/api/public/mp-signals': typeof ApiPublicMpSignalsRoute
   '/api/public/research-signals': typeof ApiPublicResearchSignalsRoute
@@ -272,6 +290,7 @@ export interface FileRouteTypes {
     | '/bot'
     | '/crt'
     | '/crt-backtest'
+    | '/etm'
     | '/fib'
     | '/forex'
     | '/health'
@@ -288,6 +307,7 @@ export interface FileRouteTypes {
     | '/telegram'
     | '/api/public/crt-signals'
     | '/api/public/engine'
+    | '/api/public/etm-signals'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
     | '/api/public/research-signals'
@@ -301,6 +321,7 @@ export interface FileRouteTypes {
     | '/bot'
     | '/crt'
     | '/crt-backtest'
+    | '/etm'
     | '/fib'
     | '/forex'
     | '/health'
@@ -317,6 +338,7 @@ export interface FileRouteTypes {
     | '/telegram'
     | '/api/public/crt-signals'
     | '/api/public/engine'
+    | '/api/public/etm-signals'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
     | '/api/public/research-signals'
@@ -330,6 +352,7 @@ export interface FileRouteTypes {
     | '/bot'
     | '/crt'
     | '/crt-backtest'
+    | '/etm'
     | '/fib'
     | '/forex'
     | '/health'
@@ -346,6 +369,7 @@ export interface FileRouteTypes {
     | '/telegram'
     | '/api/public/crt-signals'
     | '/api/public/engine'
+    | '/api/public/etm-signals'
     | '/api/public/fib-signals'
     | '/api/public/mp-signals'
     | '/api/public/research-signals'
@@ -360,6 +384,7 @@ export interface RootRouteChildren {
   BotRoute: typeof BotRoute
   CrtRoute: typeof CrtRoute
   CrtBacktestRoute: typeof CrtBacktestRoute
+  EtmRoute: typeof EtmRoute
   FibRoute: typeof FibRoute
   ForexRoute: typeof ForexRoute
   HealthRoute: typeof HealthRoute
@@ -376,6 +401,7 @@ export interface RootRouteChildren {
   TelegramRoute: typeof TelegramRoute
   ApiPublicCrtSignalsRoute: typeof ApiPublicCrtSignalsRoute
   ApiPublicEngineRoute: typeof ApiPublicEngineRoute
+  ApiPublicEtmSignalsRoute: typeof ApiPublicEtmSignalsRoute
   ApiPublicFibSignalsRoute: typeof ApiPublicFibSignalsRoute
   ApiPublicMpSignalsRoute: typeof ApiPublicMpSignalsRoute
   ApiPublicResearchSignalsRoute: typeof ApiPublicResearchSignalsRoute
@@ -419,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/crt-backtest'
       fullPath: '/crt-backtest'
       preLoaderRoute: typeof CrtBacktestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/etm': {
+      id: '/etm'
+      path: '/etm'
+      fullPath: '/etm'
+      preLoaderRoute: typeof EtmRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fib': {
@@ -533,6 +566,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicEngineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/etm-signals': {
+      id: '/api/public/etm-signals'
+      path: '/api/public/etm-signals'
+      fullPath: '/api/public/etm-signals'
+      preLoaderRoute: typeof ApiPublicEtmSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/fib-signals': {
       id: '/api/public/fib-signals'
       path: '/api/public/fib-signals'
@@ -584,6 +624,7 @@ const rootRouteChildren: RootRouteChildren = {
   BotRoute: BotRoute,
   CrtRoute: CrtRoute,
   CrtBacktestRoute: CrtBacktestRoute,
+  EtmRoute: EtmRoute,
   FibRoute: FibRoute,
   ForexRoute: ForexRoute,
   HealthRoute: HealthRoute,
@@ -600,6 +641,7 @@ const rootRouteChildren: RootRouteChildren = {
   TelegramRoute: TelegramRoute,
   ApiPublicCrtSignalsRoute: ApiPublicCrtSignalsRoute,
   ApiPublicEngineRoute: ApiPublicEngineRoute,
+  ApiPublicEtmSignalsRoute: ApiPublicEtmSignalsRoute,
   ApiPublicFibSignalsRoute: ApiPublicFibSignalsRoute,
   ApiPublicMpSignalsRoute: ApiPublicMpSignalsRoute,
   ApiPublicResearchSignalsRoute: ApiPublicResearchSignalsRoute,

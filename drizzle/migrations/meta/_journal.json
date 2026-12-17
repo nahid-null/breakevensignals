@@ -456,6 +456,13 @@
       "when": 1797482196314,
       "tag": "0064_plan51_crt_cisd_backtest",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1797494050295,
+      "tag": "0065_plan53_etm_fx_backtest",
+      "breakpoints": true
     }
   ]
 }

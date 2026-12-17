@@ -1,0 +1,400 @@
+# PROJECT: ETM FX — Daily Candle Delivery + AMD/PO3 + FTB Inducement + Extreme Order Block Backtester
+
+First of all, DO NOT OPEN ANY QUESTION CHATBOX OR CHATBOT. Do not ask me anything. Just implement the strategy and run the backtest.
+
+Act as a strict, objective institutional quantitative backtester and ICT/SMC market-structure auditor.
+
+Build and execute a complete historical backtesting system based ONLY on the methodology from ETM FX's video:
+
+**"Catch Gigantic Trades 20+ RR (Full Tutorial Beginner And Advanced)"**
+
+Follow the strategy rules below faithfully. Do not replace, simplify, optimize, or invent a different strategy.
+
+## 1. ABSOLUTE PROJECT INSTRUCTIONS
+
+- Completely stop using all previous strategies in this backtesting project.
+- Use ONLY the ETM FX Daily Candle Delivery, AMD/PO3, FTB Inducement and Extreme Order Block strategy described in this prompt.
+- Do not combine it with CRT, CISD, Market Profile, PBD, Fibonacci scalping, or any previous strategy.
+- Do not add RSI, MACD, EMA, SuperTrend, or unrelated indicators.
+- Do not create or open any chatbot, question box, questionnaire, or conversational interface.
+- Do not ask me questions or wait for approval.
+- Directly implement the complete strategy and run the historical backtest.
+- Do not create a mock dashboard or fabricated results.
+- Do not modify any existing live trading bot, production website, or unrelated project.
+- This is a historical signal-generation and reporting system ONLY.
+- Never execute real trades or place exchange orders.
+- No private Binance API keys, trading permissions, leverage, account management, or Telegram notifications.
+
+## 2. ASSET SCOPE — ONLY THESE FIVE COINS
+
+Backtest these Binance USDT-M Futures pairs:
+
+1. LINKUSDT
+2. NEARUSDT
+3. PENGUUSDT
+4. ENAUSDT
+5. INJUSDT
+
+Do not include any other trading pairs.
+
+Generate separate performance reports for each coin and one combined report for all five coins.
+
+## 3. HISTORICAL BACKTEST PERIOD
+
+Run three complete historical monthly backtests:
+
+1. June 1–30, 2026
+2. July 1–31, 2026
+3. August 1–31, 2026
+
+Also generate a combined report covering June 1–August 31, 2026.
+
+Use sufficient historical data before June 1 to establish previous daily candles, liquidity levels, Order Blocks, and market structure.
+
+Use actual Binance historical Futures price and volume data.
+
+Never fabricate missing candles, prices, volume, signals, or backtest results.
+
+If historical data is missing for a coin or period, clearly report the missing dates instead of inventing results.
+
+## 4. DAILY BIAS AND DAILY OPEN ANCHOR
+
+Use the Daily (1D) chart as the primary directional context.
+
+For each trading day, analyze:
+
+- Daily Open.
+- Daily High.
+- Daily Low.
+- Daily Close.
+- Previous daily candle structure.
+- Previous daily range extremes.
+- Internal and external liquidity.
+- Range breaks and returns.
+- Bullish or bearish daily candle delivery.
+
+Mark the Daily Open as the key reference level for evaluating wick manipulation versus directional expansion.
+
+Use consistent UTC timestamps for all daily candles and signals.
+
+Do not use an incomplete daily candle's final High, Low, or Close before that candle has closed.
+
+Determine whether the market is likely developing:
+
+- Bullish daily expansion.
+- Bearish daily expansion.
+- Range-bound or uncertain delivery.
+
+Do not force a directional bias when the daily structure is unclear.
+
+## 5. AMD / PO3 WICK MANIPULATION LOGIC
+
+Use lower/micro timeframes to inspect how price builds liquidity and delivers around the Daily Open.
+
+### Bullish Expansion Setup
+
+The required sequence:
+
+1. Identify the Daily Open.
+2. Look for accumulation or liquidity build-up underneath the Daily Open.
+3. Identify the lower-wick formation area.
+4. Detect a sell-side liquidity sweep or stop-hunt.
+5. Observe the transition from manipulation into bullish expansion.
+6. Validate the bullish Extreme Order Block.
+7. Generate a LONG signal only after the required confirmation.
+
+IMPORTANT:
+If the accumulation forms above the Daily Open instead of underneath it, flag the setup as violating the bullish lower-wick entry thesis. Do not silently accept it as a valid setup.
+
+### Bearish Expansion Setup
+
+Apply the exact inverse:
+
+1. Identify the Daily Open.
+2. Look for accumulation or liquidity build-up above the Daily Open.
+3. Identify the upper-wick formation area.
+4. Detect a buy-side liquidity sweep or stop-hunt.
+5. Observe the transition from manipulation into bearish expansion.
+6. Validate the bearish Extreme Order Block.
+7. Generate a SHORT signal only after the required confirmation.
+
+IMPORTANT:
+If the accumulation forms below the Daily Open instead of above it, flag the setup as violating the bearish upper-wick entry thesis.
+
+Do not treat every wick as valid manipulation. Confirm the liquidity context and subsequent delivery.
+
+## 6. ORDER BLOCK VALIDATION
+
+Identify and validate Order Blocks based on their actual structural significance.
+
+A valid Order Block should demonstrate that it caused decisive market movement or a meaningful structure break.
+
+Check:
+
+- Whether the OB caused a strong directional move.
+- Whether the OB caused or preceded a meaningful structure break.
+- Whether the OB remains valid.
+- Whether the OB has already been mitigated or invalidated.
+- Whether price is reacting to the correct extreme zone.
+
+Do not label every opposite-color candle as a valid Order Block.
+
+Prioritize the Extreme Order Block where tight invalidation and strong directional reaction align.
+
+## 7. FTB / INDUCEMENT LOGIC
+
+Implement Fail to Break (FTB) and inducement awareness.
+
+- Identify prior weak or previously used Order Blocks.
+- Identify liquidity areas that price may use as inducement.
+- Detect failed attempts to break important levels.
+- Determine whether those levels attract liquidity before price reaches the Extreme Order Block.
+- Track whether price sweeps the inducement area and reacts from the Extreme OB.
+- Record false inducements and failed expansion attempts.
+
+Do not mistake a weak or invalidated OB for the final Extreme OB.
+
+Do not generate an entry solely because an FTB level was touched.
+
+The complete wick manipulation and Extreme OB context must be valid.
+
+## 8. EXTREME ORDER BLOCK ENTRY
+
+Favor the Extreme Order Block where:
+
+- Daily directional bias is aligned.
+- AMD/PO3 wick manipulation is valid.
+- Liquidity has been built and swept appropriately.
+- FTB/inducement behavior supports the setup.
+- The Extreme OB is structurally valid.
+- Price reacts from the expected extreme zone.
+- Stop-loss invalidation can be placed objectively.
+
+Generate LONG and SHORT signals only when the full strategy sequence is satisfied.
+
+Record the exact reason for each entry.
+
+Never use future candles to identify historical entries or Extreme OBs.
+
+## 9. SAFE STOP LOSS AND HIGH-RR TARGET AUDIT
+
+Stop Loss:
+
+- Place SL strictly beyond the actual invalidation point of the Extreme OB or wick manipulation zone.
+- Use the tightest objectively valid invalidation level.
+- Do not artificially tighten SL to inflate the R:R.
+- Do not move SL using future price information.
+- Preserve the original SL after signal generation.
+
+Take Profit:
+
+- Preserve the strategy's high-RR target methodology.
+- Evaluate target progression toward range extremes and internal/external liquidity.
+- Audit opportunities for 15:1, 20:1, and higher Risk-to-Reward outcomes.
+- Do not force a 15:1 or 20:1 target when the actual liquidity structure does not support it.
+- Do not invent arbitrary targets just to achieve a high R:R.
+- Record the original target, actual achieved R, and final outcome.
+- If a target is not reached and SL is hit first, record the loss honestly.
+- If the strategy's target or exit cannot be determined objectively from the available rules, flag it for audit instead of inventing an exit rule.
+
+The main purpose is to determine whether the strategy genuinely produces large-R trades under realistic historical conditions.
+
+## 10. REALISTIC CRYPTO EXECUTION
+
+Account for the actual execution characteristics of all five Binance Futures coins:
+
+- LINKUSDT.
+- NEARUSDT.
+- PENGUUSDT.
+- ENAUSDT.
+- INJUSDT.
+
+Model and report:
+
+- Spread.
+- Slippage.
+- Trading fees.
+- Volatility spikes.
+- Wick hunting.
+- Liquidity conditions.
+- Entry fill uncertainty.
+- Missed entries.
+- Failed breakouts.
+
+Use historical bid/ask or order-book information only if genuinely available.
+
+If exact historical spread or order-book data is unavailable, disclose that limitation and use a clearly labeled conservative execution-cost model.
+
+Do not assume every signal fills at the ideal Extreme OB price.
+
+## 11. STRICT SIGNAL OUTCOME TRACKING
+
+Every generated signal must receive one of these statuses:
+
+- TP HIT
+- SL HIT
+- ACTIVE
+- MISSED ENTRY
+- INVALIDATED
+- AMBIGUOUS
+
+For each signal:
+
+- Determine whether the target or SL was reached first.
+- Use chronological historical price data.
+- Never assume TP was reached first.
+- If TP and SL are touched within the same candle and the exact sequence cannot be established, classify the result as AMBIGUOUS unless finer-grained data resolves it.
+- Distinguish generated signals from entries that were actually reached.
+- Never hide losing signals or failed setups.
+
+Track actual achieved R-multiple, not merely the theoretical target R:R.
+
+## 12. REQUIRED DASHBOARD — SIGNAL REPORT ONLY
+
+The most important statistics must be prominently displayed:
+
+**TOTAL SIGNALS**
+
+**TOTAL TAKE PROFIT HIT**
+
+**TOTAL STOP LOSS HIT**
+
+Also display:
+
+- Active Signals.
+- Missed Entries.
+- Invalidated Signals.
+- Ambiguous Signals.
+- LONG Signals.
+- SHORT Signals.
+- Win Rate (%).
+- Average Realized R.
+- Total Net R.
+- Number of 15:1+ winners.
+- Number of 20:1+ winners.
+- Maximum Drawdown.
+- Maximum Consecutive Losses.
+- Average Trade Duration.
+- Total modeled execution costs.
+
+### Monthly Reports
+
+- June 2026.
+- July 2026.
+- August 2026.
+
+### Individual Coin Reports
+
+- LINKUSDT.
+- NEARUSDT.
+- PENGUUSDT.
+- ENAUSDT.
+- INJUSDT.
+
+### Combined Report
+
+- All five coins combined.
+- June–August 2026.
+
+Never mix individual coin statistics. Show combined results separately.
+
+## 13. COMPLETE SIGNAL HISTORY
+
+Create a searchable signal history table showing every generated signal:
+
+- Signal ID.
+- Coin.
+- Date and timestamp (UTC).
+- Daily Open.
+- Daily High and Low at the relevant decision time.
+- Daily directional bias.
+- Bullish or bearish expansion thesis.
+- AMD/PO3 accumulation zone.
+- Wick manipulation details.
+- Liquidity sweep direction and price.
+- FTB/inducement level.
+- Extreme Order Block location.
+- OB validation reason.
+- LONG or SHORT.
+- Entry price.
+- Stop Loss price.
+- Target price.
+- Theoretical Risk-to-Reward.
+- Actual achieved R.
+- Final outcome.
+- TP/SL hit timestamp.
+- Trade duration.
+- Spread and slippage costs.
+- Reason for generating the signal.
+
+Also create a rejected-setup history showing why each potential setup was rejected.
+
+## 14. STRICT BACKTEST AUDIT
+
+For every potential setup, verify the following sequence:
+
+1. Daily bias and Daily Open correctly identified.
+2. Wick versus expansion direction correctly classified.
+3. AMD/PO3 liquidity build-up correctly identified.
+4. Correct liquidity sweep confirmed.
+5. FTB/inducement behavior evaluated.
+6. Order Block structurally validated.
+7. Extreme OB correctly identified.
+8. Entry price available without hindsight.
+9. Safe SL correctly placed.
+10. Liquidity-based high-RR target objectively defined.
+11. TP/SL outcome verified chronologically.
+12. Realistic execution costs applied.
+
+Reject setups that violate the strategy rules.
+
+No repainting.
+No look-ahead bias.
+No future candle information.
+No hindsight-based OB selection.
+No fabricated liquidity sweeps.
+No fabricated signals.
+No inflated R:R.
+No duplicate signals.
+
+Do not force trades during unclear daily delivery or consolidation.
+
+## 15. FINAL DELIVERABLE
+
+Actually build the backtesting engine and execute all three monthly backtests.
+
+Deliver:
+
+1. Complete June 2026 report.
+2. Complete July 2026 report.
+3. Complete August 2026 report.
+4. Combined June–August 2026 report.
+5. Separate LINKUSDT report.
+6. Separate NEARUSDT report.
+7. Separate PENGUUSDT report.
+8. Separate ENAUSDT report.
+9. Separate INJUSDT report.
+10. Complete signal-by-signal history.
+11. Rejected setup and failed inducement report.
+12. Actual 15:1+ and 20:1+ performance audit.
+13. Honest final strategy evaluation.
+
+The following three statistics must always be clearly visible:
+
+**TOTAL SIGNALS | TOTAL TP HIT | TOTAL STOP LOSS HIT**
+
+Do not claim a 15:1, 20:1, or higher winning performance unless actual historical data proves it.
+
+## FINAL ABSOLUTE REQUIREMENT
+
+Use ONLY the ETM FX Daily Candle Delivery + AMD/PO3 + FTB Inducement + Extreme Order Block strategy described above.
+
+Backtest June, July, and August 2026 on ONLY LINKUSDT, NEARUSDT, PENGUUSDT, ENAUSDT, and INJUSDT.
+
+Only generate signals and display the actual historical signal reports. Never execute real trades.
+
+Do NOT create or open any chatbot, question box, questionnaire, or conversational interface.
+
+Do NOT ask any questions.
+
+Directly implement, execute, validate, and display the actual backtest results. Do not stop after creating a visual dashboard mockup.

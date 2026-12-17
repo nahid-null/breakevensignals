@@ -1032,6 +1032,216 @@ export type Database = {
         }
         Relationships: []
       }
+      etm_runs: {
+        Row: {
+          created_at: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          range_from: string
+          range_to: string
+          summary: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          range_from?: string
+          range_to?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      etm_signals: {
+        Row: {
+          acc_from: string
+          acc_high: number
+          acc_low: number
+          acc_to: string
+          after_signal: string | null
+          bias: string
+          cost_r: number | null
+          created_at: string
+          daily_open: number
+          day_high: number
+          day_low: number
+          details: NonNullable<Json>
+          direction: string
+          entry: number
+          exit_at: string | null
+          exit_price: number | null
+          exit_reason: string | null
+          explanation: string
+          fill_price: number | null
+          filled_at: string | null
+          generated_at: string
+          gross_r: number | null
+          id: string
+          ind_high: number
+          ind_low: number
+          inducement: string
+          manipulation: string
+          net_pct: number | null
+          net_r: number | null
+          ob_at: string
+          ob_high: number
+          ob_low: number
+          ob_validation: string
+          peak_r: number | null
+          prev_high: number
+          prev_low: number
+          reached: boolean
+          rr: number
+          run_id: string
+          status: string
+          stop: number
+          structure_level: number
+          sweep_at: string
+          sweep_price: number
+          symbol: string
+          target: number
+          target_basis: string
+          thesis: string
+        }
+        ComputedFields: never
+        Insert: {
+          acc_from: string
+          acc_high: number
+          acc_low: number
+          acc_to: string
+          after_signal?: string | null
+          bias: string
+          cost_r?: number | null
+          created_at?: string
+          daily_open: number
+          day_high: number
+          day_low: number
+          details: NonNullable<Json>
+          direction: string
+          entry: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at: string
+          gross_r?: number | null
+          id: string
+          ind_high: number
+          ind_low: number
+          inducement: string
+          manipulation: string
+          net_pct?: number | null
+          net_r?: number | null
+          ob_at: string
+          ob_high: number
+          ob_low: number
+          ob_validation: string
+          peak_r?: number | null
+          prev_high: number
+          prev_low: number
+          reached?: boolean
+          rr: number
+          run_id: string
+          status: string
+          stop: number
+          structure_level: number
+          sweep_at: string
+          sweep_price: number
+          symbol: string
+          target: number
+          target_basis: string
+          thesis: string
+        }
+        Update: {
+          acc_from?: string
+          acc_high?: number
+          acc_low?: number
+          acc_to?: string
+          after_signal?: string | null
+          bias?: string
+          cost_r?: number | null
+          created_at?: string
+          daily_open?: number
+          day_high?: number
+          day_low?: number
+          details?: NonNullable<Json>
+          direction?: string
+          entry?: number
+          exit_at?: string | null
+          exit_price?: number | null
+          exit_reason?: string | null
+          explanation?: string
+          fill_price?: number | null
+          filled_at?: string | null
+          generated_at?: string
+          gross_r?: number | null
+          id?: string
+          ind_high?: number
+          ind_low?: number
+          inducement?: string
+          manipulation?: string
+          net_pct?: number | null
+          net_r?: number | null
+          ob_at?: string
+          ob_high?: number
+          ob_low?: number
+          ob_validation?: string
+          peak_r?: number | null
+          prev_high?: number
+          prev_low?: number
+          reached?: boolean
+          rr?: number
+          run_id?: string
+          status?: string
+          stop?: number
+          structure_level?: number
+          sweep_at?: string
+          sweep_price?: number
+          symbol?: string
+          target?: number
+          target_basis?: string
+          thesis?: string
+        }
+        Relationships: []
+      }
+      etm_skips: {
+        Row: {
+          at: string
+          detail: string
+          direction: string
+          id: string
+          reason: string
+          run_id: string
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          at: string
+          detail: string
+          direction: string
+          id: string
+          reason: string
+          run_id: string
+          symbol: string
+        }
+        Update: {
+          at?: string
+          detail?: string
+          direction?: string
+          id?: string
+          reason?: string
+          run_id?: string
+          symbol?: string
+        }
+        Relationships: []
+      }
       fib_feed: {
         Row: {
           id: string

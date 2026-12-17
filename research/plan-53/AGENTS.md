@@ -1,0 +1,7 @@
+- Plan-53 ETM FX backtester is research and reports only: never import `research/plan-53/*` into the worker (`engine-worker`), bot SQL or Telegram, and never sign a Binance request here, because the owner forbade trading, account use and notifications for it.
+- The `/etm` page reads only the `etm_*` tables (server-only), written once through `/api/public/etm-signals` with the engine shared secret; rows are inserted and never updated, so a backtest signal cannot be rewritten afterwards.
+- Change `RULES` only as a new, documented study with its own run id: the values were written before the June–August run, so tuning them on reported months would be hindsight.
+- Daily bias and liquidity targets use only fully closed UTC daily candles (1440 one-minute candles); never read the forming day's final High, Low or Close.
+- An accumulation or entry on the wrong side of the Daily Open is recorded as a thesis violation, never accepted; a setup with no weak Order Block in front of the Extreme Order Block is rejected.
+- The Stop Loss sits beyond the Extreme Order Block and the sweep and is never moved; the target is a real daily High/Low, never a forced 15R/20R level; no exit other than target or stop exists, because the brief forbids inventing one.
+- Every coin-day ends as a signal or a recorded rejection with the rule it failed; never drop one silently. Only LINKUSDT, NEARUSDT, PENGUUSDT, ENAUSDT, INJUSDT.
