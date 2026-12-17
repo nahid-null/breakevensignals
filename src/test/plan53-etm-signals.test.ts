@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { etmRequest, validEtmSignal } from "@/lib/etm-signals.server";
+import { confirmedEtmEntry, etmRequest, etmStudy, validEtmSignal } from "@/lib/etm-signals.server";
 
 const T = 1780279200000;
 // LONG: Daily Open 102, accumulation 101.72–101.9 underneath it, sweep to 101.3, Extreme OB 101.3–101.6, inducement 101.62–101.72, stop 101.26, target 103.5.
@@ -34,5 +34,26 @@ describe("Plan-53 saved ETM FX signals", () => {
     for (const symbol of ["LINKUSDT", "PENGUUSDT", "ENAUSDT", "INJUSDT"]) expect(send({ symbol })).toBe(true);
     expect(send({ symbol: "BTCUSDT" })).toBe(false);
     expect(send({ symbol: "SOLUSDT" })).toBe(false);
+  });
+});
+
+// Plan-54: the same setup, entered only after a closed 1-minute confirmation. Order Block edge 101.6, reached at +21 min, 1m close 101.74 above the 1m swing 101.68, entry 101.75 at the next open.
+const E = T + 1_800_000;
+const m1 = { setup_time: T + 1_200_000, ob_edge: 101.6, ob_touch_time: T + 1_260_000, m1_level: 101.68, m1_confirm_close: 101.74, m1_confirm_close_time: E };
+const confirmed = { ...base, id: "ETM1-NEAR-202606030130-L", entry: 101.75, rr: (103.5 - 101.75) / (101.75 - 101.26), generated_at: E, fill_price: 101.75, filled_at: E, reached: true, details: m1 };
+const send54 = (s: object) => etmRequest.safeParse({ action: "signals", run: "ETM1-test", data: [{ ...confirmed, ...s }] }).success;
+describe("Plan-54 saved ETM FX signals (1-minute entry confirmation)", () => {
+  it("stores a signal only with a closed 1-minute confirmation and its actual entry price and time", () => {
+    expect(etmStudy(confirmed.id)).toBe("plan-54"); expect(etmStudy(base.id)).toBe("plan-53");
+    expect(confirmedEtmEntry(confirmed)).toBe(true); expect(send54({})).toBe(true);
+    expect(send54({ details: {} })).toBe(false);                                              // no 1-minute confirmation recorded
+    expect(send54({ fill_price: null, filled_at: null })).toBe(false);                        // a setup that was never entered is not a signal
+    expect(send54({ status: "MISSED ENTRY" })).toBe(false);
+    expect(send54({ fill_price: 101.6 })).toBe(false);                                        // entry backdated to the Order Block edge
+    expect(send54({ generated_at: E - 60_000, filled_at: E - 60_000 })).toBe(false);          // entered before the confirmation candle closed
+    expect(send54({ details: { ...m1, m1_confirm_close: 101.66 } })).toBe(false);             // the 1-minute candle did not close beyond the 1-minute swing
+    expect(send54({ details: { ...m1, m1_confirm_close: 101.69, m1_level: 101.5, ob_edge: 101.6 }, ob_high: 101.7 })).toBe(false); // close still inside the Order Block
+    expect(send54({ stop: 101.4, rr: (103.5 - 101.75) / 0.35 })).toBe(false);                 // stop tightened inside the Order Block
+    expect(send54({ rr: 20 })).toBe(false);                                                   // planned R:R must be the real distance from the actual entry
   });
 });

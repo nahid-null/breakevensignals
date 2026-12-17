@@ -1101,6 +1101,7 @@ export type Database = {
           status: string
           stop: number
           structure_level: number
+          study: string
           sweep_at: string
           sweep_price: number
           symbol: string
@@ -1152,6 +1153,7 @@ export type Database = {
           status: string
           stop: number
           structure_level: number
+          study?: string
           sweep_at: string
           sweep_price: number
           symbol: string
@@ -1202,6 +1204,7 @@ export type Database = {
           status?: string
           stop?: number
           structure_level?: number
+          study?: string
           sweep_at?: string
           sweep_price?: number
           symbol?: string
@@ -1214,6 +1217,7 @@ export type Database = {
       etm_skips: {
         Row: {
           at: string
+          day: string | null
           detail: string
           direction: string
           id: string
@@ -1224,6 +1228,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           at: string
+          day?: string | null
           detail: string
           direction: string
           id: string
@@ -1233,6 +1238,7 @@ export type Database = {
         }
         Update: {
           at?: string
+          day?: string | null
           detail?: string
           direction?: string
           id?: string

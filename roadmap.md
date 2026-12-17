@@ -38,3 +38,4 @@ Open:
 - [x] Plan-50: Final Optimized BUY Indicator v6 5m backtest June–August on NEAR/LINK/PENGU (59 signals, 21 TP / 38 SL; 36 trades, $10 → $10.55 at 1x); reports in Files/plan50; not added to the live bot
 - [x] Plan-51/52: ICT CRT + CISD backtest June–July 2026 on NEAR/LINK + CRT + CISD page replacing SMC + Volume (309 signals, 52 TP / 171 SL / 86 missed, −59.25R net); reports in Files/plan51
 - [x] Plan-53: ETM FX Daily Candle Delivery + Extreme Order Block backtest June–August 2026 on LINK/NEAR/PENGU/ENA/INJ + ETM FX Backtest page replacing CRT + CISD (63 signals, 5 TP / 41 SL / 17 missed, +22.86R net, −18.98R without the largest winner); reports in Files/plan53
+- [x] Plan-54: ETM FX backtest with 1D + 5M + 1M entry confirmation, June–August 2026 on LINK/NEAR/PENGU/ENA/INJ; ETM FX page with month tabs (63 setups → 16 signals, 2 TP / 14 SL, +11.68R net, −8.12R without the largest winner; 19 missed / 22 invalidated setups); reports in Files/plan54

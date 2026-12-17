@@ -18,13 +18,14 @@ function quiet(base: number, high: number, low: number, close: number): B[] {
   bars[100] = [base, high, base - 0.02, base + 0.05]; bars[150] = [base, base + 0.08, low, base + 0.05]; bars[287] = [base + 0.05, Math.max(base + 0.08, close), Math.min(base - 0.02, close), close];
   return bars;
 }
-function run(today: B[]) {
+function run(today: B[], minutes?: B[]) {
   const signals: Sig[] = [], skips: Skip[] = [];
-  const eng = new EtmEngine("NEARUSDT", TICK, D0 + 2 * DAY, D0 + 10 * DAY, (e) => { if (e.type === "signal") signals.push(e.sig); else if (e.type === "skip") skips.push(e.skip); });
+  const eng = new EtmEngine("NEARUSDT", TICK, D0 + 2 * DAY, D0 + 10 * DAY, (e) => { if (e.type === "signal") signals.push(e.sig); else if (e.type === "skip") skips.push(e.skip); }, () => null, minutes !== undefined);
   let t = feed(eng, D0, quiet(100, 101, 99, 100));           // day 1: range 99–101
   t = feed(eng, t, quiet(102, 103.5, 100.5, 102));           // day 2: closes at 102, above day 1's High → bullish
-  feed(eng, t, today);
-  return { signals, skips, eng };
+  t = feed(eng, t, today);
+  for (const [o, h, l, c] of minutes ?? []) { eng.onCandle({ t, o, h, l, c, q: 1, tb: 0.5 }); t += M1; } // Plan-54: explicit 1-minute candles after the 5m setup
+  return { signals, skips, eng, end: t };
 }
 /** A tight range with one clear swing high in the middle (the structure level). */
 const flat = (lo: number, n: number): B[] => Array.from({ length: n }, (_, i) => (i === 6 ? [lo + 0.06, lo + 0.2, lo + 0.02, lo + 0.1] : i % 2 ? [lo + 0.1, lo + 0.14, lo + 0.04, lo + 0.06] : [lo + 0.06, lo + 0.12, lo + 0.02, lo + 0.1]) as B);
@@ -73,5 +74,42 @@ describe("Plan-53 ETM FX engine", () => {
   it("charges modelled costs on both outcomes", () => {
     const tp = resultR(100, 99, 105, 1, true, 0.01), sl = resultR(100, 99, 99, 1, false, 0.01);
     expect(tp.gross).toBeCloseTo(5, 9); expect(tp.cost).toBeCloseTo(0.04, 9); expect(sl.gross).toBeCloseTo(-1, 9); expect(sl.net).toBeLessThan(-1.09);
+  });
+});
+
+// Plan-54: same 5m setup (Extreme Order Block edge 101.6, invalidation 101.26, target 103.5, Daily Open 102). The entry needs a CLOSED 1-minute confirmation after price reached the block.
+// 1m path: back into the block (101.6), a 1m swing high at 101.68, reaction low 101.45, then a decisive 1m close at 101.74 above that swing high.
+const back: B[] = [[102.25, 102.25, 101.62, 101.62], [101.62, 101.63, 101.6, 101.61], [101.61, 101.64, 101.6, 101.63], [101.63, 101.68, 101.62, 101.66], [101.66, 101.66, 101.55, 101.56], [101.56, 101.57, 101.45, 101.47]];
+const confirmCandle: B = [101.47, 101.75, 101.46, 101.74];
+describe("Plan-54 ETM FX 1-minute entry confirmation", () => {
+  it("does not count a 5m setup as a signal before the 1m confirmation candle has closed and the entry exists", () => {
+    expect(run(setup, back).signals.length).toBe(0);                       // price is inside the Extreme Order Block: still no signal
+    expect(run(setup, [...back, confirmCandle]).signals.length).toBe(0);   // confirmation candle closed, entry candle not yet opened
+    const { signals, end } = run(setup, [...back, confirmCandle, [101.75, 101.8, 101.7, 101.78]]), s = signals[0]!;
+    expect(signals.length).toBe(1); expect(s.id.startsWith("ETM1-")).toBe(true);
+    expect(s.entry).toBe(101.75); expect(s.fill).toBe(101.75);             // the next 1m open after the confirmation, not the Order Block edge
+    expect(s.t).toBe(end - M1); expect(s.filledAt).toBe(s.t);
+    expect(Number(s.details["m1_confirm_close_time"])).toBe(s.t);          // entered only after the confirmation candle closed
+    expect(s.details["m1_level"]).toBe(101.68); expect(s.details["m1_extreme"]).toBe(101.45); expect(s.details["ob_edge"]).toBe(101.6);
+    expect(s.stop).toBe(101.26); expect(s.target).toBe(103.5);             // stop and target are the setup's own levels, not moved by the later entry
+    expect(s.rr).toBeCloseTo((103.5 - 101.75) / (101.75 - 101.26), 3);     // planned R:R from the actual entry
+    expect(s.status).toBe("ACTIVE");
+  });
+  it("reports Take Profit or Stop Loss from the candles after the confirmed entry and charges a market entry", () => {
+    const entry: B = [101.75, 101.8, 101.7, 101.78];
+    const win = run(setup, [...back, confirmCandle, entry, [101.78, 103.6, 101.78, 103.5]]).signals[0]!;
+    expect(win.status).toBe("TP HIT"); expect(win.grossR!).toBeCloseTo(win.rr, 3); expect(win.costR!).toBeGreaterThan(resultR(101.75, 101.26, 103.5, 1, true, TICK).cost);
+    const loss = run(setup, [...back, confirmCandle, entry, [101.78, 101.78, 101.2, 101.3]]).signals[0]!;
+    expect(loss.status).toBe("SL HIT"); expect(loss.grossR!).toBeCloseTo(-1, 6); expect(loss.netR!).toBeLessThan(-1);
+  });
+  it("records a setup whose Order Block fails, or that never confirms, as a rejected setup and never as a signal", () => {
+    const failed = run(setup, [...back, [101.47, 101.48, 101.2, 101.22]]);
+    expect(failed.signals.length).toBe(0); expect(failed.skips[0]!.reason).toBe("Extreme Order Block failed before 1M confirmation");
+    const weak = run(setup, [...back, [101.47, 101.6, 101.46, 101.58], [101.58, 101.66, 101.5, 101.52]]); // bounce that never closes above the 1m swing high
+    expect(weak.signals.length).toBe(0); expect(weak.skips.length).toBe(0); expect(weak.eng.setups.length).toBe(1);
+    const far = run(setup, [...back, [101.47, 102.2, 101.46, 102.15], [102.15, 102.2, 102.1, 102.18]]);   // confirmation closes above the Daily Open: not a lower-wick entry
+    expect(far.signals.length).toBe(0); expect(far.skips[0]!.reason).toBe("1M entry on the wrong side of the Daily Open");
+    const late = run(setup, [...back, [101.47, 101.95, 101.46, 101.94], [101.94, 101.96, 101.9, 101.95]]); // entry 101.94: target only 2.3R away
+    expect(late.signals.length).toBe(0); expect(late.skips[0]!.reason).toBe("Liquidity target too close after 1M confirmation");
   });
 });

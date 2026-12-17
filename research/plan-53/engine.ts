@@ -15,6 +15,8 @@ export const RULES = {
   liqDays: 20, minRR: 3,                    // target: previous day's High/Low, or the next untaken daily High/Low of the last 20 days; a target closer than 3R is not a high-RR setup
   maker: 0.0002, taker: 0.0005, slip: 0.0002,
 } as const;
+/** Plan-54 only (written before its run): the 1-minute entry confirmation at the Extreme Order Block. Plan-53 never reads these. */
+export const M1_RULES = { swing: 2, swingLookback: 30, dispLen: 20, dispMult: 1.5, dispShare: 0.5 } as const; // 1m structure level = last confirmed 1m swing (2 candles each side) before the reaction extreme, at most 30 candles back; the confirmation candle must be decisive by the same measure as the 5m break
 export type Bar = Candle;
 export type DayBar = { t: number; o: number; h: number; l: number; c: number; n: number };
 export type Status = "TP HIT" | "SL HIT" | "ACTIVE" | "MISSED ENTRY" | "INVALIDATED" | "AMBIGUOUS";
@@ -22,7 +24,8 @@ export type Sig = { id: string; sym: string; dir: "LONG" | "SHORT"; s: 1 | -1; t
   accLow: number; accHigh: number; accFrom: number; accTo: number; manipulation: string; sweepPrice: number; sweepT: number; bosLevel: number; bosT: number; indLow: number; indHigh: number; inducement: string;
   obLow: number; obHigh: number; obT: number; obValidation: string; targetBasis: string; details: Record<string, number | string>; entry: number; stop: number; target: number; rr: number; why: string; status: Status; reached: boolean; expires: number;
   ftb?: string; indTouched?: number; fill?: number; filledAt?: number; exitT?: number; exitPrice?: number; exitReason?: string; grossR?: number; netR?: number; netPct?: number; costR?: number; peakR?: number };
-export type Skip = { sym: string; t: number; dir: "LONG" | "SHORT" | "NONE"; reason: string; detail: string };
+/** `day` = the UTC day the setup belongs to (a rejection recorded when a daily candle closes carries the next day's first instant in `t`). */
+export type Skip = { sym: string; t: number; dir: "LONG" | "SHORT" | "NONE"; reason: string; detail: string; day?: number };
 export type Out = { type: "signal"; sig: Sig } | { type: "skip"; skip: Skip } | { type: "day"; day: number; open: number; bias: 1 | -1 | 0 };
 /** Trades of one minute in time order (prices), or null when no finer data exists. */
 export type Resolver = (sym: string, minute: number) => number[] | null;
@@ -38,9 +41,9 @@ export function dailyBias(p: DayBar, pp: DayBar): { bias: 1 | -1 | 0; text: stri
   if (hi && !lo) return { bias: -1, text: `Bearish: the previous daily candle took the prior day's High ${pp.h} (to ${p.h}) and closed back inside the range at ${p.c} (range break and return)` };
   return { bias: 0, text: lo && hi ? `Unclear: the previous daily candle took both the prior High ${pp.h} and Low ${pp.l} and closed inside the range at ${p.c}` : `Range-bound: the previous daily candle stayed inside the prior day's range ${pp.l}–${pp.h} (inside day)` };
 }
-/** Result in R after modelled costs: limit entry and limit target pay the maker fee; a stop is a market order (taker fee + slippage + one tick of spread). */
-export function resultR(entry: number, stop: number, exit: number, s: 1 | -1, tp: boolean, tick: number) {
-  const risk = Math.abs(entry - stop), move = s * (exit - entry), costPct = RULES.maker + (tp ? RULES.maker : RULES.taker + RULES.slip + tick / exit), cost = (costPct * entry) / risk, gross = move / risk;
+/** Result in R after modelled costs: limit entry and limit target pay the maker fee; a stop is a market order (taker fee + slippage + one tick of spread). Plan-54 enters at market after the 1m confirmation, so its entry pays the market cost too. */
+export function resultR(entry: number, stop: number, exit: number, s: 1 | -1, tp: boolean, tick: number, marketEntry = false) {
+  const risk = Math.abs(entry - stop), move = s * (exit - entry), costPct = (marketEntry ? RULES.taker + RULES.slip + tick / entry : RULES.maker) + (tp ? RULES.maker : RULES.taker + RULES.slip + tick / exit), cost = (costPct * entry) / risk, gross = move / risk;
   return { gross, cost, net: gross - cost, pct: (move / entry - costPct) * 100 };
 }
 /** Is there a three-candle Fair Value Gap of this direction completed inside [from, to]? */
@@ -50,15 +53,18 @@ export function hasFvg(B: Bar[], dir: 1 | -1, from: number, to: number) {
 }
 type Acc = { lo: number; hi: number; from: number; to: number; i: number };
 type St = { acc: Acc; ext: number; extI: number; sweepT: number; first: number; firstT: number; updates: number; lvl: number; lvlT: number };
+/** Plan-54: a complete 5m setup waiting for price to reach the Extreme Order Block and for the 1-minute confirmation. Not a signal until the entry exists. */
+type Setup = { g: Sig; base: string; touchT?: number; ext: number; extI: number; weak: number; pending?: { lvl: number; lvlT: number; closeT: number; close: number; bodyX: string; share: number; fvg: boolean; strong: boolean } };
 type Ctx = { day: number; open: number; bias: 1 | -1 | 0; biasText: string; p: DayBar; startI: number; after: number; acc: Acc | null; st: St | null; done: boolean; seenAcc: boolean };
 
 export class EtmEngine {
-  b5: Bar[] = []; days: DayBar[] = []; sigs: Sig[] = [];
+  b5: Bar[] = []; m1: Bar[] = []; days: DayBar[] = []; sigs: Sig[] = []; setups: Setup[] = [];
   private a5: { b: Bar; n: number } | undefined; private last: Candle | undefined; private cur: DayBar | undefined; private ctx: Ctx | null = null; private trs: number[] = []; private trSum = 0;
-  constructor(readonly sym: string, readonly tick: number, readonly from: number, readonly to: number, readonly emit: (e: Out) => void, readonly resolver: Resolver = () => null) {}
+  constructor(readonly sym: string, readonly tick: number, readonly from: number, readonly to: number, readonly emit: (e: Out) => void, readonly resolver: Resolver = () => null, /** Plan-54: enter only after a closed 1-minute confirmation at the Extreme Order Block (false = Plan-53 limit entry). */ readonly m1Confirm = false) {}
   private px(x: number, up: boolean) { return +((up ? Math.ceil(x / this.tick - 1e-9) : Math.floor(x / this.tick + 1e-9)) * this.tick).toPrecision(12); }
   private armed(t: number) { return t >= this.from && t < this.to; }
-  private skip(t: number, dir: 1 | -1 | 0, reason: string, detail: string) { if (this.armed(t)) this.emit({ type: "skip", skip: { sym: this.sym, t, dir: dir === 0 ? "NONE" : nm(dir), reason, detail } }); }
+  /** Plan-53 (frozen) records a rejection by its timestamp; Plan-54 records it by the day it belongs to, so the last day's close is kept and the day before the period is not. */
+  private skip(t: number, dir: 1 | -1 | 0, reason: string, detail: string, day = this.ctx?.day ?? Math.floor(t / DAY) * DAY) { if (this.m1Confirm ? this.armed(day) : this.armed(t)) this.emit({ type: "skip", skip: { sym: this.sym, t, dir: dir === 0 ? "NONE" : nm(dir), reason, detail, day } }); }
 
   onCandle(k: Candle) {
     if (this.last && k.t !== this.last.t + M1) this.gap(k.t);
@@ -66,6 +72,7 @@ export class EtmEngine {
     const d = Math.floor(k.t / DAY) * DAY;
     if (!this.cur || this.cur.t !== d) this.newDay(k, d);
     for (const g of [...this.sigs]) this.track(g, k);
+    if (this.m1Confirm) { this.m1.push(k); for (const u of [...this.setups]) this.confirm(u, k, this.m1.length - 1); }
     const c = this.cur!; c.n++; if (k.h > c.h) c.h = k.h; if (k.l < c.l) c.l = k.l; c.c = k.c;
     const o = Math.floor(k.t / M5) * M5, a = this.a5;
     if (a && a.b.t === o) { const b = a.b; if (k.h > b.h) b.h = k.h; if (k.l < b.l) b.l = k.l; b.c = k.c; b.q += k.q; b.tb += k.tb; a.n++; } else this.a5 = { b: { ...k, t: o }, n: 1 };
@@ -94,13 +101,13 @@ export class EtmEngine {
   /** Candles are missing: nothing is filled in. The day is dropped and an open signal cannot be followed honestly. */
   private gap(t: number) {
     if (this.ctx?.bias && !this.ctx.done) this.skip(t, this.ctx.bias, "Historical data incomplete", `Candles missing before ${iso(t)}; the day's setup was dropped`);
-    this.ctx = null; this.a5 = undefined; this.b5 = []; this.trs = []; this.trSum = 0; if (this.cur) this.cur.n = -1e9;
+    this.ctx = null; this.a5 = undefined; this.b5 = []; this.m1 = []; this.trs = []; this.trSum = 0; if (this.cur) this.cur.n = -1e9;
+    for (const u of [...this.setups]) this.drop(u, t, "Historical data incomplete", `Candles missing before ${iso(t)}; the setup waiting at the Extreme Order Block was dropped`);
     for (const g of [...this.sigs]) this.finish(g, g.fill === undefined ? "INVALIDATED" : "AMBIGUOUS", t, undefined, `Candles are missing before ${iso(t)}; the ${g.fill === undefined ? "waiting order was cancelled" : "outcome cannot be established"}`);
   }
   /** Last confirmed 5m swing high (LONG) / swing low (SHORT) strictly before the sweep extreme, known from closed candles at index i. */
-  private findSwing(dir: 1 | -1, extI: number, i: number): { lvl: number; t: number } | null {
-    const B = this.b5, n = RULES.swing;
-    for (let p = Math.min(extI - 1, i - n); p >= Math.max(n, extI - RULES.swingLookback); p--) {
+  private findSwing(dir: 1 | -1, extI: number, i: number, B: Bar[] = this.b5, n: number = RULES.swing, look: number = RULES.swingLookback): { lvl: number; t: number } | null {
+    for (let p = Math.min(extI - 1, i - n); p >= Math.max(n, extI - look); p--) {
       const v = dir === 1 ? B[p]!.h : -B[p]!.l; let ok = true;
       for (let j = 1; j <= n && ok; j++) { const a = B[p - j]!, c = B[p + j]!; if ((dir === 1 ? a.h : -a.l) >= v || (dir === 1 ? c.h : -c.l) >= v) ok = false; }
       if (ok) return { lvl: dir === 1 ? B[p]!.h : B[p]!.l, t: B[p]!.t };
@@ -174,14 +181,61 @@ export class EtmEngine {
       accLow: st.acc.lo, accHigh: st.acc.hi, accFrom: st.acc.from, accTo: st.acc.to, manipulation, sweepPrice: st.ext, sweepT: st.sweepT, bosLevel: st.lvl, bosT: now, indLow: ind.l, indHigh: ind.h, inducement, obLow: Math.min(near, far), obHigh: Math.max(near, far), obT: O.t, obValidation, targetBasis: basis,
       details: { first_sweep_price: st.first, first_sweep_time: st.firstT, sweep_updates: st.updates, structure_level_time: st.lvlT, break_close: b.c, weak_obs: weak.length, risk_pct: +((risk / entry) * 100).toFixed(3), order_expires: x.day + DAY, wick_pct: +((Math.abs(x.open - st.ext) / x.open) * 100).toFixed(3) },
       entry, stop, target, rr: +rr.toFixed(4), status: "ACTIVE", reached: false, expires: x.day + DAY,
-      why: `${x.biasText}. Daily Open ${x.open}. Accumulation ${st.acc.lo}–${st.acc.hi} (${iso(st.acc.from)}–${iso(st.acc.to)}) ${dir === 1 ? "underneath" : "above"} the Daily Open. ${manipulation}. Shift into ${side} expansion: 5m close ${b.c} ${dir === 1 ? "above" : "below"} ${st.lvl} at ${iso(now)}. Extreme Order Block ${obZone} (${iso(O.t)}): ${obValidation}. Inducement: ${inducement}. Limit entry at the Extreme OB edge ${entry}; Stop Loss ${stop} just beyond the Order Block / sweep extreme ${far}; target = ${basis} (${rr.toFixed(2)}R).` };
-    x.done = true; this.sigs.push(sig); this.emit({ type: "signal", sig });
+      why: "" };
+    const base = `${x.biasText}. Daily Open ${x.open}. Accumulation ${st.acc.lo}–${st.acc.hi} (${iso(st.acc.from)}–${iso(st.acc.to)}) ${dir === 1 ? "underneath" : "above"} the Daily Open. ${manipulation}. Shift into ${side} expansion: 5m close ${b.c} ${dir === 1 ? "above" : "below"} ${st.lvl} at ${iso(now)}. Extreme Order Block ${obZone} (${iso(O.t)}): ${obValidation}. Inducement: ${inducement}.`;
+    x.done = true;
+    if (this.m1Confirm) { this.setups.push({ g: sig, base, ext: NaN, extI: -1, weak: 0 }); return; }
+    sig.why = `${base} Limit entry at the Extreme OB edge ${entry}; Stop Loss ${stop} just beyond the Order Block / sweep extreme ${far}; target = ${basis} (${rr.toFixed(2)}R).`;
+    this.sigs.push(sig); this.emit({ type: "signal", sig });
+  }
+  /** Plan-54: a setup that never became an entry is recorded with the step it stopped at; it is never counted as a signal. */
+  private drop(u: Setup, t: number, reason: string, detail: string) {
+    const g = u.g, j = this.setups.indexOf(u); if (j >= 0) this.setups.splice(j, 1);
+    this.skip(t, g.s, reason, `${detail}. 5m setup of ${iso(g.t)}: Extreme Order Block ${g.obLow}–${g.obHigh} (${iso(g.obT)}), edge ${g.entry}, invalidation ${g.stop}, target ${g.target}; inducement ${g.indLow}–${g.indHigh}${g.indTouched !== undefined ? ` reached ${iso(g.indTouched)}` : " not reached"}${u.touchT !== undefined ? `; Order Block reached ${iso(u.touchT)}, reaction extreme ${u.ext}` : ""}${u.weak ? `; ${u.weak} 1m close(s) beyond the 1m structure level without a decisive move` : ""}` , g.day);
+  }
+  /** Plan-54: follows a waiting 5m setup on closed 1-minute candles. Price must reach the Extreme Order Block, then a 1m candle must CLOSE beyond the last 1m swing with a decisive move; the entry is the next candle's open. */
+  private confirm(u: Setup, k: Candle, i: number) {
+    const g = u.g, s = g.s, M = this.m1, R = M1_RULES, edge = g.entry;
+    if (k.t < g.t) return;
+    if (u.pending) {
+      const c = u.pending, entry = k.o, risk = s * (entry - g.stop), said = `1m confirmation candle closed at ${c.close} at ${iso(c.closeT)} (beyond the 1m structure level ${c.lvl}); the next open is ${entry}`;
+      if (k.t >= g.expires) return this.drop(u, k.t, "No 1M confirmation at the Extreme Order Block", `The 1m confirmation candle closed together with the daily candle at ${iso(g.expires)} UTC; no entry is taken on the next day's candle`);
+      if (!(risk > 0)) return this.drop(u, k.t, "Extreme Order Block failed before 1M confirmation", `${said}, already beyond the invalidation level ${g.stop}`);
+      if (!(s * (g.dailyOpen - entry) > 0)) return this.drop(u, k.t, "1M entry on the wrong side of the Daily Open", `${said}, ${s === 1 ? "above" : "below"} the Daily Open ${g.dailyOpen}: not a ${s === 1 ? "lower-wick" : "upper-wick"} entry`);
+      const rr = (s * (g.target - entry)) / risk;
+      if (!(rr >= RULES.minRR)) return this.drop(u, k.t, "Liquidity target too close after 1M confirmation", `${said}; the target ${g.target} is only ${rr.toFixed(2)}R from that entry with the stop at ${g.stop} (minimum ${RULES.minRR}R). The stop was not tightened and no farther target was invented`);
+      const t = new Date(k.t).toISOString(), cur = this.cur!, confirmation = `1M confirmation: price reached the Extreme Order Block at ${iso(u.touchT!)} and reacted from ${u.ext} (${iso(M[u.extI]!.t)}); the 1m candle closing at ${iso(c.closeT)} closed at ${c.close}, ${s === 1 ? "above" : "below"} the last 1m swing ${s === 1 ? "high" : "low"} ${c.lvl} (${iso(c.lvlT)}) and back outside the Order Block edge ${edge} — ${c.strong ? "decisive candle" : "Fair Value Gap left in the 1m leg"} (body ${c.bodyX}× the 20-candle average, ${c.share}% of its range; 1m Fair Value Gap: ${c.fvg ? "yes" : "no"})`;
+      g.details = { ...g.details, setup_time: g.t, ob_edge: edge, setup_rr: g.rr, ob_touch_time: u.touchT!, m1_extreme: u.ext, m1_extreme_time: M[u.extI]!.t, m1_level: c.lvl, m1_level_time: c.lvlT, m1_confirm_close: c.close, m1_confirm_close_time: c.closeT, m1_confirm: confirmation, m1_weak_breaks: u.weak, risk_pct: +((risk / entry) * 100).toFixed(3) };
+      g.id = `ETM1-${this.sym.replace("USDT", "")}-${t.slice(0, 10).replace(/-/g, "")}${t.slice(11, 16).replace(":", "")}-${s === 1 ? "L" : "S"}`; g.t = k.t; g.entry = entry; g.rr = +rr.toFixed(4); g.fill = entry; g.filledAt = k.t; g.reached = true; g.peakR = 0; g.dayHigh = cur.h; g.dayLow = cur.l;
+      g.ftb = `Inducement swept${g.indTouched !== undefined ? ` (first reached ${iso(g.indTouched)})` : ""}, the Extreme Order Block was reached at ${iso(u.touchT!)}, and the 1m confirmation closed at ${iso(c.closeT)}`;
+      g.why = `${u.base} ${confirmation}. Market entry at the next 1m open ${entry} (${iso(k.t)} UTC), after the confirmation candle had closed; Stop Loss ${g.stop} just beyond the Order Block / sweep extreme; target = ${g.targetBasis} (planned ${rr.toFixed(2)}R from the actual entry).`;
+      this.setups.splice(this.setups.indexOf(u), 1); this.sigs.push(g); this.emit({ type: "signal", sig: g });
+      return this.track(g, k);
+    }
+    if (k.t >= g.expires) return this.drop(u, k.t, u.touchT !== undefined ? "No 1M confirmation at the Extreme Order Block" : g.indTouched !== undefined ? "False inducement: price turned before the Extreme OB" : "Price never came back to the inducement level",
+      u.touchT !== undefined ? `Price reached the Extreme Order Block, but no 1m candle closed beyond a 1m structure level with a decisive move before the daily candle closed at ${iso(g.expires)} UTC; no entry was taken` : `Price did not reach the Extreme Order Block before the daily candle closed at ${iso(g.expires)} UTC`);
+    const tpHit = s === 1 ? k.h >= g.target : k.l <= g.target, slHit = s === 1 ? k.l <= g.stop : k.h >= g.stop, touched = s === 1 ? k.l <= edge : k.h >= edge, ex = s === 1 ? k.l : k.h;
+    if (g.indTouched === undefined && (s === 1 ? k.l <= g.indHigh : k.h >= g.indLow)) g.indTouched = k.t;
+    if (u.touchT === undefined) {
+      if (tpHit && !touched) return this.drop(u, k.t + M1, "Target reached before an entry", `Price ran to the target ${g.target} at ${iso(k.t)} without returning to the Extreme Order Block`);
+      if (!touched) return;
+      u.touchT = k.t; u.ext = ex; u.extI = i; g.reached = true;
+    } else if (s * (ex - u.ext) < 0) { u.ext = ex; u.extI = i; }
+    if (slHit) return this.drop(u, k.t + M1, "Extreme Order Block failed before 1M confirmation", `Price traded through the invalidation level ${g.stop} at ${iso(k.t)} before any 1m confirmation; the setup is invalidated and no entry was taken`);
+    if (tpHit) return this.drop(u, k.t + M1, "Target reached before an entry", `Price reached the target ${g.target} at ${iso(k.t)} before a 1m confirmation existed`);
+    const sw = this.findSwing(s, u.extI, i, M, R.swing, R.swingLookback);
+    if (!sw || !(s * (k.c - sw.lvl) > 0 && s * (k.c - edge) > 0 && s * (k.c - k.o) > 0)) return;
+    const body = Math.abs(k.c - k.o), range = k.h - k.l; let avg = NaN;
+    if (i >= R.dispLen) { let a = 0; for (let j = i - R.dispLen; j < i; j++) a += Math.abs(M[j]!.c - M[j]!.o); avg = a / R.dispLen; }
+    const strong = range > 0 && body / range >= R.dispShare && body >= R.dispMult * avg, fvg = hasFvg(M, s, u.extI, i);
+    if (!strong && !fvg) { u.weak++; return; }
+    u.pending = { lvl: sw.lvl, lvlT: sw.t, closeT: k.t + M1, close: k.c, bodyX: Number.isNaN(avg) || !(avg > 0) ? "n/a" : (body / avg).toFixed(2), share: range > 0 ? Math.round((body / range) * 100) : 0, fvg, strong };
   }
 
   private finish(g: Sig, status: Status, t: number, exit: number | undefined, reason: string) {
     g.status = status; g.exitT = t; g.exitReason = reason;
-    if (exit !== undefined && g.fill !== undefined) { const r = resultR(g.fill, g.stop, exit, g.s, status === "TP HIT", this.tick); g.exitPrice = exit; g.grossR = r.gross; g.netR = r.net; g.netPct = r.pct; g.costR = r.cost; if (status === "TP HIT") g.peakR = r.gross; }
-    if (g.fill === undefined) g.ftb = g.indTouched !== undefined ? `False inducement for this setup: price reached the weak Order Block at ${iso(g.indTouched)} and turned without ${g.reached ? "trading through" : "reaching"} the Extreme Order Block` : "Price never came back to the inducement level";
+    if (exit !== undefined && g.fill !== undefined) { const r = resultR(g.fill, g.stop, exit, g.s, status === "TP HIT", this.tick, this.m1Confirm); g.exitPrice = exit; g.grossR = r.gross; g.netR = r.net; g.netPct = r.pct; g.costR = r.cost; if (status === "TP HIT") g.peakR = r.gross; }
+    if (this.m1Confirm) { /* set at the entry */ } else if (g.fill === undefined) g.ftb = g.indTouched !== undefined ? `False inducement for this setup: price reached the weak Order Block at ${iso(g.indTouched)} and turned without ${g.reached ? "trading through" : "reaching"} the Extreme Order Block` : "Price never came back to the inducement level";
     else g.ftb = `Inducement swept${g.indTouched !== undefined ? ` (first reached ${iso(g.indTouched)})` : ""}, then the Extreme Order Block was reached at ${iso(g.filledAt!)}`;
     const j = this.sigs.indexOf(g); if (j >= 0) this.sigs.splice(j, 1);
   }

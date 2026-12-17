@@ -1,0 +1,216 @@
+# BUILD AND RUN: ETM FX DAILY CANDLE DELIVERY + AMD/PO3 + FTB INDUCEMENT + EXTREME ORDER BLOCK BACKTESTER
+
+## 1. PROJECT SCOPE — STRICTLY FOLLOW
+
+Build a new, independent historical backtesting system using ONLY the ETM FX strategy:
+
+**“Catch Gigantic Trades 20+ RR (Full Tutorial Beginner And Advanced)”**
+
+Strategy components:
+- Daily Candle Delivery
+- Daily Open
+- Wick Manipulation
+- AMD / PO3
+- FTB Inducement
+- Extreme Order Block
+- High Risk-to-Reward liquidity targets (15:1 to 20+ RR)
+
+Do not use any previous strategy, indicator, simulator logic, or old backtest rules. Do not combine this strategy with SMC, SuperTrend, Fibonacci, CRT, CISD, or any other strategy.
+
+This is a signal-generation and historical backtesting project ONLY. Never execute real trades.
+
+Do not modify any existing live Binance bot, production website, API keys, Telegram configuration, or unrelated project.
+
+## 2. EXACT TIMEFRAME CONFIGURATION — FIXED
+
+Use this exact multi-timeframe structure. Do not change the timeframes automatically.
+
+- **1D (Daily):** Determines the overall daily directional bias, Daily Open, daily range, wick manipulation, and expansion direction.
+- **5M:** Main setup timeframe. Detects accumulation, liquidity buildup, liquidity sweeps, FTB inducement, market structure changes, and valid Extreme Order Blocks.
+- **1M:** Final entry confirmation timeframe. Confirms the reaction from the 5M Extreme Order Block and identifies the actual entry price.
+
+### Exact entry workflow
+
+1. First, analyze the 1D chart to establish bullish or bearish bias.
+2. Next, use the 5M chart to identify the correct AMD/PO3 sequence and liquidity manipulation.
+3. Identify the FTB inducement area and the valid Extreme Order Block responsible for decisive displacement or structure break.
+4. Wait for price to reach the valid 5M Extreme Order Block.
+5. Switch to the 1M chart and wait for a clear confirmation in the direction of the Daily bias, such as a valid rejection and lower-timeframe structure shift with decisive displacement.
+6. Enter only after the 1M confirmation candle has CLOSED. Never enter using an unfinished candle.
+7. Record the actual executable entry price after confirmation, not a backdated or theoretical price.
+
+**Important:** The 1D chart is for bias, the 5M chart is for setup identification, and the 1M chart is for final entry confirmation. Never take an entry directly from the 1D or 5M chart without the required 1M confirmation.
+
+## 3. DAILY BIAS AND DAILY OPEN
+
+Analyze the daily candle's:
+- Open, High, Low, and Close.
+- Daily range and range extremes.
+- Daily Open as the key reference.
+- Internal and external liquidity.
+- Range breaks, failed breaks, and returns into the range.
+- Bullish or bearish daily expansion direction.
+
+### Bullish scenario
+Look for accumulation and liquidity buildup below the Daily Open, followed by a sell-side liquidity sweep and bullish expansion. Accumulation above the Daily Open does not qualify as the intended bullish lower-wick setup.
+
+### Bearish scenario
+Look for accumulation and liquidity buildup above the Daily Open, followed by a buy-side liquidity sweep and bearish expansion. Accumulation below the Daily Open does not qualify as the intended bearish upper-wick setup.
+
+Do not force a bullish or bearish bias when the daily structure is unclear.
+
+## 4. AMD / PO3 WICK MANIPULATION
+
+Identify the three stages:
+1. Accumulation — price builds liquidity around the relevant Daily Open/wick area.
+2. Manipulation — price sweeps liquidity, triggering stops and creating a false move.
+3. Distribution/Expansion — price moves decisively in the intended daily direction.
+
+A simple wick or candle breakout alone is not sufficient. Validate the sequence using actual price structure and subsequent expansion.
+
+## 5. FTB INDUCEMENT AND EXTREME ORDER BLOCK
+
+- Identify the Order Block that caused decisive displacement or a meaningful market structure break.
+- Prioritize strong, valid, unmitigated Extreme Order Blocks.
+- Identify previously used or weaker Order Blocks and FTB areas as possible inducement/liquidity magnets.
+- Allow price to sweep inducement liquidity before looking for the Extreme Order Block reaction.
+- Do not treat every Order Block as a valid entry.
+- Reject invalidated, weak, or already consumed zones.
+- Require the 1M confirmation before entering.
+
+## 6. STOP LOSS AND TAKE PROFIT
+
+### Stop Loss
+- Place SL strictly beyond the valid Extreme Order Block or the relevant wick-manipulation invalidation level.
+- Use the actual structural invalidation point.
+- Do not use arbitrary fixed-percentage stop losses.
+- Do not artificially tighten the stop to manufacture a larger RR.
+
+### Take Profit
+- Target realistic liquidity levels and meaningful daily range extremes.
+- Preserve the strategy's high-RR objective of 15:1 to 20+ RR where the actual market structure supports it.
+- Never fabricate distant targets just to report 15R or 20R.
+- Do not impose a fixed 1:3 take-profit rule.
+- Calculate planned RR using the actual entry, SL, and target prices.
+- Record actual realized RR and actual exit price.
+- If the market does not reach the target, report the real outcome. Never assume a target was hit.
+
+## 7. BACKTEST ASSETS
+
+Test ONLY these Binance USDT-M perpetual futures symbols:
+
+- LINKUSDT
+- NEARUSDT
+- PENGUUSDT
+- ENAUSDT
+- INJUSDT
+
+Do not add or remove coins.
+
+## 8. BACKTEST PERIOD
+
+Run three separate monthly backtests:
+
+- June 1–30, 2026
+- July 1–31, 2026
+- August 1–31, 2026
+
+Also generate one combined report covering June 1–August 31, 2026.
+
+Use sufficient historical candle data before each test period to establish the Daily bias and relevant market structure. Do not use future candles or information unavailable at the time of each signal.
+
+## 9. HISTORICAL DATA AND EXECUTION ACCURACY
+
+- Use actual Binance USDT-M Futures historical OHLCV data.
+- Retrieve 1D, 5M, and 1M candles.
+- Synchronize all timeframes correctly using timestamps.
+- Evaluate signals chronologically.
+- Use only closed candles for confirmation.
+- Account for realistic entry execution, spread, trading fees, and slippage where data is available.
+- Never use future candle information to identify an earlier entry.
+- Never repaint, backdate, duplicate, or fabricate signals.
+- If SL and TP are both touched within the same candle and the exact sequence cannot be determined from available data, mark the result AMBIGUOUS. Do not assume a win.
+- Distinguish between a valid setup, a confirmed entry, an invalidated setup, and a missed entry.
+- Do not count a setup as an executed signal before the 1M confirmation and actual entry conditions are satisfied.
+
+## 10. REQUIRED DASHBOARD
+
+Build a professional dashboard with separate tabs or sections for June, July, August, and the combined report.
+
+Show these main metrics prominently:
+
+- TOTAL SIGNALS
+- TOTAL TP HIT
+- TOTAL STOP LOSS HIT
+- WIN RATE
+- TOTAL LONG SIGNALS
+- TOTAL SHORT SIGNALS
+- AVERAGE REALIZED RR
+- NET REALIZED R
+- 15R+ WIN COUNT
+- 20R+ WIN COUNT
+- MAXIMUM DRAWDOWN
+- MAXIMUM CONSECUTIVE LOSSES
+
+Also show:
+- Active setups
+- Missed setups
+- Invalidated setups
+- Ambiguous outcomes
+- Monthly performance
+- Coin-by-coin performance
+- Entry price
+- Stop-loss price
+- Take-profit price
+- Planned RR
+- Realized RR
+- Entry and exit timestamps
+- Trade duration
+- Fees and slippage
+- Daily bias at the time of entry
+- 5M setup details
+- 1M confirmation details
+- Extreme Order Block and inducement levels
+
+Provide a detailed signal history table with filters for month, coin, direction, and outcome.
+
+## 11. SIGNAL VALIDATION
+
+Every recorded signal must have enough information to verify why it was taken.
+
+For each signal, display:
+1. Daily directional bias.
+2. Daily Open and relevant wick area.
+3. AMD/PO3 accumulation and manipulation evidence.
+4. Liquidity sweep evidence.
+5. FTB inducement level.
+6. Valid Extreme Order Block.
+7. 5M setup confirmation.
+8. 1M entry confirmation.
+9. Actual entry, SL, and TP.
+10. Planned and realized RR.
+11. Final outcome and explanation.
+
+If the complete setup does not exist, do not generate a signal.
+
+## 12. IMPLEMENTATION REQUIREMENTS
+
+- Build a fully functional backtesting engine, not a static dashboard or mockup.
+- Connect the dashboard to actual backtest results.
+- Ensure all calculations are reproducible.
+- Store historical results so reports remain available after refresh.
+- Show loading, progress, errors, and completion status accurately.
+- Make the backtest executable again without duplicating existing results.
+- Do not silently change strategy rules to improve performance.
+- Do not hide losing signals or failed setups.
+- Do not fabricate historical data or performance statistics.
+
+## 13. FINAL EXECUTION INSTRUCTION
+
+Implement the complete system and run all four reports: June, July, August, and the combined June–August report.
+
+Do not ask me questions. Do not create a chatbot, AI chatbox, question box, questionnaire, or setup wizard. Do not stop after creating the UI or a demo.
+
+Make the best implementation decisions consistent with the exact strategy and fixed 1D + 5M + 1M timeframe structure above. If any required historical data is unavailable, clearly report which data is missing instead of inventing results.
+
+**The final objective is to identify genuine, high-quality ETM FX entries with accurate 1M execution confirmation, valid Extreme Order Block invalidation, and realistic 15R–20R+ opportunities — without repainting, look-ahead bias, or fabricated results.**
