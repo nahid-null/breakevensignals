@@ -1,0 +1,30 @@
+Firts Of all don't open any question chatbox, direct do the backtest. Dot open any question chatbox.
+
+I have attached a PDF called "CISD 1H 1m Strategy Guide". It contains a complete, rule-based trading strategy (LONG and SHORT). Backtest it exactly as written and give me a report of the SIGNALS only.
+
+DATA
+- Exchange: Binance spot, USDT pairs.
+- Coins: NEARUSDT, LINKUSDT, ENAUSDT, PENGUUSDT
+- Periods: June 2026, July 2026, November 2026 (each full calendar month, UTC time).
+- Timeframes: 1H candles for analysis and 1m candles for entry (download both from Binance API or data.binance.vision).
+- Fetch 1H candles from at least 2 days before each month starts, so the first signals have enough history.
+- If you cannot get real data, STOP and tell me. Do NOT invent, estimate, or simulate prices or results.
+
+RULES
+- Follow every rule in the PDF exactly (1H exhaustion window, CISD candle, zone line, strong 1m candle, SL by wick rule, TP = 10R, setup expiry 4 hours, one trade per setup, skip conditions).
+- Do not change, optimize, or add any rule or parameter. Use the PDF default values.
+- Use only closed candles. No look-ahead: a decision at time T may use only candles that closed at or before T.
+- Run both LONG and SHORT.
+- Trade resolution: after entry (at the close of the entry candle), walk forward on 1m candles. If the low/high touches SL first, it is a SL hit. If it touches TP first, it is a TP hit. If SL and TP are both touched inside the same 1m candle, count it as SL (conservative). If neither is hit by the end of the month's data, mark it as "OPEN/UNRESOLVED" and do not count it as win or loss.
+- Ignore fees and slippage in the main result. Then add a second result line that subtracts 0.05% fee per side (entry and exit) from every trade, so I can see the effect.
+
+OUTPUT (signals report only, no long explanations)
+1. A table of every signal with these columns:
+   Coin | Direction (LONG/SHORT) | 1H CISD candle time (UTC) | Entry time (UTC) | Entry price | SL price | TP price | Risk % (distance to SL as % of entry) | Result (TP / SL / OPEN) | Exit time (UTC) | R result (+10 or -1, or 0 if open)
+2. A summary table per coin per month (June, July, November), and the total, with:
+   Total signals | LONG signals | SHORT signals | TP hits | SL hits | OPEN | Win rate (TP / (TP+SL)) | Net R | Average risk % | Longest losing streak
+3. A final overall summary: total signals, total TP, total SL, overall win rate, total net R, with and without fees, and the break-even win rate for 1:10 (about 9.1%) for comparison.
+4. A short list of any setups that were detected but cancelled (expired or failed), with the count per coin per month.
+5. A note of any data gaps or assumptions you made.
+
+Show the results as clean tables. Do not give trading advice or suggest rule changes unless I ask.

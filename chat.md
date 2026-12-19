@@ -674,3 +674,10 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Bugs fixed during the work: (1) a setup ending exactly at the period's last daily close was not recorded (2 setups); (2) rejections are now filed under the day they belong to — Plan-54 only. The frozen Plan-53 record keeps its old boundary: it lists 31 May's day-end rejections, misses 31 August's, and files unclear days on the 1st under the previous month. Not rewritten (records are frozen); offered to the owner.
 - Files/plan54: June, July, August, combined and five per-coin reports, rejected/missed/invalidated setups report, 15R+/20R+ audit, signals CSV, rejected-setups CSV.
 - Live bot, bot settings, Telegram untouched; Live Trading OFF; nothing deployed. The published site needs a publish to show the new page.
+
+## 2026-12-19 Plan-55 — exact CISD 1H / 1m signals research, blocked by undefined rules
+- Read the full uploaded Plan-55.txt and CISD_1H_1m_Strategy_Guide.pdf. Signals only, Binance spot NEAR/LINK/ENA/PENGU, June/July/November 2026, no rule changes, no question boxes, no advice, no live changes.
+- Audited 24 complete Binance monthly archives: 524,160 1m and 8,736 1H candles with exact UTC spacing and valid OHLC, no gaps. Also fetched 48 preceding hourly bars for each coin/month: 576 total, no gaps. Evidence: research/plan-55/data-audit.json.
+- Cannot truthfully backtest exactly: PDF requires small pullback wicks but never quantifies them; minimum SL distance says 'Set after testing (e.g. at least 3 x trading fee)' without a default. Await owner's definitions, never silently assume thresholds. No signals/results have been calculated.
+- The reported approval-text TS2686 diagnostic is absent from actual build logs; use-mobile.tsx explicitly imports React. No artificial hook fix applied.
+- Added research/plan-55 input copy, data audit and README; roadmap and project memory updated. Routine required email-js update only; live bot, settings, Telegram, history and website content unchanged. No deployment or publication.
