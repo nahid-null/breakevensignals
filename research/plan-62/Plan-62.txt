@@ -1,0 +1,53 @@
+TASK MODE: AUTONOMOUS. Do the whole task directly from start to finish. Do NOT ask me any question, do NOT open any question/chat box, do NOT ask for confirmation or approval, and do NOT stop to wait for input. If anything is unclear, use the default decision written in this prompt, write it in the "Assumptions" section, and continue. The only reason to stop is if real Binance data cannot be loaded at all; then say so in one message and stop. Never invent, estimate, or simulate prices or results.
+
+SAFETY: Read-only offline study. Do not touch, restart, or change the live bot, Telegram, or any settings. Live Trading stays OFF. No orders. No package updates. No website or database changes.
+
+GOAL
+Backtest the strategy in the uploaded PDF "CISD_1H_1m_Strategy_Guide.pdf" (the ORIGINAL version, LONG and SHORT) exactly as written, with ONE change in the exit: there is NO Stop Loss, and Take Profit = 1.5% price movement from the entry price. Only generate signals and report their details: how many signals, how many hit Take Profit, how many are still open, and the full details of each.
+
+DATA
+- Binance spot USDT pairs, real data only, UTC.
+- Entry detection months: June 2026, July 2026, November 2026 (each full calendar month). Use 1H candles for analysis (fetch at least 2 days of 1H warm-up before each month) and 1m candles for the entry.
+- Tracking after entry: follow every signal until the latest fully closed 1H candle available on Binance at run time (state that timestamp in the report; call it DATA_END). Because there is no Stop Loss, only "did price touch the TP" matters, so the order of events inside a candle does not matter. Use 1m candles for the rest of the entry's own 1H hour, then 1H highs/lows afterwards (or 1m if you already have them). State which one you used.
+- Coins: NEARUSDT, LINKUSDT, ENAUSDT, PENGUUSDT, BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, ADAUSDT, TRXUSDT, AVAXUSDT, DOTUSDT, POLUSDT, LTCUSDT, BCHUSDT, UNIUSDT, ATOMUSDT, ETCUSDT, XLMUSDT, FILUSDT, APTUSDT, ARBUSDT, OPUSDT, INJUSDT, SUIUSDT, SEIUSDT, TIAUSDT, RUNEUSDT, AAVEUSDT, FETUSDT, RENDERUSDT, IMXUSDT, GRTUSDT, ALGOUSDT, VETUSDT, HBARUSDT, ICPUSDT, STXUSDT, MKRUSDT, SANDUSDT, MANAUSDT, AXSUSDT, GALAUSDT, CRVUSDT, LDOUSDT, PEPEUSDT, SHIBUSDT, WIFUSDT, BONKUSDT, FLOKIUSDT, JUPUSDT, TONUSDT, TAOUSDT, WLDUSDT, ONDOUSDT, PYTHUSDT, STRKUSDT, DYDXUSDT, COMPUSDT, SNXUSDT, EGLDUSDT, THETAUSDT, ZECUSDT, XTZUSDT, EOSUSDT, NEOUSDT, KAVAUSDT, CAKEUSDT, ENSUSDT, 1INCHUSDT, ARUSDT, ZROUSDT, JTOUSDT.
+- If a coin has no data for a month, skip it for that month, list it in the data notes, and continue.
+
+STRATEGY RULES (use the PDF as written; do not change, tune, or add rules)
+- Closed candles only. No look-ahead: a decision at time T uses only candles that closed at or before T.
+- X = candidate 1H CISD candle. W = the 8 closed 1H candles immediately before X.
+- Candles with close = open are neither bullish nor bearish.
+- LONG setup:
+  * At least 5 of the 8 candles in W are bearish; at most 3 are bullish.
+  * Every bullish candle in W is a weak pullback candle: body <= 60% of the average body of the bearish candles in W AND range (High - Low) <= 80% of the average range of the bearish candles in W (this fills the PDF's "small wicks").
+  * W[last] is bearish.
+  * W[last].close < W[first].open (price clearly lower at the end than at the start).
+  * CISD level = OPEN of W[last].
+  * X is bullish, X.close > CISD level (a wick-only touch does not count), and the candle before X (W[last]) is bearish.
+  * Zone line = X.close.
+- SHORT setup = exact mirror: at least 5 of 8 bullish, at most 3 bearish and all weak (same 60% body and 80% range rules against the bullish averages), W[last] bullish, W[last].close > W[first].open, CISD level = OPEN of W[last], X is bearish with X.close < CISD level, zone line = X.close.
+- Entry: after X closes, watch the 1m candles starting with the first 1m candle after the 1H close. Entry candle = the FIRST strong 1m candle in the signal direction whose CLOSE is beyond the zone line (LONG: close above; SHORT: close below). Strong = body >= 60% of range AND body >= 1.2 x the average body of the previous 10 closed 1m candles AND it closes in the signal direction.
+- Entry price = close of the entry candle.
+- Take Profit: LONG = Entry x 1.015. SHORT = Entry x 0.985. The TP is hit when price touches it: LONG if a candle high >= TP; SHORT if a candle low <= TP. Start checking from the 1m candle AFTER the entry candle.
+- NO Stop Loss. NO minimum SL distance. No other exit. A signal ends only when TP is hit; otherwise it stays OPEN until DATA_END.
+- Cancel the setup (no entry) if there is no entry within 4 hours after X closes, OR if a 1H candle closes beyond the CISD level against the trade idea after X (LONG: closes below the CISD level; SHORT: closes above it).
+- One trade per setup. Every valid CISD candle is its own independent setup. Do NOT block new signals because another signal on the same coin is still open (open signals can stay open for weeks). Instead, add a column "another signal on same coin still open at entry (Y/N)". If a new valid CISD candle appears while an earlier setup of the same coin and direction is still waiting for its entry, ignore the new one and count it as "ignored".
+- A signal is counted in the month where its ENTRY happens (entry must fall inside June, July or November 2026).
+- Fees: main numbers ignore fees. Also give a second set with 0.05% fee per side (0.10% round trip) subtracted from each signal's result.
+
+RESULT PER SIGNAL
+- TP HIT: result = +1.5%.
+- STILL OPEN: result = floating result at DATA_END = (last close / Entry - 1) x 100 for LONG, (1 - last close / Entry) x 100 for SHORT.
+
+OUTPUT (clean tables, no trading advice, no rule suggestions)
+1. Full signal table (CSV and also printed if under 300 rows): Coin | Direction | 1H CISD candle time UTC | Entry time UTC | Entry price | TP price | Status (TP HIT / STILL OPEN) | TP hit time UTC | Hours to TP | Max adverse move % (worst move against entry before TP, or until DATA_END if open) | Max favorable move % (best move in favor before TP or until DATA_END) | Floating result % at DATA_END (open signals only) | Another signal on same coin open at entry (Y/N) | CISD candle opened at or beyond the CISD level, i.e. X.open <= level for LONG / X.open >= level for SHORT (Y/N) | Count of trend-direction candles in the previous 16 1H candles before X.
+2. Summary: Total signals | LONG | SHORT | TP HIT | STILL OPEN | TP hit rate = TP HIT / total signals. Give it overall, per month (June, July, November), per direction, and per coin.
+3. Time to TP among hit signals: median, average, and counts hit within 1 hour, 4 hours, 24 hours, 7 days, and later.
+4. Risk picture of having no Stop Loss: among all signals, the worst max adverse move, the average max adverse move, and the number of signals whose max adverse move reached at least 2%, 5%, 10%, 20% (separately for TP HIT and STILL OPEN).
+5. Mark-to-market total: sum of results (TP = +1.5, open = floating %) over all signals, average per signal, and the same with 0.05% fee per side subtracted (0.10% per signal). Also split into TP HIT total and STILL OPEN total.
+6. A second view of items 2 and 5 restricted ONLY to signals where "CISD candle opened at or beyond the CISD level" = Y AND "trend-direction candles in previous 16" >= 12 (my stricter style). This is information only; the main result is all signals.
+7. List of all STILL OPEN signals (coin, direction, entry time, entry price, last close, floating %), sorted by floating % from worst to best.
+8. Counts of cancelled setups and ignored setups, per coin per month, and the reason for each cancellation (expired after 4 hours / 1H close beyond CISD level).
+9. CHARTS: for every signal (if more than 200 signals, chart the first 200 by entry time and state how many were not charted) create one PNG with two panels. Left: 1H candlesticks, green/red, of the 16 candles before X plus X (the last 8 before X are the window W, shade them lightly), a yellow horizontal line at the CISD level labeled "CISD LEVEL", a purple line at the zone line. Right: 1m candlesticks from 30 minutes before the entry candle to 3 hours after entry, with the purple zone line, an arrow on the entry candle, and a dashed green line at the TP price. Title: Coin | Direction | CISD candle time | Status. Save the PNGs in a folder and build one PDF contact sheet (4 charts per page). Give me both paths.
+10. Sanity check: how many 1H candles were tested, how many windows passed the 8-candle trend rule (long / short), and how many of those had a valid CISD candle.
+11. Assumptions and data notes (short), including DATA_END and which data was used for tracking.
+Do not pick a "best" setting and do not claim the strategy works. Report numbers and charts only. Save all tables as CSV files and give the file paths. Print the report. Do not ask anything at the end.

@@ -1,0 +1,9 @@
+Check,Count
+Coin-months tested,216
+1H candles tested as candidate CISD candle (closing inside the months),157248
+Windows that passed the 8-candle trend rule — LONG (bearish trend),2502
+Windows that passed the 8-candle trend rule — SHORT (bullish trend),2385
+"Of those, with a valid CISD candle — LONG",552
+"Of those, with a valid CISD candle — SHORT",477
+1m candles loaded (months + 48 hours before each),10056960
+Signals re-derived separately from raw candles,885

@@ -734,3 +734,14 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Variant A: Jan–Jun +21R (7 TP / 49 SL), Jul–Dec −22R (2 / 42); June+July+November 17 trades, 1 TP. Variant A reproduces all 8 Plan-60 trades. All 969 setup rows re-derived separately.
 - Files/plan61: report, trades CSV per variant, setups, skipped, summary, 1H failures.
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-19 Plan-62 — CISD 1H / 1m (original PDF, LONG + SHORT), NO Stop Loss, TP = 1.5% (offline, signals only)
+- Owner's brief: research/plan-62/Plan-62.txt (autonomous, no questions; PDF byte-identical to Plan-55/56). Rules as Plan-56 except weak pullback range <= 80%, no SL, TP = entry ± 1.5%, every valid CISD candle is its own setup (open signals never block; one waiting setup per direction, later ones "ignored"), signals followed to DATA_END.
+- research/plan-62: `fetch.py`, `engine.ts` (reuses plan-56 `strong`), `engine.test.ts` (15 tests), `backtest.ts`, `charts.py`, `results/`. Data: 75-coin list, June/July/November 2026 spot; 216 of 225 coin-months (MKR, EOS no data; TON history stops before DATA_END). DATA_END = 19 Dec 2026 13:00 UTC. Tracking: 1m to the end of the entry month, then 1H.
+- Result: 885 signals (453 LONG / 432 SHORT), 861 TP HIT (97.29%), 24 STILL OPEN (all LONG; 23 November, 1 July). June 245/245 TP, July 268/269, November 348/371. Median 9.45 h to TP, average 103.78 h; 107 within 1 h, 269 within 4 h, 595 within 24 h, 790 within 7 days, 71 later.
+- No-stop risk: average max adverse move 5.04%, worst 117.02% (LINK short 1 July, TP hit 4 December); adverse >= 2% 385, >= 5% 190, >= 10% 101, >= 20% 46. Open signals float −9% to −57% (average −29.24%).
+- Mark-to-market: +589.66% summed (+0.666% per signal); with fees +501.16%; TP HIT +1,291.50%, STILL OPEN −701.84%; November alone −127.63%; LONG −58.34%, SHORT +648.00%.
+- Stricter view (X opens beyond level and >= 12 of 16 trend candles): 129 signals, 125 TP, 4 open, +28.35% (+15.45% with fees).
+- Cancelled: 9 expired, 135 by a 1H close beyond the level; ignored 0. Sanity: 157,248 hourly candles, windows 2,502 long / 2,385 short, valid CISD 552 / 477. All 885 signals re-derived separately.
+- Files/plan62: report, 10 CSVs, charts/ (first 200 signals), plan62-contact-sheet.pdf (50 pages).
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.

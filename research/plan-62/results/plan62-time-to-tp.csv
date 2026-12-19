@@ -1,0 +1,14 @@
+Measure,Value
+TP HIT signals,861
+Median hours to TP,9.45
+Average hours to TP,103.78
+Hit within 1 hour,107
+Hit within 4 hours (cumulative),269
+Hit within 24 hours (cumulative),595
+Hit within 7 days (cumulative),790
+Hit later than 7 days,71
+— separate bands: up to 1 hour,107
+— over 1 to 4 hours,162
+— over 4 to 24 hours,326
+— over 24 hours to 7 days,195
+— later than 7 days,71

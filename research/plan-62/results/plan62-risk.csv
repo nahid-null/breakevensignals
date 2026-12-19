@@ -1,0 +1,4 @@
+Group,Signals,Worst max adverse move %,Average max adverse move %,Adverse >= 2%,Adverse >= 5%,Adverse >= 10%,Adverse >= 20%
+All signals,885,117.02,5.04,385,190,101,46
+TP HIT,861,117.02,3.98,361,166,77,24
+STILL OPEN,24,63.40,42.91,24,24,24,22
