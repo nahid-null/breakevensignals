@@ -1,0 +1,6 @@
+Plan-58 variant,Coin,1H CISD candle time (UTC),Entry time (UTC),Plan-58 result,Reappears in Plan-59 as,Same entry / SL / TP / result
+A-s,RUNEUSDT,2026-11-02 05:00,2026-11-02 06:03,SL,V1,yes
+A-r,SOLUSDT,2026-07-08 10:00,2026-07-08 11:06,SL,V2,yes
+A-r,AAVEUSDT,2026-07-18 08:00,2026-07-18 09:03,SL,V2,yes
+A-r,RUNEUSDT,2026-11-02 05:00,2026-11-02 06:03,SL,V2,yes
+A-r,AVAXUSDT,2026-11-15 02:00,2026-11-15 03:01,SL,V2,yes

@@ -1,0 +1,3080 @@
+[
+ {
+  "coin": "NEARUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1h/NEARUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "NEARUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1h/NEARUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "NEARUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1h/NEARUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LINKUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1h/LINKUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LINKUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1h/LINKUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LINKUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1h/LINKUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ENAUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1h/ENAUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1m/ENAUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ENAUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1h/ENAUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1m/ENAUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ENAUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1h/ENAUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1m/ENAUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PENGUUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1h/PENGUUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PENGUUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PENGUUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1h/PENGUUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PENGUUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PENGUUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1h/PENGUUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PENGUUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BTCUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BTCUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BTCUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ETHUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ETHUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ETHUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BNBUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1m/BNBUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BNBUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1m/BNBUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BNBUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1m/BNBUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SOLUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SOLUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SOLUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XRPUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XRPUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XRPUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DOGEUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/1h/DOGEUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/1m/DOGEUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DOGEUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/1h/DOGEUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/1m/DOGEUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DOGEUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/1h/DOGEUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DOGEUSDT/1m/DOGEUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ADAUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/1h/ADAUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/1m/ADAUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ADAUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/1h/ADAUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/1m/ADAUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ADAUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/1h/ADAUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/1m/ADAUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TRXUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TRXUSDT/1h/TRXUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TRXUSDT/1m/TRXUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TRXUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TRXUSDT/1h/TRXUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TRXUSDT/1m/TRXUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TRXUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TRXUSDT/1h/TRXUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TRXUSDT/1m/TRXUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AVAXUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AVAXUSDT/1h/AVAXUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AVAXUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AVAXUSDT/1h/AVAXUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AVAXUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AVAXUSDT/1h/AVAXUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DOTUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/1h/DOTUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/1m/DOTUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DOTUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DOTUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/1h/DOTUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/1m/DOTUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DOTUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DOTUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/1h/DOTUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DOTUSDT/1m/DOTUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DOTUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "POLUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/POLUSDT/1h/POLUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/POLUSDT/1m/POLUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "POLUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/POLUSDT/1h/POLUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/POLUSDT/1m/POLUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "POLUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/POLUSDT/1h/POLUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/POLUSDT/1m/POLUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LTCUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/1h/LTCUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/1m/LTCUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LTCUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LTCUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/1h/LTCUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/1m/LTCUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LTCUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LTCUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/1h/LTCUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/1m/LTCUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LTCUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BCHUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BCHUSDT/1h/BCHUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BCHUSDT/1m/BCHUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BCHUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BCHUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BCHUSDT/1h/BCHUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BCHUSDT/1m/BCHUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BCHUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BCHUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BCHUSDT/1h/BCHUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BCHUSDT/1m/BCHUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BCHUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "UNIUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/UNIUSDT/1h/UNIUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/UNIUSDT/1m/UNIUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=UNIUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "UNIUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/UNIUSDT/1h/UNIUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/UNIUSDT/1m/UNIUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=UNIUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "UNIUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/UNIUSDT/1h/UNIUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/UNIUSDT/1m/UNIUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=UNIUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ATOMUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ATOMUSDT/1h/ATOMUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ATOMUSDT/1m/ATOMUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ATOMUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ATOMUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ATOMUSDT/1h/ATOMUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ATOMUSDT/1m/ATOMUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ATOMUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ATOMUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ATOMUSDT/1h/ATOMUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ATOMUSDT/1m/ATOMUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ATOMUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ETCUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ETCUSDT/1h/ETCUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ETCUSDT/1m/ETCUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ETCUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ETCUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ETCUSDT/1h/ETCUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ETCUSDT/1m/ETCUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ETCUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ETCUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ETCUSDT/1h/ETCUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ETCUSDT/1m/ETCUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ETCUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XLMUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XLMUSDT/1h/XLMUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XLMUSDT/1m/XLMUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XLMUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XLMUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XLMUSDT/1h/XLMUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XLMUSDT/1m/XLMUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XLMUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XLMUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XLMUSDT/1h/XLMUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XLMUSDT/1m/XLMUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XLMUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FILUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FILUSDT/1h/FILUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FILUSDT/1m/FILUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FILUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FILUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FILUSDT/1h/FILUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FILUSDT/1m/FILUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FILUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FILUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FILUSDT/1h/FILUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FILUSDT/1m/FILUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FILUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "APTUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/APTUSDT/1h/APTUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/APTUSDT/1m/APTUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=APTUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "APTUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/APTUSDT/1h/APTUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/APTUSDT/1m/APTUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=APTUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "APTUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/APTUSDT/1h/APTUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/APTUSDT/1m/APTUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=APTUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ARBUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ARBUSDT/1h/ARBUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ARBUSDT/1m/ARBUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ARBUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ARBUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ARBUSDT/1h/ARBUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ARBUSDT/1m/ARBUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ARBUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ARBUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ARBUSDT/1h/ARBUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ARBUSDT/1m/ARBUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ARBUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "OPUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/1h/OPUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/1m/OPUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=OPUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "OPUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/1h/OPUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/1m/OPUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=OPUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "OPUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/1h/OPUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/OPUSDT/1m/OPUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=OPUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "INJUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/1h/INJUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/1m/INJUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=INJUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "INJUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/1h/INJUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/1m/INJUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=INJUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "INJUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/1h/INJUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/INJUSDT/1m/INJUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=INJUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SUIUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/1h/SUIUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/1m/SUIUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SUIUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/1h/SUIUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/1m/SUIUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SUIUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/1h/SUIUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SUIUSDT/1m/SUIUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SEIUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/1h/SEIUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/1m/SEIUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SEIUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SEIUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/1h/SEIUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/1m/SEIUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SEIUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SEIUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/1h/SEIUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SEIUSDT/1m/SEIUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SEIUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TIAUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/1h/TIAUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/1m/TIAUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TIAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TIAUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/1h/TIAUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/1m/TIAUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TIAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TIAUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/1h/TIAUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TIAUSDT/1m/TIAUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TIAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "RUNEUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/RUNEUSDT/1h/RUNEUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/RUNEUSDT/1m/RUNEUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=RUNEUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "RUNEUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/RUNEUSDT/1h/RUNEUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/RUNEUSDT/1m/RUNEUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=RUNEUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "RUNEUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/RUNEUSDT/1h/RUNEUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/RUNEUSDT/1m/RUNEUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=RUNEUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AAVEUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AAVEUSDT/1h/AAVEUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AAVEUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AAVEUSDT/1h/AAVEUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AAVEUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AAVEUSDT/1h/AAVEUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FETUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FETUSDT/1h/FETUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FETUSDT/1m/FETUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FETUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FETUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FETUSDT/1h/FETUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FETUSDT/1m/FETUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FETUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FETUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FETUSDT/1h/FETUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FETUSDT/1m/FETUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FETUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "RENDERUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/RENDERUSDT/1h/RENDERUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/RENDERUSDT/1m/RENDERUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=RENDERUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "RENDERUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/RENDERUSDT/1h/RENDERUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/RENDERUSDT/1m/RENDERUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=RENDERUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "RENDERUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/RENDERUSDT/1h/RENDERUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/RENDERUSDT/1m/RENDERUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=RENDERUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "IMXUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/IMXUSDT/1h/IMXUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/IMXUSDT/1m/IMXUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=IMXUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "IMXUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/IMXUSDT/1h/IMXUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/IMXUSDT/1m/IMXUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=IMXUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "IMXUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/IMXUSDT/1h/IMXUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/IMXUSDT/1m/IMXUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=IMXUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "GRTUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/GRTUSDT/1h/GRTUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/GRTUSDT/1m/GRTUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=GRTUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "GRTUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/GRTUSDT/1h/GRTUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/GRTUSDT/1m/GRTUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=GRTUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "GRTUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/GRTUSDT/1h/GRTUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/GRTUSDT/1m/GRTUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=GRTUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ALGOUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ALGOUSDT/1h/ALGOUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ALGOUSDT/1m/ALGOUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ALGOUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ALGOUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ALGOUSDT/1h/ALGOUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ALGOUSDT/1m/ALGOUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ALGOUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ALGOUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ALGOUSDT/1h/ALGOUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ALGOUSDT/1m/ALGOUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ALGOUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "VETUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/VETUSDT/1h/VETUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/VETUSDT/1m/VETUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=VETUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "VETUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/VETUSDT/1h/VETUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/VETUSDT/1m/VETUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=VETUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "VETUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/VETUSDT/1h/VETUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/VETUSDT/1m/VETUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=VETUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "HBARUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/HBARUSDT/1h/HBARUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/HBARUSDT/1m/HBARUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=HBARUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "HBARUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/HBARUSDT/1h/HBARUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/HBARUSDT/1m/HBARUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=HBARUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "HBARUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/HBARUSDT/1h/HBARUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/HBARUSDT/1m/HBARUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=HBARUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ICPUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ICPUSDT/1h/ICPUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ICPUSDT/1m/ICPUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ICPUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ICPUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ICPUSDT/1h/ICPUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ICPUSDT/1m/ICPUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ICPUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ICPUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ICPUSDT/1h/ICPUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ICPUSDT/1m/ICPUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ICPUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "STXUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/STXUSDT/1h/STXUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/STXUSDT/1m/STXUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=STXUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "STXUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/STXUSDT/1h/STXUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/STXUSDT/1m/STXUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=STXUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "STXUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/STXUSDT/1h/STXUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/STXUSDT/1m/STXUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=STXUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "MKRUSDT",
+  "month": 6,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "MKRUSDT",
+  "month": 7,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "MKRUSDT",
+  "month": 11,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "SANDUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SANDUSDT/1h/SANDUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SANDUSDT/1m/SANDUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SANDUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SANDUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SANDUSDT/1h/SANDUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SANDUSDT/1m/SANDUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SANDUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SANDUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SANDUSDT/1h/SANDUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SANDUSDT/1m/SANDUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SANDUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "MANAUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/MANAUSDT/1h/MANAUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/MANAUSDT/1m/MANAUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=MANAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "MANAUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/MANAUSDT/1h/MANAUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/MANAUSDT/1m/MANAUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=MANAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "MANAUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/MANAUSDT/1h/MANAUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/MANAUSDT/1m/MANAUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=MANAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AXSUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AXSUSDT/1h/AXSUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AXSUSDT/1m/AXSUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AXSUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AXSUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AXSUSDT/1h/AXSUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AXSUSDT/1m/AXSUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AXSUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "AXSUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/AXSUSDT/1h/AXSUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/AXSUSDT/1m/AXSUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=AXSUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "GALAUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/GALAUSDT/1h/GALAUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/GALAUSDT/1m/GALAUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=GALAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "GALAUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/GALAUSDT/1h/GALAUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/GALAUSDT/1m/GALAUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=GALAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "GALAUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/GALAUSDT/1h/GALAUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/GALAUSDT/1m/GALAUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=GALAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "CRVUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/CRVUSDT/1h/CRVUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/CRVUSDT/1m/CRVUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=CRVUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "CRVUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/CRVUSDT/1h/CRVUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/CRVUSDT/1m/CRVUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=CRVUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "CRVUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/CRVUSDT/1h/CRVUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/CRVUSDT/1m/CRVUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=CRVUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LDOUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LDOUSDT/1h/LDOUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LDOUSDT/1m/LDOUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LDOUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LDOUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LDOUSDT/1h/LDOUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LDOUSDT/1m/LDOUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LDOUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "LDOUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/LDOUSDT/1h/LDOUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/LDOUSDT/1m/LDOUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=LDOUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PEPEUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/1h/PEPEUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/1m/PEPEUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PEPEUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/1h/PEPEUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/1m/PEPEUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PEPEUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/1h/PEPEUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PEPEUSDT/1m/PEPEUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SHIBUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/1h/SHIBUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/1m/SHIBUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SHIBUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SHIBUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/1h/SHIBUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/1m/SHIBUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SHIBUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SHIBUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/1h/SHIBUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SHIBUSDT/1m/SHIBUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SHIBUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "WIFUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/WIFUSDT/1h/WIFUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/WIFUSDT/1m/WIFUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=WIFUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "WIFUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/WIFUSDT/1h/WIFUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/WIFUSDT/1m/WIFUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=WIFUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "WIFUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/WIFUSDT/1h/WIFUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/WIFUSDT/1m/WIFUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=WIFUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BONKUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BONKUSDT/1h/BONKUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BONKUSDT/1m/BONKUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BONKUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BONKUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BONKUSDT/1h/BONKUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BONKUSDT/1m/BONKUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BONKUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "BONKUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/BONKUSDT/1h/BONKUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/BONKUSDT/1m/BONKUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=BONKUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FLOKIUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FLOKIUSDT/1h/FLOKIUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FLOKIUSDT/1m/FLOKIUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FLOKIUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FLOKIUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FLOKIUSDT/1h/FLOKIUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FLOKIUSDT/1m/FLOKIUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FLOKIUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "FLOKIUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/FLOKIUSDT/1h/FLOKIUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/FLOKIUSDT/1m/FLOKIUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=FLOKIUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "JUPUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/JUPUSDT/1h/JUPUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/JUPUSDT/1m/JUPUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=JUPUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "JUPUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/JUPUSDT/1h/JUPUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/JUPUSDT/1m/JUPUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=JUPUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "JUPUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/JUPUSDT/1h/JUPUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/JUPUSDT/1m/JUPUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=JUPUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TONUSDT",
+  "month": 6,
+  "ok": false,
+  "reason": "ValueError: Incomplete candles: 699 of 720"
+ },
+ {
+  "coin": "TONUSDT",
+  "month": 7,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "TONUSDT",
+  "month": 11,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "TAOUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/1h/TAOUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/1m/TAOUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TAOUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TAOUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/1h/TAOUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/1m/TAOUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TAOUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "TAOUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/1h/TAOUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/TAOUSDT/1m/TAOUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=TAOUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "WLDUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/1h/WLDUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/1m/WLDUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=WLDUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "WLDUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/1h/WLDUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/1m/WLDUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=WLDUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "WLDUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/1h/WLDUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/WLDUSDT/1m/WLDUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=WLDUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ONDOUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ONDOUSDT/1h/ONDOUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ONDOUSDT/1m/ONDOUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ONDOUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ONDOUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ONDOUSDT/1h/ONDOUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ONDOUSDT/1m/ONDOUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ONDOUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ONDOUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ONDOUSDT/1h/ONDOUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ONDOUSDT/1m/ONDOUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ONDOUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PYTHUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PYTHUSDT/1h/PYTHUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PYTHUSDT/1m/PYTHUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PYTHUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PYTHUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PYTHUSDT/1h/PYTHUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PYTHUSDT/1m/PYTHUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PYTHUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "PYTHUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/PYTHUSDT/1h/PYTHUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/PYTHUSDT/1m/PYTHUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=PYTHUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "STRKUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/STRKUSDT/1h/STRKUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/STRKUSDT/1m/STRKUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=STRKUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "STRKUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/STRKUSDT/1h/STRKUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/STRKUSDT/1m/STRKUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=STRKUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "STRKUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/STRKUSDT/1h/STRKUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/STRKUSDT/1m/STRKUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=STRKUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DYDXUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DYDXUSDT/1h/DYDXUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DYDXUSDT/1m/DYDXUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DYDXUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DYDXUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DYDXUSDT/1h/DYDXUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DYDXUSDT/1m/DYDXUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DYDXUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "DYDXUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/DYDXUSDT/1h/DYDXUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/DYDXUSDT/1m/DYDXUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=DYDXUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "COMPUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/COMPUSDT/1h/COMPUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/COMPUSDT/1m/COMPUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=COMPUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "COMPUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/COMPUSDT/1h/COMPUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/COMPUSDT/1m/COMPUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=COMPUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "COMPUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/COMPUSDT/1h/COMPUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/COMPUSDT/1m/COMPUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=COMPUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SNXUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SNXUSDT/1h/SNXUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SNXUSDT/1m/SNXUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SNXUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SNXUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SNXUSDT/1h/SNXUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SNXUSDT/1m/SNXUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SNXUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "SNXUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/SNXUSDT/1h/SNXUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/SNXUSDT/1m/SNXUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=SNXUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "EGLDUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/EGLDUSDT/1h/EGLDUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/EGLDUSDT/1m/EGLDUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=EGLDUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "EGLDUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/EGLDUSDT/1h/EGLDUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/EGLDUSDT/1m/EGLDUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=EGLDUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "EGLDUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/EGLDUSDT/1h/EGLDUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/EGLDUSDT/1m/EGLDUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=EGLDUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "THETAUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/THETAUSDT/1h/THETAUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/THETAUSDT/1m/THETAUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=THETAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "THETAUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/THETAUSDT/1h/THETAUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/THETAUSDT/1m/THETAUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=THETAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "THETAUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/THETAUSDT/1h/THETAUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/THETAUSDT/1m/THETAUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=THETAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ZECUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ZECUSDT/1h/ZECUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ZECUSDT/1m/ZECUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ZECUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ZECUSDT/1h/ZECUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ZECUSDT/1m/ZECUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ZECUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ZECUSDT/1h/ZECUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ZECUSDT/1m/ZECUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XTZUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XTZUSDT/1h/XTZUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XTZUSDT/1m/XTZUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XTZUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XTZUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XTZUSDT/1h/XTZUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XTZUSDT/1m/XTZUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XTZUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "XTZUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/XTZUSDT/1h/XTZUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/XTZUSDT/1m/XTZUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=XTZUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "EOSUSDT",
+  "month": 6,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "EOSUSDT",
+  "month": 7,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "EOSUSDT",
+  "month": 11,
+  "ok": false,
+  "reason": "HTTPError: HTTP Error 404: Not Found"
+ },
+ {
+  "coin": "NEOUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/NEOUSDT/1h/NEOUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/NEOUSDT/1m/NEOUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=NEOUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "NEOUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/NEOUSDT/1h/NEOUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/NEOUSDT/1m/NEOUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=NEOUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "NEOUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/NEOUSDT/1h/NEOUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/NEOUSDT/1m/NEOUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=NEOUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "KAVAUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/KAVAUSDT/1h/KAVAUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/KAVAUSDT/1m/KAVAUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=KAVAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "KAVAUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/KAVAUSDT/1h/KAVAUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/KAVAUSDT/1m/KAVAUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=KAVAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "KAVAUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/KAVAUSDT/1h/KAVAUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/KAVAUSDT/1m/KAVAUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=KAVAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "CAKEUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/CAKEUSDT/1h/CAKEUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/CAKEUSDT/1m/CAKEUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=CAKEUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "CAKEUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/CAKEUSDT/1h/CAKEUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/CAKEUSDT/1m/CAKEUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=CAKEUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "CAKEUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/CAKEUSDT/1h/CAKEUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/CAKEUSDT/1m/CAKEUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=CAKEUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ENSUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ENSUSDT/1h/ENSUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ENSUSDT/1m/ENSUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ENSUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ENSUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ENSUSDT/1h/ENSUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ENSUSDT/1m/ENSUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ENSUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ENSUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ENSUSDT/1h/ENSUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ENSUSDT/1m/ENSUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ENSUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "1INCHUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/1INCHUSDT/1h/1INCHUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/1INCHUSDT/1m/1INCHUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=1INCHUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "1INCHUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/1INCHUSDT/1h/1INCHUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/1INCHUSDT/1m/1INCHUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=1INCHUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "1INCHUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/1INCHUSDT/1h/1INCHUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/1INCHUSDT/1m/1INCHUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=1INCHUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ARUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ARUSDT/1h/ARUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ARUSDT/1m/ARUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ARUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ARUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ARUSDT/1h/ARUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ARUSDT/1m/ARUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ARUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ARUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ARUSDT/1h/ARUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ARUSDT/1m/ARUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ARUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ZROUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ZROUSDT/1h/ZROUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ZROUSDT/1m/ZROUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ZROUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ZROUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ZROUSDT/1h/ZROUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ZROUSDT/1m/ZROUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ZROUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "ZROUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/ZROUSDT/1h/ZROUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/ZROUSDT/1m/ZROUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=ZROUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ },
+ {
+  "coin": "JTOUSDT",
+  "month": 6,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/JTOUSDT/1h/JTOUSDT-1h-2026-06.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/JTOUSDT/1m/JTOUSDT-1m-2026-06.zip",
+   "https://api.binance.com/api/v3/klines?symbol=JTOUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "JTOUSDT",
+  "month": 7,
+  "ok": true,
+  "h1": 744,
+  "m1": 44640,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/JTOUSDT/1h/JTOUSDT-1h-2026-07.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/JTOUSDT/1m/JTOUSDT-1m-2026-07.zip",
+   "https://api.binance.com/api/v3/klines?symbol=JTOUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  ]
+ },
+ {
+  "coin": "JTOUSDT",
+  "month": 11,
+  "ok": true,
+  "h1": 720,
+  "m1": 43200,
+  "warmup": 48,
+  "gaps": 0,
+  "urls": [
+   "https://data.binance.vision/data/spot/monthly/klines/JTOUSDT/1h/JTOUSDT-1h-2026-11.zip",
+   "https://data.binance.vision/data/spot/monthly/klines/JTOUSDT/1m/JTOUSDT-1m-2026-11.zip",
+   "https://api.binance.com/api/v3/klines?symbol=JTOUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  ]
+ }
+]

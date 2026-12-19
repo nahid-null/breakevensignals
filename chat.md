@@ -705,3 +705,13 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Checks: A-s equals the Plan-57 engine on every coin-month; all 122 signal rows re-derived from raw candles.
 - Files/plan58: report, signals CSV (all variants), comparison, by month, June+July vs November, per coin, cancelled/ignored, sanity check.
 - No website, database, package, live bot, settings or Telegram change; Live Trading OFF; nothing deployed.
+
+## 2026-12-19 Plan-59 — CISD LONG Only v2, minimum 12 red candles, TP 10R, 75-coin list, chart per signal (offline, signals only)
+- Owner's brief: research/plan-59/Plan-59.txt (PDF byte-identical to Plan-57). Two variants only: V1 "screenshot-match" (WB 0.6 / WR 0.8), V2 "relaxed green" (WB 0.8 / WR 1.0); 16 candles, >= 12 red, <= 4 green; June/July/November 2026; Binance spot. Autonomous, no questions, no advice, no ranking.
+- research/plan-59: `fetch.py`, `engine.ts` (two variants over the unchanged plan-58 engine), `engine.test.ts` (7 tests), `backtest.ts` (report, CSVs, independent re-check of every signal, V1 = Plan-57 engine check), `charts.py` (PNG per signal + PDF contact sheet).
+- Data: 216 of 225 coin-months loaded (9,434,880 1m, 157,248 1h, no gaps). Skipped: MKRUSDT and EOSUSDT (no archives), TONUSDT (June incomplete 699/720 hours, July/November missing).
+- V1: 4 signals, 0 TP, 4 SL, −4R (−5.82R with fees); June 1, July 0, November 3. V2: 13 signals, 0 TP, 13 SL, −13R (−20.43R with fees); June 2, July 3, November 8. No OPEN trades.
+- Sanity: 157,248 hourly candles tested; windows passing the downtrend rule V1 36 / V2 105; valid one-candle CISD V1 5 / V2 19; cancelled (1H close below level) V1 1 / V2 6; ignored 0.
+- All five Plan-58 A-s/A-r signals reappear identically (RUNE in V1; SOL, AAVE, RUNE, AVAX in V2).
+- Files/plan59: report, 9 CSVs, charts/ (17 PNG), plan59-contact-sheet.pdf (5 pages).
+- Live bot, bot settings, Telegram, website and database untouched; Live Trading OFF; nothing deployed; no package updates.

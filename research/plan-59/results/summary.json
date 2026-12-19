@@ -1,0 +1,95 @@
+{
+  "variants": [
+    {
+      "id": "V1",
+      "n": 16,
+      "rMin": 12,
+      "gMax": 4,
+      "wb": 0.6,
+      "wr": 0.8,
+      "total": 4,
+      "tp": 0,
+      "sl": 4,
+      "open": 0,
+      "win": 0,
+      "net": -4,
+      "netFee": -5.8175,
+      "avgRisk": 0.2576450989726907,
+      "streak": 4
+    },
+    {
+      "id": "V2",
+      "n": 16,
+      "rMin": 12,
+      "gMax": 4,
+      "wb": 0.8,
+      "wr": 1,
+      "total": 13,
+      "tp": 0,
+      "sl": 13,
+      "open": 0,
+      "win": 0,
+      "net": -13,
+      "netFee": -20.427928205128204,
+      "avgRisk": 0.25831274745154115,
+      "streak": 13
+    }
+  ],
+  "coinMonths": 216,
+  "skipped": [
+    {
+      "coin": "MKRUSDT",
+      "month": 6,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "coin": "MKRUSDT",
+      "month": 7,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "coin": "MKRUSDT",
+      "month": 11,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "coin": "TONUSDT",
+      "month": 6,
+      "ok": false,
+      "reason": "ValueError: Incomplete candles: 699 of 720"
+    },
+    {
+      "coin": "TONUSDT",
+      "month": 7,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "coin": "TONUSDT",
+      "month": 11,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "coin": "EOSUSDT",
+      "month": 6,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "coin": "EOSUSDT",
+      "month": 7,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "coin": "EOSUSDT",
+      "month": 11,
+      "ok": false,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
+}
