@@ -1,0 +1,9 @@
+Variant,1H candles tested,Windows that passed the downtrend rule,Of those: followed by a valid one-candle CISD,Of those: started a setup,Of those: ignored (coin busy)
+A-s,52416,14,1,1,0
+A-r,52416,40,7,7,0
+B-s,52416,37,3,3,0
+B-r,52416,102,23,23,0
+C-s,52416,102,17,17,0
+C-r,52416,311,76,76,0
+D-s,52416,30,2,2,0
+D-r,52416,139,27,27,0

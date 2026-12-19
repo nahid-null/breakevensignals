@@ -1,0 +1,9 @@
+Variant,Valid setups started,Became a signal,Cancelled: no entry in 4 hours,Cancelled: 1H close below CISD level,Cancelled: month ended while waiting,Cancelled total,Ignored setups (another setup/trade active)
+A-s,1,1,0,0,0,0,0
+A-r,7,4,0,3,0,3,0
+B-s,3,2,0,1,0,1,0
+B-r,23,16,0,7,0,7,0
+C-s,17,14,0,3,0,3,0
+C-r,76,63,0,13,0,13,0
+D-s,2,2,0,0,0,0,0
+D-r,27,20,0,7,0,7,0

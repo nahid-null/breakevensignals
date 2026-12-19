@@ -697,3 +697,11 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Result: 0 signals, 0 TP, 0 SL in all three months on all four coins. 1,060 one-candle crossings, all rejected by the window rule (1,010 fewer than 12 red, 50 a green candle not weak). 269 hourly candles had >= 12 red in their window; 5 windows passed every rule (all PENGU 14 Nov 17:00–21:00) and none was followed by a crossing candle. Confirmed by a second separate calculation.
 - Files/plan57: report, signals CSV (header only), summaries without/with fees, overall, cancelled/ignored setups, rejected candidates.
 - No website, database, package, live bot, settings or Telegram change; Live Trading OFF; nothing deployed.
+
+## 2026-12-19 Plan-58 — CISD LONG Only v2 downtrend-window sensitivity study (offline research only)
+- Owner's brief: research/plan-58/Plan-58.txt (autonomous, no questions, no package/website/database changes). Same rules as Plan-57; only the window changes in a fixed grid of 8: A 16/12/4, B 14/10/4, C 12/8/4, D 16/10/6 x weak green s 0.6/0.8, r 0.8/1.0. 24 spot coins, June/July/November 2026. Report numbers only: no best variant, no advice.
+- research/plan-58: `fetch.py`, `engine.ts` (reuses plan-57 entry logic), `engine.test.ts` (7 tests), `backtest.ts`, `results/`. Data: 72/72 coin-months, 3,144,960 1m, 52,416 1H, 3,456 warm-up candles, no gaps, none skipped.
+- Signals / TP / SL / net R no fees / net R with fees: A-s 1/0/1/-1/-1.26; A-r 4/0/4/-4/-6.90; B-s 2/0/2/-2/-2.36; B-r 16/1/15/-5/-14.60; C-s 14/1/13/-3/-11.59; C-r 63/5/58/-8/-51.27; D-s 2/0/2/-2/-3.30; D-r 20/0/20/-20/-34.68. No OPEN trades. November alone: 0 TP in every variant except C-r (1 of 27).
+- Checks: A-s equals the Plan-57 engine on every coin-month; all 122 signal rows re-derived from raw candles.
+- Files/plan58: report, signals CSV (all variants), comparison, by month, June+July vs November, per coin, cancelled/ignored, sanity check.
+- No website, database, package, live bot, settings or Telegram change; Live Trading OFF; nothing deployed.
