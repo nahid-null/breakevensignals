@@ -1,0 +1,11 @@
+Variant,1H check that failed,Count
+A,no trigger candle (trend colour or doji),544
+A,trigger candle did not close beyond the CISD level,425
+A,counter-trend candle with a big body,5737
+A,candle before the trigger is not the trend colour,275
+A,no counter-trend candle in the window (no CISD level),6
+C,no trigger candle (trend colour or doji),1236
+C,trigger candle did not close beyond the CISD level,878
+C,counter-trend candle with a big body,4062
+C,candle before the trigger is not the trend colour,608
+C,no counter-trend candle in the window (no CISD level),6

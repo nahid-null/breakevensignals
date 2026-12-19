@@ -10,13 +10,13 @@ export type Reject = "fewer than 12 trend candles" | "counter-trend candle with 
 export type Check = { ok: true; level: number; trend: number; counter: number } | { ok: false; reason: Reject };
 
 /** 1H rules for the candle at index i being the trigger candle (uses candles i-16..i only). */
-export function check(h1: Candle[], i: number, dir: Dir): Check {
+export function check(h1: Candle[], i: number, dir: Dir, bodyMult = 1): Check {
   const s = sgn(dir), w = h1.slice(i - RULES.window, i), x = h1[i];
   if (w.length !== RULES.window) throw new Error("window needs 16 earlier candles");
   const trend = w.filter((c) => s * (c.c - c.o) < 0), counter = w.filter((c) => s * (c.c - c.o) > 0);
   if (trend.length < RULES.minTrend) return { ok: false, reason: "fewer than 12 trend candles" };
   const avg = trend.reduce((a, c) => a + Math.abs(c.c - c.o), 0) / trend.length;
-  if (counter.some((c) => Math.abs(c.c - c.o) >= avg)) return { ok: false, reason: "counter-trend candle with a big body" };
+  if (counter.some((c) => Math.abs(c.c - c.o) >= bodyMult * avg)) return { ok: false, reason: "counter-trend candle with a big body" };
   if (!counter.length) return { ok: false, reason: "no counter-trend candle in the window (no CISD level)" };
   const prev = w[w.length - 1];
   if (!(s * (prev.c - prev.o) < 0)) return { ok: false, reason: "candle before the trigger is not the trend colour" };
@@ -64,12 +64,15 @@ export function outcome(m1: Candle[], k: number, dir: Dir, sl: number, tp: numbe
   return { result: "OPEN", exit: null };
 }
 
-export type Setup = { dir: Dir; trigger: number; level: number; zone: number; trend: number; counter: number; status: "TRADE" | "CANCELLED: price broke the trigger candle" | "EXPIRED: 24 hours without an entry" | "SKIPPED: another trade open on this coin" | "DATA END: still waiting";
+export type Setup = { dir: Dir; trigger: number; level: number; zone: number; trend: number; counter: number; status: "TRADE" | "CANCELLED: price broke the trigger candle" | "EXPIRED: 24 hours without an entry" | "SKIPPED: another trade open on this coin" | "SKIPPED: SL distance below the minimum" | "DATA END: still waiting";
   statusTime: number; entryTime?: number; entry?: number; sl?: number; tp?: number; riskPct?: number; result?: "TP" | "SL" | "OPEN"; exitTime?: number | null; r?: number; feeR?: number };
 export type CoinResult = { setups: Setup[]; tested: number; windows: Record<Dir, number>; rejects: Record<string, number> };
 
+/** Plan-61 variants: bodyMult relaxes the small-body test (1 = PDF rule); minRiskPct skips a trade whose SL distance is below that % of entry (0 = no filter). */
+export type Options = { bodyMult?: number; minRiskPct?: number };
 /** h1 and m1 are continuous; periods = [start, end) UTC ms ranges in which a trigger candle may open. */
-export function runCoin(h1: Candle[], m1: Candle[], periods: [number, number][]): CoinResult {
+export function runCoin(h1: Candle[], m1: Candle[], periods: [number, number][], opt: Options = {}): CoinResult {
+  const bodyMult = opt.bodyMult ?? 1, minRiskPct = opt.minRiskPct ?? 0;
   const setups: Setup[] = [], rejects: Record<string, number> = {}, windows = { LONG: 0, SHORT: 0 }, waits = new Map<Setup, Wait>();
   let tested = 0;
   for (let i = RULES.window; i < h1.length; i++) {
@@ -77,7 +80,7 @@ export function runCoin(h1: Candle[], m1: Candle[], periods: [number, number][])
     if (!periods.some(([a, b]) => x.t >= a && x.t < b)) continue;
     tested++;
     for (const dir of ["LONG", "SHORT"] as Dir[]) {
-      const r = check(h1, i, dir);
+      const r = check(h1, i, dir, bodyMult);
       if (!r.ok) { if (r.reason !== "fewer than 12 trend candles") { windows[dir]++; rejects[r.reason] = (rejects[r.reason] ?? 0) + 1; } continue; }
       windows[dir]++;
       const k0 = (x.t + H - m1[0].t) / M;
@@ -91,8 +94,10 @@ export function runCoin(h1: Candle[], m1: Candle[], periods: [number, number][])
   let busyUntil = -Infinity; // close time of the candle that ended the last trade
   for (const st of setups.filter((x) => x.status === "TRADE").sort((a, b) => a.statusTime - b.statusTime || a.trigger - b.trigger)) {
     const w = waits.get(st) as Extract<Wait, { kind: "ENTRY" }>;
+    const risk = Math.abs(w.entry - w.sl);
+    if ((100 * risk) / w.entry < minRiskPct) { Object.assign(st, { status: "SKIPPED: SL distance below the minimum", entry: w.entry, sl: w.sl, tp: w.tp, riskPct: (100 * risk) / w.entry }); continue; }
     if (st.statusTime <= busyUntil) { st.status = "SKIPPED: another trade open on this coin"; continue; }
-    const o = outcome(m1, w.k, st.dir, w.sl, w.tp), risk = Math.abs(w.entry - w.sl);
+    const o = outcome(m1, w.k, st.dir, w.sl, w.tp);
     Object.assign(st, { entryTime: st.statusTime, entry: w.entry, sl: w.sl, tp: w.tp, riskPct: (100 * risk) / w.entry, result: o.result, exitTime: o.exit,
       r: o.result === "TP" ? RULES.rr : o.result === "SL" ? -1 : 0, feeR: o.result === "OPEN" ? 0 : (RULES.feeRoundTrip * w.entry) / risk });
     busyUntil = o.exit ?? Infinity;

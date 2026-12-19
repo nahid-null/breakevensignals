@@ -44,3 +44,4 @@ Open:
 - [x] Plan-58: CISD LONG Only v2 window sensitivity study, 8 fixed variants on 24 spot coins, June/July/November (1 to 63 signals per variant; every variant negative after fees); reports in Files/plan58
 - [x] Plan-59: CISD LONG Only v2, minimum 12 red candles, TP 10R, 75 spot coins, June/July/November, with a chart per signal (V1 4 signals 0 TP / 4 SL; V2 13 signals 0 TP / 13 SL); report, CSVs, charts and PDF contact sheet in Files/plan59
 - [x] Plan-60: CISD Reversal Strategy LONG + SHORT, 1H setup / 1m entry, TP 1:10, 10 spot coins, June/July/November (9 setups, 8 trades, 1 TP / 7 SL, +3R before fees, −16.01R after); report and CSVs in Files/plan60
+- [x] Plan-61: CISD Reversal five variants (A, B, B2, C, D) on 20 spot coins, 1 Jan – 18 Dec 2026, three cost versions (A 100 trades 9 TP / 91 SL −1R; C 263 trades 24 / 239 +1R; every variant negative after fees); report and CSVs in Files/plan61

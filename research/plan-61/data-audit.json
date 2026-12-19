@@ -1,0 +1,182 @@
+[
+ {
+  "coin": "BTCUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "ETHUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "SOLUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "BNBUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "XRPUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "DOGEUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "ADAUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "AVAXUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "LINKUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "NEARUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "old"
+ },
+ {
+  "coin": "TRXUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "DOTUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "POLUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "LTCUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "ATOMUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "UNIUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "APTUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "ARBUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "OPUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ },
+ {
+  "coin": "SUIUSDT",
+  "ok": true,
+  "h1": 9192,
+  "m1": 506880,
+  "gaps": 0,
+  "source": "https://data.binance.vision/data/spot",
+  "group": "new"
+ }
+]

@@ -724,3 +724,13 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - 1 setup cancelled (NEAR long, trigger low broken). 974 of 43,680 direction checks had 12+ trend candles; 862 failed on a big counter-trend body.
 - Files/plan60: report, trades CSV, setups CSV, summary CSV, skipped CSV.
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-19 Plan-61 — CISD Reversal Strategy, five variants, 20 coins, 1 Jan – 18 Dec 2026 (offline, signals only)
+- Owner's brief: research/plan-61/Plan-61.txt. Same rules, code and assumptions as Plan-60; changes: 20 coins (10 old + TRX, DOT, POL, LTC, ATOM, UNI, APT, ARB, OP, SUI), full year to 18 Dec, variants A (baseline), B (skip SL < 0.15%), B2 (skip SL < 0.30%), C (small body < 1.5x average trend body), D (C + 0.15%); costs shown as no fees / fees 0.05% per side / stressed (+0.03% slippage per side).
+- research/plan-60/engine.ts gained two optional settings (`bodyMult`, `minRiskPct`), defaults unchanged; Plan-60 re-run gives the same 9 setups / 8 trades. research/plan-61: `fetch.py`, `variants.ts`, `variants.test.ts` (4 tests), `backtest.ts`, `results/`.
+- Data: all 20 coins complete, no gaps, none swapped (168,960 hourly, 10,137,600 one-minute candles; full 1m history).
+- Setups / signals / TP / SL / win rate / total R / net R fees / net R stressed: A 115/100/9/91/9.00%/−1/−181.70/−290.12; B 115/43/2/41/4.65%/−21/−36.88/−46.41; B2 115/18/1/17/5.56%/−7/−11.04/−13.47; C 312/263/24/239/9.13%/+1/−398.72/−638.54; D 312/113/7/106/6.19%/−36/−80.68/−107.49. No unresolved trades.
+- Verdicts: A, B, D no edge (negative before and after costs); B2 sample too small (18 trades); C positive before costs only (+1R), not after costs. Wilson 95%: A 4.81–16.23%, C 6.21–13.22%.
+- Variant A: Jan–Jun +21R (7 TP / 49 SL), Jul–Dec −22R (2 / 42); June+July+November 17 trades, 1 TP. Variant A reproduces all 8 Plan-60 trades. All 969 setup rows re-derived separately.
+- Files/plan61: report, trades CSV per variant, setups, skipped, summary, 1H failures.
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.

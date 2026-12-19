@@ -1,0 +1,32 @@
+You are a backtesting agent. Read the attached PDF "CISD Reversal Strategy" completely and carefully first. It is the source of truth for the baseline rules. This is a follow-up to the earlier Plan-60 backtest: reuse the same code, the same data pipeline and EXACTLY the same assumptions as Plan-60 (window, small-body definition, 80% rule, SL/TP rules, cancel rules, no-overlap rule, SL-first on ties, fee handling), except for the changes listed below.
+
+WORKING RULES
+- Do NOT open any question box and do NOT ask me any question. If something is unclear, choose a reasonable default, continue, and list it under "Assumptions".
+- Finish everything in one go. Do not touch the live bot, Telegram, settings, website or database. Live Trading stays OFF. This is an offline research study only.
+- No repainting, no lookahead. Closed candles only. Be honest: no cherry-picking, and report missing data plainly.
+
+CHANGES VS. PLAN-60
+1. Coins: the 10 old coins plus 10 more liquid Binance spot USDT coins (for example TRX, DOT, MATIC/POL, LTC, ATOM, UNI, APT, ARB, OP, SUI; swap any that lack data and say which).
+2. Period: 1 January 2026 to 18 December 2026, with the monthly breakdown (and June, July and November highlighted).
+3. To keep downloads light, you may fetch 1m data only for the 24 hours after each 1H trigger instead of the full year.
+
+VARIANTS (run all on the same data and report side by side)
+- A (baseline): exact PDF rules.
+- B: baseline + skip any trade whose SL distance is below 0.15% of the entry price.
+- B2: baseline + skip any trade whose SL distance is below 0.30% of the entry price.
+- C: baseline, but the "small body" test is relaxed: each counter-trend candle's body must be below 1.5 x the average trend-candle body (instead of below 1.0 x).
+- D: C + the 0.15% minimum SL filter.
+Log every skipped trade (with the reason), never silently drop it.
+
+COSTS
+Show every result in three versions: no fees, fees only (0.05% per side), and stressed (0.05% fees + 0.03% slippage per side), each converted to R with the trade's own risk.
+
+REPORT (output only this)
+1. Variant comparison table: setups, signals, TP, SL, unresolved, win rate, total R, net R (fees), net R (stressed), profit factor, longest losing streak, average risk %.
+2. For EACH variant: per-month table (Jan to Dec), per-coin table (coins with at least one signal), LONG vs SHORT table.
+3. Statistics for each variant: number of trades, the break-even win rate for 1:10 (9.09% before costs), the win rate with its 95% confidence interval (Wilson), and a plain verdict line: "sample too small to judge" if fewer than 30 trades, otherwise whether the edge is still positive after costs.
+4. In-sample check: results for January to June versus July to December, per variant.
+5. Skipped-setup counts by reason, plus the 1H failure-reason table (like in Plan-60), for A and C.
+6. Full trade list for each variant (coin, direction, 1H trigger time, entry time, entry, SL, TP, SL distance %, result, exit time, R). If a list is longer than 60 trades, put it in the CSV only.
+7. Assumptions.
+Save per-variant trade CSVs, the setups CSV, the summary CSV and the skipped CSV, and tell me their file names.
