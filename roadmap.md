@@ -43,3 +43,4 @@ Open:
 - [x] Plan-57: CISD LONG Only v2 signals-only spot backtest, June/July/November on NEAR/LINK/ENA/PENGU (0 signals; 1,060 one-candle crossings, all rejected by the 16-candle downtrend rule); reports in Files/plan57
 - [x] Plan-58: CISD LONG Only v2 window sensitivity study, 8 fixed variants on 24 spot coins, June/July/November (1 to 63 signals per variant; every variant negative after fees); reports in Files/plan58
 - [x] Plan-59: CISD LONG Only v2, minimum 12 red candles, TP 10R, 75 spot coins, June/July/November, with a chart per signal (V1 4 signals 0 TP / 4 SL; V2 13 signals 0 TP / 13 SL); report, CSVs, charts and PDF contact sheet in Files/plan59
+- [x] Plan-60: CISD Reversal Strategy LONG + SHORT, 1H setup / 1m entry, TP 1:10, 10 spot coins, June/July/November (9 setups, 8 trades, 1 TP / 7 SL, +3R before fees, −16.01R after); report and CSVs in Files/plan60

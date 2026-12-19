@@ -715,3 +715,12 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - All five Plan-58 A-s/A-r signals reappear identically (RUNE in V1; SOL, AAVE, RUNE, AVAX in V2).
 - Files/plan59: report, 9 CSVs, charts/ (17 PNG), plan59-contact-sheet.pdf (5 pages).
 - Live bot, bot settings, Telegram, website and database untouched; Live Trading OFF; nothing deployed; no package updates.
+
+## 2026-12-19 Plan-60 — CISD Reversal Strategy (LONG + SHORT), 1H setup / 1m entry, TP 1:10 (offline, signals only)
+- Owner's brief: research/plan-60/Plan-60.txt + CISD_Strategy_Guide_EN.pdf (new guide). Autonomous, no questions; report only the six listed sections + CSV trade list.
+- Rules: 16 closed 1H candles before the trigger, >= 12 trend colour; every counter-trend body < average trend body; CISD level = open of the last counter-trend candle; trigger = counter-colour candle closing beyond the level, candle before it trend colour; zone = trigger close; 1m entry = first closed candle with a larger range than the previous one, close beyond the zone, >= 80% of its range beyond; SL = its wick, else previous candle's; TP 10R; both in one candle = SL; cancel on a break of the trigger candle's low/high or after 24h; no overlapping trades per coin.
+- research/plan-60: `fetch.py`, `engine.ts`, `engine.test.ts` (14 tests), `backtest.ts`, `results/`. Data: Binance SPOT, BTC ETH SOL BNB XRP DOGE ADA AVAX LINK NEAR, all complete; 1m continuous 1 June–18 December so no trade is cut at a month end.
+- Result: 9 setups, 8 trades, 1 TP, 7 SL, 0 unresolved; win rate 12.5%; +3R before fees, −16.01R after 0.05%/side; profit factor 1.43; longest losing streak 7; average risk 0.117%. June 3 trades (1/2), July 3 (0/3), November 2 (0/2). LONG 4 (1/3), SHORT 4 (0/4). The only TP (BTC long 2 June) had a 0.012% stop.
+- 1 setup cancelled (NEAR long, trigger low broken). 974 of 43,680 direction checks had 12+ trend candles; 862 failed on a big counter-trend body.
+- Files/plan60: report, trades CSV, setups CSV, summary CSV, skipped CSV.
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.

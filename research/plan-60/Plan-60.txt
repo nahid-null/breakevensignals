@@ -1,0 +1,33 @@
+You are a backtesting agent. Read the attached PDF "CISD Reversal Strategy" completely and carefully BEFORE doing anything else. It is the only source of truth for the strategy rules. Analyse it, understand every rule, and then run the backtest.
+
+IMPORTANT WORKING RULES
+- Do NOT open any question box and do NOT ask me any clarifying question. If something is unclear, choose the most reasonable default yourself, continue, and list every assumption in a short "Assumptions" section at the end of the report.
+- Do not stop halfway. Finish the whole backtest in one go.
+- No repainting and no lookahead. Use only fully closed candles. A signal at time T may use only data available at T.
+- Be honest. Do not cherry-pick coins, trades or dates. If data is missing for a coin or month, say so and show what was and was not tested.
+
+DATA
+- Exchange: Binance USDT pairs. Timeframes: 1H for the setup, 1m for entry.
+- Coins (add more if you like, but test at least these): BTC, ETH, SOL, BNB, XRP, DOGE, ADA, AVAX, LINK, NEAR (all vs USDT).
+- Periods (year 2026): 1 June to 30 June, 1 July to 31 July, 1 November to 30 November.
+
+STRATEGY (exactly as in the PDF, both LONG and SHORT)
+- Setup (1H): among the 16 candles right before the trigger candle, at least 12 are bearish (LONG) or bullish (SHORT). Counter-trend candles in between have a small body (smaller than the average body of the trend-direction candles in that window); long wicks are fine.
+- CISD level: open price of the last counter-trend candle inside the trend (LONG: last bullish candle's open; SHORT: last bearish candle's open).
+- Trigger: a candle that closes beyond the CISD level (LONG: above, SHORT: below). The candle right before it must be the trend color (LONG: bearish, SHORT: bullish).
+- Zone line: closing price of the 1H trigger candle. Switch to 1m.
+- Entry: first closed 1m candle that is bigger than the previous 1m candle, closes beyond the zone line, and has at least 80% of its high-low range beyond the line. Entry price = that candle's close.
+- SL: LONG = low wick of the entry candle (SHORT = high wick). If the entry candle has no wick, use the previous candle's wick.
+- TP: 1:10 risk-to-reward.
+- After entry, wait for SL or TP only. If both are touched inside one 1m candle, count it as SL (conservative).
+- Cancel the setup if it becomes invalid before entry: price breaks the 1H trigger candle's low (LONG) or high (SHORT), or 24 hours pass without an entry.
+- One trade per setup, no overlapping trades on the same coin.
+
+REPORT (output only this, nothing else)
+1. Overall summary: total setups found, total signals taken, total TP, total SL, unresolved trades, win rate (TP / (TP + SL)), total R (TP = +10R, SL = -1R), net R, profit factor, longest losing streak, average risk % per trade.
+2. Same table per month (June, July, November) and per coin.
+3. LONG vs SHORT comparison.
+4. Full trade list: coin, direction, 1H trigger time, entry time, entry, SL, TP, result, exit time, R.
+5. Counts of skipped setups and the reason for each skip.
+6. Assumptions (the list from the working rules).
+Also save the trade list as a CSV file.

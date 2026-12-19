@@ -1,0 +1,6 @@
+Group,Reason,Count
+Setup not traded,CANCELLED: price broke the trigger candle,1
+1H check failed,counter-trend candle with a big body,862
+1H check failed,trigger candle did not close beyond the CISD level,41
+1H check failed,candle before the trigger is not the trend colour,21
+1H check failed,no trigger candle (trend colour or doji),41

@@ -1,0 +1,102 @@
+[
+ {
+  "coin": "BTCUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "ETHUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "SOLUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "BNBUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "XRPUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "DOGEUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "ADAUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "AVAXUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "LINKUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ },
+ {
+  "coin": "NEARUSDT",
+  "ok": true,
+  "h1": 5136,
+  "m1": 289440,
+  "gaps": 0,
+  "m1_from": "2026-06-01 00:00",
+  "m1_last_december_day": 18,
+  "source": "https://data.binance.vision/data/spot"
+ }
+]
