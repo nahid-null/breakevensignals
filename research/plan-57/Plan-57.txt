@@ -1,0 +1,54 @@
+TASK MODE: AUTONOMOUS. Do the whole task directly from start to finish. Do NOT ask me any question, do NOT open any question/chat box, do NOT ask for confirmation or approval, and do NOT stop to wait for input. If anything is unclear, use the default decision written in this prompt, write it in the "Assumptions" section of the report, and continue. The only reason to stop is if real Binance data cannot be loaded; in that case, say so in one message and stop. Never invent, estimate, or simulate prices or results.
+
+SAFETY: Read-only backtest. Do not touch, restart, or change the live bot, Telegram, or any settings. Live Trading stays OFF. Do not place any orders. Do not update packages.
+
+GOAL
+Backtest the strategy in the PDF "CISD LONG Only Strategy Guide v2" exactly as written and produce a SIGNALS-ONLY report: how many signals, how many TP hits, how many SL hits, win rate, etc. This version is LONG ONLY. Do not test or take any SHORT trade.
+
+DATA
+- Exchange: Binance spot, USDT pairs.
+- Coins: NEARUSDT, LINKUSDT, ENAUSDT, PENGUUSDT
+- Periods: June 2026, July 2026, November 2026 (each full calendar month, UTC).
+- Timeframes: 1H candles for analysis, 1m candles for entry and trade resolution.
+- Use the real Binance data already validated (including the two-day 1H warm-up before each month). Use UTC for all times.
+
+STRATEGY RULES (use exactly these values, do not change, relax, or optimize anything)
+- Use only closed candles. No look-ahead: a decision at time T may use only candles that closed at or before T.
+- Let X be a closed 1H candle (candidate CISD candle). W = the 16 closed 1H candles immediately before X.
+- Downtrend conditions on W (all must be true):
+  * At least 12 of the 16 candles are bearish (red). At most 4 are bullish (green).
+  * Every bullish candle in W is a weak green candle: body <= 60% of the average body of the red candles in W AND range (High - Low) <= 80% of the average range of the red candles in W.
+  * W[last] (the candle right before X) is bearish.
+  * W[last].close < W[first].open.
+  * The lowest low of W occurs in one of the last 2 candles of W.
+- CISD level = OPEN of W[last].
+- CISD candle X must be ONE single bullish candle with X.open <= CISD level AND X.close > CISD level. A wick-only touch does not count. A level crossed by several candles together does not count.
+- Zone line = X.close.
+- After X closes, watch the 1m candles starting with the first 1m candle after the 1H close. Entry candle = the FIRST strong bullish 1m candle whose CLOSE is above the zone line.
+- Strong 1m candle: bullish, body >= 60% of its range AND body >= 1.2 x the average body of the previous 10 closed 1m candles.
+- Entry price = close of the entry candle.
+- Stop Loss = LOW of the entry candle (wick included). If the entry candle has no lower wick (its low equals min(open, close)), use the LOW of the previous 1m candle.
+- Risk R = Entry - SL. R must be > 0, otherwise skip. NO other SL limit and NO minimum SL distance filter of any kind.
+- Take Profit = Entry + 10 x R.
+- Setup expiry: cancel the setup if there is no entry within 4 hours after X closes, OR if any 1H candle closes below the CISD level after X.
+- One trade per setup. After the setup is used, it is finished.
+
+DEFAULT DECISIONS (use these instead of asking)
+- Only one active setup or open trade per coin at a time. If a new valid CISD candle appears while a setup is waiting or a trade is open on the same coin, ignore it and count it as an "ignored setup".
+- A signal is counted in the month where its ENTRY happens. Entries are only allowed inside the month. Follow each trade on 1m candles until TP or SL, up to the end of that month's data.
+- Trade resolution: after entry, walk forward from the next 1m candle. If price touches SL first, it is SL. If TP first, it is TP. If SL and TP are both touched inside the same 1m candle, count it as SL. If neither is hit by the end of the month's data, mark it OPEN and do not count it as win or loss.
+- R result: TP = +10R, SL = -1R, OPEN = 0.
+- Fees: the main numbers ignore fees. Also give a second set of numbers with 0.05% fee per side (0.10% round trip) subtracted from every trade, with fee_R = 0.10% x Entry / R, so net R of a trade = R result - fee_R.
+- If any other detail is unclear, choose the most literal reading of the PDF, then the more conservative option, and list it in Assumptions.
+
+OUTPUT (clean tables, signals only, no long explanations, no trading advice, no rule suggestions)
+1. Full signal table, one row per signal: Coin | 1H CISD candle time (UTC) | Entry time (UTC) | Entry price | SL price | TP price | Risk % (SL distance as % of entry) | Result (TP/SL/OPEN) | Exit time (UTC) | R result.
+2. Summary per coin per month (June, July, November) and totals: Total signals | TP hits | SL hits | OPEN | Win rate = TP/(TP+SL) | Net R | Average risk % | Longest losing streak. Show it without fees and with fees.
+3. Overall summary: total signals, total TP, total SL, overall win rate, total net R (without and with fees), and the break-even win rate for 1:10 (about 9.1%).
+4. Count of setups detected but cancelled (expired or failed), per coin per month.
+5. Count of ignored setups (another setup/trade was active), per coin per month.
+6. Count of how many candidate CISD candles were rejected because the downtrend window rule failed, per coin per month (counts only, no rule changes).
+7. Assumptions and data notes (short list).
+Save the full signal table and the summary tables as CSV files and tell me the file paths.
+
+Finish by printing the report. Do not ask anything at the end.

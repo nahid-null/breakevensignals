@@ -1,0 +1,21 @@
+Coin,Month,"Candidate CISD candles (one green 1H candle, open <= level, close > level)",Rejected: downtrend window rule failed,First failed rule: fewer than 12 red candles,First failed rule: more than 4 green candles,First failed rule: a green candle is not weak,First failed rule: candle before X is not red,First failed rule: last close not below first open,First failed rule: lowest low not in the last 2 candles,Passed the window rule
+NEARUSDT,June,91,91,90,0,1,0,0,0,0
+NEARUSDT,July,82,82,82,0,0,0,0,0,0
+NEARUSDT,November,93,93,80,0,13,0,0,0,0
+NEARUSDT,All 3 months,266,266,252,0,14,0,0,0,0
+LINKUSDT,June,85,85,84,0,1,0,0,0,0
+LINKUSDT,July,94,94,91,0,3,0,0,0,0
+LINKUSDT,November,88,88,84,0,4,0,0,0,0
+LINKUSDT,All 3 months,267,267,259,0,8,0,0,0,0
+ENAUSDT,June,89,89,86,0,3,0,0,0,0
+ENAUSDT,July,94,94,91,0,3,0,0,0,0
+ENAUSDT,November,96,96,88,0,8,0,0,0,0
+ENAUSDT,All 3 months,279,279,265,0,14,0,0,0,0
+PENGUUSDT,June,94,94,90,0,4,0,0,0,0
+PENGUUSDT,July,79,79,78,0,1,0,0,0,0
+PENGUUSDT,November,75,75,66,0,9,0,0,0,0
+PENGUUSDT,All 3 months,248,248,234,0,14,0,0,0,0
+ALL COINS,June,359,359,350,0,9,0,0,0,0
+ALL COINS,July,349,349,342,0,7,0,0,0,0
+ALL COINS,November,352,352,318,0,34,0,0,0,0
+ALL COINS,All 3 months,1060,1060,1010,0,50,0,0,0,0

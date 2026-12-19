@@ -1,0 +1,290 @@
+[
+  {
+    "coin": "NEARUSDT",
+    "month": 6,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1h/NEARUSDT-1h-2026-06.zip"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 6,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-06.zip"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 7,
+    "timeframe": "1h",
+    "candles": 744,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1h/NEARUSDT-1h-2026-07.zip"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 7,
+    "timeframe": "1m",
+    "candles": 44640,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-07.zip"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 11,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1h/NEARUSDT-1h-2026-11.zip"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 11,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-11.zip"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 6,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1h/LINKUSDT-1h-2026-06.zip"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 6,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-06.zip"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 7,
+    "timeframe": "1h",
+    "candles": 744,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1h/LINKUSDT-1h-2026-07.zip"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 7,
+    "timeframe": "1m",
+    "candles": 44640,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-07.zip"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 11,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1h/LINKUSDT-1h-2026-11.zip"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 11,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-11.zip"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 6,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1h/ENAUSDT-1h-2026-06.zip"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 6,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1m/ENAUSDT-1m-2026-06.zip"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 7,
+    "timeframe": "1h",
+    "candles": 744,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1h/ENAUSDT-1h-2026-07.zip"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 7,
+    "timeframe": "1m",
+    "candles": 44640,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1m/ENAUSDT-1m-2026-07.zip"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 11,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1h/ENAUSDT-1h-2026-11.zip"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 11,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ENAUSDT/1m/ENAUSDT-1m-2026-11.zip"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 6,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1h/PENGUUSDT-1h-2026-06.zip"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 6,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-06.zip"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 7,
+    "timeframe": "1h",
+    "candles": 744,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1h/PENGUUSDT-1h-2026-07.zip"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 7,
+    "timeframe": "1m",
+    "candles": 44640,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-07.zip"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 11,
+    "timeframe": "1h",
+    "candles": 720,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1h/PENGUUSDT-1h-2026-11.zip"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 11,
+    "timeframe": "1m",
+    "candles": 43200,
+    "gaps": 0,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-11.zip"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 6,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 7,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  },
+  {
+    "coin": "NEARUSDT",
+    "month": 11,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 6,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 7,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  },
+  {
+    "coin": "LINKUSDT",
+    "month": 11,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 6,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 7,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  },
+  {
+    "coin": "ENAUSDT",
+    "month": 11,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 6,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=PENGUUSDT&interval=1h&startTime=1780099200000&endTime=1780271999999&limit=1000"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 7,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=PENGUUSDT&interval=1h&startTime=1782691200000&endTime=1782863999999&limit=1000"
+  },
+  {
+    "coin": "PENGUUSDT",
+    "month": 11,
+    "timeframe": "1h warmup",
+    "candles": 48,
+    "gaps": 0,
+    "url": "https://api.binance.com/api/v3/klines?symbol=PENGUUSDT&interval=1h&startTime=1793318400000&endTime=1793491199999&limit=1000"
+  }
+]

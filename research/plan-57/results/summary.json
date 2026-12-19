@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "window": 16,
+    "minRed": 12,
+    "maxGreen": 4,
+    "weakBody": 0.6,
+    "weakRange": 0.8,
+    "lowInLast": 2,
+    "strongBodyRange": 0.6,
+    "strongVsAvg": 1.2,
+    "avgLen": 10,
+    "expiryMs": 14400000,
+    "rr": 10,
+    "feeRoundTrip": 0.001
+  },
+  "total": {
+    "total": 0,
+    "tp": 0,
+    "sl": 0,
+    "open": 0,
+    "win": null,
+    "net": 0,
+    "netFee": 0,
+    "avgRisk": null,
+    "streak": 0
+  }
+}

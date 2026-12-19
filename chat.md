@@ -690,3 +690,10 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Both runs: 6 setups cancelled (all by a 1H close back beyond the CISD level), 0 expired, 0 ignored.
 - Files/plan56: report, signals CSV per run, summary CSV per run, setups CSV per run, filter CSV, overall CSV.
 - No website, database, package, live bot, settings or Telegram change; Live Trading OFF; nothing deployed.
+
+## 2026-12-19 Plan-57 — CISD LONG Only Strategy v2, signals-only spot backtest (offline research only)
+- Owner's brief: research/plan-57/Plan-57.txt (autonomous mode, no questions, no package updates) + CISD_LONG_Only_Strategy_Guide_v2.pdf. LONG only; 16-candle 1H window (>= 12 red, <= 4 weak green: body <= 60% / range <= 80% of the red averages, last red, last close < first open, lowest low in the last 2); CISD candle = ONE green candle with open <= level (open of the last red) and close > level; first strong 1m candle closing above the zone line; SL = its low or the previous low; TP 10R; 4h expiry; 1H close below the level cancels; no minimum SL filter.
+- research/plan-57: `engine.ts`, `engine.test.ts` (21 tests), `backtest.ts`, `results/`; data from research/plan-56/fetch.py, re-downloaded and re-validated (524,160 1m, 8,736 1H, 576 warm-up candles, no gaps).
+- Result: 0 signals, 0 TP, 0 SL in all three months on all four coins. 1,060 one-candle crossings, all rejected by the window rule (1,010 fewer than 12 red, 50 a green candle not weak). 269 hourly candles had >= 12 red in their window; 5 windows passed every rule (all PENGU 14 Nov 17:00–21:00) and none was followed by a crossing candle. Confirmed by a second separate calculation.
+- Files/plan57: report, signals CSV (header only), summaries without/with fees, overall, cancelled/ignored setups, rejected candidates.
+- No website, database, package, live bot, settings or Telegram change; Live Trading OFF; nothing deployed.

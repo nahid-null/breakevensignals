@@ -1,0 +1,21 @@
+Coin,Month,Valid setups detected,Became a signal,Cancelled: no entry in 4 hours (expired),Cancelled: 1H close below CISD level (failed),Cancelled: month ended while waiting,Cancelled total,Ignored setups (another setup/trade active)
+NEARUSDT,June,0,0,0,0,0,0,0
+NEARUSDT,July,0,0,0,0,0,0,0
+NEARUSDT,November,0,0,0,0,0,0,0
+NEARUSDT,All 3 months,0,0,0,0,0,0,0
+LINKUSDT,June,0,0,0,0,0,0,0
+LINKUSDT,July,0,0,0,0,0,0,0
+LINKUSDT,November,0,0,0,0,0,0,0
+LINKUSDT,All 3 months,0,0,0,0,0,0,0
+ENAUSDT,June,0,0,0,0,0,0,0
+ENAUSDT,July,0,0,0,0,0,0,0
+ENAUSDT,November,0,0,0,0,0,0,0
+ENAUSDT,All 3 months,0,0,0,0,0,0,0
+PENGUUSDT,June,0,0,0,0,0,0,0
+PENGUUSDT,July,0,0,0,0,0,0,0
+PENGUUSDT,November,0,0,0,0,0,0,0
+PENGUUSDT,All 3 months,0,0,0,0,0,0,0
+ALL COINS,June,0,0,0,0,0,0,0
+ALL COINS,July,0,0,0,0,0,0,0
+ALL COINS,November,0,0,0,0,0,0,0
+ALL COINS,All 3 months,0,0,0,0,0,0,0
