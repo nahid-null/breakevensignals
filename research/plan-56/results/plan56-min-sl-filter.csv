@@ -1,0 +1,14 @@
+Coin,Month,Run A signals,Run A signals removed (SL distance under 0.15%),Run A signals kept in Run B,Extra Run B signals (coin was free because Run A's trade was skipped),Run A signals lost for other reasons (coin busy with an extra Run B setup/trade),Run B signals
+NEARUSDT,June,0,0,0,0,0,0
+NEARUSDT,July,2,1,1,0,0,1
+NEARUSDT,November,4,0,4,0,0,4
+LINKUSDT,June,3,3,0,0,0,0
+LINKUSDT,July,5,3,2,0,0,2
+LINKUSDT,November,3,2,1,0,0,1
+ENAUSDT,June,3,0,3,0,0,3
+ENAUSDT,July,1,0,1,0,0,1
+ENAUSDT,November,10,1,9,0,0,9
+PENGUUSDT,June,1,1,0,0,0,0
+PENGUUSDT,July,3,0,3,0,0,3
+PENGUUSDT,November,6,1,5,0,0,5
+ALL COINS,All 3 months,41,12,29,0,0,29

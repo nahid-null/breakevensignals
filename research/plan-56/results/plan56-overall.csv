@@ -1,0 +1,12 @@
+,Run A (no minimum SL),Run B (SL distance >= 0.15%)
+Total signals,41,29
+LONG / SHORT,22 / 19,13 / 16
+Total TP hits,7,5
+Total SL hits,34,24
+OPEN at month end,0,0
+Overall win rate TP/(TP+SL),17.07%,17.24%
+Break-even win rate for 1:10,9.09%,9.09%
+Total net R without fees,+36.00,+26.00
+Total net R with fees (0.05% per side),+11.69,+16.08
+Average risk % (SL distance),0.282%,0.358%
+"Longest losing streak (all coins, by entry time)",19,11

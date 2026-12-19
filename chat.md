@@ -681,3 +681,12 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Cannot truthfully backtest exactly: PDF requires small pullback wicks but never quantifies them; minimum SL distance says 'Set after testing (e.g. at least 3 x trading fee)' without a default. Await owner's definitions, never silently assume thresholds. No signals/results have been calculated.
 - The reported approval-text TS2686 diagnostic is absent from actual build logs; use-mobile.tsx explicitly imports React. No artificial hook fix applied.
 - Added research/plan-55 input copy, data audit and README; roadmap and project memory updated. Routine required email-js update only; live bot, settings, Telegram, history and website content unchanged. No deployment or publication.
+
+## 2026-12-19 Plan-56 — CISD 1H + 1m strategy, signals-only spot backtest (offline research only)
+- Owner's brief: research/plan-56/Plan-56.txt (autonomous mode, no questions, no package updates); PDF byte-identical to Plan-55's. It supplies the two missing definitions: weak pullback = body <= 60% AND range <= 75% of the trend-candle averages; minimum SL = Run A none, Run B >= 0.15% of entry.
+- research/plan-56: `fetch.py` (real Binance SPOT 1H/1m archives + 48h warm-up, re-validated: 524,160 1m, 8,736 1H, 576 warm-up candles, no gaps), `engine.ts` (pure rules), `engine.test.ts` (14 tests), `backtest.ts` (both runs, report, CSVs, re-check of all 70 signals against raw 1m candles), `results/`.
+- Run A: 47 setups -> 41 signals (22 long / 19 short), 7 TP, 34 SL, 0 open; win rate 17.07% (break-even 9.09%); +36R, +11.69R after 0.05%/side fees; average risk 0.282%; longest losing streak 19. June 7 (3/4, +26R), July 11 (0/11, -11R), November 23 (4/19, +21R). NEAR 6 (0/6), LINK 11 (1/10), ENA 14 (3/11), PENGU 10 (3/7).
+- Run B: 29 signals (13 long / 16 short), 5 TP, 24 SL; 17.24%; +26R, +16.08R after fees; average risk 0.358%; streak 11. The 0.15% filter removed 12 Run A signals (8 of them LINK); no extra signals appeared.
+- Both runs: 6 setups cancelled (all by a 1H close back beyond the CISD level), 0 expired, 0 ignored.
+- Files/plan56: report, signals CSV per run, summary CSV per run, setups CSV per run, filter CSV, overall CSV.
+- No website, database, package, live bot, settings or Telegram change; Live Trading OFF; nothing deployed.

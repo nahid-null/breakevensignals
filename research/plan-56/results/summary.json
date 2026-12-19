@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "window": 8,
+    "minTrend": 5,
+    "maxPullback": 3,
+    "weakBody": 0.6,
+    "weakRange": 0.75,
+    "strongBodyRange": 0.6,
+    "strongVsAvg": 1.2,
+    "avgLen": 10,
+    "expiryMs": 14400000,
+    "rr": 10,
+    "feeRoundTrip": 0.001
+  },
+  "minRiskPctRunB": 0.15,
+  "runA": {
+    "total": 41,
+    "long": 22,
+    "short": 19,
+    "tp": 7,
+    "sl": 34,
+    "open": 0,
+    "win": 17.073170731707318,
+    "net": 36,
+    "netFee": 11.692280532063474,
+    "avgRisk": 0.2819817816231124,
+    "streak": 19
+  },
+  "runB": {
+    "total": 29,
+    "long": 13,
+    "short": 16,
+    "tp": 5,
+    "sl": 24,
+    "open": 0,
+    "win": 17.24137931034483,
+    "net": 26,
+    "netFee": 16.084822397142837,
+    "avgRisk": 0.35750035526811536,
+    "streak": 11
+  }
+}

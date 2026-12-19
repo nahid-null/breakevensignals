@@ -1,0 +1,14 @@
+Coin,Month,Setups detected,Became a signal,Cancelled: no entry in 4 hours,Cancelled: 1H close back beyond CISD level,Cancelled: month ended while waiting,Cancelled total,Ignored setups (coin busy)
+NEARUSDT,June,1,0,0,1,0,1,0
+NEARUSDT,July,2,2,0,0,0,0,0
+NEARUSDT,November,4,4,0,0,0,0,0
+LINKUSDT,June,3,3,0,0,0,0,0
+LINKUSDT,July,6,5,0,1,0,1,0
+LINKUSDT,November,3,3,0,0,0,0,0
+ENAUSDT,June,4,3,0,1,0,1,0
+ENAUSDT,July,2,1,0,1,0,1,0
+ENAUSDT,November,10,10,0,0,0,0,0
+PENGUUSDT,June,2,1,0,1,0,1,0
+PENGUUSDT,July,3,3,0,0,0,0,0
+PENGUUSDT,November,7,6,0,1,0,1,0
+ALL COINS,All 3 months,47,41,0,6,0,6,0
