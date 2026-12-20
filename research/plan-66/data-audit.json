@@ -1,0 +1,300 @@
+{
+ "source": "Binance USDT-M futures public klines (fapi.binance.com)",
+ "dataEnd": 1797756300000,
+ "evalStart": 1766220300000,
+ "warmupStart": 1761004800000,
+ "pairs": {
+  "LINKUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "NEARUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "PENGUUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "AISHBUSDT": {
+   "status": "DATA NOT AVAILABLE",
+   "reason": "{\"code\":-1121,\"msg\":\"Invalid symbol.\"}"
+  },
+  "ETHUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "SOLUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "AVAXUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "DOGEUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "SUIUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "APTUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "INJUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "ARBUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "XRPUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "ADAUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "DOTUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "OPUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  },
+  "BTCUSDT": {
+   "15m": {
+    "candles": 40835,
+    "first": 1761004800000,
+    "lastClose": 1797756300000
+   },
+   "4h": {
+    "candles": 2552,
+    "first": 1761004800000,
+    "lastClose": 1797753600000
+   },
+   "1d": {
+    "candles": 425,
+    "first": 1761004800000,
+    "lastClose": 1797724800000
+   },
+   "status": "OK"
+  }
+ }
+}

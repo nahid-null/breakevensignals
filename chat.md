@@ -772,3 +772,14 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Trades were not re-derived by a second independent calculation.
 - Files/plan65: report, trades CSV for A and B, CISD shifts CSV.
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-20 Plan-66 — CISD (Smart Risk method) 15m, BTC filter, FIXED 1:3, 16 pairs, last 365 days (offline, signal report only)
+- Owner's brief: research/plan-66/Plan-66.txt (fixed definitions; TP exactly 1:3, no partial/breakeven; min stop 0.4%; max hold 288 candles; correlation minimum 0.6; comparisons A–H; reliability rules).
+- research/plan-66: `fetch.py`, `engine.ts` (shares zone/tap/FVG/entry/BTC-bias code with plan-65), `engine.test.ts` (5 tests), `backtest.ts`, `check.py`, `results/`. Data: Binance USDT-M futures 15m/4h/1d, 20 Dec 2025 08:45 – 20 Dec 2026 08:45 UTC + 60 days warm-up; 15 pairs + BTCUSDT complete; AISHBUSDT not listed.
+- Main run (with BTC filter): 5,378 CISD shifts in session, 4,825 false (no HTF tap 79 / no sweep 4,607 / no FVG 2,028); 298 signals blocked (bias 71 / spike 227 / correlation 63); 115 signals, 76 trades, 25 wins / 51 losses (32.9%), PF 1.27, +0.20R per trade, +15.33R, max drawdown 18.69%. Without filter: 277 trades, 26.7%, PF 0.95, −10.33R, max drawdown 44.49%. Break-even win rate after costs 27.1%.
+- Ablation: bias only 227 trades PF 1.08; spike only 132 PF 0.87; correlation only 232 PF 1.01. Relaxed sweep 111 trades PF 1.42. All sessions 320 trades PF 0.99; Asia 106 PF 0.97.
+- In-sample (first 70%) 57 trades PF 0.74 (−12.31R); out-of-sample 19 trades PF 4.53 (+27.64R, NOT RELIABLE). Owner's rule (100+ out-of-sample trades and PF >= 1.3) NOT met: strategy not called profitable. Every per-pair result has under 30 trades.
+- Correlation code checked: rolling value equals a direct Pearson calculation in the tests; values range 0.32–0.92, none below the old 0.3 limit (why Plan-65 blocked 0), 936 of 5,378 shift candles below 0.6.
+- Every trade outcome in all 8 runs (1,481 trades) recalculated by `check.py`: 0 differences. Signal detection not re-derived by a second program.
+- Files/plan66: report, trades CSV (main), trades CSV (all runs), CISD shifts CSV.
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.

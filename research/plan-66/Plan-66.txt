@@ -1,0 +1,92 @@
+ROLE: You are an algorithmic trading strategy backtester and signal evaluator.
+STRATEGY: Change in State of Delivery (CISD), Smart Risk methodology (https://youtu.be/IHxsCVwA4Ys), with a BTC market-bias filter and FIXED 1:3 Risk-to-Reward.
+
+UNIVERSE (fixed in advance, do NOT add or remove pairs after seeing results):
+- Pairs (Binance USDT-M futures): LINKUSDT, NEARUSDT, PENGUUSDT, AISHBUSDT, ETHUSDT, SOLUSDT, AVAXUSDT, DOGEUSDT, SUIUSDT, APTUSDT, INJUSDT, ARBUSDT, XRPUSDT, ADAUSDT, DOTUSDT, OPUSDT
+- Reference pair (filter only, NOT traded): BTCUSDT
+- Entry timeframe: 15m
+- HTF bias filter: 4H (fallback: Daily/Weekly key levels)
+- Backtest period: last 365 days (use the maximum available history if a pair has less)
+
+DATA RULE (IMPORTANT):
+- Use your own available market data source (historical OHLCV with volume, timestamps in UTC) for all pairs including BTCUSDT. Do NOT ask me to upload data.
+- Do NOT invent candles, prices or results. If you cannot access real data for a pair, write "DATA NOT AVAILABLE" for that pair and skip it.
+- If BTCUSDT data is not available, say so and run without the BTC filter.
+- Mention the data source and the exact date range used, in one line only.
+
+FIXED DEFINITIONS (use exactly these, do not change them):
+- ATR = ATR(14) on 15m. Swing = 3-candle pivot on 15m.
+- Equal highs/lows = two swing points within 0.25 x ATR, searched in the 24 hours before the leg.
+- Sweep = a wick goes beyond the equal level but the candle closes back inside.
+- Key HTF zone = 4H swing high/low, or the 4H origin candle of a strong move (body > 1.5 x average 4H body). "Tapped" if price touched it within the last 12 x 4H candles. A zone lives max 30 days.
+- Leg = at least 2 same-colour candles. Origin candle = last opposite-colour candle before the leg that swept the liquidity.
+- Strong shift candle = body >= 1.2 x average body of last 20 candles, closes beyond the origin candle body, comes at most 4 candles after the sweep.
+- Volume expansion = shift candle volume >= 1.3 x 20-candle average volume.
+- FVG = 3-candle imbalance created by the shift move.
+- Pullback entry = limit order at the 50% level of the origin candle body or the FVG, valid for max 12 candles. If not filled, skip the signal.
+
+BTC FILTER (MANDATORY in main run):
+- BTC bias on BTCUSDT 4H:
+  - BULLISH = price above EMA50 and last two swings make higher highs and higher lows.
+  - BEARISH = price below EMA50 and last two swings make lower highs and lower lows.
+  - NEUTRAL = anything else.
+- LONG only when BTC bias is BULLISH or NEUTRAL. SHORT only when BEARISH or NEUTRAL.
+- Spike block: skip entries if BTCUSDT 15m has any candle range > 2.5 x its ATR in the last 4 candles.
+- Correlation check: skip the pair if its 30-day correlation of 15m returns with BTC is below 0.6. Double-check this code works (in the last run it blocked 0 trades).
+- Report how many signals each part of the filter blocked (bias / spike / correlation).
+
+STRICT ENTRY RULES (ALL REQUIRED):
+1. HTF Context: price first taps/reacts to a 4H/Daily/Weekly key supply/demand or structure zone.
+2. Liquidity Sweep: before reversal, price sweeps equal highs (shorts) or equal lows (longs).
+3. CISD Shift (close-based):
+   - Bearish CISD: after a bullish leg, a strong bearish candle closes below the open/body of the origin candle.
+   - Bullish CISD: after a bearish leg, a strong bullish candle closes above the open/body of the origin candle.
+4. Confirmation: volume expansion on the shift candle + a Fair Value Gap.
+5. Pullback Entry: never enter at the break candle. Limit entry on retracement only.
+6. BTC filter must pass.
+
+EXIT & RISK RULES (FIXED 1:3):
+- Stop Loss: beyond the sweep extreme or just outside FVG/origin invalidation, plus 0.1 x ATR buffer.
+- Take Profit: EXACTLY 1:3 (3R) from entry. 100% of the position closes at TP. NO partial, NO breakeven move, NO trailing.
+- Minimum stop distance: skip the trade if SL distance is less than 0.4% of entry price (fees would distort R).
+- Max hold: 288 candles (3 days). If neither SL nor TP is hit, close at the candle close and record the R.
+- Session filter: only London/New York overlap (12:00-16:00 UTC summer, 13:00-17:00 UTC winter). Skip choppy ranges (ATR below its 50-candle average x 0.7).
+- Max 1 open trade per pair; no pyramiding.
+- Fees and slippage: maker 0.02%, taker 0.05%, slippage 0.03% on stop-outs. Calculate R AFTER costs.
+- If SL and TP are both hit inside the same candle, count it as a loss.
+- Risk per trade: 1% of account (for drawdown calculation).
+- Break-even win rate at 1:3 is about 25% before costs. Show the actual break-even win rate after costs.
+
+OUTPUT MODE: SIGNAL REPORT ONLY.
+- No long explanations, theory or advice. Compact tables only.
+
+MAIN REPORT (per pair, then combined):
+1. Total signals / trades filled
+2. Wins / Losses / Win rate (%)
+3. Profit factor (after costs)
+4. Expectancy (R) and total R
+5. Max drawdown (%)
+6. Average R:R (planned 1:3; realised)
+7. Long vs Short (trades, win rate)
+8. False CISD signals count (no HTF tap / no sweep / no FVG)
+9. Signals blocked by BTC filter (bias / spike / correlation)
+10. Worst 5 losing trades (date/time, side, entry, SL, exit, reason)
+
+REQUIRED COMPARISONS (run all, one compact table each):
+A. WITHOUT BTC filter vs WITH BTC filter: trades, win rate, PF, expectancy, max DD.
+B. BTC filter ablation: (a) none, (b) bias only, (c) spike only, (d) correlation only, (e) all three.
+C. Sweep variants: strict (equal levels, 0.25 ATR, 24h) vs relaxed (any swing high/low, 0.5 ATR, 48h).
+D. Session variants: overlap only vs all sessions vs Asia only.
+E. BTC bias breakdown: trades, win rate, total R in BULLISH / BEARISH / NEUTRAL.
+F. In-sample (first 70% of period) vs out-of-sample (last 30%). Do NOT change parameters after seeing out-of-sample results.
+G. Quarterly breakdown. Label each quarter bull / bear / range using BTC 1D trend.
+H. Long vs short results in each market type (bull / bear / range).
+
+EXTRA METRICS: Sharpe ratio, max consecutive losses, average MAE and MFE in R, average holding time.
+RELIABILITY FLAG: any result with fewer than 30 trades must be labelled "NOT RELIABLE". Do not call the strategy profitable unless out-of-sample has 100+ trades and PF >= 1.3.
+
+FINAL BLOCK:
+- List all fixed parameter values used (short block).
+- List every assumption you had to make where my rules were open.
+- Say clearly whether the trades were re-checked by a second independent calculation.
+- Provide the full trade list as a CSV.
