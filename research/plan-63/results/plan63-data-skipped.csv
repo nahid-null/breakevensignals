@@ -1,0 +1,10 @@
+Coin,Month,Reason
+MKR,June,1H history: ValueError: No 1H candles
+MKR,July,1H history: ValueError: No 1H candles
+MKR,November,1H history: ValueError: No 1H candles
+TON,June,1H history: ValueError: 1H history does not reach DATA_END
+TON,July,1H history: ValueError: 1H history does not reach DATA_END
+TON,November,1H history: ValueError: 1H history does not reach DATA_END
+EOS,June,1H history: ValueError: No 1H candles
+EOS,July,1H history: ValueError: No 1H candles
+EOS,November,1H history: ValueError: No 1H candles

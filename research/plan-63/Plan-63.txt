@@ -1,0 +1,64 @@
+TASK MODE: AUTONOMOUS. Do the whole task directly from start to finish. Do NOT ask me any question, do NOT open any question/chat box, do NOT ask for confirmation or approval, and do NOT stop to wait for input. If anything is unclear, use the default decision written in this prompt, write it in the "Assumptions" section, and continue. The only reason to stop is if real Binance data cannot be loaded at all; then say so in one message and stop. Never invent, estimate, or simulate prices or results.
+
+SAFETY: Read-only offline study. Do not touch, restart, or change the live bot, Telegram, or any settings. Live Trading stays OFF. No orders. No package updates. No website or database changes.
+
+GOAL (TEST 1 of a serial series: "BTC market filter")
+1) Re-create the BASELINE: the strategy in the uploaded PDF "CISD_1H_1m_Strategy_Guide.pdf" (ORIGINAL version, LONG and SHORT), exactly as in Plan-62: NO Stop Loss, Take Profit = 1.5% price movement from entry.
+2) Apply 3 pre-defined BTC market filters (F1, F2, F3) as a pure yes/no screen on the baseline signals and measure what each filter changes. Filters never create new signals; they only remove baseline signals.
+Do not tune any number, do not add other filters, do not invent other variants.
+
+DATA
+- Binance spot USDT pairs, real data only, UTC. Entry detection months: June 2026, July 2026, November 2026 (each full calendar month). 1H candles for analysis (fetch at least 2 days of 1H warm-up before each month), 1m candles for entries.
+- Reuse the data already downloaded for Plan-62 if it is still available; otherwise download it again.
+- Tracking after entry: follow every signal until the latest fully closed 1H candle available at run time (state it as DATA_END). Use 1m candles from the candle after the entry candle to the end of the entry month, then 1H highs/lows to DATA_END (state this).
+- BTC filter data: BTCUSDT 1H candles and 4H candles, fetched from at least 30 days before June 1, 2026 through DATA_END (the 4H EMA needs warm-up). Build 4H from the exchange's 4H candles (or from 1H, aligned to 00:00, 04:00, 08:00 ... UTC).
+- Coins: NEARUSDT, LINKUSDT, ENAUSDT, PENGUUSDT, BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, ADAUSDT, TRXUSDT, AVAXUSDT, DOTUSDT, POLUSDT, LTCUSDT, BCHUSDT, UNIUSDT, ATOMUSDT, ETCUSDT, XLMUSDT, FILUSDT, APTUSDT, ARBUSDT, OPUSDT, INJUSDT, SUIUSDT, SEIUSDT, TIAUSDT, RUNEUSDT, AAVEUSDT, FETUSDT, RENDERUSDT, IMXUSDT, GRTUSDT, ALGOUSDT, VETUSDT, HBARUSDT, ICPUSDT, STXUSDT, MKRUSDT, SANDUSDT, MANAUSDT, AXSUSDT, GALAUSDT, CRVUSDT, LDOUSDT, PEPEUSDT, SHIBUSDT, WIFUSDT, BONKUSDT, FLOKIUSDT, JUPUSDT, TONUSDT, TAOUSDT, WLDUSDT, ONDOUSDT, PYTHUSDT, STRKUSDT, DYDXUSDT, COMPUSDT, SNXUSDT, EGLDUSDT, THETAUSDT, ZECUSDT, XTZUSDT, EOSUSDT, NEOUSDT, KAVAUSDT, CAKEUSDT, ENSUSDT, 1INCHUSDT, ARUSDT, ZROUSDT, JTOUSDT.
+- If a coin has no data for a month, skip it for that month, list it in the data notes, and continue.
+
+BASELINE STRATEGY RULES (the PDF as written; use exactly these values)
+- Closed candles only. No look-ahead: a decision at time T uses only candles that closed at or before T. Candles with close = open are neither bullish nor bearish.
+- X = candidate 1H CISD candle. W = the 8 closed 1H candles immediately before X.
+- LONG setup:
+  * At least 5 of the 8 candles in W are bearish; at most 3 are bullish.
+  * Every bullish candle in W is a weak pullback candle: body <= 60% of the average body of the bearish candles in W AND range (High - Low) <= 80% of the average range of the bearish candles in W.
+  * W[last] is bearish and W[last].close < W[first].open.
+  * CISD level = OPEN of W[last].
+  * X is bullish, X.close > CISD level (a wick-only touch does not count).
+  * Zone line = X.close.
+- SHORT setup = exact mirror: at least 5 of 8 bullish, at most 3 bearish and all weak (same 60% body and 80% range rules against the bullish averages), W[last] bullish and W[last].close > W[first].open, CISD level = OPEN of W[last], X is bearish with X.close < CISD level, zone line = X.close.
+- Entry: starting with the first 1m candle after X closes, the entry candle = the FIRST strong 1m candle in the signal direction whose CLOSE is beyond the zone line (LONG: above; SHORT: below). Strong = body >= 60% of range AND body >= 1.2 x the average body of the previous 10 closed 1m candles AND it closes in the signal direction.
+- Entry price = close of the entry candle. Entry time = the close time of the entry candle.
+- Take Profit: LONG = Entry x 1.015, SHORT = Entry x 0.985. Hit when a candle high >= TP (LONG) or low <= TP (SHORT), checked from the 1m candle AFTER the entry candle.
+- NO Stop Loss. IMPORTANT: never close a signal for any reason other than hitting the 1.5% Take Profit. A signal that has not hit TP by DATA_END is reported as STILL OPEN (never as a loss, never as expired, never removed). Track every signal until TP is touched or DATA_END.
+- Cancel the setup (no entry) if there is no entry within 4 hours after X closes, or if a 1H candle closes beyond the CISD level against the trade idea after X (LONG: closes below the CISD level; SHORT: closes above it).
+- One trade per setup. Every valid CISD candle is its own independent setup; do NOT block a new signal because another signal on the same coin is still open. If a new valid CISD candle appears while an earlier setup of the same coin and direction is still waiting for its entry, ignore the new one and count it as ignored.
+- A signal is counted in the month of its ENTRY time.
+- RESULT PER SIGNAL: TP HIT = +1.5%. STILL OPEN = floating result at DATA_END: LONG (last close / Entry - 1) x 100; SHORT (1 - last close / Entry) x 100.
+- Fees: main numbers ignore fees. Also give a second set with 0.05% fee per side (0.10% per signal) subtracted.
+
+BTC FILTERS (evaluated at each baseline signal's ENTRY TIME T; use only BTC candles that closed at or before T)
+Definitions:
+- BTC_4H_close = close of the last closed BTCUSDT 4H candle at or before T. BTC_EMA50 = the 50-period exponential moving average (standard EMA, alpha = 2/(50+1), seeded with the SMA of the first 50 candles of the warm-up) of BTCUSDT 4H closes, value as of that same candle.
+- BTC_chg24 = (close of the last closed BTCUSDT 1H candle at or before T / close of the BTCUSDT 1H candle 24 hours earlier) - 1.
+Filters (a signal that is blocked is removed from that filter's results):
+- F1 "BTC trend": LONG signals allowed only if BTC_4H_close > BTC_EMA50. SHORT signals allowed only if BTC_4H_close < BTC_EMA50.
+- F2 "BTC 24h shock pause": LONG signals blocked if BTC_chg24 <= -3.0%. SHORT signals blocked if BTC_chg24 >= +3.0%. Otherwise allowed.
+- F3 "F1 and F2 together": a signal is allowed only if it is allowed by BOTH F1 and F2.
+- The same filter logic applies to BTCUSDT's own signals (use the same BTC values).
+Variants to report: BASE (no filter), F1, F2, F3. Nothing else.
+
+OUTPUT (clean tables, no trading advice, no rule suggestions)
+0. FIRST, a plain-and-simple summary in easy English (max 12 lines, no trading jargon) for a non-expert: how many baseline signals, how many hit the 1.5% target, how many are still open and how bad they are, and for each filter how many signals it removed and whether the total result got better or worse.
+1. Variant comparison (BASE, F1, F2, F3): Signals | LONG | SHORT | TP HIT | STILL OPEN | TP hit rate | Sum of results of TP HIT (%) | Sum of results of STILL OPEN (%) | Total mark-to-market (%) without fees | with fees | Average per signal | Worst max adverse move % | Average max adverse move % | Maximum number of signals open at the same time (compute from entry time to TP hit time or DATA_END) | Day with the largest number of new signals.
+2. The same table split by month (June, July, November), and a second table with June+July combined vs November alone.
+3. The same table split by direction (LONG, SHORT).
+4. "What each filter removed": for F1, F2, F3 show how many baseline signals were removed, how many of those were TP HIT, how many were STILL OPEN, the sum of their results, and the average result per removed signal. Also list the percentage of baseline STILL OPEN signals that each filter removed.
+5. Table of ALL baseline STILL OPEN signals: Coin | Direction | Entry time UTC | Entry | Last close | Floating % | BTC_4H_close vs BTC_EMA50 at entry (above/below) | BTC_chg24 at entry | Blocked by F1 (Y/N) | Blocked by F2 (Y/N) | Blocked by F3 (Y/N). Sorted worst floating % first.
+6. Time to TP for each variant: median hours, average hours, counts within 1 hour, 4 hours, 24 hours, 7 days, later.
+7. Adverse-move risk table per variant: number of signals whose max adverse move reached at least 2%, 5%, 10%, 20% (separately for TP HIT and STILL OPEN).
+8. Baseline full signal table in CSV (Coin | Direction | 1H CISD candle time | Entry time | Entry | TP | Status | TP hit time | Hours to TP | Max adverse move % | Max favorable move % | Floating % at DATA_END | BTC_4H_close above/below EMA50 | BTC_chg24 | Allowed by F1 | Allowed by F2 | Allowed by F3 | Trend-direction candle count in the 16 candles before X).
+9. Counts of cancelled setups (expired / 1H close beyond CISD level) and ignored setups, per coin per month, for the baseline.
+10. CHARTS: one PNG for every baseline STILL OPEN signal (max 60). Left panel: 1H candlesticks of the 16 candles before X plus X, a yellow line at the CISD level labeled "CISD LEVEL" and a purple line at the zone line. Right panel: BTCUSDT 4H candles for the 10 days before the entry with the 4H EMA50 line and a marker at the entry time. Title: Coin | Direction | Entry time | Floating % | Blocked by F1/F2/F3. Also build one PDF contact sheet (4 charts per page). Give both paths.
+11. Sanity check: the baseline must reproduce Plan-62 (885 signals, 861 TP HIT, 24 STILL OPEN, with DATA_END of 19 December 2026 13:00 UTC). Because DATA_END may now be later, small differences in STILL OPEN or TP HIT are expected; report the difference and the reason. If the signal count itself differs, say so and explain. Also report: 1H candles tested, windows that passed the 8-candle trend rule (long/short), and how many had a valid CISD candle.
+12. Assumptions and data notes (short), including DATA_END and which candles were used for tracking.
+Do not pick a "best" filter and do not claim any filter works. Report numbers and charts only. Save all tables as CSV files and give the file paths. Print the report. Do not ask anything at the end.

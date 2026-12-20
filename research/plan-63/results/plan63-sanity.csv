@@ -1,0 +1,16 @@
+Check,Value
+Coin-months tested,216
+1H candles tested as candidate CISD candle (closing inside the months),157248
+Windows that passed the 8-candle trend rule — LONG (bearish trend),2502
+Windows that passed the 8-candle trend rule — SHORT (bullish trend),2385
+"Of those, with a valid CISD candle — LONG",552
+"Of those, with a valid CISD candle — SHORT",477
+1m candles loaded (months + 48 hours before each),10056960
+Plan-62 signals / TP HIT / STILL OPEN (DATA_END 2026-12-19 13:00 UTC),885 / 861 / 24
+Plan-63 baseline signals / TP HIT / STILL OPEN,885 / 861 / 24
+"Signals identical in both (coin, direction, CISD candle, entry time, entry price)",885
+Signals only in Plan-63,0
+Signals only in Plan-62,0
+Signals whose status changed since Plan-62,0
+BTC 4H candles (all equal to their four 1H candles),1483
+BTC 1H candles for the filter,5935

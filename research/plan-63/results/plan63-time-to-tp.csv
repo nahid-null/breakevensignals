@@ -1,0 +1,5 @@
+Variant,TP HIT signals,Median hours,Average hours,Within 1 hour,Within 4 hours (cumulative),Within 24 hours (cumulative),Within 7 days (cumulative),Later than 7 days
+BASE,861,9.45,103.78,107,269,595,790,71
+F1,358,8.53,107.40,46,115,263,329,29
+F2,720,9.69,99.79,79,217,495,663,57
+F3,341,9.23,111.60,41,107,248,313,28

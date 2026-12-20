@@ -1,0 +1,2221 @@
+{
+ "dataEnd": 1797750000000,
+ "dataEndUtc": "2026-12-20 07:00",
+ "source": "api.binance.com/api/v3/klines (1H, 1m before each month) + data.binance.vision spot monthly 1m archives",
+ "rows": [
+  {
+   "coin": "NEARUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "NEARUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "NEARUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LINKUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LINKUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LINKUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ENAUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ENAUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ENAUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PENGUUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PENGUUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PENGUUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BTCUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BTCUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BTCUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ETHUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ETHUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ETHUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BNBUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BNBUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BNBUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SOLUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SOLUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SOLUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XRPUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XRPUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XRPUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DOGEUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DOGEUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DOGEUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ADAUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ADAUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ADAUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TRXUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TRXUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TRXUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AVAXUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AVAXUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AVAXUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DOTUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DOTUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DOTUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "POLUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "POLUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "POLUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LTCUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LTCUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LTCUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BCHUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BCHUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BCHUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "UNIUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "UNIUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "UNIUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ATOMUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ATOMUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ATOMUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ETCUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ETCUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ETCUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XLMUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XLMUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XLMUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FILUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FILUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FILUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "APTUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "APTUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "APTUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ARBUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ARBUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ARBUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "OPUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "OPUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "OPUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "INJUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "INJUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "INJUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SUIUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SUIUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SUIUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SEIUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SEIUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SEIUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TIAUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TIAUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TIAUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "RUNEUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "RUNEUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "RUNEUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AAVEUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AAVEUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AAVEUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FETUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FETUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FETUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "RENDERUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "RENDERUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "RENDERUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "IMXUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "IMXUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "IMXUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "GRTUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "GRTUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "GRTUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ALGOUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ALGOUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ALGOUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "VETUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "VETUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "VETUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "HBARUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "HBARUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "HBARUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ICPUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ICPUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ICPUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "STXUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "STXUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "STXUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "MKRUSDT",
+   "month": 6,
+   "ok": false,
+   "reason": "1H history: ValueError: No 1H candles"
+  },
+  {
+   "coin": "MKRUSDT",
+   "month": 7,
+   "ok": false,
+   "reason": "1H history: ValueError: No 1H candles"
+  },
+  {
+   "coin": "MKRUSDT",
+   "month": 11,
+   "ok": false,
+   "reason": "1H history: ValueError: No 1H candles"
+  },
+  {
+   "coin": "SANDUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SANDUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SANDUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "MANAUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "MANAUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "MANAUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AXSUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AXSUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "AXSUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "GALAUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "GALAUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "GALAUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "CRVUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "CRVUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "CRVUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LDOUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LDOUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "LDOUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PEPEUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PEPEUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PEPEUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SHIBUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SHIBUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SHIBUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "WIFUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "WIFUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "WIFUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BONKUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BONKUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "BONKUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FLOKIUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FLOKIUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "FLOKIUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "JUPUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "JUPUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "JUPUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TONUSDT",
+   "month": 6,
+   "ok": false,
+   "reason": "1H history: ValueError: 1H history does not reach DATA_END"
+  },
+  {
+   "coin": "TONUSDT",
+   "month": 7,
+   "ok": false,
+   "reason": "1H history: ValueError: 1H history does not reach DATA_END"
+  },
+  {
+   "coin": "TONUSDT",
+   "month": 11,
+   "ok": false,
+   "reason": "1H history: ValueError: 1H history does not reach DATA_END"
+  },
+  {
+   "coin": "TAOUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TAOUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "TAOUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "WLDUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "WLDUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "WLDUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ONDOUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ONDOUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ONDOUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PYTHUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PYTHUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "PYTHUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "STRKUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "STRKUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "STRKUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DYDXUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DYDXUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "DYDXUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "COMPUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "COMPUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "COMPUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SNXUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SNXUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "SNXUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "EGLDUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "EGLDUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "EGLDUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "THETAUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "THETAUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "THETAUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ZECUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ZECUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ZECUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XTZUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XTZUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "XTZUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "EOSUSDT",
+   "month": 6,
+   "ok": false,
+   "reason": "1H history: ValueError: No 1H candles"
+  },
+  {
+   "coin": "EOSUSDT",
+   "month": 7,
+   "ok": false,
+   "reason": "1H history: ValueError: No 1H candles"
+  },
+  {
+   "coin": "EOSUSDT",
+   "month": 11,
+   "ok": false,
+   "reason": "1H history: ValueError: No 1H candles"
+  },
+  {
+   "coin": "NEOUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "NEOUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "NEOUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "KAVAUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "KAVAUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "KAVAUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "CAKEUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "CAKEUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "CAKEUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ENSUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ENSUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ENSUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "1INCHUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "1INCHUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "1INCHUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ARUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ARUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ARUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ZROUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ZROUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "ZROUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "JTOUSDT",
+   "month": 6,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "JTOUSDT",
+   "month": 7,
+   "ok": true,
+   "h1_month": 744,
+   "m1": 44640,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  },
+  {
+   "coin": "JTOUSDT",
+   "month": 11,
+   "ok": true,
+   "h1_month": 720,
+   "m1": 43200,
+   "m1_pre": 2880,
+   "h1_total": 4927,
+   "h1_gaps_after_month": 0
+  }
+ ]
+}

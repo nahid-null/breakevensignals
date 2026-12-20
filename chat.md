@@ -745,3 +745,13 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Cancelled: 9 expired, 135 by a 1H close beyond the level; ignored 0. Sanity: 157,248 hourly candles, windows 2,502 long / 2,385 short, valid CISD 552 / 477. All 885 signals re-derived separately.
 - Files/plan62: report, 10 CSVs, charts/ (first 200 signals), plan62-contact-sheet.pdf (50 pages).
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-20 Plan-63 — TEST 1 "BTC market filter" on the Plan-62 CISD baseline (offline, signals only)
+- Owner's brief: research/plan-63/Plan-63.txt (autonomous, no questions; PDF byte-identical to Plan-62). Baseline = unchanged Plan-62 engine (no SL, TP 1.5%). Filters only remove baseline signals: F1 BTC trend (LONG only if last closed BTC 4H close > EMA50, SHORT only if below), F2 24h shock pause (LONG blocked if BTC 24h change <= −3.0%, SHORT if >= +3.0%), F3 both. No tuning, no other variants, no "best" filter.
+- research/plan-63: `fetch.py`, `filters.ts`, `filters.test.ts` (7 tests), `backtest.ts`, `charts.py`, `results/`. Plan-62 candle files were gone, so all data was downloaded again; DATA_END = 20 Dec 2026 07:00 UTC; 216 of 225 coin-months (MKR, EOS no data; TON stops before DATA_END). BTC 1H/4H from 17 April 2026; every 4H candle checked against its 1H candles; BTC values of all 885 signals re-derived separately.
+- Baseline reproduces Plan-62 exactly: 885 signals, 861 TP HIT, 24 STILL OPEN, no status change; open signals now float −9.52% to −59.22% (sum −717.84%); total +573.66% (+485.16% with fees).
+- F1: removed 526 (503 TP HIT, 23 open), kept 359 (358 TP, 1 open), total +484.55% (+448.65% fees). F2: removed 143 (141 TP, 2 open), kept 742 (720 TP, 22 open), total +418.03% (+343.83%). F3: removed 543 (520 TP, 23 open), kept 342 (341 TP, 1 open), total +459.05% (+424.85%).
+- November alone: BASE −143.39%, F1 +234.00% (156 signals, 0 open), F2 −195.52%, F3 +216.00%. June+July: BASE +717.05%, F1 +250.55%, F2 +613.55%, F3 +243.05%. The one open signal no filter removed: BONK long 7 July (−52.45%).
+- Max signals open at once: BASE 61, F1 31, F2 55, F3 31. Worst adverse move 117.02% in every variant (LINK short 1 July, later TP HIT).
+- Files/plan63: report, 9 CSVs, charts/ (24 PNG, one per STILL OPEN signal), plan63-contact-sheet.pdf (6 pages).
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
