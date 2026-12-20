@@ -1,0 +1,6 @@
+pair,side,shift_time_utc,htf_tap,volume_expansion,entry,sl,tp,risk_pct,entry_time_utc,exit_time_utc,status,exit_price,gross_r,net_r,reason
+LINKUSDT,SHORT,2026-10-21 13:30,4H zone,true,12.413,12.5393,12.1605,1.017,2026-10-21 14:15,2026-10-21 14:45,LOSS,12.5393,-1,-1.0991,Stop Loss hit before Take Profit
+NEARUSDT,SHORT,2026-10-05 14:45,Daily level,true,5.019,5.08754,4.88192,1.366,2026-10-05 15:15,2026-10-05 17:45,LOSS,5.08754,-1,-1.0740,Stop Loss hit before Take Profit
+PENGUUSDT,SHORT,2026-09-30 14:15,4H zone,true,0.009929,0.0106153,0.00855639,6.912,2026-09-30 14:45,2026-10-07 12:30,WIN,0.00855639,2,1.9946,Take Profit hit
+PENGUUSDT,LONG,2026-11-02 13:30,4H zone,true,0.007152,0.00710045,0.0072551,0.721,2026-11-02 14:00,2026-11-02 15:45,LOSS,0.00710045,-1,-1.1379,Stop Loss hit before Take Profit
+PENGUUSDT,SHORT,2026-12-14 14:15,4H zone,true,0.003217,0.00325263,0.00314575,1.107,2026-12-14 14:30,2026-12-14 16:30,WIN,0.00314575,2,1.9643,Take Profit hit

@@ -1,0 +1,46 @@
+ROLE: You are an algorithmic trading strategy backtester and signal evaluator.
+STRATEGY: Change in State of Delivery (CISD), Smart Risk methodology (https://youtu.be/IHxsCVwA4Ys).
+
+UNIVERSE:
+- Pairs: LINKUSDT, NEARUSDT, PENGUUSDT, AISHBUSDT
+- Entry timeframe: 15m
+- HTF bias filter: 4H (fallback: Daily/Weekly key levels)
+- Backtest period: last 90 days (use the maximum available history if a pair has less)
+
+DATA RULE (IMPORTANT):
+- Use your own available market data source (historical OHLCV with volume, timestamps in UTC) for all 4 pairs. Do NOT ask me to upload data.
+- Do NOT invent candles, prices or results. If you cannot access real data for a pair, write "DATA NOT AVAILABLE" for that pair and skip it.
+- Mention the data source and the exact date range used, in one line only.
+
+STRICT ENTRY RULES (ALL REQUIRED):
+1. HTF Context: Price first taps/reacts to a 4H/Daily/Weekly key supply/demand or structure zone.
+2. Liquidity Sweep: Before reversal, price sweeps equal highs (for shorts) or equal lows (for longs).
+3. CISD Shift (close-based):
+   - Bearish CISD: after a bullish leg, a strong bearish candle closes below the open/body of the origin candle of that leg.
+   - Bullish CISD: after a bearish leg, a strong bullish candle closes above the open/body of the origin candle of that leg.
+4. Confirmation: Prefer volume expansion on the shift candle + a Fair Value Gap (FVG).
+5. Pullback Entry: Do NOT enter at the break candle. Wait for retracement into the CISD origin zone or FVG, then limit entry. If price never retraces, the signal is skipped.
+
+EXIT & RISK RULES:
+- Stop Loss: beyond the sweep extreme or just outside FVG/origin invalidation.
+- Take Profit: minimum 1:2 R:R, or next opposing liquidity; optional partial at 1:1.5.
+- Session filter: only active liquidity sessions (London/New York overlap); skip choppy ranges.
+- Max 1 open trade per pair; no pyramiding.
+- Fees and slippage: maker 0.02%, taker 0.05%, slippage 0.03% on stop-outs.
+- If SL and TP are both hit inside the same candle, count it as a loss (conservative).
+
+OUTPUT MODE: SIGNAL REPORT ONLY.
+- No long explanations, theory or advice. Give only the report below.
+
+REPORT FORMAT (per pair, then combined):
+1. Total signals/trades
+2. Wins / Losses / Win rate (%)
+3. Profit factor
+4. Expectancy (in R)
+5. Max drawdown (%)
+6. Average R:R
+7. Long vs Short breakdown (trades, win rate)
+8. False CISD signals count (no HTF tap / no sweep / no FVG)
+9. Worst 5 losing trades (date/time, side, entry, SL, exit, reason for loss)
+
+Show results in compact tables. Separate each pair clearly (LINKUSDT, NEARUSDT, PENGUUSDT, AISHBUSDT), then a COMBINED summary table at the end.

@@ -755,3 +755,10 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Max signals open at once: BASE 61, F1 31, F2 55, F3 31. Worst adverse move 117.02% in every variant (LINK short 1 July, later TP HIT).
 - Files/plan63: report, 9 CSVs, charts/ (24 PNG, one per STILL OPEN signal), plan63-contact-sheet.pdf (6 pages).
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-20 Plan-64 — CISD (Smart Risk method) 15m, 4H/Daily/Weekly context (offline, signal report only)
+- Owner's brief: research/plan-64/Plan-64.txt (report only, no questions, no data upload; pairs LINK/NEAR/PENGU/AISHB, last 90 days, 1:2, maker 0.02% / taker 0.05% / 0.03% stop slippage, same-candle SL+TP = loss).
+- research/plan-64: `fetch.py`, `engine.ts` (fixed readings in `RULES`, reuses plan-56 `strong`), `engine.test.ts` (5 tests), `backtest.ts`, `results/`. Data: Binance USDT-M futures 15m/4h/1d, 21 Sep 08:00 – 20 Dec 2026 08:00 UTC + 60 days warm-up. AISHBUSDT is not listed on Binance futures or spot: DATA NOT AVAILABLE.
+- Result: 183 CISD shifts in session, 178 false (no HTF tap 129 / no sweep 171 / no FVG 63), 5 signals, 5 trades: 2 wins / 3 losses (40.0%), profit factor 1.20 after costs, expectancy +0.13R, total +0.65R, max drawdown 2.22% at 1% risk. LINK 0/1, NEAR 0/1, PENGU 2/1. Sample far too small to judge.
+- Files/plan64: report, trades CSV, CISD shifts CSV.
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.

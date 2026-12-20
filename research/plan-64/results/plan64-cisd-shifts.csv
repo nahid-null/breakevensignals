@@ -1,0 +1,184 @@
+pair,time_utc,side,cisd_level,htf_tap,sweep,fvg,volume_expansion,choppy,outcome
+LINKUSDT,2026-09-21 13:30,SHORT,13.024,none,true,true,true,false,FALSE CISD
+LINKUSDT,2026-09-21 15:15,SHORT,12.975,none,false,false,true,false,FALSE CISD
+LINKUSDT,2026-09-22 12:45,LONG,12.96,none,true,true,false,true,FALSE CISD
+LINKUSDT,2026-09-24 15:30,LONG,12.721,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-09-25 12:15,SHORT,14.02,none,false,false,true,false,FALSE CISD
+LINKUSDT,2026-09-25 15:30,SHORT,13.766,none,false,true,false,false,FALSE CISD
+LINKUSDT,2026-09-26 15:30,SHORT,14.319,none,false,true,false,false,FALSE CISD
+LINKUSDT,2026-09-27 12:00,LONG,14.309,none,false,true,false,false,FALSE CISD
+LINKUSDT,2026-09-28 14:00,SHORT,14.537,none,false,true,false,false,FALSE CISD
+LINKUSDT,2026-09-29 15:00,SHORT,15.047,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-09-30 12:30,LONG,14.428,Daily level,false,true,true,true,FALSE CISD
+LINKUSDT,2026-10-05 14:15,SHORT,14.053,none,false,true,true,true,FALSE CISD
+LINKUSDT,2026-10-07 15:45,LONG,13.382,4H zone,false,false,false,false,FALSE CISD
+LINKUSDT,2026-10-09 13:30,SHORT,12.786,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-09 14:15,LONG,12.813,none,false,false,false,false,FALSE CISD
+LINKUSDT,2026-10-09 15:00,SHORT,12.741,none,false,true,false,false,FALSE CISD
+LINKUSDT,2026-10-11 14:15,LONG,12.982,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-13 14:00,LONG,12.984,none,false,false,true,false,FALSE CISD
+LINKUSDT,2026-10-14 12:00,LONG,12.923,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-14 12:30,SHORT,12.88,none,false,true,true,true,FALSE CISD
+LINKUSDT,2026-10-14 13:45,SHORT,12.647,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-15 12:00,LONG,12.068,4H zone,false,false,false,false,FALSE CISD
+LINKUSDT,2026-10-16 12:00,SHORT,12.645,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-16 14:45,SHORT,12.536,Daily level,false,true,true,true,FALSE CISD
+LINKUSDT,2026-10-17 15:15,SHORT,12.006,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-20 13:45,LONG,12.019,none,false,true,true,true,FALSE CISD
+LINKUSDT,2026-10-21 13:30,SHORT,12.392,4H zone,true,true,true,false,LOSS
+LINKUSDT,2026-10-21 14:45,LONG,12.487,none,false,true,true,true,FALSE CISD
+LINKUSDT,2026-10-23 12:00,SHORT,12.048,none,false,false,false,false,FALSE CISD
+LINKUSDT,2026-10-23 13:30,LONG,12.064,4H zone,false,false,true,false,FALSE CISD
+LINKUSDT,2026-10-25 12:15,SHORT,11.342,none,false,false,false,false,FALSE CISD
+LINKUSDT,2026-10-25 14:45,LONG,11.383,4H zone,false,true,true,true,FALSE CISD
+LINKUSDT,2026-10-25 16:45,LONG,11.428,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-27 12:15,LONG,11.357,4H zone,false,true,false,false,FALSE CISD
+LINKUSDT,2026-10-28 12:00,SHORT,11.754,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-10-29 13:30,SHORT,11.63,none,false,false,true,false,FALSE CISD
+LINKUSDT,2026-11-02 13:30,LONG,11.361,4H zone,false,true,true,true,FALSE CISD
+LINKUSDT,2026-11-06 16:00,SHORT,10.913,none,false,false,false,true,FALSE CISD
+LINKUSDT,2026-11-09 15:30,LONG,10.72,none,false,true,false,false,FALSE CISD
+LINKUSDT,2026-11-09 16:15,SHORT,10.69,none,true,true,false,false,FALSE CISD
+LINKUSDT,2026-11-10 15:30,SHORT,10.38,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-11-11 15:00,LONG,10.373,4H zone,true,false,false,true,FALSE CISD
+LINKUSDT,2026-11-12 13:45,SHORT,9.895,none,false,false,true,false,FALSE CISD
+LINKUSDT,2026-11-12 15:00,SHORT,9.837,none,false,false,false,false,FALSE CISD
+LINKUSDT,2026-11-13 13:30,LONG,10.007,Weekly level,false,true,true,false,FALSE CISD
+LINKUSDT,2026-11-16 13:30,LONG,9.105,none,false,false,false,true,FALSE CISD
+LINKUSDT,2026-11-19 13:45,LONG,9.236,none,false,false,false,true,FALSE CISD
+LINKUSDT,2026-11-19 14:15,SHORT,9.222,4H zone,false,false,true,true,FALSE CISD
+LINKUSDT,2026-11-20 13:45,LONG,8.758,4H zone,false,true,true,false,FALSE CISD
+LINKUSDT,2026-11-22 14:00,LONG,8.794,none,false,false,false,false,FALSE CISD
+LINKUSDT,2026-11-25 14:45,LONG,8.583,4H zone,false,false,true,false,FALSE CISD
+LINKUSDT,2026-11-25 16:45,LONG,8.682,none,false,true,false,true,FALSE CISD
+LINKUSDT,2026-11-29 13:15,LONG,9.163,4H zone,false,true,true,false,FALSE CISD
+LINKUSDT,2026-12-01 15:00,SHORT,9.144,none,false,false,true,false,FALSE CISD
+LINKUSDT,2026-12-02 14:00,SHORT,8.968,none,false,true,true,false,FALSE CISD
+LINKUSDT,2026-12-02 15:00,SHORT,8.908,none,false,true,true,true,FALSE CISD
+LINKUSDT,2026-12-03 13:00,LONG,8.358,4H zone,false,true,true,false,FALSE CISD
+LINKUSDT,2026-12-04 13:45,SHORT,8.516,none,true,false,false,false,FALSE CISD
+LINKUSDT,2026-12-05 14:00,LONG,7.219,4H zone,false,true,false,false,FALSE CISD
+LINKUSDT,2026-12-05 16:45,LONG,7.112,4H zone,false,true,false,false,FALSE CISD
+LINKUSDT,2026-12-08 14:15,SHORT,7.474,none,false,false,true,false,FALSE CISD
+LINKUSDT,2026-12-10 14:00,SHORT,7.404,none,false,false,false,false,FALSE CISD
+LINKUSDT,2026-12-14 15:45,SHORT,7.207,4H zone,false,true,true,false,FALSE CISD
+LINKUSDT,2026-12-19 16:00,SHORT,7.964,none,false,true,false,true,FALSE CISD
+NEARUSDT,2026-09-23 15:45,SHORT,4.434,Daily level,false,true,true,true,FALSE CISD
+NEARUSDT,2026-09-25 14:00,SHORT,5.08,none,false,false,true,false,FALSE CISD
+NEARUSDT,2026-09-27 13:00,SHORT,5.152,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-09-28 14:15,SHORT,5.159,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-09-30 15:45,LONG,5.26,none,false,true,false,false,FALSE CISD
+NEARUSDT,2026-10-04 14:15,SHORT,4.857,Daily level,false,true,false,false,FALSE CISD
+NEARUSDT,2026-10-05 14:45,SHORT,5.005,Daily level,true,true,true,false,LOSS
+NEARUSDT,2026-10-12 15:30,SHORT,5.574,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-10-13 12:45,LONG,5.099,Daily level,false,true,false,false,FALSE CISD
+NEARUSDT,2026-10-13 14:00,LONG,5.072,Daily level,false,false,true,false,FALSE CISD
+NEARUSDT,2026-10-13 15:45,SHORT,5.012,none,false,false,true,true,FALSE CISD
+NEARUSDT,2026-10-14 12:30,SHORT,5.09,none,false,true,true,true,FALSE CISD
+NEARUSDT,2026-10-16 14:45,SHORT,5.243,none,false,true,false,true,FALSE CISD
+NEARUSDT,2026-10-20 13:45,LONG,4.707,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-10-21 12:15,LONG,5.19,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-10-21 15:45,LONG,5.371,none,false,false,true,false,FALSE CISD
+NEARUSDT,2026-10-22 12:15,LONG,4.998,none,false,false,true,false,FALSE CISD
+NEARUSDT,2026-10-22 13:00,SHORT,4.971,none,false,false,true,false,FALSE CISD
+NEARUSDT,2026-10-23 13:30,LONG,4.945,4H zone,false,false,true,true,FALSE CISD
+NEARUSDT,2026-10-25 13:15,SHORT,4.452,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-10-27 12:15,LONG,4.487,4H zone,false,true,true,false,FALSE CISD
+NEARUSDT,2026-10-27 15:15,LONG,4.541,4H zone,false,true,true,false,FALSE CISD
+NEARUSDT,2026-10-28 12:00,SHORT,4.651,4H zone,false,true,true,false,FALSE CISD
+NEARUSDT,2026-10-29 12:00,SHORT,4.401,none,false,true,false,false,FALSE CISD
+NEARUSDT,2026-10-30 12:30,SHORT,4.311,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-10-30 13:45,LONG,4.293,none,false,false,true,false,FALSE CISD
+NEARUSDT,2026-11-03 16:00,SHORT,3.845,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-11-04 14:30,LONG,4.024,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-11-08 13:30,SHORT,3.695,none,false,true,true,true,FALSE CISD
+NEARUSDT,2026-11-09 16:15,SHORT,3.605,none,true,true,true,false,FALSE CISD
+NEARUSDT,2026-11-11 13:45,LONG,3.765,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-11-12 14:45,LONG,3.392,none,false,true,false,false,FALSE CISD
+NEARUSDT,2026-11-20 13:45,LONG,2.957,4H zone,false,true,true,false,FALSE CISD
+NEARUSDT,2026-11-21 15:15,SHORT,2.902,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-11-24 15:00,SHORT,2.872,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-11-25 16:30,SHORT,2.724,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-11-25 16:45,LONG,2.745,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-11-27 13:00,SHORT,3.108,4H zone,false,true,false,true,FALSE CISD
+NEARUSDT,2026-11-29 14:30,LONG,2.971,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-11-30 13:45,SHORT,2.956,4H zone,false,true,true,false,FALSE CISD
+NEARUSDT,2026-11-30 15:00,SHORT,2.92,none,false,false,true,false,FALSE CISD
+NEARUSDT,2026-11-30 16:00,LONG,2.961,4H zone,false,true,true,false,FALSE CISD
+NEARUSDT,2026-12-03 16:45,SHORT,3.423,Daily level,false,true,false,false,FALSE CISD
+NEARUSDT,2026-12-05 13:45,LONG,2.656,4H zone,false,true,true,false,FALSE CISD
+NEARUSDT,2026-12-05 16:45,LONG,2.638,4H zone,false,true,false,false,FALSE CISD
+NEARUSDT,2026-12-07 15:30,LONG,2.768,Daily level,false,true,true,false,FALSE CISD
+NEARUSDT,2026-12-08 15:45,LONG,2.917,none,false,false,true,false,FALSE CISD
+NEARUSDT,2026-12-10 13:15,LONG,2.771,4H zone,false,false,true,false,FALSE CISD
+NEARUSDT,2026-12-10 14:00,SHORT,2.741,none,false,false,false,false,FALSE CISD
+NEARUSDT,2026-12-12 14:45,SHORT,2.525,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-12-13 16:15,SHORT,2.511,none,false,true,false,false,FALSE CISD
+NEARUSDT,2026-12-17 14:45,LONG,2.301,none,false,true,true,true,FALSE CISD
+NEARUSDT,2026-12-19 13:15,SHORT,2.397,none,false,true,true,false,FALSE CISD
+NEARUSDT,2026-12-19 16:00,SHORT,2.376,Daily level,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-09-22 14:15,SHORT,0.009113,4H zone,false,true,false,true,FALSE CISD
+PENGUUSDT,2026-09-24 14:15,LONG,0.010066,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-09-24 14:45,SHORT,0.009932,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-09-27 13:00,SHORT,0.010211,4H zone,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-09-28 12:00,LONG,0.009607,4H zone,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-09-28 14:00,SHORT,0.00992,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-09-29 15:15,SHORT,0.009866,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-09-30 12:45,LONG,0.010292,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-09-30 14:15,SHORT,0.010032,4H zone,true,true,true,false,WIN
+PENGUUSDT,2026-10-02 13:30,LONG,0.009912,none,false,false,true,true,FALSE CISD
+PENGUUSDT,2026-10-03 12:00,LONG,0.009099,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-10-05 14:15,SHORT,0.009785,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-10-06 12:15,SHORT,0.009564,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-10-06 15:45,SHORT,0.009582,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-10-07 13:15,SHORT,0.008582,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-10-09 14:15,LONG,0.008022,none,false,false,true,false,FALSE CISD
+PENGUUSDT,2026-10-10 14:15,LONG,0.00831,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-10-11 13:00,SHORT,0.008144,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-10-11 15:00,SHORT,0.008088,none,false,false,true,false,FALSE CISD
+PENGUUSDT,2026-10-12 14:00,SHORT,0.008017,none,false,false,true,false,FALSE CISD
+PENGUUSDT,2026-10-13 14:00,LONG,0.007798,4H zone,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-10-14 12:30,SHORT,0.007757,none,false,true,true,true,FALSE CISD
+PENGUUSDT,2026-10-14 13:45,SHORT,0.007589,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-10-16 12:00,SHORT,0.007711,Daily level,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-10-17 15:15,SHORT,0.007529,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-10-19 12:00,LONG,0.007486,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-10-20 13:45,LONG,0.007562,none,false,true,true,true,FALSE CISD
+PENGUUSDT,2026-10-21 14:30,LONG,0.008131,none,false,true,true,true,FALSE CISD
+PENGUUSDT,2026-10-24 13:15,SHORT,0.007657,none,false,false,false,true,FALSE CISD
+PENGUUSDT,2026-10-27 12:15,LONG,0.00745,4H zone,false,true,true,true,FALSE CISD
+PENGUUSDT,2026-10-28 12:00,SHORT,0.007789,Daily level,false,true,true,true,FALSE CISD
+PENGUUSDT,2026-10-29 12:30,LONG,0.007715,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-10-30 16:30,SHORT,0.007361,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-10-31 13:45,SHORT,0.007298,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-10-31 16:45,SHORT,0.007365,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-11-02 13:00,SHORT,0.007138,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-11-02 13:30,LONG,0.007192,4H zone,true,true,true,false,LOSS
+PENGUUSDT,2026-11-03 16:30,SHORT,0.006995,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-11-04 14:30,LONG,0.007208,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-11-05 14:00,SHORT,0.0071,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-11-07 13:45,SHORT,0.006427,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-11-10 15:30,SHORT,0.006264,none,true,true,true,false,FALSE CISD
+PENGUUSDT,2026-11-12 14:15,SHORT,0.006036,none,false,false,true,false,FALSE CISD
+PENGUUSDT,2026-11-12 15:00,SHORT,0.006014,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-11-15 13:45,SHORT,0.004951,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-11-15 16:15,LONG,0.004866,4H zone,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-11-16 16:00,SHORT,0.004832,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-11-23 16:30,SHORT,0.00465,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-11-24 15:00,SHORT,0.00422,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-11-25 14:45,LONG,0.004073,4H zone,false,false,true,false,FALSE CISD
+PENGUUSDT,2026-11-29 14:30,LONG,0.004296,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-11-30 16:45,LONG,0.004348,none,false,false,false,true,FALSE CISD
+PENGUUSDT,2026-12-01 15:00,SHORT,0.004473,Daily level,false,false,true,true,FALSE CISD
+PENGUUSDT,2026-12-02 15:00,SHORT,0.004466,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-12-02 16:30,LONG,0.004463,none,false,false,true,false,FALSE CISD
+PENGUUSDT,2026-12-03 15:15,LONG,0.004207,none,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-12-05 14:00,LONG,0.003288,4H zone,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-12-05 16:45,LONG,0.003262,4H zone,false,true,false,false,FALSE CISD
+PENGUUSDT,2026-12-06 16:00,LONG,0.003577,none,false,false,false,false,FALSE CISD
+PENGUUSDT,2026-12-09 14:30,LONG,0.003362,4H zone,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-12-14 14:15,SHORT,0.003209,4H zone,true,true,true,false,WIN
+PENGUUSDT,2026-12-15 15:00,SHORT,0.00304,none,false,true,true,false,FALSE CISD
+PENGUUSDT,2026-12-16 16:45,LONG,0.003094,none,false,true,false,true,FALSE CISD
+PENGUUSDT,2026-12-18 14:00,SHORT,0.003215,none,false,false,true,false,FALSE CISD
+PENGUUSDT,2026-12-19 15:30,LONG,0.003411,none,false,true,false,false,FALSE CISD
