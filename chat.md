@@ -762,3 +762,13 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Result: 183 CISD shifts in session, 178 false (no HTF tap 129 / no sweep 171 / no FVG 63), 5 signals, 5 trades: 2 wins / 3 losses (40.0%), profit factor 1.20 after costs, expectancy +0.13R, total +0.65R, max drawdown 2.22% at 1% risk. LINK 0/1, NEAR 0/1, PENGU 2/1. Sample far too small to judge.
 - Files/plan64: report, trades CSV, CISD shifts CSV.
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-20 Plan-65 — CISD (Smart Risk method) 15m with BTC market-bias filter, 12 pairs, last 180 days (offline, signal report only)
+- Owner's brief: research/plan-65/Plan-65.txt (report only; fixed definitions for ATR, equal levels, sweep, HTF zone, origin candle, shift candle, volume, FVG, entry; mandatory BTC filter: 4H EMA50 + swings bias, 15m volatility spike, 30-day correlation >= 0.3; run A without / run B with the filter).
+- research/plan-65: `fetch.py`, `engine.ts` (all numbers in `P`), `engine.test.ts` (6 tests), `backtest.ts`, `results/`. Data: Binance USDT-M futures 15m/4h/1d, 23 Jun 08:30 – 20 Dec 2026 08:30 UTC + 60 days warm-up, 11 pairs + BTCUSDT complete; AISHBUSDT not listed: DATA NOT AVAILABLE.
+- Exits: 50% at 1:1.5, stop to breakeven, rest at exactly 1:2; SL = sweep extreme + 0.1 x ATR; win = positive after costs.
+- Result: 1,856 CISD shifts in session, 1,626 false (no HTF tap 31 / no sweep 1,535 / no FVG 704), 60 without volume expansion. A: 169 signals, 123 trades, 52 wins / 71 losses (42.3%), PF 0.96, −0.03R per trade, −3.43R, max drawdown 22.37%. B: 118 signals blocked (35 bias / 83 spike / 0 correlation), 51 signals, 36 trades, 17 / 19 (47.2%), PF 1.09, +0.05R per trade, +1.83R, max drawdown 5.04%.
+- BTC bias (run A): BULLISH 27 trades 14.8% −20.40R; BEARISH 17 trades 41.2% −0.55R; NEUTRAL 79 trades 51.9% +17.51R.
+- Trades were not re-derived by a second independent calculation.
+- Files/plan65: report, trades CSV for A and B, CISD shifts CSV.
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
