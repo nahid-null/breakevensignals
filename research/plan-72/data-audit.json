@@ -1,0 +1,75 @@
+{
+ "source": "Binance USDT-M futures public klines (fapi.binance.com)",
+ "dataEnd": 1797861600000,
+ "tick": {
+  "NEARUSDT": "0.0010",
+  "LINKUSDT": "0.001",
+  "PENGUUSDT": "0.0000010"
+ },
+ "missing": [],
+ "files": {
+  "NEARUSDT-1h": {
+   "candles": 7094,
+   "first": 1772323200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "NEARUSDT-5m": {
+   "candles": 60648,
+   "first": 1779667200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "NEARUSDT-1m": {
+   "candles": 303240,
+   "first": 1779667200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "LINKUSDT-1h": {
+   "candles": 7094,
+   "first": 1772323200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "LINKUSDT-5m": {
+   "candles": 60648,
+   "first": 1779667200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "LINKUSDT-1m": {
+   "candles": 303240,
+   "first": 1779667200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "PENGUUSDT-1h": {
+   "candles": 7094,
+   "first": 1772323200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "PENGUUSDT-5m": {
+   "candles": 60648,
+   "first": 1779667200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  },
+  "PENGUUSDT-1m": {
+   "candles": 303240,
+   "first": 1779667200000,
+   "lastClose": 1797861600000,
+   "gaps": [],
+   "missingCandles": 0
+  }
+ }
+}

@@ -827,3 +827,13 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - `check.py` recalculated 21,675 orders of all versions: 0 differences (3,310 5M-entry orders that never entered not rechecked). Signal detection not re-derived by a second program.
 - Files/plan71: report, summary CSV (version x pair x year), trades CSV, base signals CSV. Plan-67 still open (not started).
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-21 Plan-72 — Supply & Demand (1H zone) + 5M FVG, RR 1:5 (offline, signal report only)
+- Owner's brief: research/plan-72/Plan-72.txt + SD_FVG_Strategy_EN.pdf + supply_demand_flux_1h_4h.pine (no question boxes; follow the PDF line by line, like a live bot; signal report: signals, TP, SL; NEARUSDT, LINKUSDT, PENGUUSDT; June, July, November 2026).
+- research/plan-72: `fetch.py`, `engine.ts` (line-by-line port of the Flux Charts zone code on 1H with 4H off + the PDF's signal candle, FVG grading, retest, cancels; all numbers in `R`), `engine.test.ts` (7 tests), `backtest.ts`, `check.py`, `results/`. Data: Binance USDT-M futures 1h from 1 Mar 2026, 5m + 1m from 25 May 2026, to 21 Dec 2026 14:00 UTC, no gaps.
+- Open points fixed before the run (report section 10): FVG must form after the 1H signal candle closes; 4h to find the FVG + 4h for the retest; cancel when the 1H zone breaks before entry; the Pine takes the zone 5 candles before the 4th momentum candle (code followed); every signal counted alone; costs taker 0.05% / maker 0.02% / 0.02% stop slippage, no funding.
+- Result (main): 6,552 closed 1H candles, 327 closed inside an unbroken zone, 26 valid signal candles; no perfect FVG 8, zone broken 6, extreme candle 5; 7 signals, 1 TP / 6 SL (14.3%), 0 open; −1R before costs, −5.90R after. June 4 signals 1/3, July 1 0/1, November 2 0/2. NEAR 0/2, LINK 0/3, PENGU 1/1. BUY 0/2, SELL 1/4.
+- Waiting-time information: 1h + 1h 4 signals 1/3; 12h + 12h 10 signals 1/9.
+- `check.py` re-tested all 78 rows (26 signal candles x 3 runs; 21 entries) on raw candles: 0 differences. Zone drawing not re-derived by a second program and not compared with a TradingView export.
+- Files/plan72: report + signals CSV. Plan-67 still open (not started).
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
