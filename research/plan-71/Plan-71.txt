@@ -1,0 +1,18 @@
+Run this backtest directly. Do not open a question box, ask questions or wait for plan approval. If something is unclear, choose the most conservative option, write it in the report and continue. Offline research only: do not touch the live bot, and keep Live Trading OFF.
+
+Base: the Plan-70 rules (4H order block only, TP 3R).
+Data: use the data you already have, January 2023 to now.
+Coins: the 16 pairs from Plan-67. If no list exists: BTC, ETH, SOL, BNB, XRP, ADA, DOGE, AVAX, LINK, NEAR, DOT, LTC, BCH, ATOM, UNI, APT (USDT).
+
+Test each filter ALONE against the base:
+1. Trade only with the 4H swing trend
+2. First tap of the order block only
+3. CISD move must leave an FVG
+4. SL distance between 0.5 and 3 ATR
+5. London and New York sessions only
+
+Test each entry ALONE: origin zone edge (base), 50% of origin zone, 5M CISD inside the zone.
+
+Choose filters using 2023-2024 only. Then test the chosen combination once on 2025 to now. No look-ahead. Include fees, slippage and funding. Fill a limit order only if price trades beyond it. If SL and TP hit in one candle, count SL.
+
+Report per version, coin and year: trades, TP, SL, win rate, profit factor, net R, max drawdown, longest losing streak. Say clearly which filters did not help. If data is missing, report it; never invent results.

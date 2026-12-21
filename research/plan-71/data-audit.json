@@ -1,0 +1,534 @@
+{
+ "source": "Binance USDT-M futures public klines and funding-rate history (fapi.binance.com; complete 1m months from data.binance.vision)",
+ "dataEnd": 1797839100000,
+ "tick": {
+  "LINKUSDT": "0.001",
+  "NEARUSDT": "0.0010",
+  "PENGUUSDT": "0.0000010",
+  "ETHUSDT": "0.01",
+  "SOLUSDT": "0.0100",
+  "AVAXUSDT": "0.0010",
+  "DOGEUSDT": "0.000010",
+  "SUIUSDT": "0.000100",
+  "APTUSDT": "0.00010",
+  "INJUSDT": "0.001000",
+  "ARBUSDT": "0.000010",
+  "XRPUSDT": "0.0001",
+  "ADAUSDT": "0.00010",
+  "DOTUSDT": "0.000100",
+  "OPUSDT": "0.0000100"
+ },
+ "missing": [
+  "AISHBUSDT"
+ ],
+ "files": {
+  "LINKUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "re-used from Plan-70": 1
+   }
+  },
+  "LINKUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "re-used from Plan-70": 1
+   }
+  },
+  "LINKUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "re-used from Plan-70": 1
+   }
+  },
+  "NEARUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "re-used from Plan-70": 1
+   }
+  },
+  "NEARUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "re-used from Plan-70": 1
+   }
+  },
+  "NEARUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "re-used from Plan-70": 1
+   }
+  },
+  "PENGUUSDT-15m": {
+   "candles": 70430,
+   "first": 1734452100000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "PENGUUSDT-4h": {
+   "candles": 4401,
+   "first": 1734451200000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "PENGUUSDT-1m": {
+   "candles": 1056450,
+   "first": 1734452100000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "before listing": 23,
+    "archive": 24,
+    "api": 1
+   }
+  },
+  "ETHUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "ETHUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "ETHUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "SOLUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "SOLUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "SOLUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "AVAXUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "AVAXUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "AVAXUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "DOGEUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "DOGEUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "DOGEUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "SUIUSDT-15m": {
+   "candles": 127455,
+   "first": 1683129600000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "SUIUSDT-4h": {
+   "candles": 7965,
+   "first": 1683129600000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "SUIUSDT-1m": {
+   "candles": 1911825,
+   "first": 1683129600000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "before listing": 4,
+    "archive": 43,
+    "api": 1
+   }
+  },
+  "APTUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "APTUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "APTUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "INJUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "INJUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "INJUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "ARBUSDT-15m": {
+   "candles": 131395,
+   "first": 1679583600000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "ARBUSDT-4h": {
+   "candles": 8212,
+   "first": 1679572800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "ARBUSDT-1m": {
+   "candles": 1970924,
+   "first": 1679583660000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "before listing": 2,
+    "archive": 45,
+    "api": 1
+   }
+  },
+  "XRPUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "XRPUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "XRPUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "ADAUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "ADAUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "ADAUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "DOTUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "DOTUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "DOTUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "OPUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "OPUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {}
+  },
+  "OPUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "missingCandles": 0,
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  }
+ },
+ "funding": {
+  "LINKUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "NEARUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "PENGUUSDT": {
+   "payments": 4401,
+   "first": 1734451200000,
+   "last": 1797825600002
+  },
+  "ETHUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "SOLUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "AVAXUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "DOGEUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "SUIUSDT": {
+   "payments": 3983,
+   "first": 1683129600011,
+   "last": 1797811200001
+  },
+  "APTUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "INJUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "ARBUSDT": {
+   "payments": 4107,
+   "first": 1679558400001,
+   "last": 1797811200001
+  },
+  "XRPUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "ADAUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "DOTUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  },
+  "OPUSDT": {
+   "payments": 4351,
+   "first": 1672531200000,
+   "last": 1797811200001
+  }
+ },
+ "listed": {
+  "LINKUSDT": 1579248000000,
+  "NEARUSDT": 1602748800000,
+  "PENGUUSDT": 1734452100000,
+  "ETHUSDT": 1574840700000,
+  "SOLUSDT": 1600066800000,
+  "AVAXUSDT": 1600844400000,
+  "DOGEUSDT": 1594371600000,
+  "SUIUSDT": 1683072000000,
+  "APTUSDT": 1666076400000,
+  "INJUSDT": 1660633200000,
+  "ARBUSDT": 1679554800000,
+  "XRPUSDT": 1578298800000,
+  "ADAUSDT": 1580457600000,
+  "DOTUSDT": 1598079600000,
+  "OPUSDT": 1654066800000
+ }
+}
