@@ -1,0 +1,4 @@
+Follow the attached PDF exactly. Run a signal-only backtest on NEARUSDT and LINKUSDT for June, July and November 2026.
+Give the full report
+Signal CSV File.
+Don't open any questionchatbox.

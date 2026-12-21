@@ -793,3 +793,14 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - `check.py` recalculated all 473 results from the 1m candles: 0 differences. Signal detection not re-derived by a second program.
 - Files/plan68: report + signals CSV. Plan-67 (Order Block + LTF CISD, 2023 to now) was read but not started; it is still open.
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-21 Plan-69 — CISD Strategy, 15M entry, 4H filter (offline, signal report only)
+- Owner's brief: research/plan-69/Plan-69.txt + BOS_Retest_Strategy_1.pdf (follow the PDF exactly; signal-only backtest; NEARUSDT + LINKUSDT; June, July, November 2026; full report + signal CSV; no question boxes).
+- research/plan-69: `fetch.py`, `engine.ts` (all numbers in `R`), `engine.test.ts` (6 tests), `backtest.ts`, `check.py`, `results/`. Data: Binance USDT-M futures 15m + 4h, 1m for entries/exits, to 21 Dec 2026 07:00 UTC, no gaps; each month run with exactly 30 earlier days.
+- Rules: PDF as written (swing 2 each side; equal highs/lows within 0.25 x ATR14; delivery leg that swept them; origin zone = open to wick of its first candle; CISD = strong 60% candle closing beyond the origin open; 4H zone tap within 32 candles; limit at the first zone edge; SL = sweep extreme + 0.1 ATR; TP 3R; 07:00–20:00 UTC; cancels; maker 0.02% / taker 0.05% / 0.02% stop slippage). Open points fixed in the report section 10 (4H zones = FVG / order block / swing level; equal levels searched 96 candles back; close-back within 3 candles is a tag because the PDF allows "or the reversal breaks the origin").
+- Result (main, TP 3R): 2,519 CISD candles, 1,369 in session, 1,283 rejected (no sweep 798 / no tap + no sweep 449 / no tap 36); 86 signals, 51 trades, 17 TP / 34 SL (33.3%), 0 open, 5 not filled, 30 skipped (pair busy); PF 1.39, +0.28R per trade, +17R before costs, +14.14R after, max drawdown 5.19% at 1% risk. NEAR 8/13 (+10.28R), LINK 9/21 (+3.86R). June 6/13 (+4.04R), July 5/8 (+5.90R), November 6/13 (+4.20R). LONG 8/13 (+9.77R), SHORT 9/21 (+4.37R).
+- Variants: TP 2R 54 trades PF 1.08 (+2.92R); next liquidity 6 trades −2.92R; 50% off at 1.5R 51 trades PF 1.20 (+6.41R); FVG entry 40 trades PF 0.92 (−2.46R).
+- Only 51 trades: under the owner's Plan-66 reliability rule (100+ out-of-sample trades, PF >= 1.3) the strategy is NOT called profitable yet.
+- `check.py` recalculated all 238 orders of all variants from the 1m candles: 0 differences. Signal detection not re-derived by a second program.
+- Files/plan69: report, signals CSV, trades CSV (all variants), rejected CISD CSV. Plan-67 still open (not started).
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.

@@ -1,0 +1,40 @@
+{
+ "source": "Binance USDT-M futures public klines (fapi.binance.com)",
+ "dataEnd": 1797836400000,
+ "tick": {
+  "LINKUSDT": "0.001",
+  "NEARUSDT": "0.0010"
+ },
+ "files": {
+  "NEARUSDT-15m": {
+   "candles": 25372,
+   "first": 1775001600000,
+   "lastClose": 1797836400000
+  },
+  "NEARUSDT-4h": {
+   "candles": 1585,
+   "first": 1775001600000,
+   "lastClose": 1797825600000
+  },
+  "NEARUSDT-1m": {
+   "candles": 292740,
+   "first": 1780272000000,
+   "lastClose": 1797836400000
+  },
+  "LINKUSDT-15m": {
+   "candles": 25372,
+   "first": 1775001600000,
+   "lastClose": 1797836400000
+  },
+  "LINKUSDT-4h": {
+   "candles": 1585,
+   "first": 1775001600000,
+   "lastClose": 1797825600000
+  },
+  "LINKUSDT-1m": {
+   "candles": 292740,
+   "first": 1780272000000,
+   "lastClose": 1797836400000
+  }
+ }
+}
