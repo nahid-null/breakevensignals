@@ -52,4 +52,5 @@ Open:
 - [x] Plan-66: CISD (Smart Risk method) 15m, BTC filter, fixed 1:3, last 365 days on 15 futures pairs (AISHB not available): with filter 76 trades PF 1.27 +15.33R; without 277 trades PF 0.95; out-of-sample only 19 trades, so not called profitable; report and CSVs in Files/plan66
 - [x] Plan-68: 15M BOS + Origin Break + Retest (1H filter) futures backtest, June/July/November on NEAR/LINK/PENGU (473 signals, 71 TP / 263 SL / 139 not filled, −50R before fees); report and CSV in Files/plan68
 - [x] Plan-69: CISD Strategy 15M entry / 4H filter futures backtest, June/July/November on NEAR/LINK (86 signals, 51 trades, 17 TP / 34 SL, PF 1.39, +14.14R after costs; sample too small to call profitable); report and CSVs in Files/plan69
+- [x] Plan-70: CISD 15M entry only inside 4H order blocks, January 2023 to now on NEAR/LINK, compared with the previous version (new: 638 signals, 461 trades, 141 TP / 320 SL, PF 1.23, +77.26R after costs; previous: 952 trades, PF 1.04, +31.99R); report and CSVs in Files/plan70
 - [ ] Plan-67: Order Block + lower-timeframe CISD study (16 pairs, 2023 to now, comparisons A–L): brief read, not started

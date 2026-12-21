@@ -1,0 +1,58 @@
+{
+ "source": "Binance USDT-M futures public klines (fapi.binance.com; complete 1m months from data.binance.vision)",
+ "dataEnd": 1797839100000,
+ "tick": {
+  "LINKUSDT": "0.001",
+  "NEARUSDT": "0.0010"
+ },
+ "files": {
+  "NEARUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "monthFiles": {}
+  },
+  "NEARUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "monthFiles": {}
+  },
+  "NEARUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  },
+  "LINKUSDT-15m": {
+   "candles": 142207,
+   "first": 1669852800000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "monthFiles": {}
+  },
+  "LINKUSDT-4h": {
+   "candles": 8887,
+   "first": 1669852800000,
+   "lastClose": 1797825600000,
+   "gaps": [],
+   "monthFiles": {}
+  },
+  "LINKUSDT-1m": {
+   "candles": 2088465,
+   "first": 1672531200000,
+   "lastClose": 1797839100000,
+   "gaps": [],
+   "monthFiles": {
+    "archive": 47,
+    "api": 1
+   }
+  }
+ }
+}

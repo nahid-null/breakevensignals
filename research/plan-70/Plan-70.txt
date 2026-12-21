@@ -1,0 +1,2 @@
+The PDF has changed: take a signal ONLY when the 15M sweep candle is inside or touching a valid 4H order block. Re-run the backtest from January 2023 to now on NEARUSDT and LINKUSDT with the same report, and compare it with the previous version. 
+Don't open any questionchatbox.
