@@ -783,3 +783,13 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - Every trade outcome in all 8 runs (1,481 trades) recalculated by `check.py`: 0 differences. Signal detection not re-derived by a second program.
 - Files/plan66: report, trades CSV (main), trades CSV (all runs), CISD shifts CSV.
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## 2026-12-21 Plan-68 — 15M BOS + Origin Break + Retest with 1H filter (offline, signal report only)
+- Owner's brief: research/plan-68/Plan-68.txt + BOS_Retest_Strategy.pdf (no questions; June, July, November; NEARUSDT, LINKUSDT, PENGUUSDT; "like a live bot"; report total signals / wins / SL).
+- research/plan-68: `fetch.py`, `engine.ts`, `engine.test.ts` (6 tests), `backtest.ts`, `check.py`, `results/`. Data: Binance USDT-M futures 15m + 1h from 1 Apr 2026, 1m from 1 Jun 2026, to 21 Dec 2026 07:00 UTC, no gaps.
+- Rules: PDF as written (swing 2 each side, BOS by close, origin zone of the delivery leg, break candle = first close beyond the zone and a 60% momentum candle, 1H FVG / order block reached and unbroken, limit entry at the near zone edge, SL = 50% of the candle before the break + 1 tick, TP exactly 1:3, cancel on TP-first / 20 candles / close beyond zone). News and wide-spread cancels not applied (no data).
+- Result: 473 signals, 334 entries filled, 71 TP / 263 SL (21.3%), 139 not filled (129 TP level reached first, 10 no retest), 0 open; −50R before fees, −104.87R after. June 172 signals 29/97; July 156 22/86; November 145 20/80. NEAR 24/90, LINK 22/81, PENGU 25/92. SELL 35/118, BUY 36/145.
+- As one account with the PDF's risk rules (one trade per coin, stop for the day after 2 losses): 270 orders, 181 filled, 36 TP / 145 SL, −37R (−65.07R after fees).
+- `check.py` recalculated all 473 results from the 1m candles: 0 differences. Signal detection not re-derived by a second program.
+- Files/plan68: report + signals CSV. Plan-67 (Order Block + LTF CISD, 2023 to now) was read but not started; it is still open.
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.

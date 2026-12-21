@@ -1,0 +1,15 @@
+Firts of all i want dont open any qestion chatbox. Just Do the backtest.
+
+I Have attached a Stragy PDf file, yu wll read it carefully and do entry take profit and sl exactly where its saying.
+You will backtest i June, July and November.
+Yur bcaktesting Coin is 
+NEARUSDT,
+LINKUSDT,
+PENGUUSDT
+
+Backtest and do it like its sworking on live bot.
+The gie me total signal , ttal win, total sl .
+
+Remeber your work is bcajtest the stragy sifnal , I wnt the signal report properly.
+
+No question chatbox.
