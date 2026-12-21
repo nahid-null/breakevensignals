@@ -1,0 +1,12 @@
+Firts of all don't open any question chatbox. Just do the backtest without ny question chatbox.
+I Have attached a stargy pdf file, carefully read it and memorize the example image.
+Then run bavktest . You will bacjtest in June, July and November.
+
+You will backtest it in 
+NEARUSDT
+LINKUSDT
+PENGUUSDT
+
+Your wwork is backtest and give me the signal report.
+How many signal come, how many signal hit tp and how many signal hit sl.
+Follow the stragy line  by line, and work it like its worki on live bot.

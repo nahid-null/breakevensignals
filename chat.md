@@ -837,3 +837,12 @@ Jun/Jul/Aug/Sep/Nov 2026, 132/132 coins: 49 signals (26 TP, 23 SL), 43 trades (2
 - `check.py` re-tested all 78 rows (26 signal candles x 3 runs; 21 entries) on raw candles: 0 differences. Zone drawing not re-derived by a second program and not compared with a TradingView export.
 - Files/plan72: report + signals CSV. Plan-67 still open (not started).
 - Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
+
+## Plan-73 — 4H Supply & Demand, entry at the signal candle close, RR 1:5 (offline backtest, signal report only) — 21 Dec 2026
+- Owner's brief: research/plan-73/Plan-73.txt + SD_4H_Strategy_EN.pdf + supply_demand_flux_1h_4h.pine (byte-identical to the Plan-72 Pine; no question boxes; follow the PDF line by line, like a live bot; signal report: signals, TP, SL; NEARUSDT, LINKUSDT, PENGUUSDT; June, July, November 2026).
+- research/plan-73: `fetch.py`, `engine.ts` (the Plan-72 zone port copied unchanged with the candle length as a parameter, run on 4H; `judge`/`candidates` for the PDF checklist; all numbers in `R`), `engine.test.ts` (8 tests, incl. the PDF's BUY and SELL examples to the exact levels and zone parity with Plan-72), `backtest.ts`, `check.py`, `results/`. Data: Binance USDT-M futures 4h from 1 Jan 2025, 1m from 1 Jun 2026, to 21 Dec 2026 15:00 UTC, no gaps.
+- Open points fixed before the run (report section 10): SL buffer 0.025% of price (ratio of the PDF examples), at least one price step; spread = one price step for the 10% skip rule; every signal counted alone; costs taker 0.05% / maker 0.02% / 0.02% stop slippage, no funding.
+- Result (main): 1,638 closed 4H candles, 34 closed inside an unbroken zone; body too big 24, wick too short 6; 4 signals, 0 TP / 4 SL, 0 open; −4R before costs, −4.95R after. All four in June (PENGU BUY, NEAR BUY x2, LINK SELL); July 0, November 0. Buffer of 1 step or 10 steps: same 4 signals, all SL.
+- `check.py` re-tested all 102 rows (34 candles x 3 buffer runs; 12 signals) on raw candles: 0 differences. Zone drawing not re-derived by a second program and not compared with a TradingView export.
+- Files/plan73: report + signals CSV. Plan-67 still open (not started).
+- Live bot, bot settings, Telegram, website, database and packages untouched; Live Trading OFF; nothing deployed.
