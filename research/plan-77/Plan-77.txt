@@ -1,0 +1,267 @@
+# ROLE
+Act as a professional algorithmic trading strategy backtester and live-execution signal evaluator.
+
+# TASK: SIGNAL-ONLY HISTORICAL BACKTEST
+
+Backtest the following strategy:
+
+**Volume Candle Strategy — CoinDCX "Chart Pe Charcha" methodology**
+Reference: https://youtu.be/GgSe7qr4p9Q
+
+IMPORTANT: This is STRICTLY a SIGNAL-ONLY BACKTEST.
+
+- Do NOT execute real trades.
+- Do NOT place exchange orders.
+- Do NOT simulate account balance, deposits, withdrawals, or portfolio growth.
+- Do NOT perform money-management calculations.
+- Do NOT connect to or modify any live trading execution system.
+- ONLY detect historical signals and evaluate whether their predefined TP or SL levels were reached.
+
+The purpose is to determine whether this strategy can generate reliable signals in a real live bot environment.
+
+# 1. BACKTEST PERIOD
+
+Run three separate monthly backtests:
+
+1. June
+2. July
+3. November
+
+Use the corresponding historical year available in the existing dataset. Clearly identify the year used in the final report.
+
+Process each month independently and chronologically.
+
+# 2. COIN UNIVERSE
+
+Test ONLY these three pairs:
+
+- LINKUSDT
+- NEARUSDT
+- PENGUUSDT
+
+Generate separate results for every coin and every month.
+
+Do not add other coins.
+
+# 3. STRATEGY LOGIC
+
+Use the exact Volume Candle Strategy methodology described below.
+
+## MODE A: 5-Minute Contrarian / Exhaustion
+
+**Level identification:**
+- Use Standard Pivot Points on the 1H timeframe to identify important support and resistance zones.
+- Use only pivot levels that were already confirmed and available at the historical signal time.
+- If pivot history is unavailable, use confirmed recent swing support/resistance levels.
+
+**Volume Candle identification:**
+- Identify unusually large volume candles.
+- Compare candle volume against the previous 20 completed candles' SMA.
+- Initial outlier threshold: volume >= 1.8x SMA(20).
+- Also evaluate 2.0x as a separate threshold.
+
+**Entry conditions:**
+
+LONG:
+- A large RED volume candle forms near support or inside a defined range.
+- Interpret this as potential absorption.
+- Generate a LONG signal only when price breaks above that volume candle's high.
+
+SHORT:
+- A large GREEN volume candle forms near resistance or inside a defined range.
+- Interpret this as potential exhaustion.
+- Generate a SHORT signal only when price breaks below that volume candle's low.
+
+**Breakout exception:**
+- Identify large volume candles occurring during clean breakouts separately.
+- Do not automatically classify breakout volume as a contrarian exhaustion signal.
+- Report breakout signals separately.
+
+## MODE B: 30-Minute Trend-Following / Continuation
+
+Use the 30-minute timeframe.
+
+- Large bullish volume candle = bullish continuation setup.
+- Large bearish volume candle = bearish continuation setup.
+- LONG when price breaks above the bullish volume candle's high.
+- SHORT when price breaks below the bearish volume candle's low.
+- Initial volume threshold: 1.8x SMA(20).
+- Also test 2.0x separately.
+
+# 4. ADX FILTER TESTING
+
+Test both configurations independently:
+
+A. ADX filter OFF.
+
+B. ADX filter ON.
+
+When ON, use DMI/ADX to filter weak or directionless market conditions.
+
+Use a clearly defined ADX threshold and apply it consistently without using future information.
+
+Compare whether ADX improves or reduces signal quality.
+
+# 5. LIVE-BOT EXECUTION ACCURACY
+
+CRITICAL: The backtest must behave like a real live bot processing candles and receiving market data in real time.
+
+Follow these rules:
+
+1. Process candles strictly in chronological order.
+2. Never use future candles to identify or confirm a signal.
+3. Never use repainting or lookahead logic.
+4. A signal can only be generated after its required conditions become observable.
+5. Use actual historical OHLCV data already available in the system.
+6. Do not use TradingView's historical signal labels as a substitute for independently detecting signals.
+7. Do not assume an entry occurred just because a historical candle eventually crossed a level.
+8. Use the actual trigger price and subsequent available market prices.
+9. Do not assume perfect fills.
+10. Account for realistic spread, execution fees and slippage.
+11. If the required historical data is missing, explicitly report it rather than inventing candles or results.
+
+# 6. ENTRY, SL AND TP RULES
+
+For every valid signal:
+
+- LONG entry: breakout above the qualifying RED volume candle's high in Mode A, or bullish candle's high in Mode B.
+- SHORT entry: breakout below the qualifying GREEN volume candle's low in Mode A, or bearish candle's low in Mode B.
+- LONG SL: below the qualifying volume candle's low.
+- SHORT SL: above the qualifying volume candle's high.
+
+Use a fixed Risk-to-Reward ratio of 1:3 for every signal.
+
+Calculate TP from the actual entry price and initial stop-loss distance.
+
+LONG:
+TP = Entry + (Entry - SL) x 3
+
+SHORT:
+TP = Entry - (SL - Entry) x 3
+
+Do not change the 1:3 RR.
+
+# 7. SETUP EXPIRY
+
+- Expire an untriggered setup after 20 completed candles.
+- Test 25 candles as a separate configuration.
+- Expired setups must NOT count as executed signals.
+- Never trigger an expired setup retrospectively.
+
+# 8. EARLY EXIT / DEFENSE TEST
+
+Evaluate two separate configurations:
+
+A. Exit at the close of a newly confirmed opposing or climax volume candle appearing after entry.
+
+B. Ignore opposing volume candles and hold the signal until TP or SL is reached.
+
+Report the results separately.
+
+# 9. TRADE OVERLAP RULES
+
+- Maximum one active signal per coin at a time.
+- No pyramiding.
+- Do not generate overlapping active signals on the same pair.
+- Different coins can have independent active signals.
+- Apply the same rules consistently across all test periods.
+
+# 10. TP / SL EVALUATION
+
+For every triggered signal, track subsequent candles chronologically.
+
+Classify each signal into:
+
+- TP HIT
+- SL HIT
+- EARLY EXIT
+- EXPIRED / NOT TRIGGERED
+- UNRESOLVED
+
+If TP and SL are both inside the same historical candle's range and their hit order cannot be established from available data, classify the outcome as AMBIGUOUS. Do not assume TP was hit first.
+
+Use lower-timeframe historical data if already available to resolve the intrabar sequence. Never invent the sequence.
+
+# 11. FINAL REPORT REQUIREMENTS
+
+Generate one consolidated report without asking me any questions.
+
+Show results separately for:
+
+- LINKUSDT
+- NEARUSDT
+- PENGUUSDT
+
+And separately for:
+
+- June
+- July
+- November
+
+Compare:
+
+- Mode A (5m Contrarian)
+- Mode B (30m Continuation)
+- ADX ON vs OFF
+- 1.8x vs 2.0x volume threshold
+- 20 vs 25 candle expiry
+- Early Exit vs Hold to TP/SL
+
+**PRIMARY REPORT METRICS:**
+
+1. Total valid signals
+2. Total TP hits
+3. Total SL hits
+4. Total early exits
+5. Total expired/untriggered setups
+6. Total ambiguous/unresolved signals
+7. Win rate
+8. Profit factor
+9. Average R per signal
+10. Maximum drawdown
+11. Long signal count and results
+12. Short signal count and results
+
+Calculate performance after realistic trading fees and slippage, even though NO trades are actually executed.
+
+Clearly distinguish gross and net performance.
+
+# 12. SIGNAL AUDIT
+
+Include a detailed signal log containing:
+
+- Coin
+- Month
+- Strategy mode
+- Signal direction
+- Signal candle timestamp
+- Volume multiple
+- Support/resistance context
+- Actual trigger timestamp
+- Entry price
+- Stop-loss price
+- Take-profit price
+- Final outcome
+- Exit price
+- Exit reason
+- Gross R
+- Net R
+
+Also show the five worst losing signals with their exact timestamps and reasons.
+
+# 13. FINAL EXECUTION INSTRUCTIONS
+
+- Start the complete backtest immediately using the existing historical data and infrastructure.
+- Do not request additional uploads or data unless absolutely necessary.
+- Do not open a question/chat box.
+- Do not ask for confirmation between individual coins, months, or configurations.
+- Do not stop to ask me about individual signals.
+- Do not send individual signal reports as separate conversations.
+- Automatically complete all test configurations and consolidate the results.
+- Do not silently skip any coin, month, or configuration.
+- If a configuration cannot run, report the exact technical reason.
+
+**FINAL OUTPUT:**
+Show the completed backtest report directly in the current interface.
+
+This is a SIGNAL-ONLY BACKTEST. No real trading, no order execution, no account simulation. Only historical signal detection, TP/SL outcome evaluation, and performance reporting.

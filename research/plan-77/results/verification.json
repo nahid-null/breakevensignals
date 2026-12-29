@@ -1,0 +1,8 @@
+{
+  "setup_evaluations_checked": 137496,
+  "triggered_evaluations_checked": 40998,
+  "cells_checked": 432,
+  "differences": 0,
+  "first_errors": [],
+  "limitations": "Independent volume, confirmation, expiry, entry, cost, first exit and overlap checks; not independent reconstruction of all pivot/ADX eligibility or blocked setup decisions."
+}

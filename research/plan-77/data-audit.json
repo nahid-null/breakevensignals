@@ -1,0 +1,167 @@
+[
+  {
+    "pair": "LINKUSDT",
+    "month": "2026-05",
+    "candles": 44640,
+    "first": 1777593600000,
+    "end": 1780272000000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-05.zip",
+    "archive_sha256": "99ab01ac27a28b678fa6a75d2ba91db9bd0dad95e64823a67fe1d62b69d43c8b",
+    "csv_sha256": "d512842ceda51dd732db0bb9fc653dffa33028d8cff8ede531443c12b9c700fd",
+    "gaps": 0
+  },
+  {
+    "pair": "LINKUSDT",
+    "month": "2026-06",
+    "candles": 43200,
+    "first": 1780272000000,
+    "end": 1782864000000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-06.zip",
+    "archive_sha256": "3baf697f30a004763eb63709e6f9fabed4ad0343552719b2dc41f0fef172451e",
+    "csv_sha256": "cf5a91b29d8c7a546d8c4127b61e1c54b049fd8eed957d1201a401e31ededd7f",
+    "gaps": 0
+  },
+  {
+    "pair": "LINKUSDT",
+    "month": "2026-07",
+    "candles": 44640,
+    "first": 1782864000000,
+    "end": 1785542400000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-07.zip",
+    "archive_sha256": "cd9c05d5b0e45a0a35e9003189f29023415c970fee7c92698bb86783ec094eb7",
+    "csv_sha256": "47a28e2ca9b3f80bb336ac45760430f2ae4f90f2455f26d81cb79dc6e2f5f001",
+    "gaps": 0
+  },
+  {
+    "pair": "LINKUSDT",
+    "month": "2026-10",
+    "candles": 44640,
+    "first": 1790812800000,
+    "end": 1793491200000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-10.zip",
+    "archive_sha256": "ada37e6ac2311abb94fa35e7ff871fe83626f6b97692be4e33bb31ecf2260ca8",
+    "csv_sha256": "f41c644aca7117986114e550162b1a44908f1d333658ae3cc42e6cf474eeae1f",
+    "gaps": 0
+  },
+  {
+    "pair": "LINKUSDT",
+    "month": "2026-11",
+    "candles": 43200,
+    "first": 1793491200000,
+    "end": 1796083200000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/LINKUSDT/1m/LINKUSDT-1m-2026-11.zip",
+    "archive_sha256": "0bc23e8cfed1a3dc54f6f4778c7003d46819748160129d297d955c870097306a",
+    "csv_sha256": "24a68d1d2a32e12df6200ec12c41a04d4ceccc8fdde1840d82668c93f7b9acdb",
+    "gaps": 0
+  },
+  {
+    "pair": "NEARUSDT",
+    "month": "2026-05",
+    "candles": 44640,
+    "first": 1777593600000,
+    "end": 1780272000000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-05.zip",
+    "archive_sha256": "f9c0c3e753ff5c579b8d3f5d2e3b7d295094d8f14a860413b28f71c9502fff18",
+    "csv_sha256": "553a5656ff7f3520e52fba21fa48453833ef3aa53d78d0a14f7a522bc7c24b56",
+    "gaps": 0
+  },
+  {
+    "pair": "NEARUSDT",
+    "month": "2026-06",
+    "candles": 43200,
+    "first": 1780272000000,
+    "end": 1782864000000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-06.zip",
+    "archive_sha256": "39ea4b16815c63c051da8900e5d0c6cee92bbb59d51c03c8c3f82853527fe54d",
+    "csv_sha256": "ab8be3890bb13d0bdbc29c94e4fb07546d467c1b84acb12175f548fd64d34259",
+    "gaps": 0
+  },
+  {
+    "pair": "NEARUSDT",
+    "month": "2026-07",
+    "candles": 44640,
+    "first": 1782864000000,
+    "end": 1785542400000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-07.zip",
+    "archive_sha256": "37465e3334fb54b8e795989c4bacf1f6e3187cda8a6464fa0cb4af3afbfc7cc4",
+    "csv_sha256": "693dd30774548be10c40d9212679b58ca8f0b68bbdf822edabd5851c56e82d57",
+    "gaps": 0
+  },
+  {
+    "pair": "NEARUSDT",
+    "month": "2026-10",
+    "candles": 44640,
+    "first": 1790812800000,
+    "end": 1793491200000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-10.zip",
+    "archive_sha256": "64f1c13f5b420ed237c587f9f85b0343de3ef7dd2867365b04498b9cf7255f75",
+    "csv_sha256": "49653cf28777b5de2207f243dab013434acf8a5aa0c6f5e372334ae5ab8b9b79",
+    "gaps": 0
+  },
+  {
+    "pair": "NEARUSDT",
+    "month": "2026-11",
+    "candles": 43200,
+    "first": 1793491200000,
+    "end": 1796083200000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/NEARUSDT/1m/NEARUSDT-1m-2026-11.zip",
+    "archive_sha256": "9cf349df4cd59f9c5e5fc5b0610a31466e14709d0ef7e0b8b6505725bb87395b",
+    "csv_sha256": "8bdd2b20bcdfa4b9f0375fabb0c33a73b0b0278b34e74989375d3ce61ba36ed3",
+    "gaps": 0
+  },
+  {
+    "pair": "PENGUUSDT",
+    "month": "2026-05",
+    "candles": 44640,
+    "first": 1777593600000,
+    "end": 1780272000000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-05.zip",
+    "archive_sha256": "1c1668c7855f88b705a07d088464b51323803994dbefe2e2b17a341e27521841",
+    "csv_sha256": "26f6626ea7c39233dfe1dcef0c4227a3b316af46858131c9fb58ef520ea9e2c6",
+    "gaps": 0
+  },
+  {
+    "pair": "PENGUUSDT",
+    "month": "2026-06",
+    "candles": 43200,
+    "first": 1780272000000,
+    "end": 1782864000000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-06.zip",
+    "archive_sha256": "b123b8418a6e45807fbdc3cfe7551b1ba92a23ed2f85e3048c44ad64ef71cfaa",
+    "csv_sha256": "9c52338d64c1393cd8cc7bba73659936552950a19aaf56ca3346ccec36189931",
+    "gaps": 0
+  },
+  {
+    "pair": "PENGUUSDT",
+    "month": "2026-07",
+    "candles": 44640,
+    "first": 1782864000000,
+    "end": 1785542400000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-07.zip",
+    "archive_sha256": "05cbbaf30829c4058b66be83b975644348d026ee9ecf01353f20918097c34d8a",
+    "csv_sha256": "aaa598e204eb7ce234dc65356a38de7b62816a052f1b0e2c335087b6be315ba8",
+    "gaps": 0
+  },
+  {
+    "pair": "PENGUUSDT",
+    "month": "2026-10",
+    "candles": 44640,
+    "first": 1790812800000,
+    "end": 1793491200000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-10.zip",
+    "archive_sha256": "a1a7b3dd8bbaacd50686d8d281b31c844df2c1b469165c2d253b9d827464238f",
+    "csv_sha256": "18b9fdccf8a23828b392d4bf6497f30d08f33cc9c3db28b6466d8d6302b321e5",
+    "gaps": 0
+  },
+  {
+    "pair": "PENGUUSDT",
+    "month": "2026-11",
+    "candles": 43200,
+    "first": 1793491200000,
+    "end": 1796083200000,
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/PENGUUSDT/1m/PENGUUSDT-1m-2026-11.zip",
+    "archive_sha256": "82f7b6996285b826fe8545de4a7722e37b6afac0e85d261d136ac4f0896c9c3a",
+    "csv_sha256": "529a3e168d54c58762b5f38e754b8d4ba01dffa3c1d0845189c730c91c488e5f",
+    "gaps": 0
+  }
+]

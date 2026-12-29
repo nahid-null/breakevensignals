@@ -57,3 +57,5 @@ Open:
 - [x] Plan-72: Supply & Demand (1H Flux Charts zones) + 5M FVG, RR 1:5 futures backtest, June/July/November on NEAR/LINK/PENGU (26 signal candles, 7 signals, 1 TP / 6 SL, −1R before costs, −5.90R after); report and CSV in Files/plan72
 - [x] Plan-73: 4H Supply & Demand (Flux Charts zones, 4H only), entry at the signal candle close, RR 1:5 futures backtest, June/July/November on NEAR/LINK/PENGU (34 candles closed in a zone, 4 signals, 0 TP / 4 SL, −4R before costs, −4.95R after); report and CSV in Files/plan73
 - [ ] Plan-67: Order Block + lower-timeframe CISD study (16 pairs, 2023 to now, comparisons A–L): brief read, not started
+
+- [x] Plan-77: Volume Candle signal-only study completed, all 32 primary configurations × three coins × June/July/November 2026 and 16 separate breakout diagnostics. All primary variants negative net; best descriptive PF 0.89, −17.68R (B, 2x, ADX OFF, 25 candles, HOLD). 17 tests passed; independent check of 137,496 setup evaluations / 40,998 triggered evaluations / 432 cells: zero differences. Files/plan77 report, configurations CSV and full audit ZIP. Live systems untouched.
