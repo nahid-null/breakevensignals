@@ -1,0 +1,1 @@
+- Keep Plan-77 volume-candle research offline in `research/plan-77`; no imports into the app or worker and no orders, account simulation or production writes, because the owner requested signals only.

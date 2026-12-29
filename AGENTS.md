@@ -74,5 +74,3 @@ use the editor.
 - The owner's Binance key lives in project secrets `BINANCE_API_KEY`/`BINANCE_API_SECRET` (preferred over the encrypted `bot_credentials` row); no part of it is ever returned to the browser, because the owner asked that nobody can see or track it.
 - Plan-34: coins/slots from `HOLD_SLOTS`, sizing via `sizeHoldTrade` (fixed leverage, isolated); NULL stop/target, closed only by the coin's next signal (reduce-only), because the owner's system has no SL/TP; close P&L counts only the trade's own fills. `railway.json` restart ALWAYS.
 - Plan-53: `/etm` replaced older backtest pages; keep `crt_*`, `smc_*`, `mp_*` rows.
-
-- Keep Plan-77 volume-candle research offline in `research/plan-77`; no imports into the app or worker and no orders, account simulation or production writes, because the owner requested signals only.
